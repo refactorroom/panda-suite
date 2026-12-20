@@ -16,8 +16,11 @@ edit can be handled directly without another skill or a project plan.
    information. Ask only where ambiguity materially affects correctness or scope.
    Match the deliverable to whether the user wants exploration, a recommendation,
    or artifact creation; an idea request alone does not call for a finished artifact.
-2. Respect an explicitly named specialist. Otherwise use the table below. For
-   overlap, route by the artifact the user wants, not by a keyword in their prompt.
+2. Honor explicit specialist choices even for small tasks. Otherwise choose by
+   the requested deliverable. If routes overlap, consult [routing decisions](references/routing.md)
+   before loading specialists. If unavailable, use the table and current evidence.
+   For routing alone, give the smallest ordered route and deciding reason, then
+   stop before loading specialists or performing the work.
 3. Load only the selected skill through the host's documented discovery or
    instruction-reading mechanism. Use native delegation when available,
    authorized, and helpful. Reading instructions is not programmatic invocation.
@@ -34,25 +37,28 @@ edit can be handled directly without another skill or a project plan.
 
 | Requested outcome | Skill |
 | --- | --- |
+| Explain a snippet or make a straightforward authorized edit | Direct assistance |
 | Explicitly compose named specialists under a shared outcome contract | `panda-craft` |
 | Explore an idea, assumptions, alternatives | `panda-brainstorm` |
 | Investigate a technical question or verify capabilities from sources | `panda-research` |
 | Learn an unfamiliar codebase through source tracing and adaptive teaching | `panda-learn` |
 | Create, explore, refine, package, or audit logos and visual identity assets | `panda-logo` |
 | Clarify business rules, actors, acceptance | `panda-requirements` |
-| Design, add, run, or assess tests | `panda-test` |
+| Design, add or run tests, assess assertion effectiveness | `panda-test` |
+| Configure a project harness or interpret an Invaris campaign | `panda-invaris` |
 | Trace proposed change dependencies | `panda-impact` |
 | Prepare release readiness | `panda-release` |
 | Inspect Git state, recommend/create commits, resolve conflicts or recover history | `panda-git` |
-| Create or evaluate Agent Skills | `panda-skill-lab` |
+| Create, edit or evaluate Agent Skills, including revisions from existing reports | `panda-skill-lab` |
+| Run or compare agent or skill experiments in Evaris | `panda-evaris` |
 | Initialize or prepare a project for agent-assisted development, or audit setup readiness | `panda-setup` |
 | Ordered implementation work and acceptance criteria | `panda-plan` |
 | Implement authorized work | `panda-execute` |
-| Diagnose unexpected behavior | `panda-debugger` |
+| Diagnose functional failure, including from logs | `panda-debugger` |
 | Profile performance/memory and produce optimization diffs | `panda-perf` |
-| Audit code, dependencies, CI/CD, Agent Skills, MCP or harness security; verify security fixes | `panda-security` |
-| Run an explicitly requested security scan, map authorized surfaces, validate in a lab or prepare a bug-bounty case | `panda-red` |
-| Investigate supplied telemetry or an incident, or verify a security fix against its invariant | `panda-blue` |
+| Audit source, configuration, dependencies, CI/CD, skills, MCP or harnesses, including unqualified vulnerability scans and static fix checks | `panda-security` |
+| Use a specifically requested repository scan workflow, map authorized surfaces, validate in a lab or prepare a bug-bounty case | `panda-red` |
+| Investigate suspicious activity or compare security controls with observed remediation evidence | `panda-blue` |
 | Retrieve current dated vulnerability intelligence (CVE, KEV, EPSS, OSV, OWASP, ATT&CK, advisories) or check which project components it affects | `panda-blue` (`intel`) |
 | Find defects in a change | `panda-review` |
 | Assess unnecessary complexity | `panda-simplify` |
@@ -62,8 +68,17 @@ edit can be handled directly without another skill or a project plan.
 | User journey instructions | `panda-manual` |
 
 Use `buddhist-method` only at a relevant uncertainty, repeated failure, pressure,
-or complexity decision. Do not load it as a mandatory stage. For routing conflicts,
-proposed additions, or changed requests, read [routing decisions](references/routing.md).
+or complexity decision. For proposed additions or changed requests, see the same
+[routing decisions](references/routing.md).
+
+For an approved plan with requested review, skip replanning. Execute owns the
+final verdict. One fresh independent reviewer applying Review can satisfy both
+obligations once if the whole change, requested outputs and revision match,
+after the last edit and verification. Exclude implementers and per-task reviewers.
+Keep a requested second opinion separate.
+
+A scan name grants no permissions. Red requires an authorized engagement for
+active testing. Keep source-only limits and never start two audits by default.
 
 Investigation, planning, review, and recommendations do not authorize source
 changes. An explicit implementation request authorizes relevant reversible edits;
@@ -71,7 +86,8 @@ carry that permission forward without asking again. Destructive operations,
 publication, deployment, production changes, and external side effects require
 authorization covering those actions. A new request can narrow earlier scope.
 
-Skip satisfied activities. Requirements define what; Plan orders work; Impact traces what may break. Test owns test effectiveness; Debugger owns causal investigation. Release preparation never implies deployment. Use Security for dedicated security audits, Review for ordinary changed-code defects, Debugger for telemetry investigation, Plan for migration planning, Brainstorm for usability exploration, and Spec for ADRs until distinct workflows justify separate skills.
+Skip satisfied activities. Use Plan for migration planning, Brainstorm for usability
+exploration and Spec for ADRs. Release preparation never implies deployment.
 
 ## Success discipline
 
