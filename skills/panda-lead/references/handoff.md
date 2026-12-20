@@ -3,12 +3,12 @@
 Use this only when moving between activities. Pass a concise summary and paths,
 not the full conversation or every loaded skill.
 
-- **Objective:** requested outcome and acceptance criteria.
+- **Objective and owner:** requested outcome, acceptance criteria and the activity accountable for delivery.
 - **Facts:** verified observations and their source locations; separate inference.
-- **Artifacts:** current files, diff baseline, plan, logs, test results.
+- **Artifacts:** current revision or diff, plan and stable task IDs, logs and test results.
 - **Decisions:** agreed contracts and constraints, including non-goals.
 - **Unknowns:** missing evidence or unresolved decisions that affect next work.
-- **Next action:** one bounded activity and its completion condition.
+- **Next action:** first eligible task, its completion condition and remaining time, tool or retry budget when specified. State unknown budgets rather than inventing limits.
 - **Authorization:** exact allowed changes and explicit restrictions. Preserve
   investigation-only requests and distinguish local edits from external actions.
 
