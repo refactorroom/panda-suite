@@ -1,28 +1,33 @@
 # Execution handoff
 
-When a plan is saved and implementation is a relevant next step, end the
-user-facing response with a request to review the plan and, unless already chosen,
-a choice of how `panda-execute` should run it. Put the review/mode request in the
-response, not only inside the saved plan:
+Use the latest plan revision. Carry forward scope, stable IDs, acceptance
+criteria, evidence, exclusions, decisions, mode and actual authorization.
+Name the first task that can start and what can finish. For each blocked ID
+list all remaining prerequisites and the evidence needed to resume. Distinguish
+pending release checks from implementation blockers.
 
-- **Subagent-driven:** a fresh agent implements each task and a fresh reviewer
-  checks it before the next starts, then one whole-change review. Most thorough;
-  costs a fresh context per task and review. Offer only when the host can delegate.
-- **Native:** this session implements every task, then one review of the whole
-  change (by a fresh reviewer when the host can delegate). Cheapest and fastest;
-  no independent review until the end.
+- No remaining work? Report completion evidence or gaps. If nothing can advance,
+  identify the missing decision or evidence. Neither case needs a mode menu.
+- For review only, chat-only plans or a request to omit execution discussion, respect
+  the boundary. Give the requested assessment or plan without a mode menu.
+  Honor explicit pauses and changes to scope.
+- If execution is already authorized, follow the agreed sequence and mode
+  without seeking approval again. Pass only eligible work to execution.
+  Never substitute a different mode silently or restart a completed stage.
+- For a saved plan awaiting approval with eligible work, end the user-facing
+  reply with a review request and the next step. Include it even if the plan
+  already contains a handoff. “Do not implement” bars edits. It still allows
+  a review request and future mode options unless the user rules those out.
+  Keep a chosen mode without another menu. Otherwise explain available modes
+  and their costs, then recommend one based on task dependencies and risk.
 
-Recommend one in a sentence grounded in the plan: how many tasks, how much they
-depend on each other's interfaces, and what a shipped mistake would cost. Give a
-ready-to-use request such as “Use panda-execute (native) to implement
-`.panda-suite/plans/<filename>.md`.” When the user already named a mode, keep it
-and ask only for the review. When the user asked for a chat-only answer or no
-execution, mention the handoff without the menu. Wait for the user's answer:
-saving a plan, or choosing a mode in advance, does not by itself authorize
-starting implementation unless the user's request already did.
+**Native** uses the current session to implement and a fresh whole-change
+reviewer when available and permitted. **Subagent-driven** requires permitted
+delegation, fresh implementers and task reviewers, then a separate final
+reviewer. This adds context and review overhead per task. Offer it only when supported and allowed.
 
-Do not estimate duration without evidence. Planning authorizes the requested plan
-artifact, not application implementation. Do not edit source or tests. Do not
-require Panda Lead. A handoff to execution preserves acceptance criteria, current
-artifacts, decisions, unknowns, and the user's actual authorization; a generated
-plan alone is not approval to execute it.
+For this saved-plan handoff, give a usable request naming the plan, eligible scope and recommended mode.
+For example, “Use panda-execute in native mode for T4 in the linked plan.”
+Do not estimate duration without evidence. Saving a plan or choosing a mode
+alone never authorizes implementation. Plan itself makes no source or test
+edits and works without Lead.
