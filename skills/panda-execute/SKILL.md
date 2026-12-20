@@ -5,11 +5,9 @@ description: Implement an approved engineering plan or explicitly requested scop
 
 # Panda Execute
 
-Deliver authorized changes and evidence of their behavior. Use this for
-implementation; planning-only, investigation-only, and review requests do not
-authorize it. No master skill is required. Before reporting any implementation
-complete, run the mandatory final review below, including for a one-line fix
-handed off by `panda-debugger` without a saved plan.
+Implement authorized changes and verify their behavior. Planning, investigation
+and review alone grant no edit authority. Mandatory final review applies even
+to a one-line Debugger handoff without a plan.
 
 ## Before changing files
 
@@ -21,49 +19,58 @@ proceed. Ask when missing requirements materially change correctness or scope.
 
 ## Executing a saved plan
 
-A saved plan is the contract. Implement every task in order with the files,
-names, signatures, tests, and values it states; do not rename, merge, or redesign
-silently. Track progress in the plan file itself: check off a task's boxes only
-after its checks pass, so a later session can resume. On resume, re-run the
-checks of tasks already marked done, then continue from the first unchecked
-task. Record any necessary deviation under a "Deviations" heading in the plan
-with its reason, following the contradiction rule below. Keep going until every
-task is verified or a precise blocker remains; do not pause between tasks to ask
-whether to continue.
+Follow the plan in dependency order, preserving its files, names, signatures,
+tests and values. Check off tasks in the plan only after all required checks
+pass. On resume or contract change, rerun completed tasks' required checks
+against the current contract. Reopen failures, unsupported completions and
+affected dependents. Preserve prior results and record deviations with reasons
+under "Deviations". Revalidate the producer and its consumers before relying
+on them. Continue independent authorized work without pausing for permission.
 
 ## Execution mode for all changes
 
-Honor the chosen mode. Default to native and mention subagent-driven execution
-only when available. The mode determines who implements the work.
+Honor the chosen mode. Default to native. Offer delegation only when available.
 
 - **Native:** implement each task in this session. Delegate the final review
   when available, even for a single change.
-- **Subagent-driven:** when delegation is available, follow
+- **Subagent-driven:** when delegation and instructions are available, follow
   [subagent execution](references/subagent-execution.md). Otherwise disclose the
   limitation and use native unless the user requires delegation.
 
 ## Execution loop
 
-1. Select the next unblocked task in dependency order. Name its objective and
-   acceptance criteria. Re-check current implementation before editing.
-2. Make the smallest coherent change following existing conventions. Preserve
-   required compatibility, validation, error handling, and business rules. Avoid
-   unrelated refactoring. Add or update tests when they meaningfully detect the
-   changed behavior or regression.
-3. Run the task's relevant checks using the actual repository commands. Inspect
-   output and exit status. Check supplied tests against each acceptance rule;
-   exercise uncovered input boundaries before calling the task verified.
-   Derive expected outcomes from the contract, independently of the implementation
-   and test names. If a required behavior is missing from the suite, run a focused
-   discriminating check; keep supplied tests intact when their modification is
-   outside scope. Report a green suite separately from acceptance completeness.
-   On failure, establish what executed, the failing state,
-   and its cause before changing code. If helpful and available, use the existing
-   `panda-debugger` instructions; its absence does not block ordinary diagnosis.
-4. Compare results with acceptance criteria. Record **implemented**, **verified**,
-   **partially verified**, **blocked**, or **not started** and continue with work
-   whose dependencies are satisfied. Preserve actual commands and failure details.
-5. After the last task, run the mandatory final review before delivery.
+1. Recheck the next unblocked task and source. For each acceptance rule,
+   identify the trigger, expected observable effect and a check that would
+   expose a plausible violation. Derive expectations from the contract.
+   Reuse plan entries or keep a small change inline.
+2. Make the smallest coherent change. Preserve conventions, compatibility,
+   validation, errors and business rules. Keep protected tests intact.
+   Add discriminating regression tests where useful. Verify an already
+   correct implementation without needless rewrites.
+3. Run repository checks. Record revision or working diff, commands, selected
+   tests, exit status and observations. Inspect assertions, skips, mocks and
+   fallbacks. Empty selections and bypassed paths prove no acceptance rule.
+   Exercise uncovered boundaries safely. For concurrent deduplication,
+   overlap requests and check both returned values and side-effect counts.
+4. Record each required check as passed, failed or unverified with evidence.
+   Recover as below and continue tasks whose dependencies are satisfied.
+5. After the last edit and verification, review the full change as required below.
+
+## Failure recovery
+
+For failed, incomplete or stale evidence, consult [failure recovery](references/failure-recovery.md).
+Even without it, establish what ran and where it first diverged. Compare a
+focused reproduction with a safe baseline. Distinguish product defects, faulty
+tests, unavailable dependencies and pre-existing failures. Keep uncertain
+causes explicit. Use `panda-debugger` if helpful and available.
+
+Inspect partial effects and establish replay safety and authorization before
+retrying. Never weaken guards, discard failures or retry until green. Correct
+in-scope defects. After any relevant edit, including review fixes, invalidate
+affected results and approval. Rerun the original failure and affected checks
+on the delivered state, then obtain a current whole-change verdict. Use an
+authorized equivalent check if needed. State what narrower evidence leaves
+open and the smallest next check or decision needed to unblock it.
 
 If evidence contradicts the plan, stop affected work and explain the contradiction
 and revised approach. Obtain a decision when the revision materially changes
@@ -92,10 +99,11 @@ coordinator returns that step's results without starting another review.
    every implementer and per-task reviewer. Give it the requested behavior,
    constraints, acceptance criteria, full scoped diff (or before/after files),
    and test evidence. Ask it to check correctness, regressions, missing tests
-   and scope. Wait for its verdict. Passing tests, self-review and task reviews
+   and scope. Ask how checks could pass despite a violated rule.
+   Wait for its verdict. Passing tests, self-review and task reviews
    cannot replace this step.
 2. Resolve material findings in scope, rerun affected checks and have the
-   independent reviewer check the updated change. Disclose unresolved blockers.
+   independent reviewer reassess the entire updated change. Disclose unresolved blockers.
    If delegation fails, retry when feasible. If a required verdict is still
    missing, mark final review **incomplete** and do not claim completion.
 3. If delegation is unavailable or prohibited, review the entire change yourself
@@ -104,14 +112,20 @@ coordinator returns that step's results without starting another review.
 
 ## Delivery report
 
-Include the final review status, reviewer role or identifier, scope, verdict and
-any follow-up. Claim independent review only after receiving the review result.
+Report implementation, verification and final review separately.
 
-State what changed and why, acceptance status, executed checks and actual results,
-unrun checks with reasons, incomplete tasks, and material risks. Never call a test
-passed before it finishes successfully. Missing tools support a precise limitation,
-not an invented result. Pass current paths, decisions, evidence, remaining work,
-and authorization into any requested review or documentation activity.
+- Identify changes, reasons, blocked or unstarted tasks and material risks.
+- List acceptance results, commands, failures, unrun checks and reasons.
+  Any unresolved required failure means **failed**. Otherwise use
+  **unverified** for no demonstrated pass, **partially verified** for mixed
+  passes and gaps, and **verified** only when all required checks passed
+  on the delivered state. Separate resolved failures and unrelated baseline issues.
+- Record reviewer identity, scope, revision, verdict and disposition. Claim
+  independent review only on receipt. Passing checks cannot supply a missing
+  verdict and approval cannot replace missing checks.
+
+Carry paths, decisions, evidence, remaining work and authorization into
+requested handoffs.
 
 ## Git handoff
 
