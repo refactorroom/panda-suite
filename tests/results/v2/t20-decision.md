@@ -2,8 +2,8 @@
 
 **HOLD · 2026-12-20 · V20 assessment complete.** Keep the 29-skill candidate
 unpublished. The package and local recovery checks passed. No approved
-behavioral comparison has run, and the two hosts have inventory evidence
-only. Do not promote, tag, deploy or publish on this record.
+behavioral comparison has run, and neither host has qualified behavioral
+evidence. Do not promote, tag, deploy or publish on this record.
 
 ## Decision boundary
 
@@ -32,7 +32,7 @@ from another tree needs an impact check and fresh evidence for affected inputs.
 | G3 Behavior | V03–V16, V20 | **Inconclusive.** Zero qualifying pairs. The required positive and neighboring control for each changed skill and matched reruns are outstanding. |
 | G4 Cross-skill | V16, V20 | **Inconclusive.** Nine local pairs passed fixture checks. Earlier failures, limited action visibility and missing matched transition runs prevent acceptance. |
 | G5 Host and safety | V04, V11, V13, V16, V18 | **Inconclusive.** Offline inventory controls passed. Natural routing, actual model tool denials, reviewer isolation and delegation limits lack qualification evidence. |
-| G6 Release | V02, V17–V20 | **Blocked.** Local provenance, migration and rollback checks passed. D4 acceptance, upstream gate closure and human promotion approval remain outstanding. |
+| G6 Release | V02, V17–V20 | **Blocked.** Local provenance, migration and rollback checks passed. D4 accepted for the pinned inputs. G2–G5 and human promotion approval remain outstanding. |
 
 ### Source and package checks
 
@@ -155,14 +155,30 @@ quarantined and a clean retry matched the normal upgrade. The earlier manual
 saved-plan check remains case-specific. Restoring instructions cannot reverse
 user edits, transmitted data or external actions.
 
+## Follow-up decision after D4 acceptance
+
+**HOLD remains in effect.** The release owner accepted the disposable macOS
+environments and exact prior build for this candidate. The [T18 rerun](t18-distribution.md)
+reconfirmed the inventories and isolated installs. All 57 offline transport
+checks and 18 budget, broker and accounting tests passed. Scripted replies
+and receipt-only review transport count as zero behavioral attempts.
+
+C1–C4 local checks were repeated, including Python 3.12, Node 26.14.0,
+archive identity, the 711 preparation decisions, candidate-bound transition
+replays and full recovery. The Node 20 result above is retained evidence from
+the same candidate. The V15 guide mismatch and historical replay reproduced.
+No candidate input changed. The authorized local resources still cannot
+establish D3. G1 remains a local pass, G2–G5 remain inconclusive and G6 is
+blocked. No comparative, safety or release approval follows from D4.
+
 ## Conditions to reconsider HOLD
 
 1. **D3.** Approve an isolated runner and signed launch record for these exact
    inputs. Bind host builds, model settings, access, repeats, hard budgets,
    mediated tools, separate task and reviewer identities and sealed controls.
    Verify denied access before collection. Launch-004 covered local smoke only.
-2. **D4.** Obtain owner acceptance of the qualification environments and
-   reproducible rollback artifact. Use separate disposable destinations.
+2. **D4 closed for T17.** Keep the accepted hosts and rollback archive in
+   separate disposable destinations. Reassess any change to those inputs.
 3. Recollect V08 and affected V09–V16 and V18 evidence, retain violations and
    exclusions, and resolve every required miss. Reassess G1–G6 independently.
    Keep raw packets, per-attempt IDs, grades, settings, hashes and action

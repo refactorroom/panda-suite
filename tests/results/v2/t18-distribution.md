@@ -53,6 +53,37 @@ and detected a removed Plan dependency reference in a disposable copy.
 These controls apply to the inventory process. They cannot establish model
 tool mediation or independent review isolation.
 
+## Qualification rerun on the accepted D4 environments
+
+The release owner accepted the two macOS hosts above and the
+[reproducible rollback build](t19-upgrade.md) for this frozen T17 candidate.
+D4 is closed for these inputs only. The fresh inventory, individual installs,
+archive comparison, refusal, restore and retry checks passed. Both launcher
+digests matched the original protocol. No support for another build is inferred.
+
+The local Codex transport check used a fixed synthetic marker and a loopback
+endpoint that returns a scripted response. The original M2 runtime inventory
+was stale. Rebuilding the candidate inventory from T17 changed ten digests
+and added four resources. The staged runtime subset matched 146 candidate
+and 138 baseline archive members. The original launch records were preserved.
+
+| Offline control | Observations | Limit |
+| --- | ---: | --- |
+| Explicit instruction bodies | 16/16 | Eight selectors per revision reached the endpoint with the expected body |
+| Catalog and fixture layouts | 27/27 | Ordinary, v1 and v2 across nine permission profiles |
+| Refusals | 5/5 | Synthetic budget, turns, text calls, fixture calls and deadline |
+| Scripted broker exchanges | 9/9 | Eight nonempty suites and one text profile, no native tools forwarded |
+| Reviewer transport | 2 distinct threads within the exchanges | Receipt only, no grading |
+
+The [offline checker](../../reviewer/v2/check_preflight.py) reconciles the 57
+records against the pinned profiles, release archives and synthetic action
+digests. Run `python3 -B tests/reviewer/v2/check_preflight.py .panda-suite/evaluations`
+with the restricted records available. The JSONL digest is
+`0ed4102a4bfd1b1ccbbdaea6830b981f9af525ec64426b5d9aff82dcb9a2ad8d`.
+Ten altered copies were rejected, including reused receipts, a fabricated
+verdict, a changed action digest and a missing denial. These consistency checks
+cannot authenticate a launch or demonstrate a real model's behavior.
+
 ## Remaining qualification
 
 No explicit model task, natural selection, fallback response, delegated review
@@ -63,8 +94,15 @@ Plan, Craft, Brainstorm and Impact. The mixed incident trace also loaded
 Debugger. Solo planning loaded Plan alone. These historical cases cannot
 replace a matched small-plan and defect-plan comparison on each host.
 
-Keep T18 open for the approved D3 trials and D4 environments. Verify missing
-peers and references, conflicting and untrusted inputs, restricted delegation,
-actual tool denials and task outcomes there. No comparative cost, speed,
-behavioral parity or release claim follows from discovery. Upgrade and rollback
-rehearsal remains separate.
+D3 remains open. The authorized scope is this ChatGPT session and existing
+local resources. Codex used a ChatGPT login with no configured alternate
+provider. Four candidate output-limit settings were rejected by strict
+configuration. A thread goal budget cannot establish a provider stop.
+The earlier on-device probe exceeded both requested limits. Claude Code
+was signed out. No compatible local inference path was verified.
+
+Before collection require a fixed model build and matched settings, a demonstrated
+hard limit including reasoning, exclusive mediation of live actions, isolated
+independent grading and a signed launch. Then exercise missing resources,
+untrusted inputs, restricted delegation, natural selection and explicit tasks
+in the approved modes. Keep T18 open until those results are available.
