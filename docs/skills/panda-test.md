@@ -43,6 +43,33 @@ dependencies or mocks each level needs.
    unnecessary mocks, flakiness. Where safe, it shows the regression fails against
    the faulty behavior. Tests are never weakened to hide a failure.
 
+## Would the tests catch a fault?
+
+For each important rule, Test names a plausible mistake, an input that exposes
+it and the assertion that should fail. A covered branch can still return an
+incorrect value. Expect equality cases and nearby controls, exact errors where
+specified, checks after asynchronous work finishes and evidence of persisted
+state or forbidden side effects.
+
+A successful command can select no tests. Test checks discovery, filters,
+skips, expected failures and the dependencies that actually ran. A fallback
+to a mock leaves the integration unverified. For incomplete runs, expect a
+next check for the selected tests and the real dependency before retrying.
+
+### Focused mutation
+
+In a read-only review, Test describes the hypothetical change and marks
+detection unverified. When you authorize a focused experiment, Test repeats
+a passing baseline in isolation, changes one behavior in a disposable copy,
+confirms which code loaded and reruns the same tests. If safe isolation is
+unavailable, the experiment stays unrun.
+
+A relevant assertion failure demonstrates detection. A passing variant calls
+for checking reachability, test inputs and assertions. An equivalent rewrite
+needs no new test. Test preserves the tool verdict and reports setup problems,
+invalid changes, timeouts and flakes separately. Authorized test improvements
+are checked against both versions.
+
 ## Examples
 
 ### Regression tests for a permission rule
