@@ -1,5 +1,8 @@
 # Panda Execute
 
+For [v2 migration](../v2.0.0.md), retain saved task IDs. A checked box from
+a previous revision needs current evidence before it counts as a pass.
+
 Panda Execute delivers authorized changes and evidence of their behavior. It
 implements an approved plan or a clearly scoped request, preserving task
 dependencies, existing conventions, acceptance criteria, and honest

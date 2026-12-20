@@ -18,7 +18,11 @@ entry point; its distinct incremental value remains a hypothesis.
 
 ## Contract and integration
 
-- Trigger: explicit Craft coordination of selected Panda or external specialists.
+- Craft coordinates explicitly selected specialists. Plan selects Craft for new
+  plans and substantive revisions. Reuse active coordination and preserve
+  exclusions. Plan owns the single handoff and planning grants no edit authority.
+- Keep Craft's outcome separate from [Execute verification](v2.0.0.md).
+  A blocked dependency cannot erase a failed required check.
 - Non-triggers: ordinary specialist invocation, small explanations, general
   workflow selection, or a request merely mentioning the word “craft”.
 - Inputs: task, named skills, relevant current artifacts, criteria, constraints
@@ -92,7 +96,7 @@ not model compliance. Standalone installation and blind preparation are covered
 by tooling checks. Results and current behavioral status are recorded below after
 execution. No benefit or overhead claim follows from packaging or a small trial.
 
-### Actual checks — 2026-11-10 (Asia/Bangkok)
+### Historical checks for the 22-skill revision — 2026-11-10 (Asia/Bangkok)
 
 | Check | Observed result |
 | --- | --- |

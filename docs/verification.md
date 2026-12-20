@@ -1,4 +1,12 @@
-Current release: [v1.9.0 Red/Blue split, checks and limits](v1.9.0.md).
+[v2.0.0 local candidate](v2.0.0.md) awaits formal qualification. Local checks
+cover a specific tree. Earlier host inventories and trial results apply only
+to their recorded revisions. No v2 improvement or release approval is claimed.
+
+## Historical results
+
+[v1.10.0 workflow changes](v1.10.0.md)
+
+[v1.9.0 Red/Blue split, checks and limits](v1.9.0.md).
 
 Previous release: [v1.8.0 Recon threat intelligence, checks and limits](v1.8.0.md).
 
@@ -8,7 +16,7 @@ Recon P0 source addition: [contract, checks and phase limits](panda-recon.md).
 
 Security source enhancement: [rename, checks and limitations](panda-security.md).
 
-Current patch: [v1.1.1 changes and verification](v1.1.1.md).
+Historical patch: [v1.1.1 changes and verification](v1.1.1.md).
 
 Prior nineteen-skill v1.1.0 checks and model trials: see [v1.1.0 report](v1.1.0.md).
 The reports below retain their original revision-specific outcomes.

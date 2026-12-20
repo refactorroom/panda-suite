@@ -1,5 +1,9 @@
 # Panda Craft
 
+Plan also selects Craft for new plans and substantive revisions. Keep one
+coordinator and one planning handoff. A missing peer limits available evidence.
+See [v2 migration](../v2.0.0.md) for reporting across skills.
+
 *Compose the expertise. Preserve the discipline. Verify the outcome.*
 
 Panda Craft coordinates specialists that **you select explicitly**, Panda skills

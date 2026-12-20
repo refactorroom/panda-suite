@@ -1,6 +1,6 @@
 # Panda Suite
 
-Version **1.10.0** · 29 independent skills
+Version **2.0.0** · 29 independent skills
 
 ![Cyberpunk Panda Suite branding](images/branding.png)
 
@@ -17,6 +17,13 @@ multi-agent execution.
 
 Start with the [complete usage guide](docs/usage.md): invocation syntax, inputs,
 copyable examples and expected outputs for every skill.
+
+**Unpublished local candidate.** In the source checkout, see [v2 migration and host limits](docs/v2.0.0.md).
+Execute reports **failed** for any outstanding required failure. Otherwise it
+reports **verified** for all checks passed, **partially verified** for some
+passes with gaps, or **unverified** for no demonstrated pass. Implementation
+and independent review have separate outcomes. Use a clean destination and
+save the previous installation with its state before any upgrade.
 
 [v1.10.0 release notes](docs/v1.10.0.md) cover the new choices after diagnosis, automatic planning support and independent final review.
 
@@ -114,7 +121,7 @@ documentation; Spec defines proposed contracts and design.
 Use one method to avoid duplicate skill names. Check out the versioned release once the tag is available. For the latest merged code, use `main` in place of the tag.
 
 ```sh
-git clone --branch v1.10.0 https://github.com/refactorroom/panda-suite.git
+git clone --branch v2.0.0 https://github.com/refactorroom/panda-suite.git
 cd panda-suite
 ```
 
@@ -144,7 +151,7 @@ claude plugin marketplace add "$PWD"
 claude plugin install panda-suite@panda-suite
 ```
 
-The local plugin and marketplace manifests were validated with Claude Code
+For the historical 22-skill revision, the manifests were validated with Claude Code
 2.1.251, and its component inventory discovers all 22 skills. Persistent
 installation and interactive model invocation were not exercised.
 
@@ -161,7 +168,7 @@ Use the installed skill selector. Codex 0.159.2's plugin inventory exposes
 `panda-suite:panda-lead` and `panda-suite:panda-review`; select those names, or
 reference `$panda-suite:panda-lead` in your request.
 
-The portable root manifest and all 21 plugin skill paths were read by the
+On the historical 21-skill revision, the manifest and all 21 plugin skill paths were read by the
 actual Codex app-server. Standalone discovery below was also tested. Persistent
 plugin installation and interactive invocation were not exercised, and no global
 user configuration was changed during validation.
@@ -350,7 +357,7 @@ executed; passing a small test suite does not establish every acceptance rule.
 
 ## Validate and evaluate
 
-The Research and Write additions pass structural validation and Codex discovery.
+On the historical 17-skill revision, Research and Write passed structural validation and Codex discovery.
 Their baseline/skill behavioral comparisons are **Not Run**. The v1.1.0 tooling suite corrects the stale restore-test target and adds
 scenario-integrity and standalone-installation regressions for all skills.
 See the reports above for scope and evidence limits.
