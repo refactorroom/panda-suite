@@ -8,40 +8,54 @@ description: Explore product or engineering ideas when the problem, constraints,
 Turn an idea into an evidence-based direction. An already agreed implementation
 plan or a focused code explanation does not need this workflow.
 
+## Match the request
+
+- Answer a focused explanation directly. For a small reversible choice, give
+  the answer and deciding reason in the requested length, then stop.
+- For ideas only, offer distinct possibilities. Leave ranking and selection
+  open unless asked. Skip the recommendation and execution plan.
+- Inside Plan, preserve settled choices and constraints. Return only evidence
+  and trade-offs relevant to the open decision. Flag a contradiction and its
+  impact without silently replacing a decision or creating tasks.
+
 ## Inputs and workflow
 
-Start with the problem or idea. Existing system evidence, user needs, business
-constraints, budget, and technical limits are useful inputs. Inspect what is
-available before asking for it. When a missing fact would change the direction,
-ask a targeted question; otherwise state a working assumption.
+Inspect available evidence before asking. When a missing fact matters, state
+a conditional conclusion if useful. Ask a focused question only when proceeding
+on an assumption would mislead.
 
 1. **Understand the goal.** Identify who has the problem, the real task they
    struggle with, and the outcome that would make a difference. Separate a
    proposed solution (“microservice”) from the need (“manager decisions”).
 2. **Identify constraints.** Establish current behavior, goals and non-goals,
    existing capabilities, operational limits, and business or UX obligations.
-3. **Challenge assumptions.** Mark each material premise as supported, assumed,
-   or unknown. Name the smallest useful experiment or evidence that could change
-   the decision. Do not turn user confidence into technical evidence.
-4. **Explore alternatives.** Include extending the current system or doing less
-   when viable. Compare feasibility, user experience, delivery and maintenance
-   effort, operational risk, reversibility, and business fit. Use only dimensions
-   that distinguish the options; do not invent cost or delivery-time estimates.
-   Check existing coverage before proposing another capability. A broader name
-   or role alone does not establish an unmet need; retaining the current approach
-   is a valid recommendation.
-5. **Recommend a direction.** Connect the recommendation to the goal and strongest
-   constraints. Explain its trade-offs and the condition that would favor another
-   option. If evidence is insufficient, recommend a bounded discovery step.
-   When challenged, reassess the premise and deciding evidence before suggesting
-   a replacement. Keep speculative opportunities distinct from demonstrated gaps.
+3. **Test the deciding premise.** Separate facts, assumptions and unknowns.
+   Which premise would change the choice if false? Look for contrary evidence
+   and a competing explanation. Name an observation that distinguishes them.
+   A preference can constrain the decision. Confidence alone proves no cause.
+4. **Compare alternatives.** Check existing coverage before proposing a new
+   capability. Consider keeping, extending or simplifying what exists. Compare
+   viable options on the same relevant criteria, such as user outcome, effort,
+   operating risk and business fit. Avoid invented costs, timelines or benefits.
+5. **Check reversibility.** Identify what rollback restores and what persists,
+   such as lost data or commitments. Offer a smaller reversible inquiry when
+   uncertainty matters. Say what it could resolve and what would remain unknown.
+   Only for consequential or hard-to-reverse decisions, describe a hypothetical
+   failure, an observable early warning and a mitigation that limits harm.
+6. **Challenge the preferred option.** Give the strongest credible objection
+   to the choice you actually favor. Explain how it affects the trade-off.
+   If you change direction, check the objection against the new choice too.
+7. **Recommend a direction.** Connect the choice to the goal and decisive
+   evidence. Identify the finding that would favor another option. If challenged,
+   recheck the premise. Explain why the choice stands under pressure alone.
+   Revise it when evidence defeats the premise, distinguishing a demonstrated
+   problem from an unproven remedy.
 
 ## Output and completion
 
-Produce a problem statement, goals/non-goals, assumptions, realistic alternatives,
-trade-offs, recommendation, risks, and open decisions. Scale the length to the
-decision; a small idea can fit in a few paragraphs. The work is complete when the
-user can assess the direction and knows which unanswered questions matter.
+For substantial recommendations, make goals, non-goals, evidence, assumptions,
+alternatives, trade-offs, risks and open decisions easy to find. Use the requested
+format. Stop when the user can judge the choice or see which evidence is missing.
 
 Brainstorming is analysis. Do not implement, change source, perform external
 experiments with side effects, or generate an execution plan unless requested.

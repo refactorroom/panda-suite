@@ -1,6 +1,6 @@
 ---
 name: panda-skill-lab
-description: Create, review, evaluate, or improve Agent Skills when a workflow has an observed failure, unclear routing, compatibility questions, or context overhead that needs evidence-based investigation.
+description: Create, review, evaluate, or improve Agent Skills. Use for skill routing, reusable benchmarks, regression comparisons, host compatibility, and evidence about workflow quality or overhead.
 ---
 
 # Panda Skill Lab
@@ -15,6 +15,12 @@ when a separate discovery trigger has no demonstrated value.
 Use the target task, current skill if any, repository/host constraints, examples,
 and observed failure evidence. Inspect relevant skills and evaluation artifacts
 before designing changes. Missing access or model settings must remain visible.
+
+For benchmark design or comparison, use the [benchmark guide](references/benchmark.md)
+and reuse the target skill's cases and grading rules. For a focused review or
+edit, check the affected behavior without requiring a full benchmark. Use
+`panda-evaris` for requested Evaris experiments and `panda-invaris` for requested
+project harness checks. Neither is required for a manual comparison.
 
 1. **Define the problem.** Identify what normal agent behavior gets wrong, why
    it matters, and observable success criteria. Separate a hypothesized failure
@@ -47,8 +53,9 @@ before designing changes. Missing access or model settings must remain visible.
    evaluation/delegation only when available and authorized. If no model runner
    exists, deliver runnable scenarios and mark behavioral comparison **Not Run**;
    do not simulate another model's answer yourself as an independent result.
-6. **Compare and diagnose.** Assess correctness, evidence, usefulness, completion,
-   scope, verification honesty, and overhead. Measure context/time only when
+6. **Compare and diagnose.** Pair matching cases and report regressions separately
+   from gains. Check correctness, routing, evidence, scope, autonomy, recovery
+   and completion where relevant. Measure context/time only when
    exposed reliably. Separate instruction defects from missing evidence, host
    limits, and model variance. Shared contexts or changed inputs limit comparison;
    metadata estimates and word counts do not establish token savings.

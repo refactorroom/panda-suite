@@ -1,5 +1,10 @@
 # Skill contract and extension
 
+Keep the complete skill directory. Include frontmatter in the 8,192 UTF-8 byte
+and 500 line limits for SKILL.md. Count each newline plus one for the file,
+including a final newline. Keep descriptions within 1,024 characters. Resolve
+links locally without symlinks. See [v2 evidence and migration](v2.0.0.md).
+
 Each skill provides its identity and triggers in YAML frontmatter, then the
 inputs, workflow, outputs, completion conditions, scope, missing-information
 behavior, and integration boundaries needed to perform its task. Those elements

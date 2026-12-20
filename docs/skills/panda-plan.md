@@ -59,12 +59,24 @@ skips this workflow.
 
 | Label | Meaning |
 | --- | --- |
-| **EXECUTION-READY** | No unresolved decision blocks authorized implementation |
-| **PARTIALLY READY** | Named tasks can start; others are blocked by named decisions |
-| **BLOCKED** | Critical scope or contract decisions prevent execution |
+| **EXECUTION-READY** | All remaining tasks and required checks have a feasible order |
+| **PARTIALLY READY** | Some work can advance, but a prerequisite blocks starting or accepting other work or finishing a started task |
+| **BLOCKED** | No remaining task can advance |
 
-Plan always names the first unblocked task. These labels describe the plan, not
-release readiness.
+Plan names the first eligible task, what can finish and every blocker by task
+ID. A later task can wait for a planned output in an execution-ready plan.
+If coding can start but the required integration environment is unavailable,
+acceptance remains blocked. A release-only rehearsal stays pending separately.
+
+Plan checks IDs, producers, contract compatibility, cycles and shared writes.
+A simulated delivery never checks a box. If a task needs two approvals, the
+first clears only its own dependency. Independent tasks may proceed. After
+they finish, the remaining plan is blocked if nothing else can advance.
+
+Read-only readiness review changes no files. An authorized revision updates
+the existing plan, preserves IDs and prior evidence, marks removed work
+excluded and reopens only affected work whose proof is stale. When no work
+remains, expect completion evidence or gaps.
 
 ## Release gates
 
@@ -75,16 +87,18 @@ evidence, Blocking, Revision/environment), marked **defined; evidence pending**.
 
 ## Execution handoff
 
-A saved plan ends by asking you to review it and choose how
-[Execute](panda-execute.md) should run it:
+For a saved plan with eligible work awaiting approval, Plan asks for review.
+If you have not chosen a mode, it recommends an available way to run
+[Execute](panda-execute.md).
 
-- **Subagent-driven:** a fresh implementer and a fresh reviewer per task, then
-  one whole-change review. Most thorough; offered only when the host can delegate.
-- **Native:** this session implements every task, then one review. Cheapest
-  and fastest.
+- **Subagent-driven** uses a fresh implementer and reviewer per task followed
+  by a separate whole-change review. It requires permitted delegation.
+- **Native** uses the current session and a fresh whole-change reviewer when
+  available and permitted.
 
-Plan recommends one and gives a ready request. Saving a plan does not authorize
-implementation by itself.
+There is no mode menu for blocked work, chat-only plans or reviews. Saving a
+plan or selecting a mode alone grants no implementation permission. Existing
+authorization carries forward within its scope, including pauses and sequencing.
 
 ## Examples
 
@@ -127,8 +141,8 @@ can actually produce each promised error.
 ### Choose the execution mode up front
 
 ```text
-$panda-plan Plan the bulk CSV import from docs/import-requirements.md. I want
-subagent-driven execution afterwards.
+$panda-plan Plan the bulk CSV import from docs/import-requirements.md. Prefer
+subagent-driven execution later. Stop for review.
 ```
 
 Plan keeps your mode and asks only for review.

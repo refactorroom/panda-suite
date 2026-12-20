@@ -37,15 +37,33 @@ Reproducing a symptom alone does not confirm its cause.
 4. **Identify root cause.** Each plausible explanation is tested against
    supporting and contradicting evidence. Primary cause is separated from
    contributing factors.
-5. **Propose a fix and request approval.** The smallest change, affected files,
+5. **Propose a fix and follow the requested scope.** The smallest change, affected files,
    why it addresses the cause, regression risks, and a verification plan. If you
    already asked to fix, that is the approval.
 6. **Verify after implementation.** A regression test where meaningful, the
    original scenario, and relevant edge cases, each with the actual command and result.
 
+## When evidence conflicts
+
+Debugger matches requests, entities, builds, timing and environment against a
+nearby working case. It traces the first divergence to its producer and checks
+for updates before the value was used. Competing explanations need predictions
+that differ. A missing event matters only if the path ran and the event would
+have been emitted and captured.
+
+For intermittent failures, expect a comparison of controlled overlap and serial
+execution, including actual side effects. After a failed fix, Debugger revisits
+the earliest unsupported link. Verification replays the trigger and a working
+control, checks persisted results for valid inputs and tests rejection behavior
+and forbidden effects against the documented contract. Unspecified failure
+behavior remains open. A clean retry alone cannot establish a repair.
+
 ## Choosing the next step in chat
 
-After confirming a cause, Debugger recommends one action and explains why.
+For diagnosis only or a diagnostic step inside another workflow, Debugger
+returns findings once without a menu or approval request. The Suite chat
+handoff takes precedence over older examples. For a confirmed cause with
+no action specified, Debugger recommends an available choice and explains why.
 Reply with a number or a short phrase to continue with the same evidence.
 
 | Reply | What happens |
@@ -56,7 +74,7 @@ Reply with a number or a short phrase to continue with the same evidence.
 | 4 · Analyze impact | [Impact](panda-impact.md) checks what else could break before you decide. |
 | 5 · Finish | End the investigation without changes. |
 
-Only available choices appear. Choosing 2 or 3 approves the proposed repair.
+If delegation is unavailable, 3 disappears and 4 and 5 keep their numbers. Choosing 2 or 3 approves the proposed repair.
 You can also request the action up front. For example, “debug and fix” proceeds
 in native mode by default, while “diagnose only” skips the menu. If the cause
 remains uncertain, Debugger focuses on the missing evidence first.

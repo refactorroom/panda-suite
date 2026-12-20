@@ -311,6 +311,11 @@ class RedTest(unittest.TestCase):
                             if p.is_file() and '__pycache__' not in p.parts}
                 for arm in ('baseline', 'specialist', 'lead'):
                     dest = Path(temp) / (case['id'] + arm)
+                    if case['id'] == 'RECON-NONTRIGGER' and arm != 'baseline':
+                        with self.assertRaises(ValueError):
+                            prepare(ROOT, dest, case['id'], arm)
+                        self.assertFalse(dest.exists())
+                        continue
                     prepare(ROOT, dest, case['id'], arm)
                     actual = {p.relative_to(dest) for p in dest.rglob('*') if p.is_file()}
                     self.assertEqual(expected | {Path('TASK.txt')}, actual)

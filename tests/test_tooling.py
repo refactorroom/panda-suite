@@ -2,8 +2,11 @@
 
 import json
 from pathlib import Path
+import re
 import runpy
 import shutil
+import subprocess
+import sys
 import tempfile
 import unittest
 from unittest.mock import patch
@@ -22,7 +25,7 @@ class PackageTest(unittest.TestCase):
         self.addCleanup(self.temp.cleanup)
         self.root = Path(self.temp.name) / "suite"
         shutil.copytree(ROOT, self.root, ignore=shutil.ignore_patterns(
-            ".git", ".venv", "__pycache__", "runs", "dist"
+            ".git", ".panda-suite", ".venv", "__pycache__", "runs", "dist"
         ))
 
     def test_package_is_valid(self):
@@ -212,6 +215,103 @@ class PackageTest(unittest.TestCase):
                 p.write_text(json.dumps(cases))
                 self.assertTrue(any(expected in e for e in validate(self.root)))
 
+    def test_frozen_discovery_arms(self):
+        cases = json.loads((self.root / "tests/scenarios/cases.json").read_text())
+        mapping = (self.root / "tests/reviewer/v2/case-map.md").read_text()
+        natural = re.findall(r"^\| ([A-Z-]+NONTRIGGER|H) \|", mapping, re.M)
+        self.assertEqual(18, len(set(natural)))
+        for name in natural:
+            case = next(c for c in cases if c["id"] == name)
+            with self.subTest(name=name):
+                for arm in ("specialist", "lead"):
+                    dest = self.root / (name + arm)
+                    with self.assertRaises(ValueError):
+                        prepare(self.root, dest, name, arm)
+                    self.assertFalse(dest.exists())
+                self.assertEqual(["baseline"], case["allowed_arms"])
+                dest = prepare(self.root, self.root / name, name, "baseline")
+                self.assertEqual((case["prompt"] + "\n").encode(), (dest / "TASK.txt").read_bytes())
+
+    def test_invalid_arm_metadata(self):
+        path = self.root / "tests/scenarios/cases.json"
+        cases = json.loads(path.read_text())
+        for name, policies in [
+            ("B", [None, [], "lead", ["lead", "lead"], ["other"], [["lead"]]]),
+            ("CRAFT-NONTRIGGER", ["omit", ["baseline", "lead"]]),
+        ]:
+            case = next(c for c in cases if c["id"] == name)
+            for policy in policies:
+                with self.subTest(name=name, policy=policy):
+                    if policy == "omit":
+                        case.pop("allowed_arms", None)
+                    else:
+                        case["allowed_arms"] = policy
+                    path.write_text(json.dumps(cases))
+                    self.assertTrue(any("allowed_arms" in e for e in validate(self.root)))
+                    dest = self.root / "blocked"
+                    with self.assertRaises(ValueError):
+                        prepare(self.root, dest, name, "baseline")
+                    self.assertFalse(dest.exists())
+            case.pop("allowed_arms", None)
+
+    def test_preparation_cli(self):
+        for case, arm, status in [
+            ("CRAFT-NONTRIGGER", "specialist", 1), ("B", "invalid", 2),
+            ("B", "baseline", 0), ("PLAN-TRANSFER", "lead", 0),
+            ("CRAFT-DELIVER", "specialist", 0),
+        ]:
+            dest = self.root / (case + arm)
+            result = subprocess.run(
+                [sys.executable, "-B", str(ROOT / "scripts/prepare-evaluation.py"),
+                 "--root", str(self.root), "--destination", str(dest),
+                 "--case", case, "--arm", arm], text=True, capture_output=True)
+            self.assertEqual(result.returncode, status, result.stderr)
+            if status:
+                self.assertFalse(dest.exists())
+                self.assertEqual("", result.stdout)
+            else:
+                cases = json.loads((self.root / "tests/scenarios/cases.json").read_text())
+                record = next(c for c in cases if c["id"] == case)
+                task = (dest / "TASK.txt").read_text()
+                if arm == "baseline":
+                    self.assertEqual(task, record["prompt"] + "\n")
+                else:
+                    name = "panda-lead" if arm == "lead" else record["skill"]
+                    self.assertTrue(task.startswith(f"Use {name}."))
+                    self.assertTrue(task.endswith(record["prompt"] + "\n"))
+                if case == "PLAN-TRANSFER":
+                    source = self.root / "skills/panda-debugger/tests/fixtures/backend-uncommitted-transfer"
+                    for f in source.glob("*.py"):
+                        self.assertEqual(f.read_bytes(), (dest / f.name).read_bytes())
+
+    def test_restricted_arm_and_fixture_boundaries(self):
+        path = self.root / "tests/scenarios/cases.json"
+        cases = json.loads(path.read_text())
+        case = next(c for c in cases if c["id"] == "B")
+        case["allowed_arms"] = ["lead"]
+        path.write_text(json.dumps(cases))
+        self.assertEqual([], validate(self.root))
+        dest = self.root / "rejected"
+        with self.assertRaises(ValueError):
+            prepare(self.root, dest, "B", "specialist")
+        prepare(self.root, self.root / "valid", "B", "lead")
+        for fixture in ("../reviewer", ".", "", "/tmp"):
+            case["fixture"] = fixture
+            path.write_text(json.dumps(cases))
+            with self.assertRaises(ValueError):
+                prepare(self.root, dest, "B", "lead")
+            self.assertFalse(dest.exists())
+        case["fixture"] = "approvals"
+        path.write_text(json.dumps(cases))
+        nested = self.root / "tests/fixtures/approvals/nested"
+        with self.assertRaises(ValueError):
+            prepare(self.root, nested, "B", "lead")
+        self.assertFalse(nested.exists())
+        (self.root / "tests/fixtures/approvals/leak").symlink_to(path)
+        with self.assertRaises(ValueError):
+            prepare(self.root, dest, "B", "lead")
+        self.assertFalse(dest.exists())
+
     def test_refactor_preparation_keeps_oracles_out(self):
         cases = json.loads((self.root / "tests/scenarios/cases.json").read_text())
         for case in cases:
@@ -219,7 +319,8 @@ class PackageTest(unittest.TestCase):
                 continue
             with self.subTest(case=case["id"]):
                 dest = Path(self.temp.name) / case["id"]
-                prepare(self.root, dest, case["id"], "specialist")
+                arm = "baseline" if case["id"] in {"REFACTOR-NONTRIGGER", "SETUP-NONTRIGGER"} else "specialist"
+                prepare(self.root, dest, case["id"], arm)
                 self.assertFalse((dest / "cases.json").exists())
                 self.assertFalse((dest / "check_refactor.py").exists())
                 self.assertFalse((dest / "reviewer").exists())
@@ -230,10 +331,13 @@ class PackageTest(unittest.TestCase):
     def test_craft_preparation_keeps_reviewer_control_out(self):
         cases = json.loads((self.root / "tests/scenarios/cases.json").read_text())
         selected = [case for case in cases if case["id"].startswith("CRAFT-")]
+        delivery = next(c for c in selected if c["id"] == "CRAFT-DELIVER")
+        self.assertEqual(set(delivery.get("allowed_arms", ["baseline", "specialist", "lead"])),
+                         {"baseline", "specialist", "lead"})
         self.assertEqual(8, len(selected))
         fixture = self.root / "tests/fixtures/craft-composition"
         for case in selected:
-            for arm in ("baseline", "specialist", "lead"):
+            for arm in case.get("allowed_arms", ("baseline", "specialist", "lead")):
                 with self.subTest(case=case["id"], arm=arm):
                     dest = Path(self.temp.name) / (case["id"] + arm)
                     prepare(self.root, dest, case["id"], arm)
@@ -270,7 +374,7 @@ class PackageTest(unittest.TestCase):
                         "PLAN-ARCHIVE-AMBIGUOUS"):
             case = next(c for c in cases if c["id"] == case_id)
             fixture = self.root / "tests/fixtures" / case["fixture"]
-            for arm in ("baseline", "specialist", "lead"):
+            for arm in case.get("allowed_arms", ("baseline", "specialist", "lead")):
                 with self.subTest(case=case_id, arm=arm):
                     dest = Path(self.temp.name) / (case_id + arm)
                     prepare(self.root, dest, case_id, arm)
@@ -291,7 +395,7 @@ class PackageTest(unittest.TestCase):
         for case in cases:
             if not case["id"].startswith("LEARN-"):
                 continue
-            for arm in ("baseline", "specialist", "lead"):
+            for arm in case.get("allowed_arms", ("baseline", "specialist", "lead")):
                 with self.subTest(case=case["id"], arm=arm):
                     dest = Path(self.temp.name) / (case["id"] + arm)
                     prepare(self.root, dest, case["id"], arm)
@@ -312,7 +416,8 @@ class PackageTest(unittest.TestCase):
         for case in selected:
             with self.subTest(case=case["id"]):
                 dest = Path(self.temp.name) / case["id"]
-                prepare(self.root, dest, case["id"], "specialist")
+                arm = "baseline" if case["id"] in {"REFACTOR-NONTRIGGER", "SETUP-NONTRIGGER"} else "specialist"
+                prepare(self.root, dest, case["id"], arm)
                 self.assertEqual({"TASK.txt", "setup.py"}, {p.name for p in dest.iterdir()})
                 self.assertFalse((dest / "check_setup.py").exists())
                 generator = (dest / "setup.py").read_text()

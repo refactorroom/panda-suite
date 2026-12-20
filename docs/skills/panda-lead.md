@@ -1,5 +1,9 @@
 # Panda Lead
 
+For a route-only request, give the smallest ordered route and why, then stop.
+For delivery, preserve [Execute's verification result](../v2.0.0.md) separately
+from implementation and the final review verdict.
+
 Panda Lead selects the smallest workflow that delivers your requested outcome.
 It coordinates; each specialist keeps its own method. Use it when a request spans
 several activities (discovery, planning, implementation, review, documentation)

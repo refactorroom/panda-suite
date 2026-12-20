@@ -5,10 +5,10 @@ description: Create engineering implementation plans from requirements and exist
 
 # Panda Plan
 
-Turn agreed requirements into executable work. Explore unclear needs before
-planning. For saved plan review or archival, follow [processed plans](references/processed-plans.md)
-instead of drafting a new plan. A read-only review moves nothing; archive only
-verified or explicitly superseded plans.
+Answer simple explanations directly. Assess readiness without saving or starting
+execution on read-only review. For completion review or archival alone follow
+[processed plans](references/processed-plans.md). Move nothing on review alone.
+Archive only verified or explicitly superseded plans.
 
 ## Automatic planning support
 
@@ -25,8 +25,7 @@ source/test edits.
 
 ## Inputs and workflow
 
-A design or spec is optional. Without source, identify unknowns and mark
-proposed file layouts provisional.
+A spec is optional. Without source, flag unknowns and provisional paths.
 
 1. **Requirements.** Capture intended behavior, non-goals, compatibility and
    mandatory acceptance conditions. Preserve requirement IDs or assign short IDs.
@@ -34,7 +33,8 @@ proposed file layouts provisional.
    Resolve ambiguities that materially affect correctness or scope.
    Use Brainstorm to test whether the proposal solves the need and compare
    simpler options, including reuse.
-   Preserve settled choices. State what could change a material decision.
+   Preserve settled choices. For each material assumption name the first
+   dependent task and a check that could overturn it.
 2. **Current system.** Inspect relevant source, callers, assertions, config and
    project instructions. Cite paths. Reuse existing capabilities and prefer the
    smallest design that meets the need.
@@ -67,37 +67,42 @@ proposed file layouts provisional.
    helpful. Checks stay planned until run.
 6. **Reconcile.** Trace each requirement through task, acceptance, check and
    expected evidence or explicit gap. Use a matrix only for complex work.
-   Check for cycles, missing prerequisites and inconsistent interfaces or errors.
-   Resolve placeholders or mark blockers. Specify omitted, null, empty and invalid
-   inputs separately when semantics differ. Verify the framework can emit each
-   promised error at that boundary. Give material risks checks, mitigations or
-   open decisions. Apply scope changes across the entire artifact, including
-   evidence, release gates and handoff. Search for and remove stale references.
+   Distinguish omitted, null, empty and invalid inputs when outcomes differ.
+   Verify each promised error is possible at its boundary. Map risks to checks,
+   mitigations or decisions. Have Craft check coverage during composition.
+   Revisit affected checks for new evidence. Report skills used and limits.
 
-   Walk tasks using stated inputs and prior outputs. Have Craft check goal
-   coverage. For a material gap, revisit only the relevant specialist check
-   if new evidence is obtainable. Update affected tasks and recheck dependencies.
-   If still unresolved, name the missing evidence and block only work that
-   requires it. Briefly report skills used and limitations.
+## Dependency checks
+
+For branches, contradictions or revisions use [dependency checks](references/dependencies.md).
+If unavailable, apply these rules inline. Separate hard prerequisites from
+preferences. Match producer to consumer by type, version, units, nullability,
+errors, authority and proof. Check shared writes before parallel work.
+Flag duplicate IDs, absent producers, incompatible contracts and hard cycles.
+Walk from available inputs. Simulate feasible outputs without checking boxes.
+Propagate every remaining blocker to affected consumers. Clearing one leaves
+others intact. Continue independent branches.
+
+For authorized revisions update in place. Preserve settled choices, IDs, exclusions and unaffected
+completion. Reopen only invalidated proof and dependent work. Retain results as
+history under **Deviations**. Mark removed work excluded. Reconcile both ends,
+checks, gates and handoff. On read-only review describe changes only.
 
 ## Output and completion
 
-Save the plan as Markdown at `.panda-suite/plans/YYYY-MM-DD-<topic>.md`, using
-the current local date and a short lowercase hyphenated topic. Create the directory
-when needed. An explicit user-requested destination takes precedence. Avoid
-overwriting an unrelated existing plan; choose a distinct descriptive filename.
-When the user requests an answer only in chat, honor that format. If the workspace
-cannot be written, provide the plan in the response and explain the limitation.
+Save new Markdown plans at `.panda-suite/plans/YYYY-MM-DD-<topic>.md` with local
+date and short lowercase hyphenated topic. Create directories as needed. Honor
+explicit destinations. Never overwrite unrelated plans. For chat-only requests
+or unavailable writes, respond in chat and explain any limitation.
 
 When saving under `.panda-suite` in Git, follow [saving plans](references/saving-plans.md) to verify ignore coverage and preserve tracked files and the index.
 
 Start with title, goal, scope, source/specification and constraints, carrying
-project-wide constraints with exact required values. Map affected files and
-responsibilities, then ordered tasks with Markdown checkboxes for actionable work.
+project-wide constraints with exact required values. Map files and responsibilities, then ordered
+tasks with Markdown checkboxes.
 For substantial changes add a review focus: up to five likely implied but untested
 inputs/failures, expected behavior, and the owning task's check; say when none
-remain. A localized change can use one short task with its source, contract,
-acceptance and checks inline, without separate matrices or ceremonial sections.
+remain. Keep local changes to one short task with inline checks when practical.
 Write decisions and expected evidence, not implementation transcripts.
 
 For a defined release, deployment, migration or compatibility boundary, read
@@ -107,20 +112,21 @@ Otherwise omit release gates. Planning defines what must be verified;
 its evidence. `panda-execute` owns implementation and check execution; `panda-test`
 owns separately requested test work. These skills are optional, not dependencies.
 
-Before delivery apply step 6 and assess **plan readiness**:
+Assess remaining in-scope work after step 6. If none remains, report completion
+evidence or gaps and stop.
 
-- **EXECUTION-READY:** no unresolved decision blocks authorized implementation.
-- **PARTIALLY READY:** name tasks that can start and decisions/prerequisites blocking others.
-- **BLOCKED:** critical scope or contract decisions prevent execution.
+- **EXECUTION-READY** — all remaining work and required checks have a feasible
+  sequence. Waiting on planned outputs is normal.
+- **PARTIALLY READY** — some work can advance but a hard blocker prevents
+  starting or accepting at least one task. Coding may start without access to
+  a required integration check, but mocks cannot replace required evidence.
+- **BLOCKED** — no remaining task can advance.
 
-Assess readiness across every task in the saved execution scope; name blocked
-task IDs rather than labeling that entire scope ready. Name the first unblocked
-task and any evidence gaps. An unavailable release
-check may leave implementation ready while release evidence remains missing.
-These labels do not assess release readiness; defined gates are not passed gates.
-A task checkbox records completion only after its required acceptance checks
-produce evidence. Link the saved plan and identify unresolved decisions/checks.
-Saving a plan requires no commit.
+Name the first startable task, what can finish, blocked IDs and exact resume
+conditions. Keep release-only checks pending separately. Readiness grants no
+permission or release verdict. Check off tasks only with current acceptance
+evidence. Link the saved plan. No commit is required.
 
-When implementation is a relevant next step, follow [execution handoff](references/execution-handoff.md)
-for the review request and mode choice. Planning alone authorizes no implementation.
+Follow [execution handoff](references/execution-handoff.md). No mode menu when
+blocked, chat-only, reviewing or told to skip execution. Honor pauses and existing authorization without
+asking again. Planning alone permits no implementation.

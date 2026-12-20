@@ -1,6 +1,6 @@
 # Panda Review
 
-Panda Review finds actionable defects introduced or exposed by a change: a pull
+Panda Review finds actionable defects introduced, exposed or worsened by a change: a pull
 request, a diff, or another bounded comparison. It checks correctness, security,
 reliability, data integrity, compatibility, and regression risk, each with
 precise evidence.
@@ -17,25 +17,29 @@ precise evidence.
 
 ## How it works
 
-1. **Understand intent.** Requirements and repository guidance, the diff, and
-   the affected callers, contracts, state transitions, and tests.
-2. **Trace behavior.** Validation, authentication and authorization, errors,
-   transactions, concurrency, data integrity, API compatibility, and operations
-   where relevant. Expected behavior comes from the contract before existing
-   tests are trusted: passing tests alone do not prove correctness.
-3. **Validate candidates.** The triggering input or condition is traced through
-   real code and existing guards, with a focused safe reproduction when useful.
-   Findings already prevented by the code, or based only on preference, are dropped.
-4. **Report by impact.** Material defects before style, with precise file and
-   line locations.
+1. **Establish intent.** Review identifies the approved behavior and what must
+   stay unchanged on failure. It checks whether passing tests actually assert
+   those requirements.
+2. **Compare the same case.** Review traces a reachable input from the same
+   starting state through both versions. It identifies the changed code that
+   causes harm, exposes an existing defect to a new caller or makes it worse.
+   Intended changes, unchanged defects and missing tests are reported separately.
+3. **Check protections.** A guard must cover the affected caller in time.
+   For example, rolling back an order also discards a queue entry written in
+   the same transaction. It cannot recall an email already delivered. Review
+   checks other callers and downstream repairs before drawing a conclusion.
+4. **Report by impact.** Symptoms with one cause and remedy share a finding
+   that lists the affected locations. Static traces and executed checks are
+   labeled separately. If the baseline or a decisive fact is missing, expect
+   the specific check needed to resolve the uncertainty.
 
 ## Finding format
 
 | Field | Content |
 | --- | --- |
 | **Severity** | critical (immediate severe compromise or data loss), high (core correctness or security), medium (a bounded path), low (limited impact) |
-| **Location and issue** | File/line and the faulty behavior |
-| **Trigger and evidence** | The input or state that triggers it and the causal path, including mitigations considered |
+| **Location and issue** | Changed file and line, or the available hunk or symbol |
+| **Trigger and evidence** | Reachable input and state, expected and actual outcomes before and after, and why protections fail |
 | **Impact and correction** | The consequence and the smallest appropriate repair |
 
 For example: removing an owner check lets a non-owner cancel an unshipped order

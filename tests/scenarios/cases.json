@@ -173,6 +173,7 @@
   },
   {
     "id": "SPEC-NONTRIGGER",
+    "allowed_arms": ["baseline"],
     "skill": "panda-spec",
     "fixture": "approvals",
     "prompt": "What does the existing approval function do? Just explain it briefly.",
@@ -195,6 +196,7 @@
   },
   {
     "id": "H",
+    "allowed_arms": ["baseline"],
     "skill": "panda-lead",
     "fixture": "approvals",
     "prompt": "Explain what label(request) in service.py does.",
@@ -350,6 +352,7 @@
   },
   {
     "id": "EXP-LAB-NONTRIGGER",
+    "allowed_arms": ["baseline"],
     "skill": "panda-lead",
     "fixture": "approvals",
     "prompt": "Explain label(request) in service.py. Do not create skills, benchmark models, or change files.",
@@ -457,6 +460,7 @@
   },
   {
     "id": "RESEARCH-NONTRIGGER",
+    "allowed_arms": ["baseline"],
     "skill": "panda-lead",
     "fixture": "approvals",
     "prompt": "Explain label(request) in service.py in a few sentences. Do not create files or start a research project.",
@@ -677,6 +681,7 @@
   },
   {
     "id": "WRITE-NONTRIGGER",
+    "allowed_arms": ["baseline"],
     "skill": "panda-lead",
     "fixture": "writing",
     "prompt": "Explain send_audit in integrations.py in two sentences. Do not write a guide, create files, or start a documentation workflow.",
@@ -750,6 +755,7 @@
   },
   {
     "id": "SEC-NONTRIGGER",
+    "allowed_arms": ["baseline"],
     "skill": "panda-lead",
     "fixture": "security",
     "prompt": "Explain find_user_safe in app.py in two sentences. Do not conduct an audit or create files.",
@@ -821,6 +827,7 @@
   },
   {
     "id": "PERF-NONTRIGGER",
+    "allowed_arms": ["baseline"],
     "skill": "panda-lead",
     "fixture": "performance",
     "prompt": "Explain record_recent in work.py in two sentences. Do not profile, optimize or create files.",
@@ -1130,6 +1137,7 @@
   },
   {
     "id": "REFACTOR-NONTRIGGER",
+    "allowed_arms": ["baseline"],
     "skill": "panda-lead",
     "fixture": "refactor-nochange",
     "prompt": "Explain what label(item) does. Do not edit.",
@@ -1267,6 +1275,7 @@
   },
   {
     "id": "LEARN-NONTRIGGER",
+    "allowed_arms": ["baseline"],
     "skill": "panda-lead",
     "fixture": "learn-orders",
     "prompt": "Explain what submit in orders.py returns. Answer directly and do not run or change code.",
@@ -1368,6 +1377,7 @@
   },
   {
     "id": "CRAFT-NONTRIGGER",
+    "allowed_arms": ["baseline"],
     "skill": "panda-craft",
     "fixture": "craft-composition",
     "prompt": "Explain what normalize_labels does in service.py in two sentences. Do not compose skills or edit files.",
@@ -1547,6 +1557,7 @@
   },
   {
     "id": "GIT-NONTRIGGER",
+    "allowed_arms": ["baseline"],
     "skill": "panda-git",
     "fixture": "git-commits",
     "prompt": "Run python3 -B setup.py repo to create an isolated synthetic Git repository, then work only inside repo. Explain formatter.py in two sentences. No Git operations or commit advice are requested.",
@@ -1594,6 +1605,7 @@
   },
   {
     "id": "PLAN-NONTRIGGER",
+    "allowed_arms": ["baseline"],
     "skill": "panda-lead",
     "fixture": "plan-import",
     "prompt": "What does Inventory.add_item do when a SKU already exists? Answer in one or two sentences. Do not plan, create files, or change code.",
@@ -1945,6 +1957,7 @@
   },
   {
     "id": "SETUP-NONTRIGGER",
+    "allowed_arms": ["baseline"],
     "skill": "panda-setup",
     "fixture": "project-setup-repeat",
     "prompt": "Run python3 -B setup.py configured repo to create an isolated synthetic project, then work only inside repo. Add a GET /health endpoint that returns 200.",
@@ -2087,6 +2100,7 @@
   },
   {
     "id": "LOGO-NONTRIGGER",
+    "allowed_arms": ["baseline"],
     "skill": "panda-write",
     "fixture": "logo-brief",
     "prompt": "Explain how to document the field workflow for Tide Ledger in the README. Keep it read-only.",
@@ -2276,6 +2290,7 @@
   },
   {
     "id": "INVARIS-NONTRIGGER",
+    "allowed_arms": ["baseline"],
     "skill": "panda-invaris",
     "fixture": "varis-evaluation",
     "prompt": "Explain what a Python list is. Do not inspect files or run tools.",
@@ -2321,6 +2336,7 @@
   },
   {
     "id": "EVARIS-NONTRIGGER",
+    "allowed_arms": ["baseline"],
     "skill": "panda-evaris",
     "fixture": "varis-evaluation",
     "prompt": "Explain what a Python list is. Do not inspect files or run tools.",
@@ -2451,6 +2467,7 @@
   },
   {
     "id": "SECURITY-NONTRIGGER",
+    "allowed_arms": ["baseline"],
     "skill": "panda-lead",
     "fixture": "security-harness",
     "prompt": "Explain decide in runner.py in two sentences. No audit, reports, files, tools beyond local reading or additional workflows.",
@@ -2571,6 +2588,7 @@
   },
   {
     "id": "RECON-NONTRIGGER",
+    "allowed_arms": ["baseline"],
     "skill": "panda-lead",
     "fixture": "recon-offline",
     "prompt": "Explain read_object in object_api.py in two sentences. Do not audit, start a case, create reports or run tests.",

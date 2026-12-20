@@ -21,18 +21,20 @@ clarifying before anyone commits to a solution.
    separate from the need ("managers need faster decisions").
 2. **Identify constraints.** Current behavior, goals and non-goals, existing
    capabilities, operational limits, business and UX obligations.
-3. **Challenge assumptions.** Each material premise is marked supported,
-   assumed, or unknown, with the smallest experiment that could change the
-   decision. Your confidence is not treated as technical evidence.
-4. **Explore alternatives.** Extending the current system and doing less are
-   always considered when viable. Options are compared only on dimensions that
-   distinguish them. No invented cost or time estimates.
-5. **Recommend.** The recommendation is tied to the goal and the strongest
-   constraints, with its trade-offs and the condition that would favor another
-   option. With weak evidence, the recommendation is a bounded discovery step.
-
-If you challenge a suggestion, Brainstorm reassesses the premise and the deciding
-evidence before proposing a replacement.
+3. **Test the deciding premise.** Which assumption could change the choice?
+   Brainstorm looks for contrary evidence, another explanation and a way to
+   tell them apart.
+4. **Compare alternatives.** Keeping or extending existing capabilities gets
+   the same scrutiny as a new approach, using shared criteria and known costs.
+5. **Check reversibility.** What survives a rollback? A smaller reversible
+   inquiry can settle one question while leaving others open. For consequential
+   or hard-to-reverse choices, expect a hypothetical failure, an early warning
+   sign and a way to limit harm.
+6. **Challenge the preferred option.** Expect the strongest credible objection
+   to the actual recommendation and how it affects the decision.
+7. **Recommend a direction.** The answer explains the deciding trade-off and
+   what evidence would change the choice. Pushback prompts a fresh look.
+   New facts can overturn the premise without proving a particular solution.
 
 ## What to provide
 
@@ -101,7 +103,8 @@ $panda-brainstorm Should our CLI print JSON by default or only with --json?
 Two paragraphs are enough.
 ```
 
-Output length scales with the decision.
+A small reversible choice needs only the answer and its deciding reason.
+For ideas alone, expect distinct options without a ranking or a plan.
 
 ### Hand off to the next step
 
@@ -109,6 +112,9 @@ Output length scales with the decision.
 $panda-brainstorm Help me pick a direction for multi-tenant billing. Once I
 agree, turn the chosen direction into requirements with panda-requirements.
 ```
+
+Inside Plan, Brainstorm preserves settled constraints and returns only evidence
+and trade-offs for the open question. It flags conflicting facts for resolution.
 
 When a later activity is requested, the handoff carries the direction,
 constraints, evidence, open decisions, and authorization.

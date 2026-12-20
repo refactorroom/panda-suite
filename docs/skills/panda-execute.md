@@ -1,5 +1,8 @@
 # Panda Execute
 
+For [v2 migration](../v2.0.0.md), retain saved task IDs. A checked box from
+a previous revision needs current evidence before it counts as a pass.
+
 Panda Execute delivers authorized changes and evidence of their behavior. It
 implements an approved plan or a clearly scoped request, preserving task
 dependencies, existing conventions, acceptance criteria, and honest
@@ -13,7 +16,7 @@ verification status.
 | **Not for** | Planning-only, investigation-only, or review requests (they do not authorize edits) |
 | **Edits by default** | Relevant reversible workspace changes once you ask for implementation |
 | **Modes for a saved plan** | Native (default) or subagent-driven |
-| **Status labels** | implemented, verified, partially verified, blocked, not started |
+| **Verification** | verified, partially verified, unverified, failed |
 
 ## Before changing files
 
@@ -29,8 +32,9 @@ files, names, signatures, tests, and values it states, and does not rename,
 merge, or redesign silently.
 
 - Task checkboxes are ticked only after that task's checks pass.
-- On resume, it re-runs checks for tasks already marked done, then continues from
-  the first unchecked task.
+- On resume or a contract change, it rechecks completed tasks. Lost evidence
+  or failed checks reopen the task and affected dependents. Independent work
+  can continue while the cause is investigated.
 - Necessary deviations are recorded under a "Deviations" heading in the plan.
 - It continues to the last task without pausing to ask whether to go on.
 
@@ -60,6 +64,24 @@ If evidence contradicts the plan, affected work stops and you get the
 contradiction and a revised approach. A material change of scope needs your
 decision; once you decide, the plan is updated throughout before work continues.
 
+## Failure recovery
+
+For each rule, Execute identifies a trigger, an expected outcome and a check
+that could expose a violation. A passing sequential retry says little about
+overlapping requests. To verify concurrent deduplication, Execute overlaps
+requests and checks both receipts and the number of charges.
+
+Execute checks which tests and assertions ran and whether skips, mocks or
+fallbacks bypassed the required behavior. It compares failures with a safe
+baseline to distinguish product bugs, test errors, missing dependencies and
+existing failures. If a write times out, Execute checks what took effect and
+whether repeating it is safe and authorized.
+
+Earlier results remain in the record. A relevant edit invalidates affected
+checks and approval, including when a reviewer requested the edit. Execute
+reruns the original failure and affected checks before a new verdict on the
+whole change.
+
 ## Examples
 
 ### Implement a saved plan (native)
@@ -84,7 +106,7 @@ where the last session stopped.
 ```
 
 Expect the completed tasks' checks to be re-run before work resumes at the
-first unchecked task.
+earliest unblocked task.
 
 ### A small change without a plan
 
@@ -123,6 +145,20 @@ $panda-execute Implement the plan, then propose a commit message. Do not commit.
 authorizes commits or pushes by itself.
 
 ## Delivery report
+
+Implementation, verification and final review have separate outcomes. Review
+records the reviewer, scope, revision, verdict and follow-up. A missing
+required verdict leaves delivery incomplete even if all tests passed.
+
+| Required checks on the delivered state | Verification |
+| --- | --- |
+| Any unresolved failure | Failed |
+| All passed with evidence | Verified |
+| Some passed and others remain unverified | Partially verified |
+| No demonstrated pass and no known failure | Unverified |
+
+A skipped required database check stays open even when a mock passes.
+An empty selection provides no evidence.
 
 What changed and why, acceptance status, commands with actual results, unrun
 checks with reasons, incomplete tasks, and material risks. A test is never

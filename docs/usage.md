@@ -1,5 +1,9 @@
 # Using Panda Suite
 
+When resuming a saved plan, keep its path and task IDs. Recheck the evidence
+behind each box against the current revision. Report outstanding required
+failures even if other checks passed. See [Execute outcomes and rollback](v2.0.0.md).
+
 Use this guide after following the [installation instructions](../README.md).
 Open the repository you want to work on in your agent. Skills are instructions
 applied by that agent; installing them does not start services or execute tasks.
@@ -15,9 +19,10 @@ Only install one copy of a skill name to avoid ambiguous selection.
 | Claude Code standalone | `/panda-lead` | `/panda-test` |
 
 The examples below use standalone Codex names. Substitute the selector for your
-installation. Each skill also has an in-depth guide under `docs/skills/` (for example,
-[Panda Lead](skills/panda-lead.md)) with many more example prompts. Discovery was checked on Codex 0.159.2 and Claude Code 2.1.251;
-interactive plugin invocation was not exercised. If a typed selector is not
+installation. The [skill catalog](skill-catalog.md) links to guides and examples.
+Historical discovery checks covered Codex 0.159.2 on the 21-skill revision
+and Claude Code 2.1.251 on the 22-skill revision. Those checks excluded
+interactive plugin invocation. The v2 candidate awaits host qualification. If a typed selector is not
 recognized, choose its discovered name in the host skill picker. Other hosts
 must use their documented instruction-loading mechanism.
 

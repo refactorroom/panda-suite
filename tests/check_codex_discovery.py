@@ -11,13 +11,25 @@ import threading
 ROOT = Path(__file__).resolve().parents[1]
 
 
-def check():
-    install = runpy.run_path(str(ROOT / "scripts/install-skills.py"))["install"]
-    expected = sorted(p.name for p in (ROOT / "skills").iterdir() if p.is_dir())
+def check(root=ROOT, selected=None, isolated=False):
+    if not __debug__:
+        raise SystemExit("Assertions required")
+    root = root.resolve()
+    install = runpy.run_path(str(root / "scripts/install-skills.py"))["install"]
+    expected = sorted(p.name for p in (root / "skills").iterdir() if p.is_dir())
     with tempfile.TemporaryDirectory(prefix="panda-codex-discovery-") as temp, tempfile.TemporaryFile() as errors:
         repo = Path(temp).resolve()
         subprocess.run(["git", "init", "-q", str(repo)], check=True)
-        install(ROOT, repo / ".agents/skills", expected)
+        names = expected if selected is None else sorted(selected)
+        dest = repo / ".agents/skills"
+        install(root, dest, names)
+        if isolated:
+            def files(folder):
+                return {p.relative_to(folder): p.read_bytes() for p in folder.rglob("*") if p.is_file()}
+
+            assert sorted(p.name for p in dest.iterdir()) == names
+            for name in names:
+                assert files(dest / name) == files(root / "skills" / name), name
         process = subprocess.Popen(["codex", "app-server", "--stdio"],
             stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=errors, text=True)
         messages = queue.Queue()
@@ -51,20 +63,33 @@ def check():
             process.stdin.write('{"jsonrpc":"2.0","method":"initialized"}\n')
             process.stdin.flush()
             plugin = rpc("plugin/read", {"pluginName": "panda-suite", "marketplacePath":
-                         str(ROOT / ".agents/plugins/marketplace.json")})["plugin"]
-            plugin_names = sorted(s["name"].split(":")[-1] for s in plugin["skills"])
-            assert expected == plugin_names, (expected, plugin_names)
+                         str(root / ".agents/plugins/marketplace.json")})["plugin"]
+            plugin_names = sorted(s["name"] for s in plugin["skills"])
+            assert plugin_names == ["panda-suite:" + n for n in expected], plugin_names
+            for skill in plugin["skills"]:
+                name = skill["name"].split(":")[-1]
+                assert Path(skill["path"]).resolve() == root / "skills" / name / "SKILL.md", skill["path"]
+                assert skill["enabled"], name
             direct = rpc("skills/list", {"cwds": [str(repo)], "forceReload": True})
             local = []
             for entry in direct["data"]:
                 for skill in entry["skills"]:
-                    if Path(skill["path"]).is_relative_to(repo):
-                        local.append(skill["name"])
+                    path = Path(skill["path"]).resolve()
+                    name = skill["name"]
+                    if path.is_relative_to(repo):
+                        assert name in names and path == repo / ".agents/skills" / name / "SKILL.md", (name, path)
+                        assert skill["enabled"], name
+                        local.append(name)
+                    elif isolated and (name.split(":")[-1] in expected or name.startswith("panda-")):
+                        raise AssertionError(f"Unexpected external skill {name} at {path}")
                 assert not entry["errors"], entry["errors"]
-            assert expected == sorted(local), (expected, local)
+            assert names == sorted(local), (names, local)
             print(json.dumps({
                 "codex": subprocess.check_output(["codex", "--version"], text=True).strip(),
-                "portable_plugin_skills": plugin_names,
+                "portable_plugin_skills": expected,
+                "plugin_selectors": plugin_names,
+                "plugin_root": str(root),
+                "standalone_root": str(repo / ".agents/skills"),
                 "standalone_repo_skills": sorted(local),
                 "installed": plugin["summary"]["installed"],
                 "note": "Read-only discovery; no installation, model invocation, or global configuration change."

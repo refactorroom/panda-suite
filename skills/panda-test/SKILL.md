@@ -5,9 +5,8 @@ description: Design, add, run, or assess effective unit, integration, API, regre
 
 # Panda Test
 
-Verify behavior and invariants with useful tests, rather than maximizing test
-count. A causal investigation belongs to debugging; test work need not reproduce
-the entire debugging workflow. A focused explanation needs no test strategy.
+Check whether tests detect violations of the contract. Leave causal investigation
+to debugging. Answer focused explanations directly without a test strategy.
 
 ## Inputs and scope
 
@@ -26,7 +25,9 @@ external side effects, and new infrastructure need authorization covering them.
 
 1. **Understand behavior.** Map requirements to observable inputs, outcomes,
    permissions, state transitions, errors, and data invariants. Examine existing
-   assertions as well as test names; a green suite can miss a stated requirement.
+   assertions as well as names. For each material rule, identify a plausible
+   fault, an input that exposes it and the assertion that would fail. A covered
+   branch may return a wrong result unnoticed. A weak test alone proves no bug.
 2. **Choose boundaries.** Select unit tests for isolated rules, integration tests
    for real component interactions, API tests for contracts, or end-to-end tests
    for a complete journey. Avoid duplicating the same proof across every layer.
@@ -34,14 +35,24 @@ external side effects, and new infrastructure need authorization covering them.
 3. **Design cases.** Prioritize actual risks: normal behavior, invalid/missing
    data, boundary values, dependency/transaction failure, authorization,
    concurrency, duplicates, or idempotency as relevant. Include a discriminating
-   regression case for the reported defect. Do not invent business policy.
+   regression case and a nearby valid control. Exercise equality and both sides
+   of a threshold. For concurrent behavior, control the relevant interleaving.
+   For retries, check the final state and count actual effects. Keep unspecified
+   policy open.
 4. **Implement authorized tests.** Reuse the repository's framework and fixtures.
-   Assert externally meaningful outcomes, including unchanged state on failures.
+   Derive expected values independently from the contract for each outcome.
+   Check exact results and specified error types, messages or codes. Await
+   completion and confirm assertions actually execute. Inspect durable state
+   through an independent read when relevant. Check unchanged state on
+   rejection and absence of forbidden effects where required.
    Prefer safe real dependencies for integration checks; label mock-backed tests
    accurately. Keep data deterministic and cleanup scoped to disposable fixtures.
 5. **Execute.** Record exact commands, environment/dependency scope, exit status,
-   failures, and limitations. Proposed tests are **Not Run** until executed. An
-   unavailable database does not turn a mocked test into an integration pass.
+   failures and limitations. Verify discovered test IDs, filters, skips, expected
+   failures and actual dependencies. A zero exit with no tests proves nothing.
+   A mock or silent fallback leaves the real integration unverified. Before
+   retrying, check discovery and real dependency availability. Separate passes,
+   failures, skips and blocked checks. Proposed tests are **Not Run**.
 6. **Assess effectiveness.** Check assertions, boundary data, test isolation,
    brittleness, unnecessary mocks, and potential flakes. Where safe, show the
    regression fails against the faulty behavior and passes against a separately
@@ -49,7 +60,33 @@ external side effects, and new infrastructure need authorization covering them.
    failure. If diagnosis is needed, pass evidence to `panda-debugger` when available;
    otherwise report the unresolved defect and smallest useful investigation.
 
+## Focused mutation
+
+For a specific fault-detection question, consult [focused mutation](references/focused-mutation.md).
+Use the following checks even if the reference is unavailable. For read-only
+work describe the hypothetical change and label detection **unverified**.
+Only mutate when authorized. No service or minimum score is required. Keep
+Invaris campaigns in their native workflow.
+
+Review commands, dependencies and access before running. In a disposable copy,
+establish a stable passing baseline, change one behavior at a time and confirm
+the altered code loaded. Keep the selection and environment identical. Prevent
+external effects and preserve originals. If isolation is unavailable, stop the
+experiment and report the gap.
+
+Keep the tool's verdict separate from the evidence. Only an attributable
+assertion failure demonstrates detection. For a survivor, check reachability,
+inputs and equivalence under the contract before recommending another test.
+Report invalid changes, setup failures, timeouts, flakes and unavailable tools
+separately. If a run is invalid, correct the setup within scope and rerun both
+versions. Strengthen assertions only when authorized and recheck both versions.
+
 ## Output and completion
+
+For skipped, empty or fallback runs, **always include the next check in the
+answer**, even for a short assessment. State what ran, what remains unverified
+and how to confirm both test discovery under the filter and availability of
+the real dependency before retrying. Do not retry without authorization.
 
 Report test scope, selected scenarios, implementation paths, actual execution
 results, coverage gaps, and remaining risks. Distinguish implemented tests from
