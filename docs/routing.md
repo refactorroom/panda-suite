@@ -63,3 +63,7 @@ vulnerabilities") and dependency triage inside an audit;
 Debugger retains ordinary technical failures. Blue never performs active testing;
 Red does so only under an engagement. No route requires a combined workflow. Both
 were split from Recon; see [Recon P0](panda-recon.md).
+
+Select [Cognitive](skills/panda-cognitive.md) when the requested outcome is
+recovering constraints, proof and open work across context loss, or when
+explicitly selected. Ordinary persistence stays with the active specialist.

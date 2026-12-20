@@ -20,7 +20,7 @@ DISCOVERY = {
 
 def allowed_arms(case):
     arms = case.get("allowed_arms")
-    if case["id"] in DISCOVERY and arms != ["baseline"]:
+    if case["id"] in DISCOVERY | {"COG-NONTRIGGER"} and arms != ["baseline"]:
         raise ValueError("discovery requires explicit baseline-only allowed_arms")
     if "allowed_arms" not in case:
         return ARMS

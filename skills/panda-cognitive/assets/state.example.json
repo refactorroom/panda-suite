@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "task_id": "case-42",
+  "objective": "Check the approval contract",
+  "mode": "C3",
+  "authorization": "Read only",
+  "constraints": [
+    "No network"
+  ],
+  "acceptance_criteria": [
+    "A1 Check manager restriction",
+    "A2 Check terminal states"
+  ],
+  "phase": "Inspect terminal transitions",
+  "pending": [
+    "A2 inspect non-pending branch"
+  ],
+  "completed": [
+    "A1 inspected role guard"
+  ],
+  "decisions": [
+    "Use source evidence because execution is excluded"
+  ],
+  "evidence": [
+    "A1 service.py approve at revision r1 rejects non-managers by inspection"
+  ],
+  "failed_attempts": [],
+  "uncertainties": [
+    "A2 not inspected"
+  ],
+  "blockers": [],
+  "next_action": "Read status guard",
+  "resource_limits": [],
+  "status": "IN_PROGRESS"
+}

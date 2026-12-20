@@ -52,6 +52,18 @@ Before suggesting another skill, tool, or component, Lead checks existing covera
 keeping the current approach is a valid recommendation. An explicit creation
 request still authorizes the requested artifact without reopening settled choices.
 
+### Panda Cognitive
+
+Provide the original goal, current limits, available evidence and any missing
+context. Expect a short account of what still holds and the next safe action.
+
+```text
+$panda-cognitive Resume the approval audit from my notes. Recheck which
+claims still hold against service.py. Read only. Do not save a checkpoint.
+```
+
+For modes, storage and limits see [Panda Cognitive](skills/panda-cognitive.md).
+
 ### Panda Craft
 
 Provide the selected specialists, shared outcome, constraints, allowed changes,

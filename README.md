@@ -1,6 +1,6 @@
 # Panda Suite
 
-Version **2.0.0** · 29 independent skills
+Version **2.0.0** · 30 independent skills
 
 ![Cyberpunk Panda Suite branding](images/branding.png)
 
@@ -38,6 +38,7 @@ a shared outcome, compact handoffs and acceptance evidence.
 | `panda-test` | Design, add, run and assess effective tests |
 | `panda-impact` | Trace dependencies and compatibility before a change |
 | `panda-release` | Prepare evidence-based release readiness without deployment |
+| `panda-cognitive` | Recover task context and check remaining work against evidence after interruptions |
 | `panda-skill-lab` | Design and evaluate skills with honest baseline comparisons |
 | `panda-invaris` | Run and interpret Invaris checks, challenges, mutations and campaigns |
 | `panda-evaris` | Design and interpret Evaris agent and skill evaluations |

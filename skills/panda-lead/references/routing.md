@@ -4,6 +4,7 @@
 | --- | --- |
 | Small explanation or straightforward authorized edit | Assist directly unless the user selects a specialist. |
 | User directly names a specialist | Use it; Lead is optional and does not become a prerequisite. |
+| Cognitive versus task specialists | Select Cognitive for explicit adaptive discipline or reconstructing task state. Normal debugging, plan execution and simple answers keep their usual routes. A checkpoint grants no permissions. |
 | Research versus brainstorm | Establish what evidence supports → Research; explore which direction to take → Brainstorm. Ordinary evidence gathering stays within the active workflow. |
 | Research versus debugger versus impact | Standalone technical question → Research; causal defect investigation → Debugger; proposed change dependencies → Impact. |
 | Research versus write | Evidence-backed answer or research note → Research; developer/operator documentation → Write. A focused explanation needs neither automatically. |

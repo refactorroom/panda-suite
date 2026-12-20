@@ -48,3 +48,6 @@ Red owns scanning, surface mapping, lab validation and bounty preparation; Blue 
 hunting, incident reconstruction, fix verification and current threat intelligence
 (`intel`); Security keeps source audits and dependency triage inside an audit.
 Both were split from Recon; see the [Recon P0 contract and phase limits](panda-recon.md).
+
+[Cognitive](skills/panda-cognitive.md) can reconstruct task state and
+acceptance evidence across interruptions without a coordinator.
