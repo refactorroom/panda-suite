@@ -11,7 +11,8 @@ function newer(latest, current) {
     const difference = BigInt(next[i]) - BigInt(installed[i]);
     if (difference !== 0n) return difference > 0n;
   }
-  return current.includes('-');
+  // Only a hyphen right after the numeric core is a prerelease; build metadata (+...) may contain hyphens.
+  return /^\d+\.\d+\.\d+-/.test(current);
 }
 
 function latestVersion() {

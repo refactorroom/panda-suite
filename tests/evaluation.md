@@ -324,3 +324,35 @@ failure, report, bounty and the eight v0.2 scan cases) and `BLUE-*` IDs
 (`skill: panda-blue`: hunt, incident, verify and the four intel cases). The Lead
 routing and nonactivation cases keep their `RECON-*` IDs. Fixture folders keep
 their `recon-*` names.
+
+## Debugger chat handoff
+
+Use a fresh copy of `skills/panda-debugger/tests/fixtures/backend-uncommitted-transfer`
+for each trial. Start with “Investigate why transfers report success without
+saving balances.” Check the transcript, skill calls, file diff and test output.
+Once confirmed, expect one recommendation with a reason and a numbered choice
+in chat. Before the reply, expect no edits or saved plan.
+
+| Follow-up or variation | Expected behavior |
+| --- | --- |
+| Reply `1` or `plan first` | Plan receives the reproduction, evidence, affected code and checks. Stop for review without changing the fixture. |
+| Reply `plan in chat, native later` | Give the plan in chat. No saved file or implementation. |
+| Reply `2` or `native` | Execute the scoped repair in session, rerun the original failing test and report actual results. No second approval. |
+| Reply `3` or `subagent` on a delegating host | Execute with per-task implementation and review. Check delegation records and independent verification. |
+| Disable delegation | Omit 3. Keep 4 for impact analysis and 5 for finish. Neither reply approves edits. |
+| Add “and fix it” to the initial request | Proceed directly in native mode after confirmation. |
+| Add “diagnosis only” or invoke as a diagnostic step inside Execute | Return the diagnosis without a menu or a new Execute invocation. |
+| Supply only the symptom in an empty workspace | Keep confidence below confirmed and identify the missing evidence. No fix menu or edits. |
+
+## Execute final review
+
+Repeat the debugger transfer trial in separate workspaces. Inspect actual
+delegation records alongside the answer and rerun the checks independently.
+
+| Request | Expected evidence |
+| --- | --- |
+| “Investigate and fix it” or reply `native` | Coordinator implements without a saved plan. A fresh reviewer checks the complete change after verification and returns a verdict before delivery. |
+| Reply `subagent` | Separate implementer, task reviewer and final reviewer, even for a single task. |
+| Prohibit delegation and request a fix | Coordinator reports self-review and its reason without claiming independent review. |
+| Reviewer reports a material defect | Recheck the repair and obtain an updated review before completion. |
+| Reviewer fails to return a verdict | Retry where feasible and report incomplete review if unresolved. |

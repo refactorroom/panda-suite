@@ -11,6 +11,8 @@ from urllib.parse import unquote, urlsplit
 import jsonschema
 import yaml
 
+MAX_SKILL_BYTES = 8192
+MAX_SKILL_LINES = 500
 EXPECTED = {
     "panda-lead", "panda-craft", "panda-logo", "panda-brainstorm", "panda-research", "panda-learn", "panda-plan", "panda-execute",
     "panda-debugger", "panda-review", "panda-security", "panda-red", "panda-blue", "panda-perf", "panda-simplify", "panda-refactor", "buddhist-method",
@@ -114,6 +116,8 @@ def validate(root):
             errors.append(f"{name}: metadata must map strings to strings")
         if not match[2].strip():
             errors.append(f"{name}: empty instructions")
+        if len(text.encode("utf-8")) > MAX_SKILL_BYTES or text.count("\n") + 1 > MAX_SKILL_LINES:
+            errors.append(f"{name}: SKILL.md exceeds {MAX_SKILL_BYTES} bytes or {MAX_SKILL_LINES} lines")
         for document in folder.rglob("*.md"):
             errors.extend(local_links(document, folder, standalone=True))
     for path in [root / "README.md", root / "README.th.md", *(root / "docs").rglob("*.md")]:

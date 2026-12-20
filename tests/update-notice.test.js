@@ -81,3 +81,28 @@ test('CLI continues with the current version when the newer one cannot start', (
     assert.ok(fs.existsSync(path.join(dest, 'panda-lead', 'SKILL.md')), 'the requested install ran locally');
   } finally { fs.rmSync(tmp, { recursive: true, force: true }); }
 });
+
+test('build metadata containing a hyphen is not a prerelease, but a real prerelease still gets the release', async () => {
+  const offered = async current => {
+    let asked = false;
+    await checkForUpdate({ interactive: true, current, args: [], latest: async () => '1.9.2', ask: async () => { asked = true; return false; }, launch() {} });
+    return asked;
+  };
+  const expected = { '1.9.2': false, '1.9.2-rc.1': true, '1.9.2+build-5': false, '1.9.2+build.5': false, '1.9.2-rc.1+build-5': true, '1.9.1': true, '1.9.3': false };
+  for (const [current, offer] of Object.entries(expected)) assert.equal(await offered(current), offer, current);
+});
+
+test('launch exits nonzero when the newer run is killed by a signal or fails, and passes success through', { skip: process.platform === 'win32' }, () => {
+  const fs = require('node:fs'), os = require('node:os'), path = require('node:path');
+  const { launch } = require('../bin/update-notice');
+  const bin = fs.mkdtempSync(path.join(os.tmpdir(), 'panda-npx-'));
+  const savedPath = process.env.PATH;
+  try {
+    const cases = { 'kill -9 $$': r => assert.notEqual(r, 0, 'signal-killed child must not report success'), 'exit 3': r => assert.equal(r, 3), 'exit 0': r => assert.equal(r, 0) };
+    for (const [body, check] of Object.entries(cases)) {
+      fs.writeFileSync(path.join(bin, 'npx'), `#!/bin/sh\n${body}\n`, { mode: 0o755 });
+      process.env.PATH = `${bin}${path.delimiter}${savedPath}`;
+      check(launch('9.9.9', ['install', '--all']));
+    }
+  } finally { process.env.PATH = savedPath; fs.rmSync(bin, { recursive: true, force: true }); }
+});

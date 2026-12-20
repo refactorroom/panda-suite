@@ -43,6 +43,24 @@ Reproducing a symptom alone does not confirm its cause.
 6. **Verify after implementation.** A regression test where meaningful, the
    original scenario, and relevant edge cases, each with the actual command and result.
 
+## Choosing the next step in chat
+
+After confirming a cause, Debugger recommends one action and explains why.
+Reply with a number or a short phrase to continue with the same evidence.
+
+| Reply | What happens |
+| --- | --- |
+| 1 · Plan first | [Plan](panda-plan.md) prepares a fix plan for review. Say “plan in chat” to skip saving a file. |
+| 2 · Native | [Execute](panda-execute.md) applies and checks the proposed fix in this session. |
+| 3 · Subagent | Execute assigns a fresh implementer and reviewer to each task when delegation is available. |
+| 4 · Analyze impact | [Impact](panda-impact.md) checks what else could break before you decide. |
+| 5 · Finish | End the investigation without changes. |
+
+Only available choices appear. Choosing 2 or 3 approves the proposed repair.
+You can also request the action up front. For example, “debug and fix” proceeds
+in native mode by default, while “diagnose only” skips the menu. If the cause
+remains uncertain, Debugger focuses on the missing evidence first.
+
 ## Tools it adapts to
 
 Source search for static tracing, the project's test runner or debugger for

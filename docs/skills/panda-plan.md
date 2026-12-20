@@ -17,6 +17,22 @@ explicitly superseded plans.
 
 ## How it works
 
+For a new plan or substantive revision, invoke Panda Plan alone. It automatically
+uses available Craft guidance to coordinate checks, Brainstorm to test assumptions
+and Impact to trace downstream effects. For a defect it also uses Debugger.
+If the cause remains uncertain, the plan identifies the investigation that can
+resolve it and blocks repairs that depend on the answer. Independent work can
+proceed. Plan reuses prior evidence and delivers one handoff.
+
+Plan scales the analysis to the risk. When a task depends on an unsupported
+assumption, it revisits the relevant check if new evidence is available,
+then updates the tasks and dependencies. If the evidence remains unavailable,
+the plan names what would unblock the work.
+
+These are in-session instructions. A standalone installation performs the checks
+directly and identifies unavailable skills. Reviewing or archiving existing plans
+skips this workflow.
+
 1. **Understand requirements.** Intended behavior, non-goals, compatibility
    promises, mandatory acceptance. Supplied requirement IDs are kept; facts,
    proposals, assumptions, and open decisions are labeled.
