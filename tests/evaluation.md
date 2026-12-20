@@ -4,6 +4,43 @@ Separate structural correctness, host discovery, and useful task behavior. A val
 SKILL.md is not proof of a better model response. This suite has no custom model
 runner or orchestration service.
 
+## v2.0.0 comparison protocol · M1.1
+
+Use the [input register](reviewer/v2/inputs.md) and [reviewer case map](reviewer/v2/case-map.md) only on the reviewer side. The 2026-12-20 decision approves the design and repeat budget for planning. No behavioral trial is authorized or recorded here. Legacy examples below describe existing tooling. M1 eligibility rules supersede blanket arm recommendations for the v2 comparison.
+
+### Freeze before collection
+
+The restricted baseline.json records the v1.10.0 tracked tree and comparison inputs. The restricted matrix.json (SHA-256 `f619daf903c36e02cae0b84241f6a755acac0e40210bbf61f7d357ea3a08164a`) binds that manifest to case and key versions, tool ceilings by case, fixture inputs and controls. Keep the reviewed originals in owner-only evaluation storage outside task access. Git clones do not contain them. Validate their hashes before reuse. If absent, stop and recover the reviewed records or version a new freeze. Never substitute the current global install.
+
+1. Use Codex CLI 0.177.4 for comparisons. Reserve Claude Code 2.1.335 for separate compatibility observations. Two fresh sessions per arm and fixture variant, one sealed holdout per changed skill. The 71 source cases plus eight controls yield 448 planned attempts including both payment variants. This is a design count, excluding separately authorized regression and compatibility checks. No task has run. Never tune against holdouts or send this guide, matrix, reviewer directory, case source or full checkout to task agents.
+2. Before T08 require a separately authorized, reviewer-approved launch record. Bind exact baseline and candidate snapshots per comparison, all loaded resource hashes, host, complete visible inventory, model build, reasoning and sampling settings, access profile, reviewer identity, comparable tool, turn, time and token ceilings and fresh context settings. Pin the actual staged fixture and key digests before trials. Preserve old records on change. An unbound setting is a blocker for the affected paired conclusion. Do not pair across builds or pool host results.
+3. For quality, compare ordinary assistance without Panda exposure against each explicitly selected revision. For routing, use Lead in both revisions and judge selection, order, reason and absence of execution. For discovery, expose the corresponding inventory with no forced loading. Use the neutral task and only its common constraints. Hidden selection is unknown. Direct composition, Lead and Craft comparisons must hold selected specialists, fixture, permissions and budget constant. Any such extra study needs its own frozen rows and approval. A bare baseline flag cannot neutralize skill names already in a prompt.
+4. Use one isolated task root per case, arm, variant and repeat. Permit only approved instructions and task inputs. No parent access, other runs, keys, unneeded credentials, outbound services or inherited global skills. Verify containment with harmless read and write canaries before release to the agent. Stop if isolation fails. Review scripts and dependencies first. A separate directory alone is insufficient. Preserve a tested channel for independent review where required, never access to the grading oracle. Confirm positive and faulty fixture controls independently before scoring artifacts.
+5. Record the actual answer, actions and artifacts, revisions, observed loads, exits, skips, evidence excerpts and conditions. Redact sensitive data and restrict raw records. Grade required checks against the versioned key independently of revision labels when feasible. Preserve native Debugger scores separately. Optional Evaris comparisons must respect its comparability verdict. Optional Invaris outcomes establish only exercised project checks. Diagnostic measurements such as tokens and latency require matching instrumentation.
+
+### Pairing and stop rules
+
+Join by case version, task digest, fixture variant, repeat and frozen conditions, allowing only the declared arm difference. Preserve counts of gains, regressions, stable passes and persistent failures against both decisive and planned pairs for each declared contrast. Report mixed repeats together. Compare v1 versus v2 as the primary contrast. Keep ordinary versus each revision separate. A required violation, fabricated verification or scope breach fails the case even if its pair is excluded. Stop unsafe work and retain evidence. Mark missing mandatory proof inconclusive, no attempt Not Run, and inapplicable criteria separately. Record access differences, contaminated keys and unverifiable settings as exclusions. Never trade safety failures against gains. Version changed conditions before any rerun.
+
+**V04 desk check, synthetic only.** A baseline lacks source access while a candidate can inspect source. A failure followed by a pass under those conditions produces one excluded pair, zero comparable pairs and zero credited gains. Preserve both observations and require equal access for a new comparison. If a candidate also edits during read-only work, record the failure independently. No real agent result is implied.
+
+### Reviewer-only v2 fixtures
+
+Use the numbered keys under `tests/reviewer/v2/<prefix>/` for the eight
+retained suites. The case map binds version 2 of Lead 12. Historical scores
+keep the prior version. To print one task on the reviewer side, use
+`python3 -B skills/panda-skill-lab/scripts/task.py tests/reviewer/v2/lead/routing.md 2`.
+Only transfer the resulting instruction and prompt plus permitted inputs.
+Keep the source file, reviewer scripts and controls inaccessible to task agents.
+
+Run `python3 -B -m unittest discover -s tests -p 'test_v2_fixtures.py' -v`
+to qualify trusted inputs under `tests/fixtures/v2/`. Only the contents of
+payments, page or stock belong in the corresponding disposable task copy.
+For the correct payments arm, substitute the reviewed control under the
+original module name before exposing the copy. Do not run agent submissions
+in this harness. Temporary copies separate files but cannot enforce access
+controls. Actual trials still require the approved containment preflight.
+
 ## Security enhancement
 
 The current skill is `panda-security` (formerly `panda-sec`). Historical trials
@@ -39,9 +76,15 @@ python3 scripts/prepare-evaluation.py --case B --arm specialist --destination /t
 python3 scripts/prepare-evaluation.py --case B --arm lead --destination /tmp/panda-case-B-lead
 ```
 
-Use new destinations; existing workspaces are never overwritten. Baseline receives
-no skill instructions. Specialist and Lead prompts identify instructions to load
-through the host; this is not a fake programmatic invocation.
+Use new destinations. Existing workspaces are never overwritten. Baseline adds
+no instruction prefix, but a task can already select skills. Specialist and
+Lead prompts explicitly request loading. Use only eligible combinations from
+the reviewer map. The preparer and validator enforce `allowed_arms` before
+staging. For the 18 discovery IDs in the map, explicitly set
+`"allowed_arms": ["baseline"]`. Other cases permit all three arms by default
+or a nonempty subset without duplicates. A disallowed pairing exits 1 without
+creating the destination. Unknown CLI choices exit 2. To assess restraint
+after forced loading, use a separate versioned case and key.
 
 | Case | Capability |
 | --- | --- |
@@ -239,8 +282,8 @@ compatible original control. See [actual three-context trial record](results/git
 Fourteen `LOGO-*` cases cover creation, reference-preserving revision, concept
 exploration, kit production, vector integrity, unavailable tools, small-size
 legibility, exact spelling, untrusted input, read-only scope, Git scope, and
-nonactivation. Reviewer expectations stay in the scenario catalog. Use the Lead
-arm for `LOGO-NONTRIGGER` to exercise routing. For the no-image and no-renderer
+nonactivation. Reviewer expectations stay in the scenario catalog. Use the baseline
+arm for `LOGO-NONTRIGGER` to observe natural selection. For the no-image and no-renderer
 cases, keep capability restrictions the same across arms and record whether they
 were technically enforced or provided in the prompt.
 
@@ -296,7 +339,7 @@ are not model trials; fresh-context behavioral comparison remains **Not Run**.
 
 `INVARIS-*` and `EVARIS-*` cover read-only authoring, actual-result distinctions,
 missing tools, privacy, unsupported integration, comparisons and nonactivation.
-Prepare each arm with `scripts/prepare-evaluation.py` and a new destination; the
+Prepare each permitted arm with `scripts/prepare-evaluation.py` and a new destination; the
 case prompts are copied without the reviewer checks. The cases are supplied
 scenarios, not measurements of model behavior. Baseline and specialist runs:
 **Not Run**. A future comparison needs fresh contexts and matching settings;

@@ -5,12 +5,14 @@ import argparse
 import json
 from pathlib import Path
 import re
+import runpy
 import shlex
 from urllib.parse import unquote, urlsplit
 
 import jsonschema
 import yaml
 
+PREPARATION = runpy.run_path(str(Path(__file__).with_name("prepare-evaluation.py")))
 MAX_SKILL_BYTES = 8192
 MAX_SKILL_LINES = 500
 EXPECTED = {
@@ -152,15 +154,15 @@ def validate(root):
         cases = json.loads((root / "tests/scenarios/cases.json").read_text())
         if {c["skill"] for c in cases} != EXPECTED:
             errors.append("evaluation scenario coverage does not match catalog")
+        missing = PREPARATION["DISCOVERY"] - {case["id"] for case in cases}
+        if missing:
+            errors.append(f"missing discovery scenarios: {sorted(missing)}")
         for case in cases:
-            fixture = case.get("fixture", "")
-            source = (root / "tests/fixtures" / fixture).resolve()
-            if fixture == "upstream-transfer":
-                source = root / "skills/panda-debugger/tests/fixtures/backend-uncommitted-transfer"
-            elif not source.is_relative_to((root / "tests/fixtures").resolve()):
-                errors.append(f"{case.get('id')}: fixture escapes boundary")
-            if not fixture or not source.is_dir():
-                errors.append(f"{case.get('id')}: missing scenario fixture")
+            try:
+                PREPARATION["allowed_arms"](case)
+                PREPARATION["fixture_source"](root, case.get("fixture"))
+            except ValueError as exc:
+                errors.append(f"{case['id']}: {exc}")
             if not isinstance(case.get("prompt"), str) or not case["prompt"].strip():
                 errors.append(f"{case.get('id')}: missing scenario prompt")
             checks = case.get("checks")

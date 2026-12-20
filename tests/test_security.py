@@ -62,6 +62,11 @@ class SecurityContractTest(unittest.TestCase):
             for case in cases:
                 for arm in ("baseline", "specialist", "lead"):
                     dest = Path(temp) / (case["id"] + arm)
+                    if case["id"] == "SECURITY-NONTRIGGER" and arm != "baseline":
+                        with self.assertRaises(ValueError):
+                            prepare(ROOT, dest, case["id"], arm)
+                        self.assertFalse(dest.exists())
+                        continue
                     prepare(ROOT, dest, case["id"], arm)
                     actual = {p.relative_to(dest): p.read_bytes() for p in dest.rglob("*")
                               if p.is_file() and p.name != "TASK.txt"}
