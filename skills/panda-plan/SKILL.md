@@ -10,24 +10,49 @@ planning. For saved plan review or archival, follow [processed plans](references
 instead of drafting a new plan. A read-only review moves nothing; archive only
 verified or explicitly superseded plans.
 
+## Automatic planning support
+
+For new plans and substantive revisions, automatically load and apply
+`panda-craft`, `panda-brainstorm` and `panda-impact`. Add `panda-debugger`
+only for defects, regressions or unexplained behavior. Bypass composition
+for review or archival alone. Plan selects these specialists for Craft to coordinate.
+
+Read each once via host discovery. Respect namespaces and user exclusions.
+Disclose unavailable skills and do their checks directly. Scale analysis to
+risk and complexity. Reuse active coordination and source-checked evidence.
+Plan owns one handoff. No recursion, nested menus, automatic delegation or
+source/test edits.
+
 ## Inputs and workflow
 
-Use the requirements, repository, constraints, and requested scope. An existing
-design or spec is optional. If source is unavailable, identify the affected
-unknowns and label any proposed file layout as provisional.
+A design or spec is optional. Without source, identify unknowns and mark
+proposed file layouts provisional.
 
 1. **Requirements.** Capture intended behavior, non-goals, compatibility and
    mandatory acceptance conditions. Preserve requirement IDs or assign short IDs.
    Cite confirmed facts and label proposals, assumptions and open decisions.
    Resolve ambiguities that materially affect correctness or scope.
+   Use Brainstorm to test whether the proposal solves the need and compare
+   simpler options, including reuse.
+   Preserve settled choices. State what could change a material decision.
 2. **Current system.** Inspect relevant source, callers, assertions, config and
    project instructions. Cite paths. Reuse existing capabilities and prefer the
    smallest design that meets the need.
+   For defects use Debugger before prescribing a repair. Trace expected versus
+   actual behavior and attempt a safe reproduction when feasible. Cite causal
+   evidence for CONFIRMED findings and derive a regression check. For LIKELY or
+   UNKNOWN causes, try the smallest safe distinguishing check. If unresolved,
+   plan a bounded investigation with expected observations, mark dependent
+   repairs blocked and continue independent work.
 3. **Contracts.** Identify affected interfaces, source of truth, ownership,
    invariants, dependencies and failure recovery. For public changes, specify
    compatibility checks, error semantics, versions and migrations. Include
    rollback and observability where warranted. Split independent subsystem plans
    while naming shared contracts and prerequisites.
+   Use Impact to trace the proposed change through actual producers, consumers
+   and stored data where relevant. Distinguish demonstrated effects from risks
+   and uninspected boundaries. Map each material impact to a task and check
+   or an explicit decision. Reconsider the approach if compatibility fails.
 4. **Tasks.** Order by actual dependencies. Each task has an ID, action title,
    outcome, requirement IDs, files/components, prerequisites, acceptance and checks.
    State changed/preserved behavior and relevant exclusions. Specify each consumed
@@ -48,6 +73,12 @@ unknowns and label any proposed file layout as provisional.
    promised error at that boundary. Give material risks checks, mitigations or
    open decisions. Apply scope changes across the entire artifact, including
    evidence, release gates and handoff. Search for and remove stale references.
+
+   Walk tasks using stated inputs and prior outputs. Have Craft check goal
+   coverage. For a material gap, revisit only the relevant specialist check
+   if new evidence is obtainable. Update affected tasks and recheck dependencies.
+   If still unresolved, name the missing evidence and block only work that
+   requires it. Briefly report skills used and limitations.
 
 ## Output and completion
 

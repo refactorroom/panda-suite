@@ -39,6 +39,12 @@ merge, or redesign silently.
 | **Native** (default) | This session implements every task, then reviews the whole diff (with a fresh reviewer when the host can delegate) |
 | **Subagent-driven** | A fresh implementer per task gets only that task, its interfaces, the constraints, and paths. Execute re-runs the checks itself, then a fresh reviewer checks the task before the next one. One whole-change review at the end. Falls back to native, and says so, if the host cannot delegate |
 
+Both modes require a fresh independent reviewer for the entire change when
+delegation is available and permitted. This includes direct fixes without a
+saved plan. The coordinator waits for the verdict, addresses findings and
+reports the result. If delegation is unavailable, the report identifies the
+self-review and explains why. A failed review request leaves review incomplete.
+
 ## Execution loop
 
 1. Select the next unblocked task; name its objective and acceptance.

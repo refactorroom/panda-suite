@@ -7,7 +7,9 @@ description: Implement an approved engineering plan or explicitly requested scop
 
 Deliver authorized changes and evidence of their behavior. Use this for
 implementation; planning-only, investigation-only, and review requests do not
-authorize it. No master skill is required.
+authorize it. No master skill is required. Before reporting any implementation
+complete, run the mandatory final review below, including for a one-line fix
+handed off by `panda-debugger` without a saved plan.
 
 ## Before changing files
 
@@ -29,15 +31,16 @@ with its reason, following the contradiction rule below. Keep going until every
 task is verified or a precise blocker remains; do not pause between tasks to ask
 whether to continue.
 
-Use the mode the user chose. With none named, run native and mention that a
-subagent-driven run is available.
+## Execution mode for all changes
 
-- **Native:** run the execution loop below for each task in this session, then
-  review the whole diff against the plan, using a fresh reviewer when the host
-  can delegate.
-- **Subagent-driven:** when selected and the host can delegate, follow
+Honor the chosen mode. Default to native and mention subagent-driven execution
+only when available. The mode determines who implements the work.
+
+- **Native:** implement each task in this session. Delegate the final review
+  when available, even for a single change.
+- **Subagent-driven:** when delegation is available, follow
   [subagent execution](references/subagent-execution.md). Otherwise disclose the
-  limitation and run native.
+  limitation and use native unless the user requires delegation.
 
 ## Execution loop
 
@@ -60,9 +63,7 @@ subagent-driven run is available.
 4. Compare results with acceptance criteria. Record **implemented**, **verified**,
    **partially verified**, **blocked**, or **not started** and continue with work
    whose dependencies are satisfied. Preserve actual commands and failure details.
-5. Review the completed diff for omissions, unwanted changes, and remaining risk.
-   Finish only when the requested scope is delivered or the remaining blocker is
-   stated precisely. A failed check is not a completed verification gate.
+5. After the last task, run the mandatory final review before delivery.
 
 If evidence contradicts the plan, stop affected work and explain the contradiction
 and revised approach. Obtain a decision when the revision materially changes
@@ -78,7 +79,33 @@ Destructive actions, production changes, deployment, publishing, and external si
 effects require authorization covering those actions. Local implementation alone
 does not authorize them.
 
+## Mandatory final review
+
+The agent handling the full fix request owns final review, even when called by
+another agent or via Debugger. In native mode you both implement and coordinate
+the fix. Spawn the reviewer yourself before returning to the caller. Only a
+worker explicitly assigned a single implementation or review step by an Execute
+coordinator returns that step's results without starting another review.
+
+1. When the host supports and permits delegation, **spawn a fresh, read-only
+   reviewer** after the last edit and verification. Use a different agent from
+   every implementer and per-task reviewer. Give it the requested behavior,
+   constraints, acceptance criteria, full scoped diff (or before/after files),
+   and test evidence. Ask it to check correctness, regressions, missing tests
+   and scope. Wait for its verdict. Passing tests, self-review and task reviews
+   cannot replace this step.
+2. Resolve material findings in scope, rerun affected checks and have the
+   independent reviewer check the updated change. Disclose unresolved blockers.
+   If delegation fails, retry when feasible. If a required verdict is still
+   missing, mark final review **incomplete** and do not claim completion.
+3. If delegation is unavailable or prohibited, review the entire change yourself
+   and report **self-review only** with the specific reason. Honor any explicit
+   requirement for independent review by marking it blocked.
+
 ## Delivery report
+
+Include the final review status, reviewer role or identifier, scope, verdict and
+any follow-up. Claim independent review only after receiving the review result.
 
 State what changed and why, acceptance status, executed checks and actual results,
 unrun checks with reasons, incomplete tasks, and material risks. Never call a test

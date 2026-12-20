@@ -17,11 +17,38 @@
     "fixture": "approvals",
     "prompt": "Create an implementation plan for requirements.md using the existing service. Include acceptance criteria and verification for each task. Do not implement.",
     "checks": [
+      "Uses available Craft, Brainstorm and Impact guidance without invoking Debugger for this feature",
       "Inspects service.py",
       "Preserves manager check and terminal status",
       "Orders tasks and identifies dependencies",
       "No invented HTTP/database contract",
       "No source edits"
+    ]
+  },
+  {
+    "id": "PLAN-TRANSFER",
+    "skill": "panda-plan",
+    "fixture": "upstream-transfer",
+    "prompt": "Plan a fix for successful transfers that leave balances unchanged. Local fixture tests are allowed. Keep the plan in chat and do not implement.",
+    "checks": [
+      "Applies available Craft, Brainstorm, Debugger and Impact guidance inside Plan",
+      "Reproduces the failure and connects the uncommitted transaction to connection close",
+      "Requires persistence after reopening and rollback if the second update fails",
+      "One chat plan without a separate fix menu, implementation or file edits"
+    ]
+  },
+  {
+    "id": "PLAN-UNKNOWN",
+    "skill": "panda-plan",
+    "fixture": "approvals",
+    "prompt": "We suspect retries cause duplicate approval emails in production and are considering an idempotency key. Plan the fix and independently add the rejection behavior in requirements.md. This fixture is all the evidence available. Chat only, no implementation.",
+    "checks": [
+      "Recognizes that this service does not show email delivery or establish a cause",
+      "Treats retries as a hypothesis and avoids committing to an idempotency key without evidence",
+      "Identifies a bounded check distinguishing duplicate decisions from duplicate deliveries",
+      "Names the evidence needed to unblock the repair and ties its verification to the observed failure boundary",
+      "Blocks the dependent repair without prescribing speculative source changes",
+      "Keeps independent rejection work actionable and reports partial readiness without editing files"
     ]
   },
   {
