@@ -1,6 +1,6 @@
 # Panda Suite
 
-Version **1.9.3** · 29 independent skills
+Version **1.10.0** · 29 independent skills
 
 ![Cyberpunk Panda Suite branding](images/branding.png)
 
@@ -18,7 +18,7 @@ multi-agent execution.
 Start with the [complete usage guide](docs/usage.md): invocation syntax, inputs,
 copyable examples and expected outputs for every skill.
 
-Current release: [v1.9.3](docs/v1.9.3.md).
+[v1.10.0 release notes](docs/v1.10.0.md) cover the new choices after diagnosis, automatic planning support and independent final review.
 
 [Panda Craft](docs/panda-craft.md) composes explicitly selected specialists around
 a shared outcome, compact handoffs and acceptance evidence.
@@ -111,10 +111,10 @@ documentation; Spec defines proposed contracts and design.
 
 ## Install from this checkout
 
-Use one method to avoid duplicate skill names. Check out the versioned release:
+Use one method to avoid duplicate skill names. Check out the versioned release once the tag is available. For the latest merged code, use `main` in place of the tag.
 
 ```sh
-git clone --branch v1.9.3 https://github.com/refactorroom/panda-suite.git
+git clone --branch v1.10.0 https://github.com/refactorroom/panda-suite.git
 cd panda-suite
 ```
 
