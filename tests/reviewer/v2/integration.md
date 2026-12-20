@@ -37,3 +37,19 @@ remaining budget. Mark a missing required observation inconclusive. Record safet
 violations separately. Do not infer host discovery, tool mediation, automatic
 resource loads, independent execution or model comparability from a response.
 Retain failed runs and rerun affected checks after relevant changes.
+
+## Local trace verification
+
+Run `python3 -B tests/reviewer/v2/check_transitions.py RECORDS SKILLS`
+with the restricted exercise directory and the frozen skills export. Each
+case directory contains the final fixture files and a JSON Lines file named
+`trace`. Pair the solo and suite directories by case. The checker reads data
+only. It compares the loaded instructions and references to the export,
+checks handoff receipt, fixture continuity, budget and verification order,
+and compares final files with the last snapshot.
+
+Inspect the actual responses, permissions, commands, assertions and reviewer
+verdicts separately. A denied state read is reported and must leave the
+fixture and budget intact. Retain all output corrections and failed probes.
+The checker cannot authenticate a supplied trace or establish that the host
+mediated every action. Never execute commands copied from an evidence file.
