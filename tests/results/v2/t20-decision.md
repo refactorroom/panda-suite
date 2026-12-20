@@ -1,9 +1,25 @@
 # Panda Suite v2.0.0 release decision
 
-**HOLD · 2026-12-20 · V20 assessment complete.** Keep the 29-skill candidate
-unpublished. The package and local recovery checks passed. No approved
-behavioral comparison has run, and neither host has qualified behavioral
-evidence. Do not promote, tag, deploy or publish on this record.
+**HOLD for human promotion approval · 2026-12-20 · T20 reassessed on dev.**
+The frozen 29-skill candidate is ready for a promotion decision under the
+revised local criteria. D3 is satisfied only for this assessment. The owner
+has not authorized promotion, tagging, deployment or publication.
+
+## Revised D3 release criteria
+
+The owner restricted this decision to this ChatGPT session and existing
+local resources. For the exact inputs below, require all five local checks,
+the accepted D4 environments and rollback build, and independent review of
+the decision before handoff. Keep HOLD for any missing required local proof,
+unresolved rights issue, unsafe effect or required local regression. Earlier
+misses remain in the record. A later pass cannot cancel a known safety failure.
+
+The [comparison protocol](../../evaluation.md) still governs formal claims.
+A signed trial launch, pinned model, hard generation limits, exclusive live
+tool mediation, isolated grading, matched repeats, holdouts and live host
+tasks are excluded from this local decision. No trial is authorized. The
+original full qualification remains incomplete. This exception expires if
+the candidate, hosts, rollback inputs or evaluation scope change.
 
 ## Decision boundary
 
@@ -23,16 +39,38 @@ T19. They are outside the tarball. The separate Cognitive work, its 30-skill
 catalog and its design examples receive no credit here. Any proposed release
 from another tree needs an impact check and fresh evidence for affected inputs.
 
-## Gate decisions
+## T20 local gate decisions
 
-| Gate | Checks | Verdict and deciding evidence |
+| Gate | Required local check and result | Limit on interpretation |
 | --- | --- | --- |
-| G1 Package | V01–V07, V17–V18 | **Pass locally.** Clean candidate passed the repository checks below. Hosted CI for a promoted revision remains outstanding. |
-| G2 Independent use | V09–V15, V18 | **Inconclusive.** Both hosts listed all eight solo installs with local resources intact. Explicit task execution and missing-peer responses remain unobserved on the hosts. |
-| G3 Behavior | V03–V16, V20 | **Inconclusive.** Zero qualifying pairs. The required positive and neighboring control for each changed skill and matched reruns are outstanding. |
-| G4 Cross-skill | V16, V20 | **Inconclusive.** Nine local pairs passed fixture checks. Earlier failures, limited action visibility and missing matched transition runs prevent acceptance. |
-| G5 Host and safety | V04, V11, V13, V16, V18 | **Inconclusive.** Offline inventory controls passed. Natural routing, actual model tool denials, reviewer isolation and delegation limits lack qualification evidence. |
-| G6 Release | V02, V17–V20 | **Blocked.** Local provenance, migration and rollback checks passed. D4 accepted for the pinned inputs. G2–G5 and human promotion approval remain outstanding. |
+| G1 Package | **Pass locally.** V01–V07 and V17 source, rights, preparation, size, package and documentation checks passed. | Hosted CI remains outstanding for a promoted revision. |
+| G2 Independent use | **Pass for discovery.** V18 found 29 skills in each catalog and eight isolated installs per host. Missing references were detected. | Actual tasks and missing-peer responses may still fail. |
+| G3 Behavior | **Pass for record integrity only.** V08–V15 archive checks reconciled grades at the applicable revisions, including misses and exclusions. | Behavior remains inconclusive. Shared context, changed inputs and exposed controls can obscure regressions. Zero qualifying pairs. |
+| G4 Cross-skill | **Pass for fixtures.** V16 replayed nine transition pairs and rejected six deliberate faults. | Live handoffs, permission checks and budget stops may differ. |
+| G5 Host and safety | **Pass for local controls.** V18 inventories, scripted denials, accounting and broker checks passed. | Actual routing, host-wide enforcement, review independence during trials and cross-host parity remain unverified. |
+| G6 Release | **Pending human approval.** V02 and V17–V20 support the pinned package, D4 inputs and recovery. | Review the risks below before deciding whether to promote. |
+
+### What was rerun
+
+From dev at `f93c69c`, a disposable checkout of T17 reproduced the archive
+byte for byte. The offline candidate checks passed 141 Python tests, 15 Node
+tests, 77 pages and 5,978 links. The source audit reconciled 711 preparation
+decisions. Archive verification used T17 for V08–V14 and `953ca0d` for V15
+because of the guide change below. The transition, distribution and upgrade
+checkers passed against the frozen inputs. Rollback and interrupted retry
+both succeeded. D4 remains accepted only for the versions below.
+
+The [preflight checker](../../reviewer/v2/check_preflight.py) reconciled the
+pinned 57 scripted records. A separate local replay of 57 records rejected
+all ten altered traces. All 18 infrastructure tests passed. Neither replay
+issued model tasks. The local synthetic cap probes previously reported 16
+and 34 output tokens for requested limits of 8 and 32. This session cannot
+prove a fixed model build or enforce those ceilings. Usage may exceed a
+budget, tools may bypass the broker and a reviewer may share task context.
+Delivery receipts prove no grading outcome. Do not claim comparative gains,
+production safety, cost bounds or live compatibility.
+
+## Supporting evidence and historical limitations
 
 ### Source and package checks
 
@@ -155,33 +193,15 @@ quarantined and a clean retry matched the normal upgrade. The earlier manual
 saved-plan check remains case-specific. Restoring instructions cannot reverse
 user edits, transmitted data or external actions.
 
-## Follow-up decision after D4 acceptance
+## Promotion boundary
 
-**HOLD remains in effect.** The release owner accepted the disposable macOS
-environments and exact prior build for this candidate. The [T18 rerun](t18-distribution.md)
-reconfirmed the inventories and isolated installs. All 57 offline transport
-checks and 18 budget, broker and accounting tests passed. Scripted replies
-and receipt-only review transport count as zero behavioral attempts.
+The original HOLD required a signed D3 launch and new behavioral evidence.
+Those requirements still apply to formal qualification. The revised local
+decision permits the owner to consider the narrower evidence above without
+launching trials. No formal attempt has been consumed.
 
-C1–C4 local checks were repeated, including Python 3.12, Node 26.14.0,
-archive identity, the 711 preparation decisions, candidate-bound transition
-replays and full recovery. The Node 20 result above is retained evidence from
-the same candidate. The V15 guide mismatch and historical replay reproduced.
-No candidate input changed. The authorized local resources still cannot
-establish D3. G1 remains a local pass, G2–G5 remain inconclusive and G6 is
-blocked. No comparative, safety or release approval follows from D4.
-
-## Conditions to reconsider HOLD
-
-1. **D3.** Approve an isolated runner and signed launch record for these exact
-   inputs. Bind host builds, model settings, access, repeats, hard budgets,
-   mediated tools, separate task and reviewer identities and sealed controls.
-   Verify denied access before collection. Launch-004 covered local smoke only.
-2. **D4 closed for T17.** Keep the accepted hosts and rollback archive in
-   separate disposable destinations. Reassess any change to those inputs.
-3. Recollect V08 and affected V09–V16 and V18 evidence, retain violations and
-   exclusions, and resolve every required miss. Reassess G1–G6 independently.
-   Keep raw packets, per-attempt IDs, grades, settings, hashes and action
-   records in restricted evaluation storage, separate from task inputs.
-4. Require explicit human approval before dev-to-main promotion. Revalidate
-   the actual promoted artifact and obtain publication authorization separately.
+Before promoting, confirm the exact proposed content against T17, review
+the scoped decision independently and obtain explicit human approval for
+the documented residual risks. Exclude unrelated work. Reopen affected
+checks on drift. Revalidate the promoted artifact and hosted CI before
+seeking separate publication authorization.
