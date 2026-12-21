@@ -1,11 +1,11 @@
 name: Documentation
 on:
   push:
-    branches: [dev]
+    branches: [main]
     paths: ['site/**', 'docs/**', 'scripts/build-docs.py', 'scripts/check-docs.py', 'requirements-docs.txt', 'README*', 'SOURCE_NOTICES.md', 'plugin.json', 'skills/**', 'images/**', '.github/workflows/docs.yml']
   pull_request:
+    branches: [main]
     paths: ['site/**', 'docs/**', 'scripts/build-docs.py', 'scripts/check-docs.py', 'requirements-docs.txt', 'README*', 'SOURCE_NOTICES.md', 'plugin.json', 'skills/**', 'images/**', '.github/workflows/docs.yml']
-  workflow_dispatch:
 permissions:
   contents: read
 concurrency:
@@ -25,11 +25,11 @@ jobs:
       - run: python scripts/build-docs.py
       - run: python scripts/check-docs.py
       - uses: actions/upload-pages-artifact@v4
-        if: github.ref == 'refs/heads/dev' && github.event_name != 'pull_request'
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         with:
           path: dist
   deploy:
-    if: github.ref == 'refs/heads/dev' && github.event_name != 'pull_request'
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     needs: build
     runs-on: ubuntu-latest
     permissions:

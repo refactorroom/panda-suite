@@ -1,11 +1,15 @@
 # Panda Suite architecture
 
-Panda Suite is twenty-nine independent instruction skills. Panda Lead is a small
+Panda Suite is thirty independent instruction skills. Panda Lead is a small
 router; the host model and its existing tools perform work. There is no server,
 database, scheduler, agent loop, or programmatic skill invocation API.
 
 [Skills of Skills](v2.0.0.md) refines eight existing workflows. The host resolves
 selectors and supplies access to tools, files and independent reviewers.
+
+Panda Cognitive optionally tracks acceptance evidence through interruptions.
+Its local JSON snapshots require permission. The host supplies all storage,
+execution and interruption handling. No specialist depends on this skill.
 
 ## Decisions
 
@@ -22,7 +26,7 @@ selectors and supplies access to tools, files and independent reviewers.
    discovery; delegate only when available, authorized, and useful. Reading a
    file is described as instruction loading, not a simulated tool invocation.
 5. **Use one portable manifest and a Claude compatibility manifest.** Both point
-   to the same twenty-nine folders. A Codex fallback is added only if local testing
+   to the same thirty folders. A Codex fallback is added only if local testing
    demonstrates that this installed CLI needs it. No MCP or hooks are needed.
 6. **Evaluate claims at the correct level.** Validators prove package invariants;
    real fixture tasks test behavior. No performance or token-saving claim follows

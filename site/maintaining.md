@@ -41,7 +41,13 @@ Print styles use a light background in either mode.
 
 ## Publish
 
-The `.github/workflows/docs.yml` workflow builds and checks the site on pull requests. Pushes to `dev` that change site inputs also deploy to the `github-pages` environment. It can be run manually from GitHub Actions.
+Both workflows run on pushes to `main` and pull requests targeting `main`.
+Python and Node checks are required before merging. Release PRs must come
+from this repository's `dev` branch. A push to `dev` alone starts neither workflow.
+
+The Documentation workflow runs only when site inputs change. Only a push
+to `main` can upload the Pages artifact and deploy it. Restrict the
+`github-pages` environment to the `main` branch.
 
 Repository Settings → Pages must use **GitHub Actions** as the source. Deployment follows the [GitHub Pages custom workflow](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages) model.
 

@@ -152,3 +152,9 @@ only where those results demonstrate a weakness.
 Stored paths were subsequently normalized for publication at the user’s request;
 see the [path provenance note](../tests/results/path-normalization.md). Craft’s
 artifact hashes now cover normalized records. Behavioral results are unchanged.
+
+## Optional Cognitive composition
+
+When explicitly selected, Cognitive can reconcile evidence between stages.
+Craft keeps the shared acceptance verdict. Neither a snapshot nor a mode
+change resets a specialist's retry budget or expands its permissions.

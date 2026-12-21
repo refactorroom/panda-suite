@@ -14,6 +14,7 @@ OUT = ROOT / 'dist'
 REPO = 'https://github.com/refactorroom/panda-suite'
 SKILLS = [
     ('panda-lead', 'Panda Lead'),
+    ('panda-cognitive', 'Panda Cognitive'),
     ('panda-craft', 'Panda Craft'),
     ('panda-logo', 'Panda Logo'),
     ('panda-git', 'Panda Git'),

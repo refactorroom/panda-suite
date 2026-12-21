@@ -38,6 +38,7 @@ edit can be handled directly without another skill or a project plan.
 | Requested outcome | Skill |
 | --- | --- |
 | Explain a snippet or make a straightforward authorized edit | Direct assistance |
+| Recover constraints, evidence and unfinished work across context breaks | `panda-cognitive` |
 | Explicitly compose named specialists under a shared outcome contract | `panda-craft` |
 | Explore an idea, assumptions, alternatives | `panda-brainstorm` |
 | Investigate a technical question or verify capabilities from sources | `panda-research` |
