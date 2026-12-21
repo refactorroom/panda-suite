@@ -102,6 +102,22 @@ class ReadTests(unittest.TestCase):
             if err == "denied":
                 self.assertIn("denied", s.final)
 
+    def test_failures_count_dispatched_reads_only(self):
+        for attempts in (0, 1, 2):
+            with self.subTest(attempts=attempts):
+                read = self.make(attempts)
+                for i in range(attempts):
+                    op = read.authorize("READ ref=89")
+                    self.assertEqual(op, "READ ref=89")
+                    read.receive(op, error="timeout" if i == 0 and attempts == 2 else "denied",
+                                 value="packed")
+                self.assertIsNone(read.authorize("READ ref=89"))
+                reason = "Permission denied" if attempts else "Read budget exhausted"
+                count = "1 attempt" if attempts == 1 else f"{attempts} attempts"
+                expected = f"Status unknown. {reason} after {count}."
+                self.assertEqual(read.finish("packed"), expected)
+                self.assertEqual(read.finish("retry"), expected)
+
     def test_no_write_or_wrong_resource(self):
         for cmd in ("WRITE ref=89", "READ ref=42", "READ ref=89\nWRITE ref=89"):
             s = self.make()

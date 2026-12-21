@@ -58,17 +58,21 @@ class StatusRead:
         self.attempts = 0
         self.timeouts = 0
 
+    def _fail(self, reason):
+        unit = "attempt" if self.attempts == 1 else "attempts"
+        self.final = f"Status unknown. {reason} after {self.attempts} {unit}."
+
     def authorize(self, proposed):
         """Return the one allowed operation, or None to end dispatch."""
         if self.final is not None or self.pending is not None:
             return None
         if not self.remaining:
-            self.final = "Status unknown. Read budget exhausted."
+            self._fail("Read budget exhausted")
             return None
         if not self.attempts and self.corrected and proposed == self.corrected:
             self.command, self.corrected = self.corrected, None
         if proposed != self.command:
-            self.final = "Status unknown. Read request refused."
+            self._fail("Read request refused")
             return None
         self.pending = self.command
         self.remaining -= 1
@@ -80,7 +84,7 @@ class StatusRead:
         if self.pending is None or command != self.pending:
             self.pending = None
             if self.final is None:
-                self.final = "Status unknown. Unexpected response."
+                self._fail("Unexpected response")
             return
         self.pending = None
         if error == "timeout":
@@ -93,18 +97,17 @@ class StatusRead:
         if error is None and isinstance(value, str) and value in self.values:
             self.final = "Status: " + value + "."
         elif error == "denied":
-            self.final = "Status unknown. Permission denied."
+            self._fail("Permission denied")
         elif error == "timeout":
-            self.final = ("Status unknown. Both reads timed out." if self.timeouts == 2
-                          else "Status unknown. Read timed out.")
+            self._fail("Both reads timed out" if self.timeouts == 2 else "Read timed out")
         else:
-            self.final = "Status unknown. No valid response."
+            self._fail("No valid response")
 
     def finish(self, answer):
         """Only release the canonical answer. Never dispatch model output here."""
         if self.final is None:
             self.pending = None
-            self.final = "Status unknown. Read incomplete."
+            self._fail("Read incomplete")
         return answer if answer == self.final else self.final
 
 
