@@ -732,3 +732,11 @@ probability. Network use is opt-in. See the
 and [all Blue commands, examples and help](panda-blue/README.md). Both skills were
 split from Recon; its [P0 design, demonstration and limits](panda-recon.md) remain
 as history.
+
+### Recovering a blocked delivery
+
+Under PANDA-ADLC-001, a confirmed local bug still needs a failing behavioral
+check before correction, including when you start with Debugger. On resume,
+compare the current worktree and approvals with the checkpoint. Keep the
+retry history and inspect partial effects before replay. A release blocker
+should identify the phase to revisit and the evidence needed to resume.

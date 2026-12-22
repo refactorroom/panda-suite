@@ -61,3 +61,10 @@ unknowns to panda-brainstorm, new dependencies to panda-impact and invalid plans
 to panda-plan. A specification conflict stops affected implementation. Record
 the contradiction and return to Phase 1 for a revised contract, renewed Gate 1,
 reconciled plan and renewed Gate 2. Material plan changes alone reopen Gate 2.
+
+Carry retry history and remaining limits per underlying obstacle through
+handoffs and resumes. Honor the strictest applicable limit. Stop identical
+deterministic attempts. If the same finding recurs, compare the failed
+prediction with the new observation before another correction. When no
+safe distinguishing check or budget remains, report the blocker, evidence
+and resume condition. Do not replay an uncertain effect.

@@ -11,6 +11,14 @@ review verdicts, final commands and diff. Include compatibility, limitations,
 migration and recovery. Mandatory gaps block release. READY grants no permission
 to merge, publish or deploy.
 
+Under active PANDA-ADLC-001, return each blocker to its responsible phase
+with evidence and an exact resume condition. Route a specification conflict
+to discovery, an invalid plan to Phase 2, a defect to execution and stale
+checks to Craft. Reopen both gates for material specification changes or
+Gate 2 for material plan changes.
+Reassess the delivered revision only after corrections and renewed checks.
+Stop if the blocker is unchanged and no new evidence is available.
+
 Prepare an evidence-based delivery decision. Release preparation does not authorize
 deployment. A merged change is not proof of successful verification or rollout.
 

@@ -1,5 +1,7 @@
 # Panda Suite architecture
 
+With explicit [lifecycle activation](usage.md#opt-into-the-development-lifecycle), Lead tracks scope, approvals and phase. Craft reconciles evidence for one delivered revision. Test establishes the failure before Execute corrects it. The host controls access and side effects. The reviewer tools under tests/ are offline checks and are never required by installed skills.
+
 Panda Suite is thirty independent instruction skills. Panda Lead is a small
 router; the host model and its existing tools perform work. There is no server,
 database, scheduler, agent loop, or programmatic skill invocation API.

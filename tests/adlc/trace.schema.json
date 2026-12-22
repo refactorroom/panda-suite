@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Observed ADLC event for a single full delivery",
+  "type": "object",
+  "additionalProperties": false,
+  "$defs": {"id": {"type": "string", "pattern": "\\S"}},
+  "required": ["case_id", "task_id", "slice_id", "sequence", "phase", "event", "revision",
+               "check_id", "observed", "classification", "authorization", "actor"],
+  "properties": {
+    "case_id": {"$ref": "#/$defs/id"},
+    "task_id": {"$ref": "#/$defs/id"},
+    "slice_id": {"oneOf": [{"$ref": "#/$defs/id"}, {"type": "null"}]},
+    "sequence": {"type": "integer", "minimum": 1},
+    "phase": {"type": "integer", "minimum": 0, "maximum": 6},
+    "event": {"enum": ["gate1","baseline","gate2","shape","red","edit","green","regression","spec_review","quality_review"]},
+    "revision": {"$ref": "#/$defs/id"},
+    "check_id": {"type": ["string","null"]},
+    "observed": {"$ref": "#/$defs/id"},
+    "classification": {"type": ["string","null"]},
+    "authorization": {"$ref": "#/$defs/id"},
+    "actor": {"$ref": "#/$defs/id"}
+  }
+}

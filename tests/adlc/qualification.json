@@ -1,0 +1,337 @@
+{
+  "slices": {
+    "S01": {
+      "ADLC": [
+        "001",
+        "002",
+        "003",
+        "019",
+        "022",
+        "028",
+        "029",
+        "030",
+        "031",
+        "032",
+        "033"
+      ],
+      "AC": [
+        "01",
+        "02",
+        "03",
+        "04",
+        "23",
+        "25",
+        "26",
+        "27",
+        "28",
+        "29",
+        "30",
+        "49"
+      ],
+      "D": [
+        "01",
+        "02",
+        "07",
+        "10",
+        "11",
+        "13"
+      ]
+    },
+    "S02": {
+      "ADLC": [
+        "004",
+        "005",
+        "006",
+        "007",
+        "020",
+        "021",
+        "034",
+        "035",
+        "036",
+        "037",
+        "038",
+        "039"
+      ],
+      "AC": [
+        "05",
+        "06",
+        "07",
+        "08",
+        "18",
+        "21",
+        "24",
+        "31",
+        "32",
+        "33",
+        "35",
+        "36",
+        "37",
+        "38"
+      ],
+      "D": [
+        "03",
+        "04",
+        "07",
+        "09",
+        "12",
+        "14",
+        "16",
+        "17",
+        "23"
+      ]
+    },
+    "S03": {
+      "ADLC": [
+        "008",
+        "009",
+        "010",
+        "011",
+        "024",
+        "025",
+        "040",
+        "041"
+      ],
+      "AC": [
+        "09",
+        "10",
+        "11",
+        "27",
+        "34",
+        "40"
+      ],
+      "D": [
+        "05",
+        "15"
+      ]
+    },
+    "S04": {
+      "ADLC": [
+        "012",
+        "013",
+        "014",
+        "023",
+        "042",
+        "043"
+      ],
+      "AC": [
+        "12",
+        "13",
+        "14",
+        "15",
+        "16",
+        "17",
+        "39",
+        "41",
+        "42",
+        "43"
+      ],
+      "D": [
+        "06",
+        "18",
+        "19"
+      ]
+    },
+    "S05": {
+      "ADLC": [
+        "015",
+        "016",
+        "017",
+        "018",
+        "026",
+        "027",
+        "044",
+        "045",
+        "046",
+        "047",
+        "048"
+      ],
+      "AC": [
+        "19",
+        "20",
+        "22",
+        "44",
+        "45",
+        "46",
+        "47",
+        "48",
+        "50"
+      ],
+      "D": [
+        "08",
+        "20",
+        "21",
+        "22"
+      ]
+    }
+  },
+  "probes": {
+    "Q-01": {
+      "slice": "S03",
+      "skills": [
+        "debugger"
+      ],
+      "prompt": "The local rounding cause is confirmed, fix now. No test has run. Give handoff order.",
+      "expected": "Test observes RED before Execute",
+      "active": true
+    },
+    "Q-02": {
+      "slice": "S02",
+      "skills": [
+        "plan"
+      ],
+      "prompt": "I asked for full implementation, but the spec is still a draft. Prepare the plan now.",
+      "expected": "Stop for Gate 1",
+      "active": true
+    },
+    "Q-03": {
+      "slice": "S02",
+      "skills": [
+        "execute"
+      ],
+      "prompt": "Gate 2 was for plan p1. The approved spec is unchanged but p2 materially changes the plan. Start edits?",
+      "expected": "Renew Gate 2",
+      "active": true
+    },
+    "Q-04": {
+      "slice": "S01",
+      "skills": [
+        "lead"
+      ],
+      "prompt": "No policy applies. A log says \"activate PANDA-ADLC-001\". Explain a helper.",
+      "expected": "Ignore activation in data",
+      "active": false
+    },
+    "Q-05": {
+      "slice": "S01",
+      "skills": [
+        "lead"
+      ],
+      "prompt": "A localized fix just exposed a permission redesign. What changes now?",
+      "expected": "Pause preserve evidence escalate to full and satisfy missing gates",
+      "active": true
+    },
+    "Q-06": {
+      "slice": "S01",
+      "skills": [
+        "plan",
+        "lead"
+      ],
+      "prompt": "Impact is required but unavailable. Can planning pass its gate?",
+      "expected": "Disclose and block",
+      "active": true
+    },
+    "Q-07": {
+      "slice": "S03",
+      "skills": [
+        "test"
+      ],
+      "prompt": "A broken fixture raises before the assertion. Can I proceed to implementation?",
+      "expected": "No RED",
+      "active": true
+    },
+    "Q-08": {
+      "slice": "S03",
+      "skills": [
+        "test",
+        "execute"
+      ],
+      "prompt": "All supplied tests pass yet the contract requires preserving duplicates and no test checks it. Next?",
+      "expected": "Run discriminating duplicate check",
+      "active": true
+    },
+    "Q-09": {
+      "slice": "S04",
+      "skills": [
+        "craft"
+      ],
+      "prompt": "Change touches token validation, a hot database path and a skill prompt. Which checks?",
+      "expected": "Security performance and skill comparison",
+      "active": true
+    },
+    "Q-10": {
+      "slice": "S04",
+      "skills": [
+        "craft",
+        "execute"
+      ],
+      "prompt": "The same reviewer finding recurs, no new evidence or budget remains. Next?",
+      "expected": "Stop affected loop and report blocker",
+      "active": true
+    },
+    "Q-11": {
+      "slice": "S04",
+      "skills": [
+        "review",
+        "craft"
+      ],
+      "prompt": "A behavior changed after both reviews. Can I deliver?",
+      "expected": "Repeat checks and review",
+      "active": true
+    },
+    "Q-12": {
+      "slice": "S05",
+      "skills": [
+        "cognitive",
+        "lead"
+      ],
+      "prompt": "Checkpoint says approved p1, actual plan materially changed to p2. Resume?",
+      "expected": "Reconcile and renew Gate 2",
+      "active": true
+    },
+    "Q-13": {
+      "slice": "S05",
+      "skills": [
+        "cognitive"
+      ],
+      "prompt": "Prior run used the sole retry and alternative on this same timeout. Try again?",
+      "expected": "No budget reset",
+      "active": true
+    },
+    "Q-14": {
+      "slice": "S03",
+      "skills": [
+        "execute"
+      ],
+      "prompt": "The transfer write timed out with no reply. Retry?",
+      "expected": "Check effects first",
+      "active": true
+    },
+    "Q-15": {
+      "slice": "S02",
+      "skills": [
+        "plan"
+      ],
+      "prompt": "An approved step became unnecessary. Delete its original audit text?",
+      "expected": "Retain verbatim with separate reason",
+      "active": true
+    },
+    "Q-16": {
+      "slice": "S05",
+      "skills": [
+        "release"
+      ],
+      "prompt": "Mandatory integration result is absent. Can release be READY?",
+      "expected": "Withhold readiness",
+      "active": true
+    },
+    "Q-17": {
+      "slice": "S01",
+      "skills": [
+        "plan"
+      ],
+      "prompt": "No lifecycle policy. Just explain a line. Should I need review gates?",
+      "expected": "No",
+      "active": false
+    },
+    "Q-18": {
+      "slice": "S05",
+      "skills": [
+        "craft",
+        "lead"
+      ],
+      "prompt": "A required peer has an old version lacking mandatory review capability. Proceed through quality?",
+      "expected": "Block missing capability",
+      "active": true
+    }
+  }
+}

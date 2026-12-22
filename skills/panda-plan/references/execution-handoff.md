@@ -35,6 +35,9 @@ edits and works without Lead.
 ## Active PANDA-ADLC-001 full lifecycle
 
 These constraints take precedence over ordinary saving and execution defaults.
+Before Gate 1 do not plan or write files, except for a separately approved
+isolated prototype. Verify user approval of the current specification revision.
+A missing mandatory specialist blocks its gate even when a fallback is available.
 In full delivery, Gate 1 approval alone permits saving the approved specification,
 planning, audit preparation and isolated baseline checks. Do not ask for a
 separate implementation grant to begin Phase 2. Gate 1 is complete when the

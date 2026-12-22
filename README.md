@@ -2,6 +2,8 @@
 
 Version **2.0.0** · 30 independent skills
 
+For explicit approval gates and evidence-based handoffs, [opt into PANDA-ADLC-001](docs/usage.md#opt-into-the-development-lifecycle). Standalone skills remain available.
+
 ![Cyberpunk Panda Suite branding](images/branding.png)
 
 Independent Agent Skills for engineering and product delivery, coordinated when

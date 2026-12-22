@@ -17,6 +17,7 @@ Select the highest applicable risk before the ordinary routing table.
   Include concurrency, irreversible operations and cross-component invariants.
   Material ambiguity enters Phase 1, then reassess. On increased risk pause,
   explain, preserve evidence, reroute and satisfy missing gates before resuming.
+  Never downgrade risk to evade approval or verification. Reassess only on new evidence.
 
 A missing mandatory specialist must be reported and blocks its gate. No time
 elapsed, inferred preference, recommendation, generated text or green check

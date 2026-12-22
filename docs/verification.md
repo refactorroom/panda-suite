@@ -122,3 +122,19 @@ See [Git contract and evaluation](panda-git.md),
 Structural validity, host discovery and observed task behavior are separate.
 The initial classification failure is preserved; baseline success means these
 small trials do not establish incremental benefit.
+
+## PANDA-ADLC-001 qualification
+
+Run `python -m unittest discover -s tests -p 'test_adlc*.py'` with the
+development dependencies. The reviewer-only map in `tests/adlc/qualification.json`
+links slices to specification IDs and supplemental probes. Give performers
+only the applicable task and permitted inputs. Keep grading keys separate.
+
+The offline `check_trace` function in `tests/reviewer/adlc/check_trace.py`
+compares one successful full slice's ordered milestones to independently
+supplied identities. Its input is a projection from trusted observations.
+Keep raw evidence of retries and unexpected actions for separate review.
+The oracle checks event consistency. It cannot authenticate an event,
+prove an agent loaded a skill, enforce permissions or grade an entire session.
+Use separate direct-entry, inactive and interrupted controls. Record actual
+commands and effects separately from decisions described in answers.
