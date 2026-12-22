@@ -1,5 +1,16 @@
 # Panda Craft
 
+## Optional PANDA-ADLC-001 workflow
+
+For active full delivery, Craft coordinates specification compliance followed
+by engineering quality on one verified revision. Compare changed prompts with
+the baseline and include security review. Repeat affected checks and review
+after edits. A skipped mandatory check blocks completion even when other
+checks pass. Keep release readiness separate from permission to deploy.
+The examples below describe standalone composition.
+
+## Standalone use
+
 Plan also selects Craft for new plans and substantive revisions. Keep one
 coordinator and one planning handoff. A missing peer limits available evidence.
 See [v2 migration](../v2.0.0.md) for reporting across skills.

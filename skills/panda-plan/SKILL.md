@@ -5,9 +5,9 @@ description: Create engineering implementation plans from requirements and exist
 
 # Panda Plan
 
-Answer simple explanations directly. Assess readiness without saving or starting
-execution on read-only review. For completion review or archival alone follow
-[processed plans](references/processed-plans.md). Move nothing on review alone.
+For active PANDA-ADLC-001 read [gate rules](references/execution-handoff.md)
+before planning. For review or archival see [processed plans](references/processed-plans.md).
+Answer simple explanations directly. Assess readiness on read-only review without saving or executing.
 Archive only verified or explicitly superseded plans.
 
 ## Automatic planning support

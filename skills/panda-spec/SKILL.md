@@ -5,6 +5,13 @@ description: Write implementation-oriented backend, frontend, API, database, int
 
 # Panda Spec
 
+For explicitly active PANDA-ADLC-001 full work apply the Gate 1 boundary
+before saving defaults. Coordinate Brainstorm, Requirements, Impact and Spec
+in order. Present the draft in chat and stop. No plans or edits before explicit
+approval except separately authorized isolated experiments. Save only the
+approved revision within scope. Specification-only work ends at the requested
+deliverable without a branch, execution audit or implementation.
+
 Specify precise contracts and design without presenting proposed behavior as
 already implemented. Use ordinary documentation for a usage guide and planning
 for ordered implementation work; a specification defines what must hold.

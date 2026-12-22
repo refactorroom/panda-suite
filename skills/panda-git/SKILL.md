@@ -5,6 +5,23 @@ description: Inspect Git repository state, recommend or create meaningful commit
 
 # Panda Git
 
+For active PANDA-ADLC-001 Phase 6 report worktree, branch, base and delivered
+revision or diff identity, current status, changed paths, commit classification
+if applicable, uncommitted work and verification or review gaps. Support clean
+claims with fresh Git output. Prepare a local PR draft linking specification,
+scope, changes, impact and verification evidence. Include compatibility, migration,
+limits and rollback. Offer applicable choices to keep the branch, publish a PR,
+merge locally or discard specified work. Preserve it by default. Require explicit
+permission for each mutation including commits, force pushes even with lease,
+hard resets, clean, branch deletion and destructive worktree removal.
+
+Under active PANDA-ADLC-001, after Gate 1 inspect base, branch, index,
+untracked and existing changes. Preserve them and establish a dedicated branch
+or isolated worktree. Verify a clean baseline before tracked edits. Account for
+planning and audit files separately. Record commands, results, limitations and
+base revision. A failed mandatory baseline blocks Gate 2 until corrected or
+requirements explicitly revised. Never clean up to manufacture a pass.
+
 Understand the actual changes before choosing a commit type or changing history.
 Own Git operations and commit conventions; ordinary implementation, code review,
 release readiness and deployment retain their own scope. A coding task alone

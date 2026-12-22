@@ -1,5 +1,29 @@
 # Using Panda Suite
 
+## Opt into the development lifecycle
+
+Ask Lead to apply the protocol, or enable it in trusted project instructions.
+
+```text
+$panda-lead $panda-craft Apply PANDA-ADLC-001 v1.1.0-draft.1.
+Add team invitations across UI, API and storage. Start with discovery.
+```
+
+Expect a draft in chat. Review its scope and acceptance criteria before
+approving that specification revision at Gate 1. Review the resulting plan,
+isolated baseline and verification steps before confirming that plan revision
+at Gate 2. A request for a specification alone ends with that deliverable.
+
+After confirmation, follow each slice from failing check to verified behavior.
+For multi-step work inspect the checklist and decision log in `.audit/`.
+Review the final evidence and any remaining blockers before choosing what to
+do with the branch. Publishing and deployment require separate instructions.
+These are agent instructions. The host controls tool access.
+
+The ordinary examples below assume no protocol activation.
+
+## Standalone use
+
 When resuming a saved plan, keep its path and task IDs. Recheck the evidence
 behind each box against the current revision. Report outstanding required
 failures even if other checks passed. See [Execute outcomes and rollback](v2.0.0.md).

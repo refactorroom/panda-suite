@@ -5,6 +5,19 @@ description: Review a pull request, diff, or bounded code change for material co
 
 # Panda Review
 
+For active PANDA-ADLC-001 record two verdicts on the same delivered revision.
+1. Specification compliance against every applicable criterion, authorized scope,
+   invariants, compatibility and failure behavior. Block mandatory violations
+   including unauthorized changes even with green tests.
+2. Engineering quality covering correctness, ownership, types, cohesion, reader
+   effort, complexity, error paths, regression detection and change cost.
+   Critical defects block progression.
+
+Use PASS for satisfied conditions, CHANGES_REQUIRED for material defects,
+BLOCKED for missing mandatory evidence or capabilities. Use SELF_REVIEW_ONLY
+only for disclosed fallback when delegation is unavailable and independent
+review was optional. Report residual risks and evidence per stage.
+
 Find actionable defects introduced, exposed or worsened by a change. Complexity advice
 without a changed-code defect is a different task. Review does not authorize fixes. A dedicated vulnerability, secret, or dependency
 audit belongs with the security audit workflow; ordinary diff review still checks

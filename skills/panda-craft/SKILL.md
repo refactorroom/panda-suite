@@ -5,6 +5,13 @@ description: Compose explicitly selected Agent Skills toward a shared outcome wh
 
 # Panda Craft
 
+When user instructions or project policy explicitly activate PANDA-ADLC-001
+v1.1.0-draft.1, read the [active protocol](references/adlc.md) first.
+Coordinate Phase 4 with panda-review on the final verified revision.
+Its gates constrain the defaults below, including existing implementation
+authority. Otherwise retain standalone behavior. Under ADLC retain the
+Phase 5 evidence package through release assessment and branch handoff.
+
 Coordinate explicitly selected specialists. Own shared deliverables and
 acceptance evidence while each specialist retains its methods. For general
 routing use Panda Lead when available. Focused tasks can use a specialist directly.

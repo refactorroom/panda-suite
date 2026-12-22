@@ -5,6 +5,10 @@ description: Implement an approved engineering plan or explicitly requested scop
 
 # Panda Execute
 
+Under active PANDA-ADLC-001 read [execution gates](references/failure-recovery.md)
+before acting. Coordinate final review with panda-craft in full delivery.
+These gates constrain the authorization and recovery defaults below.
+
 Implement authorized changes and verify their behavior. Planning, investigation
 and review alone grant no edit authority. Mandatory final review applies even
 to a one-line Debugger handoff without a plan.

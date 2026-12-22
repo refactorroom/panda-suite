@@ -5,6 +5,16 @@ description: Design, add, run, or assess effective unit, integration, API, regre
 
 # Panda Test
 
+For active PANDA-ADLC-001, require Gate 2 for full implementation and a
+current 3–5 line Data Shape before test edits. For bounded fixes reproduce
+before correction. Establish RED by running a contract-derived observable
+check on unchanged behavior. Record actual failure for the expected reason.
+Compilation, missing dependencies, fixture errors and unrelated failures
+cannot count as RED. Diagnose them first. For prompts or documentation use
+reproducible contract or behavioral checks. Characterization tests can cover
+unchanged behavior if they detect plausible regressions. Hand the failing
+case to Execute and repeat it plus relevant regressions after correction.
+
 Check whether tests detect violations of the contract. Leave causal investigation
 to debugging. Answer focused explanations directly without a test strategy.
 

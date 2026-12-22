@@ -5,6 +5,12 @@ description: Prepare release notes, readiness assessments, deployment checklists
 
 # Panda Release
 
+For active PANDA-ADLC-001 Phase 5 reconcile approved specification and plan
+revisions, completed slices, audit records, justified skips, acceptance evidence,
+review verdicts, final commands and diff. Include compatibility, limitations,
+migration and recovery. Mandatory gaps block release. READY grants no permission
+to merge, publish or deploy.
+
 Prepare an evidence-based delivery decision. Release preparation does not authorize
 deployment. A merged change is not proof of successful verification or rollout.
 

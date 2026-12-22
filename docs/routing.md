@@ -1,5 +1,16 @@
 # Routing policy
 
+## When PANDA-ADLC-001 is active
+
+Apply Lead’s [lifecycle rules](../skills/panda-lead/references/adlc.md)
+before ordinary routing. Answer straightforward questions directly. For a
+bounded bug, use Debugger or Impact, then Test to reproduce, Execute to fix
+and Review to check the result. A material security or architecture change
+enters full discovery even in one file. Missing mandatory capabilities block
+the affected gate. Standalone routing below applies outside this policy.
+
+## Standalone use
+
 The authoritative routing table is in [Panda Lead](../skills/panda-lead/SKILL.md).
 Its [decision table](../skills/panda-lead/references/routing.md) handles overlaps,
 direct invocation, missing capabilities, changed requests, and stale plans.

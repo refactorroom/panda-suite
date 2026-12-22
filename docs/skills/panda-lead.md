@@ -1,5 +1,17 @@
 # Panda Lead
 
+## Optional PANDA-ADLC-001 workflow
+
+With explicit activation, Lead owns risk classification and the current
+task, scope, approvals and evidence. Full delivery stops for specification
+approval and again for plan confirmation after an isolated passing baseline.
+A material requirement change reopens both gates. A material plan revision
+alone reopens Gate 2. Resume from a checkpoint only after matching it to the
+workspace and current permissions. See [activation example](../usage.md).
+The ordinary routes and examples below assume standalone use.
+
+## Standalone use
+
 For a route-only request, give the smallest ordered route and why, then stop.
 For delivery, preserve [Execute's verification result](../v2.0.0.md) separately
 from implementation and the final review verdict.
