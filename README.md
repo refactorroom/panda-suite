@@ -1,6 +1,6 @@
 # Panda Suite
 
-Version **2.0.0** · 30 independent skills
+Version **2.0.0** · 31 independent skills
 
 ![Cyberpunk Panda Suite branding](images/branding.png)
 
@@ -45,6 +45,7 @@ a shared outcome, compact handoffs and acceptance evidence.
 | `panda-lead` | Select the smallest workflow and coordinate requested activities |
 | `panda-git` | Inspect Git state, classify commit messages, and perform authorized Git operations |
 | `panda-setup` | Initialize or prepare projects for agent-assisted development with current versions, agent instructions, ignore rules and verified commands |
+| `panda-clean` | Preview tool caches and clear only selected caches or explicitly requested generated files |
 | `panda-craft` | Compose explicitly selected specialists with shared acceptance and outcome verification |
 | `panda-logo` | Create, refine, audit, and package brand assets with verified SVG and raster exports. See the [usage guide](docs/panda-logo.md) |
 | `panda-brainstorm` | Explore a problem, constraints, assumptions, and alternatives |
