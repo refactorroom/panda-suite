@@ -436,3 +436,10 @@ Version 1.4.0 adds `panda-craft` for explicitly selected skill composition. See
 [Craft’s contract and evaluation](docs/panda-craft.md) and [release notes](docs/v1.4.0.md).
 The single direct/Craft trial pair passed in both arms; no incremental benefit is
 established. Stored machine-specific paths are normalized for portability.
+
+### Bounded engineering loops
+
+Explicitly request PANDA-LOOP-001 to add bounded corrections, checkpoints
+and evidence-based acceptance to the [development lifecycle](docs/usage.md#opt-into-the-development-lifecycle).
+For example, ask Panda Lead to resume a failed slice under PANDA-LOOP-001
+and reconcile effects before retrying. Standalone skills require no runner.

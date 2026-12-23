@@ -78,3 +78,6 @@ the actual permission to implement, if any.
 ## Success discipline
 
 Kalāma: Connect claims about current contracts to sources and label proposed behavior.
+
+Under active PANDA-LOOP-001 return verified terminology, remaining assumptions,
+blocked decisions and the evidence needed to resolve them before Gate 1.

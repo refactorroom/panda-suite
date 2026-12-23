@@ -5,6 +5,9 @@ description: Coordinate engineering and product delivery when a request spans di
 
 # Panda Lead
 
+Only on explicit PANDA-LOOP-001 activation by the user or trusted policy,
+apply the [loop companion](references/loop.md) alongside the active ADLC.
+
 When user instructions or project policy explicitly activate PANDA-ADLC-001
 v1.1.0-draft.1, read the [active protocol](references/adlc.md) first.
 Its gates constrain the defaults below, including existing implementation

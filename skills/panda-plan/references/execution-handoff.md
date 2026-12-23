@@ -61,3 +61,8 @@ with a separate reason. Skips cannot satisfy mandatory conditions.
 Require panda-git isolation, passing mandatory baseline and resolved blockers.
 Present the ordered plan and evidence. Stop for explicit user confirmation of
 Gate 2 even with prior implementation intent. No source or test edits until then.
+
+For active PANDA-LOOP-001 select only slices with satisfied hard dependencies.
+Advance an independent eligible slice or state the blocker. Preserve expand,
+migrate and contract stages, proving consumer migration and rollback before
+removal. Retain inapplicable steps verbatim with the reason and evidence.

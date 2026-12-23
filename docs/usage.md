@@ -749,3 +749,21 @@ check before correction, including when you start with Debugger. On resume,
 compare the current worktree and approvals with the checkpoint. Keep the
 retry history and inspect partial effects before replay. A release blocker
 should identify the phase to revisit and the evidence needed to resume.
+
+## Opt into PANDA-LOOP-001
+
+Ask Lead to use PANDA-LOOP-001 with the development lifecycle. For example,
+“Resume the failed migration under PANDA-LOOP-001. Report the remaining
+attempts and reconcile the previous write before taking any action.”
+
+Lead checks the route and gates. Craft carries one history through Test,
+Execute, Debugger and Review. An unchanged failure with no new evidence
+stops. A new session cannot restore attempts. An unknown external outcome
+must be reconciled before replay. Missing mandatory evidence blocks acceptance.
+Independent review checks compliance before quality. A recurring defect yields
+a proposal for a separately authorized change.
+
+These are instructions. The offline reviewer fixtures test selected invariants
+and cannot observe or control a host. To opt out, withdraw activation, retain
+checkpoints and decisions, reconcile pending effects and use prior compatible
+guidance. Existing approvals and limits still apply.

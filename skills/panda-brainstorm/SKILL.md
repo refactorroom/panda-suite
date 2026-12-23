@@ -66,3 +66,6 @@ Panda Lead or another installed skill.
 ## Success discipline
 
 Kalāma: When a recommendation depends on an assumption, identify the evidence that would change it.
+
+Under active PANDA-LOOP-001 return verified terminology, remaining assumptions,
+blocked decisions and the evidence needed to resolve them before Gate 1.

@@ -51,3 +51,10 @@ risk or failure, cause, prevention opportunity, evidence and follow-up. Consider
 permanent regression coverage, glossary or ADR, repository guidance, skill
 evaluation or simplification. Explain when no further prevention is needed.
 Record unrelated improvements without implementing them.
+
+For active PANDA-LOOP-001 serialize dependent writes. Check the predecessor
+immediately before appending. Reject a stale writer and preserve both records.
+Only eligible authorized work runs. Observe before accepting or correcting.
+Require fresh eligibility after correction. Exhaustion stops redispatch.
+Blocked, escalated or interrupted work must reconcile before eligibility.
+Material invalidation opens a new assessment linked to the old verdict.

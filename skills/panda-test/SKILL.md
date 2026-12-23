@@ -109,3 +109,7 @@ or repeated failures materially affect the next decision.
 ## Success discipline
 
 Vīmaṃsā: Check whether assertions would detect a plausible violation of the required behavior.
+
+For PANDA-LOOP-001 record the intended observable mismatch and a valid
+neighbor. A failed loader or unavailable environment cannot supply RED.
+Recheck the original mismatch and surrounding invariants after refactoring.

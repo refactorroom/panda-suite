@@ -76,3 +76,9 @@ evidence freshness, unresolved gates, ownership unknowns, and actual authorizati
 ## Success discipline
 
 Sati-Sampajañña: Match verification evidence to the release revision and environment.
+
+For active PANDA-LOOP-001 match docs, compatibility and release obligations
+to verified behavior. Report index, workspace, unrelated changes, remaining
+risks and rollback. READY never authorizes deployment. On rollback disable
+the companion, restore compatible guidance and reconcile pending effects
+while retaining evidence, approvals, budget history and prior decisions.

@@ -61,3 +61,6 @@ dependency graph service.
 ## Success discipline
 
 Anāgataṃsa-ñāṇa: When a contract changes, inspect immediate consumers and stored-data compatibility.
+
+Under active PANDA-LOOP-001 return verified terminology, remaining assumptions,
+blocked decisions and the evidence needed to resolve them before Gate 1.

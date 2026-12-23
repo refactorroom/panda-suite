@@ -68,3 +68,16 @@ deterministic attempts. If the same finding recurs, compare the failed
 prediction with the new observation before another correction. When no
 safe distinguishing check or budget remains, report the blocker, evidence
 and resume condition. Do not replay an uncertain effect.
+
+## Active PANDA-LOOP-001
+
+Declare or revalidate Data Shape before edits. Capture expected and actual
+behavior and a discriminating RED. Classify before retry. Debugger must trace
+a product defect to a supported cause before the smallest authorized fix.
+Verify GREEN and preserved invariants. A broken test needs independent
+contract evidence and permission to repair it. Resolve environment and
+dependency failures separately. Return a specification conflict to discovery,
+a plan defect to planning and material architecture uncertainty to the owner.
+Stop on missing authority or exhausted budget. Reconcile conflicting state,
+gather missing evidence, repeat affected review after findings and limit
+unknown causes to bounded investigation. Count relevant baseline failures.

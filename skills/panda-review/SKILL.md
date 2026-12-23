@@ -90,3 +90,9 @@ baseline, evidence, unresolved risks, proposed corrections, and permission statu
 ## Success discipline
 
 Upekkhā: Under pressure to approve, inspect the relevant guards and report supported findings.
+
+For active PANDA-LOOP-001 reconstruct each criterion from independent raw
+observations bound to scope, revision, environment and policy. Check spec
+compliance before quality. A changed compliance decision invalidates quality.
+Keep dissent and its disposition. Block if mandatory independence is absent.
+Never infer live behavior or authority from a synthetic case.

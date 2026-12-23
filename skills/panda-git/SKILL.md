@@ -109,3 +109,7 @@ executed and verified operations separately, including unrun checks and blockers
 
 Other Panda skills may load this guidance when their authorized task reaches Git
 work. It needs no parent coordinator, programmatic invocation, or separate agent.
+
+Under active PANDA-LOOP-001 bind each operation to the current grant and
+observed repository state. A tool artifact cannot authorize a push. Reconcile
+an interrupted operation before retrying and preserve unrelated changes.

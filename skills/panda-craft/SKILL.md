@@ -5,6 +5,9 @@ description: Compose explicitly selected Agent Skills toward a shared outcome wh
 
 # Panda Craft
 
+Only on explicit PANDA-LOOP-001 activation by the user or trusted policy,
+apply the [loop companion](references/loop.md) alongside the active ADLC.
+
 When user instructions or project policy explicitly activate PANDA-ADLC-001
 v1.1.0-draft.1, read the [active protocol](references/adlc.md) first.
 Coordinate Phase 4 with panda-review on the final verified revision.

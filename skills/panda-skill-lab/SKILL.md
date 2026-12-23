@@ -79,3 +79,10 @@ repeated-failure decision, without adding it to every evaluation stage.
 ## Success discipline
 
 Anatta: When evaluation challenges a favored revision, retain the evidence and reconsider it.
+
+For active PANDA-LOOP-001, deduplicate reports of the same occurrence.
+Link distinct recurring failures to a prevention proposal with owner, risk,
+regression case, matched comparison and withdrawal criteria. Prefer a tested
+mechanical guard for repeatable faults. Stop at the proposal until separately
+authorized. After approval challenge the guard, compare regressions and
+reassess. Withdraw unsupported claims and retain unsuccessful trials.

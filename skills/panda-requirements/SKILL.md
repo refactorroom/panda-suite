@@ -59,3 +59,6 @@ works independently; no master or peer skill is required.
 ## Success discipline
 
 Kalāma: When requirements conflict, preserve their sources and identify the decision needed.
+
+Under active PANDA-LOOP-001 return verified terminology, remaining assumptions,
+blocked decisions and the evidence needed to resolve them before Gate 1.
