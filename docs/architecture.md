@@ -2,7 +2,7 @@
 
 With explicit [lifecycle activation](usage.md#opt-into-the-development-lifecycle), Lead tracks scope, approvals and phase. Craft reconciles evidence for one delivered revision. Test establishes the failure before Execute corrects it. The host controls access and side effects. The reviewer tools under tests/ are offline checks and are never required by installed skills.
 
-Panda Suite is thirty independent instruction skills. Panda Lead is a small
+Panda Suite is thirty-one independent instruction skills. Panda Lead is a small
 router; the host model and its existing tools perform work. There is no server,
 database, scheduler, agent loop, or programmatic skill invocation API.
 
@@ -28,7 +28,7 @@ execution and interruption handling. No specialist depends on this skill.
    discovery; delegate only when available, authorized, and useful. Reading a
    file is described as instruction loading, not a simulated tool invocation.
 5. **Use one portable manifest and a Claude compatibility manifest.** Both point
-   to the same thirty folders. A Codex fallback is added only if local testing
+   to the same thirty-one folders. A Codex fallback is added only if local testing
    demonstrates that this installed CLI needs it. No MCP or hooks are needed.
 6. **Evaluate claims at the correct level.** Validators prove package invariants;
    real fixture tasks test behavior. No performance or token-saving claim follows

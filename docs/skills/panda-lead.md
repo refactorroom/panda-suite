@@ -68,6 +68,7 @@ or when you are not sure which skill fits.
 | Commits, conflicts, history | [Git](panda-git.md) |
 | Create or evaluate Agent Skills | [Skill Lab](panda-skill-lab.md) |
 | Initialize or prepare a project | [Setup](panda-setup.md) |
+| Preview or clear tool caches or specified generated files | [Clean](panda-clean.md) |
 | Ordered implementation tasks | [Plan](panda-plan.md) |
 | Implement authorized work | [Execute](panda-execute.md) |
 | Diagnose unexpected behavior | [Debugger](panda-debugger.md) |

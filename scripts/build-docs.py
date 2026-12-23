@@ -41,6 +41,7 @@ SKILLS = [
     ('panda-release', 'Panda Release'),
     ('panda-skill-lab', 'Panda Skill Lab'),
     ('panda-setup', 'Panda Setup'),
+    ('panda-clean', 'Panda Clean'),
     ('panda-invaris', 'Panda Invaris'),
     ('panda-evaris', 'Panda Evaris'),
 ]

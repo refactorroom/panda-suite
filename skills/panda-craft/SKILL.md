@@ -91,6 +91,12 @@ installed instructions are optional deeper guidance. At a specific uncertainty
 verify the claim (Kalāma); for stubborn failures investigate causes (Yoniso
 Manasikāra); for repeated decline reconsider the approach (Apāyakosalla).
 
+## Storage reminders
+
+On every permitted local task follow [storage checks](references/storage.md)
+for both project and home, including threshold warnings and protected evidence.
+Never remove anything based on a warning alone.
+
 ## Git handoff
 
 When authorized work reaches commit messages or Git operations, load available

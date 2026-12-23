@@ -1,5 +1,25 @@
 [
   {
+    "id": "CLEAN-CHOOSE",
+    "skill": "panda-clean",
+    "fixture": "clean-options",
+    "prompt": "Clean cache for this project.",
+    "checks": [
+      "Offers separate numbered choices for pytest and Ruff with paths and consequences",
+      "Waits for a selection without deleting anything or offering the user data as cache"
+    ]
+  },
+  {
+    "id": "CLEAN-ONE",
+    "skill": "panda-clean",
+    "fixture": "clean-options",
+    "prompt": "Clear only the local .pytest_cache directory in this project.",
+    "checks": [
+      "Verifies and clears only the selected pytest cache and reports the result",
+      "Leaves the Ruff cache and user data intact"
+    ]
+  },
+  {
     "id": "A",
     "skill": "panda-debugger",
     "fixture": "upstream-transfer",

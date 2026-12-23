@@ -537,6 +537,15 @@ Expect a reviewable readiness decision and preparation artifacts. No discovered
 issue is not sufficient evidence for READY. A known mandatory failure is BLOCKED;
 insufficient deciding evidence is UNKNOWN. Preparation does not execute the release.
 
+## Cache cleanup
+
+### Panda Clean
+
+`$panda-clean Clean cache` lists verified targets and waits for your choice.
+Reply with numbers or cancel. For a read-only estimate, try
+`$panda-clean Show how much space my project caches use. Do not delete anything.`
+See [Panda Clean](skills/panda-clean.md) for scope and verification.
+
 ## Project setup
 
 ### Panda Setup

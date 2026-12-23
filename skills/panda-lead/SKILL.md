@@ -61,6 +61,7 @@ edit can be handled directly without another skill or a project plan.
 | Create, edit or evaluate Agent Skills, including revisions from existing reports | `panda-skill-lab` |
 | Run or compare agent or skill experiments in Evaris | `panda-evaris` |
 | Initialize or prepare a project for agent-assisted development, or audit setup readiness | `panda-setup` |
+| Preview or clear tool caches or specified generated files | `panda-clean` |
 | Ordered implementation work and acceptance criteria | `panda-plan` |
 | Implement authorized work | `panda-execute` |
 | Diagnose functional failure, including from logs | `panda-debugger` |
