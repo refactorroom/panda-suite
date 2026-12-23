@@ -1,6 +1,11 @@
 ---
 name: panda-research
-description: Investigate engineering questions, verify technical claims, or compare capabilities using repository evidence, official documentation, specifications, and papers when evidence gathering is the main task.
+description: Investigate engineering questions, verify technical claims, or compare capabilities using repository evidence, official documentation, specifications, and papers when evidence gathering is the main task. No implicit edits.
+metadata:
+  invocation_mode: model-allowed
+  profile: architect
+  token_budget: "1900"
+  capabilities: research
 ---
 
 # Panda Research
@@ -65,3 +70,5 @@ carries the question, evidence, versions, unresolved claims, and authorization.
 Kalāma: Investigate the premise, retain contradictory evidence, and name what
 would change a material conclusion. Confidence follows evidence quality and
 coverage, not the number of sources collected.
+
+For uncertain competing designs propose a [bounded spike](references/spike.md). Execution needs authorization.

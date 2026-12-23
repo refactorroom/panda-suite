@@ -1,6 +1,8 @@
 # Panda Suite
 
-Version **2.0.0** · 30 independent skills
+Version **2.0.0** · 31 independent skills
+
+For explicit approval gates and evidence-based handoffs, [opt into PANDA-ADLC-001](docs/usage.md#opt-into-the-development-lifecycle). Standalone skills remain available.
 
 ![Cyberpunk Panda Suite branding](images/branding.png)
 
@@ -45,6 +47,7 @@ a shared outcome, compact handoffs and acceptance evidence.
 | `panda-lead` | Select the smallest workflow and coordinate requested activities |
 | `panda-git` | Inspect Git state, classify commit messages, and perform authorized Git operations |
 | `panda-setup` | Initialize or prepare projects for agent-assisted development with current versions, agent instructions, ignore rules and verified commands |
+| `panda-clean` | Preview tool caches and clear only selected caches or explicitly requested generated files |
 | `panda-craft` | Compose explicitly selected specialists with shared acceptance and outcome verification |
 | `panda-logo` | Create, refine, audit, and package brand assets with verified SVG and raster exports. See the [usage guide](docs/panda-logo.md) |
 | `panda-brainstorm` | Explore a problem, constraints, assumptions, and alternatives |
@@ -193,26 +196,50 @@ CLI checks for a newer npm release and asks whether to run the requested command
 with that version. Declining, offline use, and non-interactive runs continue with
 the current version; set `PANDA_SUITE_SKIP_UPDATE_CHECK=1` to skip the check.
 
-The CLI records managed files in `.panda-suite-state.json` in the destination.
-It refuses existing directories and stops the entire update if managed files were
-changed, added, deleted, or replaced by symlinks. Restore the original managed
-files from a backup before retrying. To migrate a Python-installed skill, first
-back up and remove its existing directory, then install it through the CLI. Keep
-unrelated skills and the state file intact. Plugin installations use their own
-update commands below.
+#### Profiles and recovery in the v2.x checkout
 
-If a process is interrupted, preserve a copy of the whole destination before
-recovery. Check that no CLI process is running. The `.panda-suite-transaction`
-directory contains `manifest.json`, any original `state.before`, staged files,
-and original directories under `backup`. Inspect those alongside the current
-files: restore the original directories from `backup`, remove any new directories
-created by the interrupted install, and restore `state.before` (or remove the
-state file if `hadState` is false). If a backup is absent, retain the original
-current directory; do not discard changes you cannot identify. Once the files
-and state are consistent, remove `.panda-suite-transaction` and the stale
-`.panda-suite-lock` directory, then retry. A lock without a transaction can be
-removed after confirming no process is running. If rollback reports an error,
-keep the transaction and recover from its backups before retrying.
+Run these examples from the checkout. Use an explicit destination outside the suite when
+trying changes. Published versions can have different commands.
+
+```sh
+node bin/panda-suite.js init --dry-run
+node bin/panda-suite.js install --profile core --destination "$SKILLS_DIR" --dry-run
+node bin/panda-suite.js update --profile architect --destination "$SKILLS_DIR" --dry-run
+node bin/panda-suite.js doctor --destination "$SKILLS_DIR"
+node bin/panda-suite.js rollback --destination "$SKILLS_DIR" --dry-run
+```
+
+Set SKILLS_DIR to an isolated skills directory first. Install accepts exactly one selector
+family, repeated --skill, --all or --profile. The profiles are core (8), architect (14,
+including core), security (5), docs-brand (4) and full (31). Profile install adds missing
+skills. Profile update also refreshes selected managed members. Bare update keeps your
+selection. None prunes unrelated skills. Keep unmanaged Python or plugin copies separate.
+
+Run init at a confirmed project root. It reports detected tools and host markers. Defaults
+are core, project .agents/skills and no new instructions. Use --yes for safe defaults or
+--non-interactive for unattended input. Use --stub AGENTS.md or --stub CLAUDE.md to
+create a missing file only after successful installation. Existing files survive. Stub
+failure leaves skills installed. --dry-run makes no disk or network changes in the CLI.
+Set PANDA_SUITE_SKIP_UPDATE_CHECK=1 to skip optional update offers.
+
+The first changed operation migrates .panda-suite-state.json from v1 to v2. Older clients
+may reject v2. Local drift and unmanaged collisions block writes. Keep the destination
+and its adjacent private .panda-suite-<id>.json archive together. The CLI retains one
+previous generation. A no-op keeps the same recovery point. Run doctor read-only before
+rollback. After checking the preview, omit --dry-run to restore that generation once.
+Rolling back a first install removes unchanged managed additions. Stubs and unrelated
+files remain. Per-directory changes can expose gaps or mixed versions during installation.
+
+After interruption, preserve the destination, archive, lock and .panda-suite-transaction.
+Confirm no process is writing. Compare intent.json, state.before, backup trees and
+current state hashes. After a verified commit keep the new generation. Before commit
+restore only confirmed transaction-owned changes and matching prior state. Stop on any
+uncertain ownership or missing evidence. Never delete an unexplained lock or journal.
+
+Read the [invocation matrix](docs/invocation-matrix.md) and [workflow contracts](docs/usage.md).
+Metadata fields invocation_mode, profile, token_budget and capabilities are advisory
+where hosts lack enforcement. user-only requires explicit invocation. model-allowed
+permits focused analysis. hybrid requires authority for writes. No mode authorizes side effects.
 
 For maintainers: branch from `dev` and open feature PRs back into `dev`, the
 integration branch. Promote `dev` to `main` through a PR and keep the merge
@@ -433,3 +460,10 @@ Version 1.4.0 adds `panda-craft` for explicitly selected skill composition. See
 [Craft’s contract and evaluation](docs/panda-craft.md) and [release notes](docs/v1.4.0.md).
 The single direct/Craft trial pair passed in both arms; no incremental benefit is
 established. Stored machine-specific paths are normalized for portability.
+
+### Bounded engineering loops
+
+Explicitly request PANDA-LOOP-001 to add bounded corrections, checkpoints
+and evidence-based acceptance to the [development lifecycle](docs/usage.md#opt-into-the-development-lifecycle).
+For example, ask Panda Lead to resume a failed slice under PANDA-LOOP-001
+and reconcile effects before retrying. Standalone skills require no runner.

@@ -1,6 +1,11 @@
 ---
 name: panda-evaris
-description: Design and run Evaris agent and skill evaluations, including experiments, external-result import, grading, reports, comparisons, and optional Invaris verification.
+description: Design and run Evaris agent and skill evaluations, including experiments, external-result import, grading, reports, comparisons, and optional Invaris verification. Gate writes.
+metadata:
+  invocation_mode: hybrid
+  profile: security
+  token_budget: "1900"
+  capabilities: evaris
 ---
 
 # Panda Evaris

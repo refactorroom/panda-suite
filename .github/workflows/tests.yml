@@ -3,7 +3,7 @@ on:
   push:
     branches: [main]
   pull_request:
-    branches: [main]
+    branches: [dev, main]
 permissions:
   contents: read
 concurrency:
@@ -14,6 +14,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+          persist-credentials: false
       - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
@@ -23,6 +26,18 @@ jobs:
       # Network-free: threat-intelligence tests mock all HTTP calls.
       - run: python -m unittest discover -s tests -p 'test_*.py'
       - run: python scripts/validate-skills.py
+      - run: python scripts/vendor-upstreams.py
+      - run: python scripts/resources.py
+      - run: python scripts/check_manifest_parity.py
+      - run: python scripts/check_budgets.py
+      - run: python scripts/validate_plan_dag.py --fixtures tests/fixtures/plans
+      - name: Compare the base commit
+        if: github.event_name == 'pull_request'
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          set -o pipefail
+          python scripts/ci_summary.py --base-ref "$BASE_SHA" | tee -a "$GITHUB_STEP_SUMMARY"
       # tests/check_codex_discovery.py is not run here: it needs a local
       # Codex CLI (`codex app-server`), which CI runners do not have.
   node:
@@ -37,4 +52,4 @@ jobs:
       - uses: actions/setup-node@v6
         with:
           node-version: '20'
-      - run: node --test tests/npm-cli.test.js tests/update-notice.test.js
+      - run: node --test tests/*.test.js

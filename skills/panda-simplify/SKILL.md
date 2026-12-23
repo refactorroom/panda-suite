@@ -1,6 +1,11 @@
 ---
 name: panda-simplify
-description: Assess unnecessary complexity in code, architecture, documentation, or agent workflows when the user wants fewer layers, clearer responsibilities, or a simpler maintainable design.
+description: Assess unnecessary complexity in code, architecture, documentation, or agent workflows when the user wants fewer layers, clearer responsibilities, or a simpler maintainable design. No implicit edits.
+metadata:
+  invocation_mode: model-allowed
+  profile: architect
+  token_budget: "1900"
+  capabilities: simplify
 ---
 
 # Panda Simplify
@@ -53,3 +58,9 @@ preserve authorization and evidence in any handoff. No Panda Lead dependency.
 ## Success discipline
 
 Majjhimā Paṭipadā: Choose a simpler design by checking it against demonstrated needs and preserved behavior.
+
+Finish with a hygiene pass on introduced changes only. Check unused imports, variables, unreachable branches, orphan helpers, scaffolding, echo comments and redundant wrappers. Protect exports, denial checks and unrelated edits. Report only in read-only mode. Reverify after authorized edits.
+
+Before removal list I/O, errors, concurrency and order, security and persistence invariants. Pair each with a test, assertion or static proof. Reject unverified removals and obscured failures.
+
+For contested trade-offs apply [P1–P8](references/principles.md).

@@ -1,6 +1,11 @@
 ---
 name: panda-invaris
-description: Inspect, author, run, and interpret Invaris harnesses, guardrail challenges, mutations, and campaigns when project verification or check effectiveness needs evidence.
+description: Inspect, author, run, and interpret Invaris harnesses, guardrail challenges, mutations, and campaigns when project verification or check effectiveness needs evidence. Gate writes.
+metadata:
+  invocation_mode: hybrid
+  profile: security
+  token_budget: "1900"
+  capabilities: invaris
 ---
 
 # Panda Invaris

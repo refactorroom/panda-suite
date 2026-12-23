@@ -1,9 +1,24 @@
 ---
 name: panda-test
-description: Design, add, run, or assess effective unit, integration, API, regression, and end-to-end tests when behavior needs verification or existing coverage may miss meaningful failures.
+description: Design, add, run, or assess effective unit, integration, API, regression, and end-to-end tests when behavior needs verification or existing coverage may miss meaningful failures. Gate writes.
+metadata:
+  invocation_mode: hybrid
+  profile: core
+  token_budget: "1900"
+  capabilities: test
 ---
 
 # Panda Test
+
+For active PANDA-ADLC-001, require Gate 2 for full implementation and a
+current 3–5 line Data Shape before test edits. For bounded fixes reproduce
+before correction. Establish RED by running a contract-derived observable
+check on unchanged behavior. Record actual failure for the expected reason.
+Compilation, missing dependencies, fixture errors and unrelated failures
+cannot count as RED. Diagnose them first. For prompts or documentation use
+reproducible contract or behavioral checks. Characterization tests can cover
+unchanged behavior if they detect plausible regressions. Hand the failing
+case to Execute and repeat it plus relevant regressions after correction.
 
 Check whether tests detect violations of the contract. Leave causal investigation
 to debugging. Answer focused explanations directly without a test strategy.
@@ -99,3 +114,7 @@ or repeated failures materially affect the next decision.
 ## Success discipline
 
 Vīmaṃsā: Check whether assertions would detect a plausible violation of the required behavior.
+
+For PANDA-LOOP-001 record the intended observable mismatch and a valid
+neighbor. A failed loader or unavailable environment cannot supply RED.
+Recheck the original mismatch and surrounding invariants after refactoring.

@@ -1,8 +1,12 @@
 ---
 name: panda-blue
-description: Investigate supplied security evidence defensively through threat hunting, incident reconstruction and remediation verification, or retrieve dated public threat intelligence (CVE, CISA KEV, EPSS, OSV, OWASP, ATT&CK) and correlate it with project components. Never contacts assessment targets; scanning, reconnaissance, lab validation and bounty work belong to panda-red.
+description: Investigate supplied security evidence defensively through threat hunting, incident reconstruction and remediation verification, or retrieve dated public threat intelligence (CVE, CISA KEV, EPSS, OSV, OWASP, ATT&CK) and correlate it with project components. Never contacts assessment targets; scanning, reconnaissance, lab validation and bounty work belong to panda-red. Gate writes.
 metadata:
   version: "0.4.0"
+  invocation_mode: hybrid
+  profile: security
+  token_budget: "1900"
+  capabilities: blue
 ---
 
 # Panda Blue

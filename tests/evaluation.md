@@ -503,3 +503,14 @@ For the supplementary release check repeat both arms of the six checkpoint
 tasks on Apple in fresh sessions. Compare the trusted three-line host output
 separately. Preserve the raw model draft for auditing. Do not merge a
 host-rendered pass into the primary model scores.
+
+## Offline quality controls
+
+Use prepare_pair for matched neutral tasks. Supply specialist instructions separately
+to treatment only. Verify fresh host isolation independently. Preserve legacy forced
+arms as a separate study. Pass reviewed observations and a frozen rubric to score_pairs.
+Report win, loss, tie, exclusions and n per host, model and rubric. The synthetic corpus
+under fixtures/defects pairs with reviewer/defects/key.json outside task roots. Score
+one-to-one consequences and ranges, count duplicates as false positives, and report
+severity separately. An undefined ratio is unavailable. Offline controls prove the
+scoring behavior only. Live trials still require the sealed inputs and launch review.

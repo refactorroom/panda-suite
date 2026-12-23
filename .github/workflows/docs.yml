@@ -2,10 +2,8 @@ name: Documentation
 on:
   push:
     branches: [main]
-    paths: ['site/**', 'docs/**', 'scripts/build-docs.py', 'scripts/check-docs.py', 'requirements-docs.txt', 'README*', 'SOURCE_NOTICES.md', 'plugin.json', 'skills/**', 'images/**', '.github/workflows/docs.yml']
   pull_request:
-    branches: [main]
-    paths: ['site/**', 'docs/**', 'scripts/build-docs.py', 'scripts/check-docs.py', 'requirements-docs.txt', 'README*', 'SOURCE_NOTICES.md', 'plugin.json', 'skills/**', 'images/**', '.github/workflows/docs.yml']
+    branches: [dev, main]
 permissions:
   contents: read
 concurrency:

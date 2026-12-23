@@ -1,6 +1,11 @@
 ---
 name: panda-skill-lab
-description: Create, review, evaluate, or improve Agent Skills. Use for skill routing, reusable benchmarks, regression comparisons, host compatibility, and evidence about workflow quality or overhead.
+description: Create, review, evaluate, or improve Agent Skills. Use for skill routing, reusable benchmarks, regression comparisons, host compatibility, and evidence about workflow quality or overhead. Gate writes.
+metadata:
+  invocation_mode: hybrid
+  profile: full
+  token_budget: "1900"
+  capabilities: skill-lab
 ---
 
 # Panda Skill Lab
@@ -79,3 +84,17 @@ repeated-failure decision, without adding it to every evaluation stage.
 ## Success discipline
 
 Anatta: When evaluation challenges a favored revision, retain the evidence and reconsider it.
+
+For active PANDA-LOOP-001, deduplicate reports of the same occurrence.
+Link distinct recurring failures to a prevention proposal with owner, risk,
+regression case, matched comparison and withdrawal criteria. Prefer a tested
+mechanical guard for repeatable faults. Stop at the proposal until separately
+authorized. After approval challenge the guard, compare regressions and
+reassess. Withdraw unsupported claims and retain unsuccessful trials.
+
+For quality pairs freeze identical neutral prompts, tasks, fixtures, host/model, access,
+rubric, sampling and ceilings in isolated fresh sessions. Only treatment receives the skill.
+Keep keys and controls inaccessible. Separate discovery, forced load and routing studies.
+Report comparable n, wins/losses/ties, exclusions with reasons and hard violations even
+on wins. For defects use one-to-one consequence and location matches, TP/FP/FN, precision,
+recall, severity accuracy and clean false positives. Report undefined ratios as unavailable.

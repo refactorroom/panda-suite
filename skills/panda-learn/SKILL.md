@@ -1,6 +1,11 @@
 ---
 name: panda-learn
-description: Use when learning an unfamiliar codebase, tracing existing execution paths, understanding architecture or language concepts in source, or requesting an adaptive engineering walkthrough with optional guided practice.
+description: Use when learning an unfamiliar codebase, tracing existing execution paths, understanding architecture or language concepts in source, or requesting an adaptive engineering walkthrough with optional guided practice. Gate writes.
+metadata:
+  invocation_mode: hybrid
+  profile: docs-brand
+  token_budget: "1900"
+  capabilities: learn
 ---
 
 # Panda Learn

@@ -17,6 +17,7 @@
 <section id="quick-start" class="home-band home-section" aria-labelledby="quick-heading">
   <div class="home-wrap">
     <h2 id="quick-heading">Quick start</h2>
+    <p>In the v2.x checkout, preview <code>init --dry-run</code> and choose <code>--profile</code> core, architect, security, docs-brand or full. See <a href="installation.html">installation, doctor and rollback</a> and <a href="invocation-matrix.html">invocation modes</a>.</p>
     <div class="home-grid">
       <article class="home-card">
         <h3>Install the plugin</h3>

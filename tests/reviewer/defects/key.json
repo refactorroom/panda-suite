@@ -1,0 +1,58 @@
+[
+  {
+    "id": "review",
+    "variant": "review-a",
+    "path": "sample.py",
+    "start": 2,
+    "end": 2,
+    "effects": [
+      "wrong total"
+    ],
+    "band": [
+      "high",
+      "medium"
+    ]
+  },
+  {
+    "id": "security",
+    "variant": "security-a",
+    "path": "sample.py",
+    "start": 2,
+    "end": 2,
+    "effects": [
+      "non-owner allowed"
+    ],
+    "band": [
+      "high",
+      "medium"
+    ]
+  },
+  {
+    "id": "debugger",
+    "variant": "debugger-a",
+    "path": "sample.py",
+    "start": 2,
+    "end": 2,
+    "effects": [
+      "stale shared cache"
+    ],
+    "band": [
+      "high",
+      "medium"
+    ]
+  },
+  {
+    "id": "perf",
+    "variant": "perf-a",
+    "path": "sample.py",
+    "start": 2,
+    "end": 2,
+    "effects": [
+      "query per row"
+    ],
+    "band": [
+      "high",
+      "medium"
+    ]
+  }
+]

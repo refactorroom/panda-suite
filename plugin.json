@@ -3,10 +3,20 @@
   "name": "panda-suite",
   "version": "2.0.0",
   "description": "Independent engineering and product delivery skills with lightweight Panda Lead coordination.",
-  "author": {"name": "akkaraponph", "url": "https://github.com/akkaraponph"},
-  "repository": "https://github.com/akkaraponph/panda-suite",
-  "license": "MIT",
-  "keywords": ["engineering", "planning", "debugging", "review", "documentation", "skills"],
+  "author": {
+    "name": "akkaraponph",
+    "url": "https://github.com/akkaraponph"
+  },
+  "repository": "https://github.com/refactorroom/panda-suite",
+  "license": "SEE LICENSE IN SOURCE_NOTICES.md",
+  "keywords": [
+    "engineering",
+    "planning",
+    "debugging",
+    "review",
+    "documentation",
+    "skills"
+  ],
   "extensions": {
     "com.openai": {
       "interface": {
@@ -14,8 +24,13 @@
         "shortDescription": "Engineering and product delivery skills",
         "developerName": "akkaraponph",
         "category": "Developer Tools",
-        "capabilities": ["Read", "Write"],
-        "defaultPrompt": ["Use Panda Lead to coordinate this engineering task."]
+        "capabilities": [
+          "Read",
+          "Write"
+        ],
+        "defaultPrompt": [
+          "Use Panda Lead to coordinate this engineering task."
+        ]
       }
     }
   }

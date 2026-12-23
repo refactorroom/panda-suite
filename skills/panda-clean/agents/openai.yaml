@@ -1,0 +1,4 @@
+interface:
+  display_name: "Panda Clean"
+  short_description: "Preview caches and clean only selected targets"
+  default_prompt: "Use $panda-clean to list cache cleanup options and wait for my selection."

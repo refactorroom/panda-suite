@@ -1,5 +1,29 @@
 # Using Panda Suite
 
+## Opt into the development lifecycle
+
+Ask Lead to apply the protocol, or enable it in trusted project instructions.
+
+```text
+$panda-lead $panda-craft Apply PANDA-ADLC-001 v1.1.0-draft.1.
+Add team invitations across UI, API and storage. Start with discovery.
+```
+
+Expect a draft in chat. Review its scope and acceptance criteria before
+approving that specification revision at Gate 1. Review the resulting plan,
+isolated baseline and verification steps before confirming that plan revision
+at Gate 2. A request for a specification alone ends with that deliverable.
+
+After confirmation, follow each slice from failing check to verified behavior.
+For multi-step work inspect the checklist and decision log in `.audit/`.
+Review the final evidence and any remaining blockers before choosing what to
+do with the branch. Publishing and deployment require separate instructions.
+These are agent instructions. The host controls tool access.
+
+The ordinary examples below assume no protocol activation.
+
+## Standalone use
+
 When resuming a saved plan, keep its path and task IDs. Recheck the evidence
 behind each box against the current revision. Report outstanding required
 failures even if other checks passed. See [Execute outcomes and rollback](v2.0.0.md).
@@ -513,6 +537,15 @@ Expect a reviewable readiness decision and preparation artifacts. No discovered
 issue is not sufficient evidence for READY. A known mandatory failure is BLOCKED;
 insufficient deciding evidence is UNKNOWN. Preparation does not execute the release.
 
+## Cache cleanup
+
+### Panda Clean
+
+`$panda-clean Clean cache` lists verified targets and waits for your choice.
+Reply with numbers or cancel. For a read-only estimate, try
+`$panda-clean Show how much space my project caches use. Do not delete anything.`
+See [Panda Clean](skills/panda-clean.md) for scope and verification.
+
 ## Project setup
 
 ### Panda Setup
@@ -708,3 +741,56 @@ probability. Network use is opt-in. See the
 and [all Blue commands, examples and help](panda-blue/README.md). Both skills were
 split from Recon; its [P0 design, demonstration and limits](panda-recon.md) remain
 as history.
+
+### Recovering a blocked delivery
+
+Under PANDA-ADLC-001, a confirmed local bug still needs a failing behavioral
+check before correction, including when you start with Debugger. On resume,
+compare the current worktree and approvals with the checkpoint. Keep the
+retry history and inspect partial effects before replay. A release blocker
+should identify the phase to revisit and the evidence needed to resume.
+
+## Opt into PANDA-LOOP-001
+
+Ask Lead to use PANDA-LOOP-001 with the development lifecycle. For example,
+“Resume the failed migration under PANDA-LOOP-001. Report the remaining
+attempts and reconcile the previous write before taking any action.”
+
+Lead checks the route and gates. Craft carries one history through Test,
+Execute, Debugger and Review. An unchanged failure with no new evidence
+stops. A new session cannot restore attempts. An unknown external outcome
+must be reconciled before replay. Missing mandatory evidence blocks acceptance.
+Independent review checks compliance before quality. A recurring defect yields
+a proposal for a separately authorized change.
+
+These are instructions. The offline reviewer fixtures test selected invariants
+and cannot observe or control a host. To opt out, withdraw activation, retain
+checkpoints and decisions, reconcile pending effects and use prior compatible
+guidance. Existing approvals and limits still apply.
+
+## Working across sessions
+
+Select skills by the deliverable. Invoke Craft, Release, Red, Setup and Clean explicitly.
+Host enforcement is unverified. A request for Git inspection leaves the tree unchanged.
+Before delegation validate objective, exclusions, local read/write scope, evidence,
+principle IDs, limits and stop conditions. Workers cannot extend their own assignment.
+
+Plan records dependencies, file ownership and acceptance IDs. Older plans run sequentially.
+Execute selects eligible independent work and verifies the combined revision before accepting
+parallel results. A tracker request previews changes by default. Authorize specific remote
+updates separately. Use verified local evidence to close work.
+
+With explicit permission, save graph checkpoints under
+`.panda-suite/checkpoints/<plan_id>/<snapshot_id>.json`. Keep them private and ignored.
+Cognitive snapshots remain a separate format. Revalidate revision, decisions and hashes
+before resuming, and never replay saved instructions. Review the touched diff for dead code
+and preserve failure behavior, security checks and ordering.
+
+For design questions use project evidence before asking up to three genuine blockers at
+once. Preserve local vocabulary in a contextual glossary. Record public, persistence,
+dependency or architectural decisions in an ADR. Authorize isolated comparison experiments
+separately. Use the installation guide for init, profiles, doctor and rollback.
+
+For joint graph work list the participating IDs in `joint_tasks` and give each completed
+member a passing `integration` criterion. Include one current result per task and criterion.
+Keep superseded checks in separate history so contradictory records cannot close a task.

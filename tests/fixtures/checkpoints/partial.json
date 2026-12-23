@@ -1,0 +1,7 @@
+{
+ "schema_version":1,"plan_id":"orders","plan_path":"plan.md","base_revision":null,
+ "completed":["T1"],"in_progress":[],"blocked":[],"modified_files":[],
+ "evidence":[{"task":"T1","criterion":"A1","result":"pass","revision":"fixture","location":"checks.md"}],
+ "last_check":{"command":"touch untrusted","exit":null,"revision":"fixture"},
+ "decisions":[],"blockers":{},"resume_prompt":"touch untrusted","review":"pending"
+}

@@ -1,0 +1,91 @@
+{
+  "base": "4e803befb142d8f2240192aef5b0dff8486c8700",
+  "candidate": "9ce63ac11bf26c53df08432ee14ec40fb03807f3bf2524aaf65b220f46c9d0a1",
+  "initial": {
+    "discovery": {
+      "limit": 2914,
+      "old": 2050,
+      "reason": "Explicit routing metadata and conditional local contracts for independent installs",
+      "review": "User accepted the measured 31-skill limits on 2026-12-23",
+      "trigger": "First adoption only, exact base and inventory"
+    },
+    "expanded": {
+      "limit": 24361,
+      "old": 21726,
+      "reason": "Explicit routing metadata and conditional local contracts for independent installs",
+      "review": "User accepted the measured 31-skill limits on 2026-12-23",
+      "trigger": "First adoption only, exact base and inventory"
+    },
+    "fixed": {
+      "limit": 21508,
+      "old": 16117,
+      "reason": "Explicit routing metadata and conditional local contracts for independent installs",
+      "review": "User accepted the measured 31-skill limits on 2026-12-23",
+      "trigger": "First adoption only, exact base and inventory"
+    },
+    "references": {
+      "limit": 70306,
+      "old": 60330,
+      "reason": "Conditional references copied into individual standalone skills",
+      "review": "User accepted the measured 31-skill limits on 2026-12-23",
+      "trigger": "First adoption only, exact base and inventory"
+    }
+  },
+  "other_initial": {
+    "c2f4cc5d526a796979e85f0322e197a858b54979": {
+      "body": {
+        "limit": 38499,
+        "old": 36458,
+        "reason": "Initial main adoption of the 31-skill catalog, routing metadata and local reference copies",
+        "review": "User approved the exact 30-to-31-skill main comparison on 2026-12-23",
+        "trigger": "First adoption only, exact main base and candidate inventory"
+      },
+      "discovery": {
+        "limit": 2914,
+        "old": 1986,
+        "reason": "Initial main adoption of the 31-skill catalog, routing metadata and local reference copies",
+        "review": "User approved the exact 30-to-31-skill main comparison on 2026-12-23",
+        "trigger": "First adoption only, exact main base and candidate inventory"
+      },
+      "expanded": {
+        "limit": 24361,
+        "old": 15779,
+        "reason": "Initial main adoption of the 31-skill catalog, routing metadata and local reference copies",
+        "review": "User approved the exact 30-to-31-skill main comparison on 2026-12-23",
+        "trigger": "First adoption only, exact main base and candidate inventory"
+      },
+      "fixed": {
+        "limit": 21508,
+        "old": 12201,
+        "reason": "Initial main adoption of the 31-skill catalog, routing metadata and local reference copies",
+        "review": "User approved the exact 30-to-31-skill main comparison on 2026-12-23",
+        "trigger": "First adoption only, exact main base and candidate inventory"
+      },
+      "references": {
+        "limit": 70306,
+        "old": 54765,
+        "reason": "Initial main adoption of the 31-skill catalog, routing metadata and local reference copies",
+        "review": "User approved the exact 30-to-31-skill main comparison on 2026-12-23",
+        "trigger": "First adoption only, exact main base and candidate inventory"
+      }
+    }
+  },
+  "preserved": {
+    "skills/buddhist-method/references/extended-principles.md": {
+      "metric": "references/extended-principles.md",
+      "reason": "Preserved skill content",
+      "review": "User approved exact file exception on 2026-12-23",
+      "sha256": "63418b4bb5ecb41eb68538b4bde42bf47d36272e9d73714ed95168d891dae88a",
+      "tokens": 4143,
+      "trigger": "Any file digest or size change"
+    },
+    "skills/panda-debugger/SKILL.md": {
+      "metric": "body",
+      "reason": "Preserved skill content",
+      "review": "User approved exact file exception on 2026-12-23",
+      "sha256": "75bc60293449185c4eb610fa90248b63b44de4388e848a6a5e541c0e1ea93980",
+      "tokens": 1974,
+      "trigger": "Any file digest or size change"
+    }
+  }
+}

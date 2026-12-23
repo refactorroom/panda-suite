@@ -51,3 +51,39 @@ Both were split from Recon; see the [Recon P0 contract and phase limits](panda-r
 
 [Cognitive](skills/panda-cognitive.md) can reconstruct task state and
 acceptance evidence across interruptions without a coordinator.
+
+<!-- catalog:start -->
+| Name | Primary profile | Mode | Entry |
+| --- | --- | --- | --- |
+| buddhist-method | full | hybrid | [SKILL.md](../skills/buddhist-method/SKILL.md) |
+| panda-blue | security | hybrid | [SKILL.md](../skills/panda-blue/SKILL.md) |
+| panda-brainstorm | architect | model-allowed | [SKILL.md](../skills/panda-brainstorm/SKILL.md) |
+| panda-clean | full | user-only | [SKILL.md](../skills/panda-clean/SKILL.md) |
+| panda-cognitive | full | model-allowed | [SKILL.md](../skills/panda-cognitive/SKILL.md) |
+| panda-craft | full | user-only | [SKILL.md](../skills/panda-craft/SKILL.md) |
+| panda-debugger | core | model-allowed | [SKILL.md](../skills/panda-debugger/SKILL.md) |
+| panda-evaris | security | hybrid | [SKILL.md](../skills/panda-evaris/SKILL.md) |
+| panda-execute | core | hybrid | [SKILL.md](../skills/panda-execute/SKILL.md) |
+| panda-git | core | hybrid | [SKILL.md](../skills/panda-git/SKILL.md) |
+| panda-impact | architect | model-allowed | [SKILL.md](../skills/panda-impact/SKILL.md) |
+| panda-invaris | security | hybrid | [SKILL.md](../skills/panda-invaris/SKILL.md) |
+| panda-lead | core | hybrid | [SKILL.md](../skills/panda-lead/SKILL.md) |
+| panda-learn | docs-brand | hybrid | [SKILL.md](../skills/panda-learn/SKILL.md) |
+| panda-logo | docs-brand | hybrid | [SKILL.md](../skills/panda-logo/SKILL.md) |
+| panda-manual | docs-brand | hybrid | [SKILL.md](../skills/panda-manual/SKILL.md) |
+| panda-perf | full | hybrid | [SKILL.md](../skills/panda-perf/SKILL.md) |
+| panda-plan | core | hybrid | [SKILL.md](../skills/panda-plan/SKILL.md) |
+| panda-red | security | user-only | [SKILL.md](../skills/panda-red/SKILL.md) |
+| panda-refactor | architect | hybrid | [SKILL.md](../skills/panda-refactor/SKILL.md) |
+| panda-release | full | user-only | [SKILL.md](../skills/panda-release/SKILL.md) |
+| panda-requirements | core | model-allowed | [SKILL.md](../skills/panda-requirements/SKILL.md) |
+| panda-research | architect | model-allowed | [SKILL.md](../skills/panda-research/SKILL.md) |
+| panda-review | core | model-allowed | [SKILL.md](../skills/panda-review/SKILL.md) |
+| panda-security | security | hybrid | [SKILL.md](../skills/panda-security/SKILL.md) |
+| panda-setup | full | user-only | [SKILL.md](../skills/panda-setup/SKILL.md) |
+| panda-simplify | architect | model-allowed | [SKILL.md](../skills/panda-simplify/SKILL.md) |
+| panda-skill-lab | full | hybrid | [SKILL.md](../skills/panda-skill-lab/SKILL.md) |
+| panda-spec | architect | hybrid | [SKILL.md](../skills/panda-spec/SKILL.md) |
+| panda-test | core | hybrid | [SKILL.md](../skills/panda-test/SKILL.md) |
+| panda-write | docs-brand | hybrid | [SKILL.md](../skills/panda-write/SKILL.md) |
+<!-- catalog:end -->

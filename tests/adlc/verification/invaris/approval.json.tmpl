@@ -1,0 +1,55 @@
+{
+  "version": "invaris.dev/v1alpha2",
+  "name": "v04",
+  "trustMode": "trusted-local",
+  "networkPolicy": "unrestricted",
+  "writablePaths": [
+    "trace.json"
+  ],
+  "policies": [
+    {
+      "id": "adlc-delivery",
+      "allowEmpty": false
+    }
+  ],
+  "guards": [
+    {
+      "id": "n2",
+      "policyId": "adlc-delivery",
+      "program": "@PYTHON@",
+      "args": [
+        "-I",
+        "-B",
+        "@REVIEWER@"
+      ],
+      "minInspected": 1
+    }
+  ],
+  "challenges": [
+    {
+      "id": "stale-spec",
+      "guard": "n2",
+      "file": "trace.json",
+      "before": "\"revision\": \"s1\"",
+      "after": "\"revision\": \"old-spec\""
+    },
+    {
+      "id": "stale-plan",
+      "guard": "n2",
+      "file": "trace.json",
+      "before": "\"revision\": \"p1\"",
+      "after": "\"revision\": \"old-plan\""
+    }
+  ],
+  "gate": {
+    "requiredGuards": [
+      "n2"
+    ],
+    "requiredProofs": [
+      "stale-spec",
+      "stale-plan"
+    ],
+    "precedence": "refusal-first",
+    "allowWeakEvidence": false
+  }
+}

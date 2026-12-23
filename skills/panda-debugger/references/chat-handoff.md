@@ -1,5 +1,15 @@
 # Chat handoff
 
+Under explicitly active PANDA-ADLC-001 these constraints override every
+direct repair route below, including menu choices. Return embedded findings
+to the caller and respect diagnosis-only scope. For an authorized bounded
+fix, declare the 3–5 line Data Shape before edits. Use panda-test to observe
+RED for the expected defect on unchanged behavior before panda-execute
+corrects it. Repeat the same check and regressions, then use panda-review.
+A confirmed cause alone cannot replace RED. For material risk pause and
+return to Lead for full discovery and both gates. Block the affected step
+if a mandatory capability is missing. Preserve ordinary routes otherwise.
+
 - For **LIKELY** or **UNKNOWN**, run the smallest safe check that could settle the cause. If blocked, identify the missing evidence and how it would distinguish the possibilities. Skip the fix menu and speculative edits.
 - If another skill called Debugger for diagnosis during a task, return the findings to that task. Never start a second execution loop. For an explicit diagnosis-only request, finish with the report.
 - For a **CONFIRMED** cause, honor any action already requested immediately. “Debug and fix” authorizes the scoped repair, defaulting to native unless a mode was chosen. “Plan the fix” authorizes planning alone. Follow explicit sequencing such as “plan, then implement.” Skip redundant approval prompts.

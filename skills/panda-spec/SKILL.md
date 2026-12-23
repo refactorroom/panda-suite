@@ -1,9 +1,21 @@
 ---
 name: panda-spec
-description: Write implementation-oriented backend, frontend, API, database, integration, architecture, RFC, or ADR specifications from requirements and source evidence, in professional Thai or English.
+description: Write implementation-oriented backend, frontend, API, database, integration, architecture, RFC, or ADR specifications from requirements and source evidence, in professional Thai or English. Gate writes.
+metadata:
+  invocation_mode: hybrid
+  profile: architect
+  token_budget: "1900"
+  capabilities: spec
 ---
 
 # Panda Spec
+
+For explicitly active PANDA-ADLC-001 full work apply the Gate 1 boundary
+before saving defaults. Coordinate Brainstorm, Requirements, Impact and Spec
+in order. Present the draft in chat and stop. No plans or edits before explicit
+approval except separately authorized isolated experiments. Save only the
+approved revision within scope. Specification-only work ends at the requested
+deliverable without a branch, execution audit or implementation.
 
 Specify precise contracts and design without presenting proposed behavior as
 already implemented. Use ordinary documentation for a usage guide and planning
@@ -71,3 +83,14 @@ the actual permission to implement, if any.
 ## Success discipline
 
 Kalāma: Connect claims about current contracts to sources and label proposed behavior.
+
+Under active PANDA-LOOP-001 return verified terminology, remaining assumptions,
+blocked decisions and the evidence needed to resolve them before Gate 1.
+
+Before asking, inspect available conventions, callers, types, schemas, ADRs, configs, fixtures, tests and decisions. Cite facts as path:line. Separate policy unknowns and missing evidence. Never ask what the project answers.
+
+For terminology work offer the [glossary](references/glossary.md) without automatic creation.
+
+If a glossary exists flag touched naming drift by context using [term checks](references/glossary.md).
+
+For public contracts, persistence, dependencies or cross-boundary shifts, link or propose an [ADR](references/adr.md). Skip trivial edits.

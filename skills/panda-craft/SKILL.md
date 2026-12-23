@@ -1,9 +1,24 @@
 ---
 name: panda-craft
-description: Compose explicitly selected Agent Skills toward a shared outcome when the user asks Panda Craft to coordinate their execution, handoffs, and acceptance verification. Use for named Panda or external specialists; ordinary direct specialist tasks and general workflow selection do not require Craft.
+description: Explicit invocation only. Compose explicitly selected Agent Skills toward a shared outcome when the user asks Panda Craft to coordinate their execution, handoffs, and acceptance verification. Use for named Panda or external specialists; ordinary direct specialist tasks and general workflow selection do not require Craft.
+metadata:
+  invocation_mode: user-only
+  profile: full
+  token_budget: "1900"
+  capabilities: craft
 ---
 
 # Panda Craft
+
+Only on explicit PANDA-LOOP-001 activation by the user or trusted policy,
+apply the [loop companion](references/loop.md) alongside the active ADLC.
+
+When user instructions or project policy explicitly activate PANDA-ADLC-001
+v1.1.0-draft.1, read the [active protocol](references/adlc.md) first.
+Coordinate Phase 4 with panda-review on the final verified revision.
+Its gates constrain the defaults below, including existing implementation
+authority. Otherwise retain standalone behavior. Under ADLC retain the
+Phase 5 evidence package through release assessment and branch handoff.
 
 Coordinate explicitly selected specialists. Own shared deliverables and
 acceptance evidence while each specialist retains its methods. For general
@@ -61,28 +76,13 @@ action, remaining work, verification evidence, and exact authorization. Recheck
 critical current state; current source and user instructions outrank a stale
 handoff. Scale the record to the work rather than requiring a persistent ledger.
 
-## Examine and adjust — Vīmaṃsā (วิมังสา)
+Before delivery reconcile each criterion and disclose gaps using [acceptance](references/acceptance.md).
 
-Compare delivered work with every material acceptance criterion. Use actual
-commands, rendered observations, or other domain evidence appropriate to the
-specialist. Derive expected results from the requirement independently of the
-implementation. A green suite may omit a requirement: inspect coverage and use a
-focused discriminating check for material uncovered behavior when authorized.
-Preserve supplied tests where their modification is outside scope.
+## Storage reminders
 
-If a check fails, identify what executed, the failed state, and supporting evidence
-before a bounded correction. Re-run affected checks after an authorized change.
-Respect the specialist's pass/retry ceiling across the whole task; reaching it
-with unmet criteria means reporting the gap, not starting a new Craft polish
-cycle. Repeated no-progress attempts call for reassessment, not blind retries.
-Report unavailable tools and unrun checks precisely; static inference is not an
-executed test. Continue useful authorized work that does not depend on the blocker.
-
-These four Iddhipāda disciplines guide the work throughout, rather than imposing
-four mandatory stages or skill loads. Their grounding is Buddhist Method; its
-installed instructions are optional deeper guidance. At a specific uncertainty
-verify the claim (Kalāma); for stubborn failures investigate causes (Yoniso
-Manasikāra); for repeated decline reconsider the approach (Apāyakosalla).
+On every permitted local task follow [storage checks](references/storage.md)
+for both project and home, including threshold warnings and protected evidence.
+Never remove anything based on a warning alone.
 
 ## Git handoff
 
@@ -109,3 +109,9 @@ dependency prevents the remaining useful work; or **NOT VERIFIED** when evidence
 does not establish the outcome. Report implementation completeness separately:
 a finished artifact alone is not proof of verification. Keep unfavorable evidence
 and reconsider a preferred approach when the results contradict it.
+
+Before permitted delegation validate the [worker brief](references/worker-contract.md). Never expand authority or delegate recursively.
+
+For contested trade-offs apply [P1–P8](references/principles.md).
+
+For graph work follow [ready batches](references/plan-graph.md). Never merge before shared verification.

@@ -68,3 +68,6 @@ Explicit `panda-red scan` requests use Red as the user-facing facade with
 available Security guidance; ordinary source-only audit routing still selects
 Security. Do not claim a programmatic peer invocation or launch tools from a mode
 name alone.
+
+With explicit ADLC activation, apply the [risk and gate rules](adlc.md)
+before this table. An approved plan alone cannot bypass a required gate.

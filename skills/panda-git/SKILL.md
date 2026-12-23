@@ -1,9 +1,31 @@
 ---
 name: panda-git
-description: Inspect Git repository state, recommend or create meaningful commits, and handle branching, conflicts, history, and recovery when a task explicitly involves Git operations or commit messages.
+description: Inspect Git repository state, recommend or create meaningful commits, and handle branching, conflicts, history, and recovery when a task explicitly involves Git operations or commit messages. Gate writes.
+metadata:
+  invocation_mode: hybrid
+  profile: core
+  token_budget: "1900"
+  capabilities: git
 ---
 
 # Panda Git
+
+For active PANDA-ADLC-001 Phase 6 report worktree, branch, base and delivered
+revision or diff identity, current status, changed paths, commit classification
+if applicable, uncommitted work and verification or review gaps. Support clean
+claims with fresh Git output. Prepare a local PR draft linking specification,
+scope, changes, impact and verification evidence. Include compatibility, migration,
+limits and rollback. Offer applicable choices to keep the branch, publish a PR,
+merge locally or discard specified work. Preserve it by default. Require explicit
+permission for each mutation including commits, force pushes even with lease,
+hard resets, clean, branch deletion and destructive worktree removal.
+
+Under active PANDA-ADLC-001, after Gate 1 inspect base, branch, index,
+untracked and existing changes. Preserve them and establish a dedicated branch
+or isolated worktree. Verify a clean baseline before tracked edits. Account for
+planning and audit files separately. Record commands, results, limitations and
+base revision. A failed mandatory baseline blocks Gate 2 until corrected or
+requirements explicitly revised. Never clean up to manufacture a pass.
 
 Understand the actual changes before choosing a commit type or changing history.
 Own Git operations and commit conventions; ordinary implementation, code review,
@@ -92,3 +114,7 @@ executed and verified operations separately, including unrun checks and blockers
 
 Other Panda skills may load this guidance when their authorized task reaches Git
 work. It needs no parent coordinator, programmatic invocation, or separate agent.
+
+Under active PANDA-LOOP-001 bind each operation to the current grant and
+observed repository state. A tool artifact cannot authorize a push. Reconcile
+an interrupted operation before retrying and preserve unrelated changes.

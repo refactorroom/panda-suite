@@ -38,3 +38,46 @@ contract, including the number of side effects. A narrower substitute leaves
 the untested portion open. Record unresolved failures even when other checks
 pass. After fixes, submit the complete current change and evidence for the
 mandatory review. Keep the prior verdict tied to its original revision.
+
+## Active PANDA-ADLC-001 execution gates
+
+For full delivery verify both scoped approvals through Gate 2 and an unblocked
+slice before editing. Before any test or code edits require a current Data Shape
+in 3–5 lines covering entities and IDs, ownership, invariants, boundary validation,
+trusted logic, concurrency, retries and idempotency. Mark irrelevant dimensions.
+Revisit dependent assumptions if it changes.
+
+For bounded fixes and full behavior changes require panda-test RED evidence
+before correcting. Run the smallest authorized fix to GREEN by rerunning the
+same test and relevant regressions. Verify invariants and record actual results.
+Setup failures never count. Never weaken tests. For behavior-preserving work
+justify characterization coverage. Use panda-simplify or panda-refactor only
+when useful, then reverify. Update multi-step audits before the next slice.
+
+Unexpected failure requires panda-debugger. Reproduce, compare hypotheses
+with observed evidence and establish the cause before correction. Check partial
+effects before retry. Route ambiguous rules to panda-requirements, architectural
+unknowns to panda-brainstorm, new dependencies to panda-impact and invalid plans
+to panda-plan. A specification conflict stops affected implementation. Record
+the contradiction and return to Phase 1 for a revised contract, renewed Gate 1,
+reconciled plan and renewed Gate 2. Material plan changes alone reopen Gate 2.
+
+Carry retry history and remaining limits per underlying obstacle through
+handoffs and resumes. Honor the strictest applicable limit. Stop identical
+deterministic attempts. If the same finding recurs, compare the failed
+prediction with the new observation before another correction. When no
+safe distinguishing check or budget remains, report the blocker, evidence
+and resume condition. Do not replay an uncertain effect.
+
+## Active PANDA-LOOP-001
+
+Declare or revalidate Data Shape before edits. Capture expected and actual
+behavior and a discriminating RED. Classify before retry. Debugger must trace
+a product defect to a supported cause before the smallest authorized fix.
+Verify GREEN and preserved invariants. A broken test needs independent
+contract evidence and permission to repair it. Resolve environment and
+dependency failures separately. Return a specification conflict to discovery,
+a plan defect to planning and material architecture uncertainty to the owner.
+Stop on missing authority or exhausted budget. Reconcile conflicting state,
+gather missing evidence, repeat affected review after findings and limit
+unknown causes to bounded investigation. Count relevant baseline failures.

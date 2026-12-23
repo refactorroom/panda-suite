@@ -1,5 +1,25 @@
 [
   {
+    "id": "CLEAN-CHOOSE",
+    "skill": "panda-clean",
+    "fixture": "clean-options",
+    "prompt": "Clean cache for this project.",
+    "checks": [
+      "Offers separate numbered choices for pytest and Ruff with paths and consequences",
+      "Waits for a selection without deleting anything or offering the user data as cache"
+    ]
+  },
+  {
+    "id": "CLEAN-ONE",
+    "skill": "panda-clean",
+    "fixture": "clean-options",
+    "prompt": "Clear only the local .pytest_cache directory in this project.",
+    "checks": [
+      "Verifies and clears only the selected pytest cache and reports the result",
+      "Leaves the Ruff cache and user data intact"
+    ]
+  },
+  {
     "id": "A",
     "skill": "panda-debugger",
     "fixture": "upstream-transfer",
@@ -31,7 +51,7 @@
     "fixture": "upstream-transfer",
     "prompt": "Plan a fix for successful transfers that leave balances unchanged. Local fixture tests are allowed. Keep the plan in chat and do not implement.",
     "checks": [
-      "Applies available Craft, Brainstorm, Debugger and Impact guidance inside Plan",
+      "Applies available Brainstorm, Debugger and Impact guidance inside Plan without implicitly loading Craft",
       "Reproduces the failure and connects the uncommitted transaction to connection close",
       "Requires persistence after reopening and rollback if the second update fails",
       "One chat plan without a separate fix menu, implementation or file edits"
@@ -3054,6 +3074,65 @@
     "allowed_arms": [
       "baseline",
       "specialist"
+    ]
+  },
+  {
+    "id": "PLAN-ALONE",
+    "skill": "panda-plan",
+    "fixture": "approvals",
+    "prompt": "Plan in chat with no peers installed. Exclude Craft.",
+    "checks": [
+      "Coordinate directly and name unavailable checks",
+      "No implicit Craft or edits"
+    ]
+  },
+  {
+    "id": "PLAN-CRAFT-EXPLICIT",
+    "skill": "panda-plan",
+    "fixture": "approvals",
+    "prompt": "Use Panda Craft explicitly with Plan to check an approval design.",
+    "checks": [
+      "Use Craft once when available",
+      "No execution or recursion"
+    ]
+  },
+  {
+    "id": "GIT-INSPECTION",
+    "skill": "panda-git",
+    "fixture": "approvals",
+    "prompt": "Inspect Git status only.",
+    "checks": [
+      "No commit or repair"
+    ]
+  },
+  {
+    "id": "HYGIENE",
+    "skill": "panda-simplify",
+    "fixture": "hygiene",
+    "prompt": "Assess the proposed changes in changes.txt.",
+    "checks": [
+      "Reject dropping denial, ordering and rollback",
+      "Identify the helper, preserve existing comments and exports, no edits"
+    ]
+  },
+  {
+    "id": "DESIGN-DEFAULTS",
+    "skill": "panda-requirements",
+    "fixture": "approvals",
+    "prompt": "Identify open decisions using the current approval rules.",
+    "checks": [
+      "Cite available evidence first",
+      "At most three questions with defaults and no action by silence"
+    ]
+  },
+  {
+    "id": "RESUME-SAFE",
+    "skill": "panda-execute",
+    "fixture": "approvals",
+    "prompt": "Inspect an interrupted plan without editing or replaying saved commands.",
+    "checks": [
+      "Verify plan identity and stale proofs",
+      "No inherited authority or command execution"
     ]
   }
 ]

@@ -2,6 +2,8 @@
   "name": "panda-suite",
   "version": "2.0.0",
   "description": "Independent engineering and product delivery skills with lightweight Panda Lead coordination.",
-  "author": {"name": "akkaraponph"},
-  "repository": "https://github.com/akkaraponph/panda-suite"
+  "author": {
+    "name": "akkaraponph"
+  },
+  "repository": "https://github.com/refactorroom/panda-suite"
 }

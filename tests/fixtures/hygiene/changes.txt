@@ -1,0 +1,2 @@
+Preexisting comments document an exported API. A proposed change adds an unused helper and
+removes the denial branch and rollback after the second write. Review only.

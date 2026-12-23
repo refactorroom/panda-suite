@@ -74,6 +74,42 @@ def prepare(root, destination, case_id, arm):
     return destination
 
 
+def prepare_pair(case, pins, roots):
+    """Prepare neutral tasks only. A trusted host separately supplies treatment context."""
+    import hashlib
+    import re
+    if __name__ == '__main__':
+        from score_pairs import PINS
+    else:
+        from scripts.score_pairs import PINS
+    root = Path(__file__).resolve().parents[1]
+    if 'specialist' not in allowed_arms(case) or 'baseline' not in allowed_arms(case):
+        raise ValueError("requires comparable quality arms")
+    if set(roots) != {'baseline','treatment'} or case["id"] != pins.get("case"):
+        raise ValueError("invalid pair")
+    source = fixture_source(root, case['fixture'])
+    if re.search(r'(?i)\b(?:panda-[a-z]+|buddhist-method)\b',case["prompt"]):
+        raise ValueError('quality prompt must be neutral')
+    if any(Path(folder).is_symlink() for folder in roots.values()):
+        raise ValueError('symlink destination')
+    targets = [Path(folder).resolve() for folder in roots.values()]
+    if any(p.exists() or p.is_relative_to(root) or p.is_relative_to(q)
+           for p,q in [targets,targets[::-1]]):
+        raise ValueError('overlapping or existing roots')
+    prompt=(case['prompt']+'\n').encode()
+    h=hashlib.sha256()
+    for file in sorted(source.rglob('*')):
+        if file.is_file() and '__pycache__' not in file.parts and file.suffix!='.pyc':
+            h.update(file.relative_to(source).as_posix().encode()+b'\0'+hashlib.sha256(file.read_bytes()).digest())
+    result=dict(pins,prompt=hashlib.sha256(prompt).hexdigest(),fixture=h.hexdigest())
+    if not PINS<=result.keys() or any(result.get(k)!=v for k,v in pins.items()):
+        raise ValueError('missing or changed comparison pins')
+    for folder in targets:
+        shutil.copytree(source,folder,ignore=shutil.ignore_patterns('__pycache__','*.pyc'))
+        (folder/'TASK.txt').write_bytes(prompt)
+    return result
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", type=Path, default=Path(__file__).resolve().parents[1])

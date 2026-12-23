@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "profiles": {
+    "core": {
+      "extends": [],
+      "members": [
+        "panda-debugger",
+        "panda-execute",
+        "panda-git",
+        "panda-lead",
+        "panda-plan",
+        "panda-requirements",
+        "panda-review",
+        "panda-test"
+      ]
+    },
+    "architect": {
+      "extends": [
+        "core"
+      ],
+      "members": [
+        "panda-brainstorm",
+        "panda-impact",
+        "panda-refactor",
+        "panda-research",
+        "panda-simplify",
+        "panda-spec"
+      ]
+    },
+    "security": {
+      "extends": [],
+      "members": [
+        "panda-blue",
+        "panda-evaris",
+        "panda-invaris",
+        "panda-red",
+        "panda-security"
+      ]
+    },
+    "docs-brand": {
+      "extends": [],
+      "members": [
+        "panda-learn",
+        "panda-logo",
+        "panda-manual",
+        "panda-write"
+      ]
+    },
+    "full": {
+      "extends": [
+        "architect",
+        "docs-brand",
+        "security"
+      ],
+      "members": [
+        "buddhist-method",
+        "panda-clean",
+        "panda-cognitive",
+        "panda-craft",
+        "panda-perf",
+        "panda-release",
+        "panda-setup",
+        "panda-skill-lab"
+      ]
+    }
+  }
+}

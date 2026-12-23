@@ -17,9 +17,10 @@ explicitly superseded plans.
 
 ## How it works
 
-For a new plan or substantive revision, invoke Panda Plan alone. It automatically
-uses available Craft guidance to coordinate checks, Brainstorm to test assumptions
-and Impact to trace downstream effects. For a defect it also uses Debugger.
+Plan coordinates new plans and substantive revisions directly. Brainstorm tests
+assumptions and Impact traces downstream effects. Invoke Craft explicitly for composition.
+For a defect, Plan also uses Debugger.
+
 If the cause remains uncertain, the plan identifies the investigation that can
 resolve it and blocks repairs that depend on the answer. Independent work can
 proceed. Plan reuses prior evidence and delivers one handoff.
@@ -197,3 +198,10 @@ contains `/.panda-suite/` and verifies it with `git check-ignore`.
 - [Planning refinement and trial limits](../panda-plan-refinement.md)
 - [Plan archive design](../panda-plan-archive.md)
 - [Execute](panda-execute.md), [Release](panda-release.md)
+
+## Executable task graph
+
+Keep checkboxes and acceptance IDs alongside a single v1 JSON task graph. Each task
+owns relative subtrees and declares its inputs. Order overlapping writes by dependency.
+No graph means sequential execution. Validate a saved plan with
+`python scripts/validate_plan_dag.py --plan PATH`. Validation never executes its commands.
