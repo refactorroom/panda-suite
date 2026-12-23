@@ -1,6 +1,11 @@
 ---
 name: panda-refactor
-description: Assess, plan, or implement structural improvements to existing code while preserving observable behavior and supported contracts. Use for refactoring responsibilities, dependencies, duplication, or module boundaries with baseline checks and incremental verification; respect requests limited to analysis or planning.
+description: Assess, plan, or implement structural improvements to existing code while preserving observable behavior and supported contracts. Use for refactoring responsibilities, dependencies, duplication, or module boundaries with baseline checks and incremental verification; respect requests limited to analysis or planning. Gate writes.
+metadata:
+  invocation_mode: hybrid
+  profile: architect
+  token_budget: "1900"
+  capabilities: refactor
 ---
 
 # Panda Refactor
@@ -17,14 +22,7 @@ existing plans, and working-tree state. Start locally and expand with dependency
 and risk evidence. Preserve unrelated user edits. Identify the concrete maintenance
 problem and completion condition; adequate existing code may warrant no change.
 
-| Request | Deliverable and editing boundary |
-| --- | --- |
-| ANALYZE: assess opportunities | Evidence-backed findings and priorities; source/tests unchanged |
-| DESIGN: compare structures | Current/proposed responsibilities, alternatives and trade-offs; write only a requested artifact |
-| PLAN: order the work | Incremental plan with files, prerequisites, invariants and checks; no source/test edits |
-| EXECUTE: refactor the target | Relevant reversible code/test changes, baseline and incremental verification |
-| REVIEW: inspect a refactor diff | Material compatibility/correctness findings; read-only unless repairs requested |
-| QUICK: concise assessment or bounded edit | Depth modifier on the requested outcome; preserves its permissions and necessary checks |
+For the editing limits of a requested mode see [modes](references/modes.md).
 
 Infer the outcome from natural language; mode names are optional. An explicit
 implementation request authorizes scoped local work without a second approval of
@@ -112,3 +110,9 @@ Compare the requested outcome with delivered work and the invariant/check mappin
 Preserve unfavorable evidence and revise the approach when it contradicts the
 preferred structure. Completion requires useful structural change or justified
 advice and an honest account of verified behavior, not an expanding rewrite.
+
+Finish with a hygiene pass on introduced changes only. Check unused imports, variables, unreachable branches, orphan helpers, scaffolding, echo comments and redundant wrappers. Protect exports, denial checks and unrelated edits. Report only in read-only mode. Reverify after authorized edits.
+
+Before removal list I/O, errors, concurrency and order, security and persistence invariants. Pair each with a test, assertion or static proof. Reject unverified removals and obscured failures.
+
+For contested trade-offs apply [P1–P8](references/principles.md).

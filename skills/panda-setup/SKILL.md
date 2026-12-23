@@ -1,6 +1,11 @@
 ---
 name: panda-setup
-description: Initialize a new project or prepare an existing repository for agent-assisted development, including stack and version selection from current official sources, minimal working structure, agent instructions, Git ignore rules, and verified commands; or audit setup readiness without changes.
+description: Explicit invocation only. Initialize a new project or prepare an existing repository for agent-assisted development, including stack and version selection from current official sources, minimal working structure, agent instructions, Git ignore rules, and verified commands; or audit setup readiness without changes.
+metadata:
+  invocation_mode: user-only
+  profile: full
+  token_budget: "1900"
+  capabilities: setup
 ---
 
 # Panda Setup
@@ -96,3 +101,12 @@ other Panda skills are optional follow-ups for later work.
 ## Success discipline
 
 Sacca: Call the project ready only when its documented commands were run and behaved as stated.
+
+For terminology work offer the [glossary](references/glossary.md) without automatic creation.
+
+For Suite bootstrap from a confirmed root, preview `panda-suite init --dry-run`.
+Default to project .agents/skills, core and no stub. Inspect Go, Node/Bun/TS, Python,
+.NET, Rust, Docker, workflows and host configs without running project scripts.
+Show conflicting markers and resolved destination. --yes accepts safe defaults.
+--non-interactive never prompts. Optional --stub AGENTS.md or CLAUDE.md follows a
+successful install, preserving existing files. Rollback covers managed skills only.

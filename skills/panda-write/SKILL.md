@@ -1,6 +1,11 @@
 ---
 name: panda-write
-description: Create, review, or update evidence-based engineering documentation such as READMEs, developer guides, API guides, runbooks, architecture explanations, and technical handovers in English or Thai.
+description: Create, review, or update evidence-based engineering documentation such as READMEs, developer guides, API guides, runbooks, architecture explanations, and technical handovers in English or Thai. Gate writes.
+metadata:
+  invocation_mode: hybrid
+  profile: docs-brand
+  token_budget: "1900"
+  capabilities: write
 ---
 
 # Panda Write

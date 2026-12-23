@@ -1,0 +1,9 @@
+{
+  "plugin_description": "Independent engineering and product delivery skills with lightweight Panda Lead coordination.",
+  "installer_description": "Standalone Panda Suite skills installer",
+  "marketplace_description": "Engineering and product delivery skills",
+  "advisory": ["Claude", "Agents"],
+  "discovery": "./skills/",
+  "notices": "SEE LICENSE IN SOURCE_NOTICES.md",
+  "invocation": "docs/invocation-matrix.md"
+}

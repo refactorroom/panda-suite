@@ -1,6 +1,11 @@
 ---
 name: panda-security
-description: Audit application code, dependencies, CI/CD, Agent Skills, MCP integrations, and verification harnesses for security weaknesses; verify remediation with evidence-ranked findings and explicit coverage limits.
+description: Audit application code, dependencies, CI/CD, Agent Skills, MCP integrations, and verification harnesses for security weaknesses; verify remediation with evidence-ranked findings and explicit coverage limits. Gate writes.
+metadata:
+  invocation_mode: hybrid
+  profile: security
+  token_budget: "1900"
+  capabilities: security
 ---
 
 # Panda Security

@@ -1,0 +1,546 @@
+{
+  "chains": {
+    "defect": {
+      "all_text": 30695,
+      "missing": [],
+      "session": 32996,
+      "skills": [
+        "panda-lead",
+        "panda-plan",
+        "panda-brainstorm",
+        "panda-impact",
+        "panda-debugger",
+        "panda-execute",
+        "panda-review"
+      ]
+    },
+    "expanded": {
+      "all_text": 24361,
+      "missing": [],
+      "session": 26734,
+      "skills": [
+        "panda-lead",
+        "panda-plan",
+        "panda-brainstorm",
+        "panda-impact",
+        "panda-execute",
+        "panda-review"
+      ]
+    },
+    "fixed": {
+      "all_text": 21508,
+      "missing": [],
+      "session": 24062,
+      "skills": [
+        "panda-lead",
+        "panda-plan",
+        "panda-execute",
+        "panda-review"
+      ]
+    }
+  },
+  "distribution": "standalone",
+  "estimator": "lf-ceil4-v1",
+  "profile": "full",
+  "revision": "9ce63ac11bf26c53df08432ee14ec40fb03807f3bf2524aaf65b220f46c9d0a1",
+  "skills": {
+    "buddhist-method": {
+      "body": 357,
+      "cap": 1900,
+      "discovery": 64,
+      "largest": 4143,
+      "references": 6883,
+      "resources": {
+        "references/ariyasacca-debug.md": 755,
+        "references/extended-principles.md": 4143,
+        "references/working-method.md": 1985
+      },
+      "single": 4564,
+      "worst": 7304
+    },
+    "panda-blue": {
+      "body": 1474,
+      "cap": 1900,
+      "discovery": 136,
+      "largest": 2088,
+      "references": 5862,
+      "resources": {
+        "assets/command-contract.json": 412,
+        "assets/intelligence-sources.json": 717,
+        "assets/report-templates/CASE_SUMMARY.md": 252,
+        "assets/report-templates/DETECTION_COVERAGE.md": 200,
+        "assets/report-templates/INCIDENT_REPORT.md": 180,
+        "assets/report-templates/INCIDENT_TIMELINE.md": 151,
+        "assets/report-templates/THREAT_HUNT_REPORT.md": 178,
+        "assets/report-templates/VERIFICATION_REPORT.md": 215,
+        "references/commands.md": 435,
+        "references/evidence.md": 648,
+        "references/helpers.md": 683,
+        "references/integrations.md": 571,
+        "references/investigation.md": 660,
+        "references/reporting.md": 681,
+        "references/threat-intelligence.md": 1924,
+        "references/verification.md": 260,
+        "schemas/asset.schema.json": 397,
+        "schemas/case.schema.json": 871,
+        "schemas/evidence.schema.json": 496,
+        "schemas/finding.schema.json": 1528,
+        "schemas/intelligence.schema.json": 2088
+      },
+      "single": 3698,
+      "worst": 15157
+    },
+    "panda-brainstorm": {
+      "body": 1198,
+      "cap": 1900,
+      "discovery": 85,
+      "largest": 201,
+      "references": 507,
+      "resources": {
+        "references/adr.md": 186,
+        "references/principles.md": 120,
+        "references/spike.md": 201
+      },
+      "single": 1484,
+      "worst": 1790
+    },
+    "panda-clean": {
+      "body": 596,
+      "cap": 1900,
+      "discovery": 95,
+      "largest": 0,
+      "references": 0,
+      "resources": {},
+      "single": 691,
+      "worst": 691
+    },
+    "panda-cognitive": {
+      "body": 407,
+      "cap": 1900,
+      "discovery": 87,
+      "largest": 1308,
+      "references": 3577,
+      "resources": {
+        "assets/state.example.json": 199,
+        "assets/state.schema.json": 648,
+        "references/handoff.md": 399,
+        "references/lookup.md": 88,
+        "references/reasoning.md": 602,
+        "references/recovery.md": 1005,
+        "references/state.md": 1308,
+        "references/transfer.md": 175
+      },
+      "single": 1802,
+      "worst": 4918
+    },
+    "panda-craft": {
+      "body": 1541,
+      "cap": 1900,
+      "discovery": 116,
+      "largest": 842,
+      "references": 3096,
+      "resources": {
+        "references/acceptance.md": 364,
+        "references/adlc.md": 842,
+        "references/loop.md": 563,
+        "references/plan-graph.md": 509,
+        "references/principles.md": 120,
+        "references/storage.md": 345,
+        "references/worker-contract.md": 353
+      },
+      "single": 2499,
+      "worst": 4753
+    },
+    "panda-debugger": {
+      "body": 1974,
+      "cap": 1900,
+      "discovery": 72,
+      "largest": 871,
+      "references": 4288,
+      "resources": {
+        "references/backend-evidence.md": 556,
+        "references/causal-evidence.md": 708,
+        "references/chat-handoff.md": 839,
+        "references/frontend-browser.md": 520,
+        "references/investigation-guide.md": 794,
+        "references/report-template.md": 871
+      },
+      "single": 2917,
+      "worst": 6334
+    },
+    "panda-evaris": {
+      "body": 675,
+      "cap": 1900,
+      "discovery": 80,
+      "largest": 140,
+      "references": 140,
+      "resources": {
+        "references/invaris-integration.md": 140
+      },
+      "single": 895,
+      "worst": 895
+    },
+    "panda-execute": {
+      "body": 1531,
+      "cap": 1900,
+      "discovery": 85,
+      "largest": 1253,
+      "references": 4148,
+      "resources": {
+        "references/adr.md": 186,
+        "references/failure-recovery.md": 1253,
+        "references/glossary.md": 177,
+        "references/issue-sync.md": 230,
+        "references/plan-graph.md": 509,
+        "references/principles.md": 120,
+        "references/resume.md": 420,
+        "references/subagent-execution.md": 135,
+        "references/verification.md": 765,
+        "references/worker-contract.md": 353
+      },
+      "single": 2869,
+      "worst": 5764
+    },
+    "panda-git": {
+      "body": 1696,
+      "cap": 1900,
+      "discovery": 85,
+      "largest": 1134,
+      "references": 2757,
+      "resources": {
+        "references/commit-conventions.md": 1134,
+        "references/conflict-resolution.md": 308,
+        "references/history-and-recovery.md": 505,
+        "references/pre-commit-inspection.md": 450,
+        "references/repository-inspection.md": 360
+      },
+      "single": 2915,
+      "worst": 4538
+    },
+    "panda-impact": {
+      "body": 967,
+      "cap": 1900,
+      "discovery": 96,
+      "largest": 0,
+      "references": 0,
+      "resources": {},
+      "single": 1063,
+      "worst": 1063
+    },
+    "panda-invaris": {
+      "body": 714,
+      "cap": 1900,
+      "discovery": 81,
+      "largest": 0,
+      "references": 0,
+      "resources": {},
+      "single": 795,
+      "worst": 795
+    },
+    "panda-lead": {
+      "body": 1209,
+      "cap": 1900,
+      "discovery": 82,
+      "largest": 2066,
+      "references": 6173,
+      "resources": {
+        "references/adlc.md": 1205,
+        "references/handoff.md": 985,
+        "references/loop.md": 354,
+        "references/principles.md": 120,
+        "references/resume.md": 420,
+        "references/routes.md": 670,
+        "references/routing.md": 2066,
+        "references/worker-contract.md": 353
+      },
+      "single": 3357,
+      "worst": 7464
+    },
+    "panda-learn": {
+      "body": 1273,
+      "cap": 1900,
+      "discovery": 93,
+      "largest": 0,
+      "references": 0,
+      "resources": {},
+      "single": 1366,
+      "worst": 1366
+    },
+    "panda-logo": {
+      "body": 982,
+      "cap": 1900,
+      "discovery": 117,
+      "largest": 937,
+      "references": 937,
+      "resources": {
+        "references/production.md": 937
+      },
+      "single": 2036,
+      "worst": 2036
+    },
+    "panda-manual": {
+      "body": 701,
+      "cap": 1900,
+      "discovery": 85,
+      "largest": 413,
+      "references": 413,
+      "resources": {
+        "references/manual.md": 413
+      },
+      "single": 1199,
+      "worst": 1199
+    },
+    "panda-perf": {
+      "body": 1313,
+      "cap": 1900,
+      "discovery": 91,
+      "largest": 762,
+      "references": 762,
+      "resources": {
+        "references/profiling.md": 762
+      },
+      "single": 2166,
+      "worst": 2166
+    },
+    "panda-plan": {
+      "body": 1402,
+      "cap": 1900,
+      "discovery": 108,
+      "largest": 1066,
+      "references": 4880,
+      "resources": {
+        "references/adr.md": 186,
+        "references/dependencies.md": 733,
+        "references/execution-handoff.md": 1066,
+        "references/glossary.md": 177,
+        "references/issue-sync.md": 230,
+        "references/plan-graph.md": 509,
+        "references/planning.md": 810,
+        "references/principles.md": 120,
+        "references/processed-plans.md": 409,
+        "references/release-gates.md": 482,
+        "references/saving-plans.md": 158
+      },
+      "single": 2576,
+      "worst": 6390
+    },
+    "panda-red": {
+      "body": 1567,
+      "cap": 1900,
+      "discovery": 131,
+      "largest": 1594,
+      "references": 6367,
+      "resources": {
+        "assets/command-contract.json": 378,
+        "assets/report-templates/ATTACK_SURFACE.md": 140,
+        "assets/report-templates/BUG_BOUNTY_REPORT.md": 207,
+        "assets/report-templates/CASE_SUMMARY.md": 252,
+        "assets/report-templates/DETECTION_COVERAGE.md": 200,
+        "assets/report-templates/RECON_REPORT.md": 144,
+        "assets/report-templates/SECURITY_SCAN.md": 317,
+        "assets/report-templates/SIMULATION_REPORT.md": 177,
+        "references/commands.md": 608,
+        "references/engagement.md": 520,
+        "references/evidence.md": 648,
+        "references/helpers.md": 1110,
+        "references/integrations.md": 518,
+        "references/reconnaissance.md": 396,
+        "references/reporting.md": 587,
+        "references/scan.md": 1427,
+        "references/validation.md": 553,
+        "schemas/asset.schema.json": 397,
+        "schemas/case.schema.json": 871,
+        "schemas/engagement.schema.json": 1130,
+        "schemas/evidence.schema.json": 496,
+        "schemas/finding.schema.json": 1528,
+        "schemas/scan-metadata.schema.json": 1594
+      },
+      "single": 3292,
+      "worst": 15896
+    },
+    "panda-refactor": {
+      "body": 1739,
+      "cap": 1900,
+      "discovery": 120,
+      "largest": 658,
+      "references": 1448,
+      "resources": {
+        "references/compatibility.md": 658,
+        "references/modes.md": 193,
+        "references/principles.md": 120,
+        "references/saved-plan.md": 118,
+        "references/specialist-routing.md": 359
+      },
+      "single": 2517,
+      "worst": 3307
+    },
+    "panda-release": {
+      "body": 1220,
+      "cap": 1900,
+      "discovery": 94,
+      "largest": 0,
+      "references": 0,
+      "resources": {},
+      "single": 1314,
+      "worst": 1314
+    },
+    "panda-requirements": {
+      "body": 1106,
+      "cap": 1900,
+      "discovery": 93,
+      "largest": 177,
+      "references": 297,
+      "resources": {
+        "references/glossary.md": 177,
+        "references/principles.md": 120
+      },
+      "single": 1376,
+      "worst": 1496
+    },
+    "panda-research": {
+      "body": 1006,
+      "cap": 1900,
+      "discovery": 95,
+      "largest": 201,
+      "references": 201,
+      "resources": {
+        "references/spike.md": 201
+      },
+      "single": 1302,
+      "worst": 1302
+    },
+    "panda-review": {
+      "body": 1508,
+      "cap": 1900,
+      "discovery": 85,
+      "largest": 177,
+      "references": 297,
+      "resources": {
+        "references/glossary.md": 177,
+        "references/principles.md": 120
+      },
+      "single": 1770,
+      "worst": 1890
+    },
+    "panda-security": {
+      "body": 1825,
+      "cap": 1900,
+      "discovery": 92,
+      "largest": 1966,
+      "references": 4693,
+      "resources": {
+        "assets/findings.example.json": 599,
+        "assets/findings.schema.json": 1966,
+        "references/agent-security.md": 858,
+        "references/audit-guide.md": 988,
+        "references/harness-security.md": 1154,
+        "references/reporting.md": 791,
+        "references/supply-chain.md": 440,
+        "references/tooling.md": 462
+      },
+      "single": 3883,
+      "worst": 9175
+    },
+    "panda-setup": {
+      "body": 1526,
+      "cap": 1900,
+      "discovery": 114,
+      "largest": 967,
+      "references": 7684,
+      "resources": {
+        "references/agent-harness.md": 876,
+        "references/combined-projects.md": 434,
+        "references/discovery-and-versions.md": 967,
+        "references/gitignore-and-artifacts.md": 587,
+        "references/glossary.md": 177,
+        "references/readiness.md": 572,
+        "references/stack-discovery.md": 806,
+        "references/stack-notes.md": 127,
+        "references/stacks/go-fiber.md": 555,
+        "references/stacks/nextjs.md": 656,
+        "references/stacks/node-fastify.md": 534,
+        "references/stacks/python-fastapi.md": 535,
+        "references/stacks/react-vite.md": 473,
+        "references/stacks/vue-vite.md": 385
+      },
+      "single": 2607,
+      "worst": 9324
+    },
+    "panda-simplify": {
+      "body": 864,
+      "cap": 1900,
+      "discovery": 89,
+      "largest": 120,
+      "references": 120,
+      "resources": {
+        "references/principles.md": 120
+      },
+      "single": 1073,
+      "worst": 1073
+    },
+    "panda-skill-lab": {
+      "body": 1475,
+      "cap": 1900,
+      "discovery": 87,
+      "largest": 1263,
+      "references": 1263,
+      "resources": {
+        "assets/cases.md": 171,
+        "assets/scorecard.md": 293,
+        "references/benchmark.md": 1263
+      },
+      "single": 2825,
+      "worst": 3289
+    },
+    "panda-spec": {
+      "body": 1316,
+      "cap": 1900,
+      "discovery": 86,
+      "largest": 534,
+      "references": 897,
+      "resources": {
+        "references/adr.md": 186,
+        "references/glossary.md": 177,
+        "references/specification.md": 534
+      },
+      "single": 1936,
+      "worst": 2299
+    },
+    "panda-test": {
+      "body": 1724,
+      "cap": 1900,
+      "discovery": 82,
+      "largest": 748,
+      "references": 748,
+      "resources": {
+        "references/focused-mutation.md": 748
+      },
+      "single": 2554,
+      "worst": 2554
+    },
+    "panda-write": {
+      "body": 1613,
+      "cap": 1900,
+      "discovery": 88,
+      "largest": 795,
+      "references": 1868,
+      "resources": {
+        "references/document-formatting.md": 348,
+        "references/engineering-documents.md": 795,
+        "references/prose-and-inventories.md": 366,
+        "references/saved-documents.md": 359
+      },
+      "single": 2496,
+      "worst": 3569
+    }
+  },
+  "totals": {
+    "body": 38499,
+    "defect": 30695,
+    "discovery": 2914,
+    "expanded": 24361,
+    "fixed": 21508,
+    "references": 70306
+  },
+  "version": "2.0.0"
+}

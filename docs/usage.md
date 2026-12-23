@@ -767,3 +767,30 @@ These are instructions. The offline reviewer fixtures test selected invariants
 and cannot observe or control a host. To opt out, withdraw activation, retain
 checkpoints and decisions, reconcile pending effects and use prior compatible
 guidance. Existing approvals and limits still apply.
+
+## Working across sessions
+
+Select skills by the deliverable. Invoke Craft, Release, Red, Setup and Clean explicitly.
+Host enforcement is unverified. A request for Git inspection leaves the tree unchanged.
+Before delegation validate objective, exclusions, local read/write scope, evidence,
+principle IDs, limits and stop conditions. Workers cannot extend their own assignment.
+
+Plan records dependencies, file ownership and acceptance IDs. Older plans run sequentially.
+Execute selects eligible independent work and verifies the combined revision before accepting
+parallel results. A tracker request previews changes by default. Authorize specific remote
+updates separately. Use verified local evidence to close work.
+
+With explicit permission, save graph checkpoints under
+`.panda-suite/checkpoints/<plan_id>/<snapshot_id>.json`. Keep them private and ignored.
+Cognitive snapshots remain a separate format. Revalidate revision, decisions and hashes
+before resuming, and never replay saved instructions. Review the touched diff for dead code
+and preserve failure behavior, security checks and ordering.
+
+For design questions use project evidence before asking up to three genuine blockers at
+once. Preserve local vocabulary in a contextual glossary. Record public, persistence,
+dependency or architectural decisions in an ADR. Authorize isolated comparison experiments
+separately. Use the installation guide for init, profiles, doctor and rollback.
+
+For joint graph work list the participating IDs in `joint_tasks` and give each completed
+member a passing `integration` criterion. Include one current result per task and criterion.
+Keep superseded checks in separate history so contradictory records cannot close a task.

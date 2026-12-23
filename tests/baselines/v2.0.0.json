@@ -1,0 +1,1945 @@
+{
+  "estimator": "lf-ceil4-v1",
+  "coverage": "SKILL.md split after closing delimiter newline + references/**/*.md",
+  "fixed": "lead plan execute review",
+  "expanded": "fixed + craft brainstorm impact",
+  "prior": {
+    "revision": "c2f4cc5d526a796979e85f0322e197a858b54979",
+    "skills": {
+      "buddhist-method": {
+        "discovery": 64,
+        "body": 357,
+        "references": 6883,
+        "largest": 4143,
+        "entry_bytes": 1694
+      },
+      "panda-blue": {
+        "discovery": 110,
+        "body": 1474,
+        "references": 5862,
+        "largest": 1924,
+        "entry_bytes": 6331
+      },
+      "panda-brainstorm": {
+        "discovery": 52,
+        "body": 908,
+        "references": 0,
+        "largest": 0,
+        "entry_bytes": 3847
+      },
+      "panda-cognitive": {
+        "discovery": 56,
+        "body": 407,
+        "references": 3305,
+        "largest": 1036,
+        "entry_bytes": 1848
+      },
+      "panda-craft": {
+        "discovery": 84,
+        "body": 1598,
+        "references": 0,
+        "largest": 0,
+        "entry_bytes": 6787
+      },
+      "panda-debugger": {
+        "discovery": 72,
+        "body": 1960,
+        "references": 4122,
+        "largest": 871,
+        "entry_bytes": 8128
+      },
+      "panda-evaris": {
+        "discovery": 51,
+        "body": 675,
+        "references": 140,
+        "largest": 140,
+        "entry_bytes": 2903
+      },
+      "panda-execute": {
+        "discovery": 57,
+        "body": 1925,
+        "references": 730,
+        "largest": 595,
+        "entry_bytes": 7923
+      },
+      "panda-git": {
+        "discovery": 58,
+        "body": 1348,
+        "references": 2757,
+        "largest": 1134,
+        "entry_bytes": 5628
+      },
+      "panda-impact": {
+        "discovery": 64,
+        "body": 872,
+        "references": 0,
+        "largest": 0,
+        "entry_bytes": 3749
+      },
+      "panda-invaris": {
+        "discovery": 52,
+        "body": 714,
+        "references": 0,
+        "largest": 0,
+        "entry_bytes": 3062
+      },
+      "panda-lead": {
+        "discovery": 54,
+        "body": 1514,
+        "references": 2429,
+        "largest": 2029,
+        "entry_bytes": 6271
+      },
+      "panda-learn": {
+        "discovery": 64,
+        "body": 1273,
+        "references": 0,
+        "largest": 0,
+        "entry_bytes": 5346
+      },
+      "panda-logo": {
+        "discovery": 89,
+        "body": 982,
+        "references": 937,
+        "largest": 937,
+        "entry_bytes": 4280
+      },
+      "panda-manual": {
+        "discovery": 55,
+        "body": 701,
+        "references": 413,
+        "largest": 413,
+        "entry_bytes": 3023
+      },
+      "panda-perf": {
+        "discovery": 63,
+        "body": 1313,
+        "references": 762,
+        "largest": 762,
+        "entry_bytes": 5504
+      },
+      "panda-plan": {
+        "discovery": 81,
+        "body": 1942,
+        "references": 2310,
+        "largest": 733,
+        "entry_bytes": 8096
+      },
+      "panda-red": {
+        "discovery": 101,
+        "body": 1567,
+        "references": 6367,
+        "largest": 1427,
+        "entry_bytes": 6669
+      },
+      "panda-refactor": {
+        "discovery": 90,
+        "body": 1773,
+        "references": 1135,
+        "largest": 658,
+        "entry_bytes": 7451
+      },
+      "panda-release": {
+        "discovery": 62,
+        "body": 921,
+        "references": 0,
+        "largest": 0,
+        "entry_bytes": 3932
+      },
+      "panda-requirements": {
+        "discovery": 60,
+        "body": 855,
+        "references": 0,
+        "largest": 0,
+        "entry_bytes": 3659
+      },
+      "panda-research": {
+        "discovery": 62,
+        "body": 978,
+        "references": 0,
+        "largest": 0,
+        "entry_bytes": 4159
+      },
+      "panda-review": {
+        "discovery": 54,
+        "body": 1105,
+        "references": 0,
+        "largest": 0,
+        "entry_bytes": 4639
+      },
+      "panda-security": {
+        "discovery": 63,
+        "body": 1825,
+        "references": 4693,
+        "largest": 1154,
+        "entry_bytes": 7549
+      },
+      "panda-setup": {
+        "discovery": 83,
+        "body": 1379,
+        "references": 7507,
+        "largest": 967,
+        "entry_bytes": 5843
+      },
+      "panda-simplify": {
+        "discovery": 56,
+        "body": 725,
+        "references": 0,
+        "largest": 0,
+        "entry_bytes": 3139
+      },
+      "panda-skill-lab": {
+        "discovery": 58,
+        "body": 1228,
+        "references": 1263,
+        "largest": 1263,
+        "entry_bytes": 5141
+      },
+      "panda-spec": {
+        "discovery": 57,
+        "body": 1025,
+        "references": 534,
+        "largest": 534,
+        "entry_bytes": 4332
+      },
+      "panda-test": {
+        "discovery": 55,
+        "body": 1501,
+        "references": 748,
+        "largest": 748,
+        "entry_bytes": 6224
+      },
+      "panda-write": {
+        "discovery": 59,
+        "body": 1613,
+        "references": 1868,
+        "largest": 795,
+        "entry_bytes": 6685
+      }
+    },
+    "totals": {
+      "discovery": 1986,
+      "body": 36458,
+      "references": 54765,
+      "fixed": 12201,
+      "expanded": 15779
+    },
+    "files": {
+      "buddhist-method/LICENSE": [
+        1064,
+        "efb22e2ac42a78b3351c7fb0339590e7ba3c2036aa388f4ed65c3cbc558aedb4"
+      ],
+      "buddhist-method/README.md": [
+        7953,
+        "0ae19cac5e80b65aacadaf1724260c4d210c18a4a1568756afc4d67742616824"
+      ],
+      "buddhist-method/README.th.md": [
+        13135,
+        "368ca11b0bfcb55adaae22ec458669da5bb20038dbc12a79ae1a30e33981c3ef"
+      ],
+      "buddhist-method/SKILL.md": [
+        1694,
+        "3de497d618cf810ae70353cd7cd6b0b32cad022217d32aff6f7cb1bc6f6a8f25"
+      ],
+      "buddhist-method/references/ariyasacca-debug.md": [
+        3112,
+        "8345e2d85c6757678349d32e8635a736e4d2c0822390c4cf09fc452579908a1b"
+      ],
+      "buddhist-method/references/extended-principles.md": [
+        17390,
+        "63418b4bb5ecb41eb68538b4bde42bf47d36272e9d73714ed95168d891dae88a"
+      ],
+      "buddhist-method/references/working-method.md": [
+        8160,
+        "497c44204d01ae76863073e6ebb66b90dc365b29030c87394e218121006af5c6"
+      ],
+      "buddhist-method/tests/pressure-baseline.md": [
+        5040,
+        "080aa7b5a1cf4e0d1fa20a6cc6706bd0d1e0e005009e525e4481dc5dc4be17b1"
+      ],
+      "panda-blue/SKILL.md": [
+        6331,
+        "8f2aa7238ef03a803aa248a79490b885abd995d70619c75e995fd87a48c2a94c"
+      ],
+      "panda-blue/assets/command-contract.json": [
+        1648,
+        "4679e184620356411866f38cd362094e33bb2fedb5f090a495400c6e90782b39"
+      ],
+      "panda-blue/assets/intelligence-sources.json": [
+        2866,
+        "19672aeab71ac911862c5a7d9c2121ffe9b13d72b2d8ad3b8c193ed9a59df017"
+      ],
+      "panda-blue/assets/report-templates/CASE_SUMMARY.md": [
+        1008,
+        "45f7350acdc6e1b2f44d9da8138a0bebf8bfc99fae834338f9ccb4203a850e3c"
+      ],
+      "panda-blue/assets/report-templates/DETECTION_COVERAGE.md": [
+        797,
+        "ea789a16eacda7c2535965e820ab88c69bdc0fe2a066f18912af30d58d86de69"
+      ],
+      "panda-blue/assets/report-templates/INCIDENT_REPORT.md": [
+        719,
+        "16e6f5fc2d06246e4f16d6c9c22f856c8557a827f8f82878ac04d6d8414a4cd6"
+      ],
+      "panda-blue/assets/report-templates/INCIDENT_TIMELINE.md": [
+        604,
+        "35032125133b37c6c3df4afd7100b9e2eb610316e7b33f8c5e242867e76ad887"
+      ],
+      "panda-blue/assets/report-templates/THREAT_HUNT_REPORT.md": [
+        710,
+        "8a7bccfebd5e58bc47d40b39ea368695add7cfca439d5162234b13e10dd24590"
+      ],
+      "panda-blue/assets/report-templates/VERIFICATION_REPORT.md": [
+        857,
+        "acde40f1c895e3d2d79a098874e55a14579a21f8efb81c5f0a87d03c9f1ade38"
+      ],
+      "panda-blue/references/commands.md": [
+        1742,
+        "41c5ff2d6c77886487496fb2f79a4b8d481dd4741f2054991aff128fd0c99075"
+      ],
+      "panda-blue/references/evidence.md": [
+        2590,
+        "c9ee8f6e47c3acb48f63fb0b5acd460238ffd16988d25eea325048e9a4ad45cf"
+      ],
+      "panda-blue/references/helpers.md": [
+        2731,
+        "f704c9a84a94c81f27d73ad7fddfed47d461c473f2a0e2ec277a62f7d2b948f9"
+      ],
+      "panda-blue/references/integrations.md": [
+        2284,
+        "d33f5df85ece04d4761329526d0ca2a11e40490d418e20ff8e9c079996e21fe0"
+      ],
+      "panda-blue/references/investigation.md": [
+        2637,
+        "13680fbe6b51a982a0177511ce3dfa45c7e608b217a37a75466f88c9a9b420c1"
+      ],
+      "panda-blue/references/reporting.md": [
+        2734,
+        "ee1ec126444f4a1b395c2e802a977c50331e48edce944cd24e8a720f6168eacd"
+      ],
+      "panda-blue/references/threat-intelligence.md": [
+        7696,
+        "6e14acf677d6d1737927ce72dcf03cb6cef8e1d55bdc5366b2a1b7260b9808d0"
+      ],
+      "panda-blue/references/verification.md": [
+        1039,
+        "408f6979f5cc9067b112948919ffb941947e48c9ff4f2958f4c4e31591c406a1"
+      ],
+      "panda-blue/schemas/asset.schema.json": [
+        1587,
+        "a900642ea1d5f3503978931acc6dedf98540d619e1e41822ee26c50b42e745c0"
+      ],
+      "panda-blue/schemas/case.schema.json": [
+        3483,
+        "cd34a3422c2a88f69c85993da733b903bee3e7ca20d009721724467823352c7a"
+      ],
+      "panda-blue/schemas/evidence.schema.json": [
+        1982,
+        "5ff544afaa6ac2fb51859cc097f1d7b52f8f0af5759a892d45c6a938ba433d6a"
+      ],
+      "panda-blue/schemas/finding.schema.json": [
+        6110,
+        "44fa927b78047ad4fcaa894ed4fc6b9d581e9d2e023d6ebc94d1983ec0949eef"
+      ],
+      "panda-blue/schemas/intelligence.schema.json": [
+        8351,
+        "fb2c67ef35dc4a3af058077c254f21ebaed76e5fe1fb623e5f9d9c6d26807889"
+      ],
+      "panda-blue/scripts/blue.py": [
+        5101,
+        "867c3d4604af0131527fe78f9396599e23a91e1bb9d802017921b6714a70bbaf"
+      ],
+      "panda-blue/scripts/case_core.py": [
+        10321,
+        "32f511bcd6ce5c86e1468ad72a753d5660984bf5fdd9b3eac72deb510141e18d"
+      ],
+      "panda-blue/scripts/commands.py": [
+        4795,
+        "9b923d0579a0cccc448cafcb3530585d5314cdc3ba11d64313a488dbbf66c0fd"
+      ],
+      "panda-blue/scripts/components.py": [
+        5687,
+        "80831b29992f404727061e520667270c9fa09fd448aa4be862e6fe59f10b130b"
+      ],
+      "panda-blue/scripts/intel.py": [
+        34790,
+        "020866dc7dcdf7a48b40b94c8c940381e68fec73fa965a9df2f805545b56c11d"
+      ],
+      "panda-blue/scripts/intel_net.py": [
+        6306,
+        "046a2d2bad8a191e5f62578733b53fcc04228dba0c7eee044d5904fe9c9990db"
+      ],
+      "panda-blue/scripts/intel_sources.py": [
+        12126,
+        "7ce0e2515c94d0ff06c0c9c9755389c6f9fc6801a42e86f647599d293fc79ff9"
+      ],
+      "panda-blue/scripts/intel_store.py": [
+        4808,
+        "7c470e49a02c2a7a57234c8ba06e07304f5850df35a588768d5ec4d1d9190fb1"
+      ],
+      "panda-brainstorm/SKILL.md": [
+        3847,
+        "9c17a095a7ce5b54b98147d573be948f119ab3dd9dab369e3b2e20a7bd93f8c2"
+      ],
+      "panda-cognitive/SKILL.md": [
+        1848,
+        "b9fa344fba9d772068728fbd040ec5e777934b8f39839b5864b6b54389f387c1"
+      ],
+      "panda-cognitive/assets/state.example.json": [
+        794,
+        "4d17eb6de787b787dcdfe53b0f1a7dbf19b81c8382ebf56fd5c5ebcd49ec141c"
+      ],
+      "panda-cognitive/assets/state.schema.json": [
+        2589,
+        "689c86d5b8175d0fc215e882f0584fe30332407a10539abf687ee1a0835d8ec6"
+      ],
+      "panda-cognitive/references/handoff.md": [
+        1606,
+        "548f6519804380d7f328631d8360c69300bddc11e8c766b2be763105c4d1c513"
+      ],
+      "panda-cognitive/references/lookup.md": [
+        349,
+        "edda7c26b4af27bda8d4779ddf7faec25c1f329c19fe31573ab3bcedefc36c75"
+      ],
+      "panda-cognitive/references/reasoning.md": [
+        2405,
+        "d516a328d1bd59fb8d5c244a2c13fb794dd42160ca4622a35b365514e4233abb"
+      ],
+      "panda-cognitive/references/recovery.md": [
+        4025,
+        "faa75200911f787c7d85f5286e93de9b89518112cadb9cca221b957e59b99dee"
+      ],
+      "panda-cognitive/references/state.md": [
+        4143,
+        "9e074a2cd9334719c99ba184cee940c8d81714023b30644071c1d3981159f1d4"
+      ],
+      "panda-cognitive/references/transfer.md": [
+        699,
+        "6f9823a9c0de623c4636975dec5bc30f7fde6455d470b50f2299bc2a51c814a2"
+      ],
+      "panda-cognitive/scripts/checkpoint_handoff.py": [
+        1537,
+        "d593510a345fcfea250db27a0653b5b4500a8b0db337ef58aac7d158c82c0425"
+      ],
+      "panda-cognitive/scripts/checkpoint_inventory.py": [
+        1534,
+        "dbb8c247f428058d2710c58313b85c184a231ece17abb818986bd9c0931747d4"
+      ],
+      "panda-cognitive/scripts/cognitive_host.py": [
+        7410,
+        "e757d77f24d7d66405f9a91c78476c6786b22fd21a4f4fbc04dc080c831b14df"
+      ],
+      "panda-craft/SKILL.md": [
+        6787,
+        "bc908d9c75ee9b9612a58b1fa23d43f0596aa9f957160fb3cea1798ff0382f0d"
+      ],
+      "panda-debugger/README.md": [
+        3918,
+        "ac2c04c16413c01a88d9d9dc40318fc02cba5e9ab0457f6db19e0970af1baefc"
+      ],
+      "panda-debugger/SKILL.md": [
+        8128,
+        "2b490181e85435ff1612e2aaa65c6dc3eb257ce956e64cc8a60c4565baecf77d"
+      ],
+      "panda-debugger/references/backend-evidence.md": [
+        2232,
+        "5eb5c6e06791665a1402973bc8c6ecefb5b785a597b22a6ebb63ac1e10384237"
+      ],
+      "panda-debugger/references/causal-evidence.md": [
+        2832,
+        "fd6a9b769e34e2608316bb4e684ca6c8273429fd05dc40a59428a1a1c905b584"
+      ],
+      "panda-debugger/references/chat-handoff.md": [
+        2707,
+        "2ef4266ac7f027529f5a379a28ecd32ce33dae98033df03737428276ae7784d8"
+      ],
+      "panda-debugger/references/frontend-browser.md": [
+        2079,
+        "36c97988c239d06b750d74656679784701907114e830e3a1b505b055a32d6533"
+      ],
+      "panda-debugger/references/investigation-guide.md": [
+        3191,
+        "becbfd6b1dc4c82f5b304f462d990292632909dc0ac325f2903feff8d5793741"
+      ],
+      "panda-debugger/references/report-template.md": [
+        3521,
+        "8ad771df678f14944e5a42c22bd5c285b5659030748e66b27ecc8cc49b3fe81d"
+      ],
+      "panda-debugger/source-metadata/.agents/plugins/marketplace.json": [
+        367,
+        "c57607db63599b3e29c249933b8d184dee8f0f6c603cc396115c82270700b33c"
+      ],
+      "panda-debugger/source-metadata/.claude-plugin/marketplace.json": [
+        438,
+        "1251eeac1730f00627a544f99c34ec14c2a91a95089eed47428730e210ff3b11"
+      ],
+      "panda-debugger/source-metadata/.claude-plugin/plugin.json": [
+        500,
+        "7533bf9e73140de40526c867f469750aea4b028bd2bf5559b6672f5d78417425"
+      ],
+      "panda-debugger/source-metadata/.codex-plugin/plugin.json": [
+        1152,
+        "825494abfe66a51d700105a423efa7e2b767e776283dcf1eac4cc07234f86fdc"
+      ],
+      "panda-debugger/source-metadata/.gitignore": [
+        19,
+        "862263fa1f46c20f0d1e4dac5ffcc75abd55c08211b2c3864c5f8764b9d87793"
+      ],
+      "panda-debugger/tests/evaluation.md": [
+        8036,
+        "0db933d331e1ff8485c590dc18fbbdca0f757e19aa87014da76c4fa1ed2ba355"
+      ],
+      "panda-debugger/tests/fixtures/backend-uncommitted-transfer/README.md": [
+        741,
+        "0a412a4a8ac541f5fc00936cdb867680c90cdc2867216c6ae0cfbcb100015869"
+      ],
+      "panda-debugger/tests/fixtures/backend-uncommitted-transfer/test_transfer.py": [
+        1313,
+        "536f31ce03e7372c5fa62a7f361c807f017f818d4b2dc536c575bef8cc6b6d69"
+      ],
+      "panda-debugger/tests/fixtures/backend-uncommitted-transfer/transfer.py": [
+        910,
+        "3ee53bc14182ef1062307d5115fb4740513f14fbc3b707d602e189efede73caf"
+      ],
+      "panda-debugger/tests/fixtures/frontend-stale-results/README.md": [
+        1095,
+        "e793dd605a2fa85094558abf472ddab2fc71be0954300a8dd817b772915a2010"
+      ],
+      "panda-debugger/tests/fixtures/frontend-stale-results/index.html": [
+        1220,
+        "595f4249ad2d0d10406012cb9414b2887514e2bbdc8ff09edc572b60433d7555"
+      ],
+      "panda-debugger/tests/fixtures/frontend-stale-results/search.mjs": [
+        284,
+        "ef0d9a65f8cd5efa49cb8660f8f064849e73086257bd75528ad4c2bbeef1494f"
+      ],
+      "panda-debugger/tests/fixtures/frontend-stale-results/server.py": [
+        1357,
+        "217a6ca54736e054421998900cdae481f6ebec7c2701921686acbb3e751369de"
+      ],
+      "panda-debugger/tests/fixtures/frontend-stale-results/test_search.mjs": [
+        731,
+        "4738e0ac743e5b9270b83463c51870393f2385b9b46b15d2f2f0b519b5d20f69"
+      ],
+      "panda-debugger/tests/scenarios/concurrency-bug.md": [
+        2038,
+        "0b39ba60f0d65de99afc2e8a0b4c82e39f7c639b86ad7bcd10e480c692831141"
+      ],
+      "panda-debugger/tests/scenarios/nil-pointer.md": [
+        2463,
+        "cbf003ea31e5c8610373a65f0b0aaaee8ee9416891c4a90545141ebe59d90676"
+      ],
+      "panda-debugger/tests/scenarios/transaction-failure.md": [
+        2126,
+        "8f778c86e1690b8a19331868cfaef3a1abee9ebcc8d50347f6e9e4d801f7844b"
+      ],
+      "panda-evaris/SKILL.md": [
+        2903,
+        "74b8aa619558352fde7b81a3a0b613391775e1476a28a32e11d6aa590891a944"
+      ],
+      "panda-evaris/references/invaris-integration.md": [
+        559,
+        "f34f5dd1ce5809ee9826c3dc11abfe3a1583b585bd08a25f8a1ef93276b00821"
+      ],
+      "panda-execute/SKILL.md": [
+        7923,
+        "822a210ff6e00df48b62ec49a927b907bb116d16368dd38fca13ea63ff3f9840"
+      ],
+      "panda-execute/references/failure-recovery.md": [
+        2379,
+        "cbec4548481ac5f86d7ca775551f2e519f81befc9ac1eb0b8e32ee3e74eef68b"
+      ],
+      "panda-execute/references/subagent-execution.md": [
+        539,
+        "3299e3cffe4a055180184dbfc1413ee0ec76ca7a90d2848fb2d9a8a60ef6d7c9"
+      ],
+      "panda-git/README.md": [
+        1065,
+        "eaaa7ed5b1ca0342f9cd9f51245fd8a0f6c698b19595ef9638a3522eee122206"
+      ],
+      "panda-git/SKILL.md": [
+        5628,
+        "3bb88512d6c7bdfe3c81feb137e383357d3a3c6b1c4903b7136f5b08b89986e3"
+      ],
+      "panda-git/references/commit-conventions.md": [
+        4536,
+        "6c17b4ba4c8d76e23571f682cbec6575b4ed6f02e5d229dea23f717eb2018934"
+      ],
+      "panda-git/references/conflict-resolution.md": [
+        1233,
+        "1a90918c5aa125658505e73f03f16b78e54bde64f65521ad8c35b653e18c895c"
+      ],
+      "panda-git/references/history-and-recovery.md": [
+        2017,
+        "1bdad788aa9a2eef1839c7b912a506d2c4a68b0f83cc8d7a98bcd6e1b72d0cd2"
+      ],
+      "panda-git/references/pre-commit-inspection.md": [
+        1798,
+        "9152d699451528187408479722775a58f4700aa4008559b49ea8408e6a21451f"
+      ],
+      "panda-git/references/repository-inspection.md": [
+        1438,
+        "3be0ced2b03470bcc6c7210d728686dbe1016088752016d59c37fa374a536094"
+      ],
+      "panda-impact/SKILL.md": [
+        3749,
+        "183042bdf59c38d1f7481e1357717c55e2c5cb3d2a605caeba9794aa3762fc19"
+      ],
+      "panda-invaris/SKILL.md": [
+        3062,
+        "4dad6bca56dd927ad448ecfbd646ca2f09c6a389c155d3950e8e5dae935cb9be"
+      ],
+      "panda-lead/SKILL.md": [
+        6271,
+        "034c00a11677bc0bfc8db2b175d0456753b5fcf60c1661842692343681dcf99d"
+      ],
+      "panda-lead/references/handoff.md": [
+        1600,
+        "cc8b6c8013a75f19ecc3a001a73d968320d55a39ae0e2cb681c235453466a4f2"
+      ],
+      "panda-lead/references/routing.md": [
+        8257,
+        "fb5644fb81a61e17e7975266aa6538e7decd2f923a828bfb446d110b8bed14be"
+      ],
+      "panda-learn/SKILL.md": [
+        5346,
+        "eea85ca05c8cbfceae5bd1415a786b2fcb8bd85867fc392bf558800296c6dca9"
+      ],
+      "panda-logo/SKILL.md": [
+        4280,
+        "549cf172842828cb2b5aad2079871f8d04aa740ef06721664f66dac114b3bc7e"
+      ],
+      "panda-logo/references/production.md": [
+        3752,
+        "245639e52b594e04e39f4a96febe91168a9e76e367cc65fbdebb737b55d88e8e"
+      ],
+      "panda-manual/SKILL.md": [
+        3023,
+        "8df7c062a3929c1ff58510b5bee97323c88349ebb4b0f295bd127f28d9033e88"
+      ],
+      "panda-manual/references/manual.md": [
+        1661,
+        "6663bd391b723d9a54c7f8dfb153e9a0c5a7dd5b31eed868c41915713aa03fe5"
+      ],
+      "panda-perf/SKILL.md": [
+        5504,
+        "cd149c47e38d88ed46f14f05bd6351a352f9c495a88705f9fd31a6b79c4a52f0"
+      ],
+      "panda-perf/references/profiling.md": [
+        3047,
+        "355564bf414ec2850001573b6f0deebce92811f2a20f50df182ac1ca68bb5b88"
+      ],
+      "panda-plan/SKILL.md": [
+        8096,
+        "f8bdb468967a26a8ae72455f5536c6da98e4658866186d304d57180627c696ef"
+      ],
+      "panda-plan/references/dependencies.md": [
+        2930,
+        "5c9bbb18062f13b717025ba4584e2e9c305a0d43dbfb1dc8478da5dfb9309d90"
+      ],
+      "panda-plan/references/execution-handoff.md": [
+        2120,
+        "234a3b819ab5ecea1a35021f5d2498190819f2f509c19afbbefe42788a33b00e"
+      ],
+      "panda-plan/references/processed-plans.md": [
+        1634,
+        "cfc444b681a3ee45f6e8b04cc5d94405cc1a2c2672a59b37ba67c5efccf299ee"
+      ],
+      "panda-plan/references/release-gates.md": [
+        1925,
+        "83f6c4e284840a54af2dd87d844a2584a4cddc654feef22bc74e590864fdd927"
+      ],
+      "panda-plan/references/saving-plans.md": [
+        631,
+        "9f39c81ca7c2a0d143e65bfe36abdc4fd1d109e04970ced802e565749e95ea1d"
+      ],
+      "panda-red/SKILL.md": [
+        6669,
+        "8f806fb3b3339577e0de062a8993af74d59ce094e963a712ab31551d6980d055"
+      ],
+      "panda-red/assets/command-contract.json": [
+        1511,
+        "efa898ee0ab7528e6713f9214508487994c94b151cc36fb053b77c991714acc2"
+      ],
+      "panda-red/assets/report-templates/ATTACK_SURFACE.md": [
+        560,
+        "cb0dade6994b59b88719d249c67a5b074ed83be7b10feb13fc77993b05c19489"
+      ],
+      "panda-red/assets/report-templates/BUG_BOUNTY_REPORT.md": [
+        828,
+        "ec85985f1a6e2f103a582eaef0944e0c3e05ed42fffc23068f5eccb2b5b43ddd"
+      ],
+      "panda-red/assets/report-templates/CASE_SUMMARY.md": [
+        1008,
+        "45f7350acdc6e1b2f44d9da8138a0bebf8bfc99fae834338f9ccb4203a850e3c"
+      ],
+      "panda-red/assets/report-templates/DETECTION_COVERAGE.md": [
+        797,
+        "ea789a16eacda7c2535965e820ab88c69bdc0fe2a066f18912af30d58d86de69"
+      ],
+      "panda-red/assets/report-templates/RECON_REPORT.md": [
+        574,
+        "44908947ea4ac2f9ee645b2c852fb51cddf6fe893f73fcae33ace29793610569"
+      ],
+      "panda-red/assets/report-templates/SECURITY_SCAN.md": [
+        1267,
+        "5a704ddbb67ac00aaa00dfdad4f5b80e5ab6005ecfbe2b0a10033ff55e110b99"
+      ],
+      "panda-red/assets/report-templates/SIMULATION_REPORT.md": [
+        707,
+        "a673de10887488061183de714540eb969c6a44a4aa91a906f771095821d59c8b"
+      ],
+      "panda-red/references/commands.md": [
+        2431,
+        "1acc76398ea876d411a2f2c90b66df9a5ceddb6c5c842039ad9ad0d54e99c6c7"
+      ],
+      "panda-red/references/engagement.md": [
+        2078,
+        "f0003dfc45222d858e49209abd49d9b441cae2ffa0f0da366c91ffb96f52fca5"
+      ],
+      "panda-red/references/evidence.md": [
+        2590,
+        "c9ee8f6e47c3acb48f63fb0b5acd460238ffd16988d25eea325048e9a4ad45cf"
+      ],
+      "panda-red/references/helpers.md": [
+        4438,
+        "981288e4d1a5b8523947697e48ce065de43e7102121166b4a9d89e515405d2c3"
+      ],
+      "panda-red/references/integrations.md": [
+        2072,
+        "58b5b4e17da880695a4382ae4d1e887c4c48bf7915efbeee32b790ba36fbaf2e"
+      ],
+      "panda-red/references/reconnaissance.md": [
+        1581,
+        "fb27f0549acca6b33e5e1578bf97e0ec50896a3f3ecafcf42e57604153bd02d6"
+      ],
+      "panda-red/references/reporting.md": [
+        2360,
+        "f38d56c19decf5472f5ebfa4dffb46895bef0a176f0cfa486d8788f83956281c"
+      ],
+      "panda-red/references/scan.md": [
+        5705,
+        "360dc6aecfb1752f5d04ff8079a93b57e124b0b72a130513930b7ffa2faf466d"
+      ],
+      "panda-red/references/validation.md": [
+        2226,
+        "cbf08665d16a111edcd7d7df1e9d77cd4cf2cbcbfae077b09540614d87d32c65"
+      ],
+      "panda-red/schemas/asset.schema.json": [
+        1587,
+        "a900642ea1d5f3503978931acc6dedf98540d619e1e41822ee26c50b42e745c0"
+      ],
+      "panda-red/schemas/case.schema.json": [
+        3483,
+        "cd34a3422c2a88f69c85993da733b903bee3e7ca20d009721724467823352c7a"
+      ],
+      "panda-red/schemas/engagement.schema.json": [
+        4517,
+        "df79b4cc0eb2e0550d5812f766e6217fb8ac2400f50e2c5e5720f4c75978a4a9"
+      ],
+      "panda-red/schemas/evidence.schema.json": [
+        1982,
+        "5ff544afaa6ac2fb51859cc097f1d7b52f8f0af5759a892d45c6a938ba433d6a"
+      ],
+      "panda-red/schemas/finding.schema.json": [
+        6110,
+        "44fa927b78047ad4fcaa894ed4fc6b9d581e9d2e023d6ebc94d1983ec0949eef"
+      ],
+      "panda-red/schemas/scan-metadata.schema.json": [
+        6374,
+        "8b4d6a6e54dd0364d409c9af7259e5065039b27cf972bbc6c439d75107a7fc10"
+      ],
+      "panda-red/scripts/case_core.py": [
+        10321,
+        "32f511bcd6ce5c86e1468ad72a753d5660984bf5fdd9b3eac72deb510141e18d"
+      ],
+      "panda-red/scripts/commands.py": [
+        4519,
+        "127b3928ec4508a7343c1c4c431b225d40582c606ebc2a4c210bbc403b83baca"
+      ],
+      "panda-red/scripts/red.py": [
+        15820,
+        "d7827b3e9b8dec414fa80423d9c08feeee44a11ff904badf922f38859b2db53e"
+      ],
+      "panda-red/scripts/scan.py": [
+        25307,
+        "6466fdc3dcd74d4feda3e546105ebf917050b588dbc617b6df368885dfc201d5"
+      ],
+      "panda-refactor/SKILL.md": [
+        7451,
+        "e55f01ed50d8758cfb96f70af62feb63b97474037ddd7a78fafe17e2bbca4f94"
+      ],
+      "panda-refactor/references/compatibility.md": [
+        2633,
+        "6a5343eccc1d6b9bf414b635a1b0908d4cea09e31dd192e55483798bda8777db"
+      ],
+      "panda-refactor/references/saved-plan.md": [
+        469,
+        "0ab0287df0a053c1d0cafa4447a81c86a227e481f60fb51e8640fcbea711d442"
+      ],
+      "panda-refactor/references/specialist-routing.md": [
+        1435,
+        "3ebb97446679bde5266cd59122f98137ee831e8ba42779fa026b4a2399441d58"
+      ],
+      "panda-release/SKILL.md": [
+        3932,
+        "094371cc16df3bdea9ffe1de50b63506497ee6d40c73e31a6df87bdb5bb3fc14"
+      ],
+      "panda-requirements/SKILL.md": [
+        3659,
+        "a95618c5dee952b60656ddd6dd2734f23d473748672ca12bb77143f7e8da0d73"
+      ],
+      "panda-research/SKILL.md": [
+        4159,
+        "7c7a7b586e4b9858a3f7ef8f8953fce7c424929d045e1a129d20d462924a87bb"
+      ],
+      "panda-review/SKILL.md": [
+        4639,
+        "c0a6766bcdb004e4bec15ca330f3a3500d6a50f7cf5c25f7256341e6a7b12b6b"
+      ],
+      "panda-security/SKILL.md": [
+        7549,
+        "339f7db49b0a133ee027fd152fcfa4512af1385756273551c64264855a7f1702"
+      ],
+      "panda-security/assets/findings.example.json": [
+        2395,
+        "4af5fd5c1a60019b80b9985e45d4589b8129d1f094f879529243ab9cb6009585"
+      ],
+      "panda-security/assets/findings.schema.json": [
+        7864,
+        "944e25f7cb35657b67fdcb3f6620c9ba3ed2b0e82b6f84e2fb87e594f6d07b89"
+      ],
+      "panda-security/references/agent-security.md": [
+        3439,
+        "8cf0ee7891d772aea84366285d62c40054a488932db62834b21dffbed56aa420"
+      ],
+      "panda-security/references/audit-guide.md": [
+        3950,
+        "0bc293d1371441b1a4ce226f7915f08023ab3eb4778d9b7262b4721577add713"
+      ],
+      "panda-security/references/harness-security.md": [
+        4630,
+        "67d800ce00e8ab123802cf8cd231569bfa910416eba582699483e2e26e06222f"
+      ],
+      "panda-security/references/reporting.md": [
+        3162,
+        "5300e1e0e8d22c11d7ecca085c702b34851f406615d9ffafe28a10def72f586e"
+      ],
+      "panda-security/references/supply-chain.md": [
+        1757,
+        "e6fcfe6b58f58f5860c22c2a591cb0e71825b1f75f6081875df74c9ad6a20741"
+      ],
+      "panda-security/references/tooling.md": [
+        1845,
+        "04dee10cdc4f0084f4d46e57c0f2095b45dfe968f87aa130480895dc49edbba8"
+      ],
+      "panda-setup/README.md": [
+        1314,
+        "56947aa2e73f7cca1c7be076301f14f5f68d15834147642b75a0c39898798672"
+      ],
+      "panda-setup/SKILL.md": [
+        5843,
+        "1a3b9feb7dcc1dbe6e2a10e6d5e4bb413861ab7dd1a4a53f801e801f9ea9b791"
+      ],
+      "panda-setup/references/agent-harness.md": [
+        3519,
+        "0f7d54fefc743383a9c80c716d0e422980e9354ccdc8b91f41bf36c1153869e5"
+      ],
+      "panda-setup/references/combined-projects.md": [
+        1735,
+        "de2657f4a11414acb423421594f162dc58194b91e6cd63e195a0b1c609bb0566"
+      ],
+      "panda-setup/references/discovery-and-versions.md": [
+        3865,
+        "b2ad61616a89f1e165c56b33d712b20cd342c81affbc9c39ec5a0f948b27cf17"
+      ],
+      "panda-setup/references/gitignore-and-artifacts.md": [
+        2345,
+        "3763613b0d33dcd1632aea69d9d7417095adb09fc283bdd205b187a02118c978"
+      ],
+      "panda-setup/references/readiness.md": [
+        2287,
+        "86cda1a9cdc67db9245f2200d9b848f004e183e4f66adafeee3e38539475799b"
+      ],
+      "panda-setup/references/stack-discovery.md": [
+        3223,
+        "3b5ccd33f5f778f6aba3327595ff76e90434308cb8ea5a95dea93113aeca760b"
+      ],
+      "panda-setup/references/stack-notes.md": [
+        508,
+        "96692dfccaefc418db899d5aca52799e3a9a33bd1dbf371bdb664c293a806066"
+      ],
+      "panda-setup/references/stacks/go-fiber.md": [
+        2220,
+        "82e4ad2baf374515de4f4c099fcc2d630ebe41d102f8ff790add38d1a0e1cb7a"
+      ],
+      "panda-setup/references/stacks/nextjs.md": [
+        2621,
+        "84e922b4ccc3b647537f70cac00e6da24fe4d028a572f9a6a0d68d5c8a90c8c4"
+      ],
+      "panda-setup/references/stacks/node-fastify.md": [
+        2134,
+        "e7a2f14877574255d7354d1d1297ba3329dc62b9afb961907df5d02cf6d95566"
+      ],
+      "panda-setup/references/stacks/python-fastapi.md": [
+        2138,
+        "18a40e0e86afadf56b07ad8f294ac1710152cfd8ac9ae65358859654a468f11f"
+      ],
+      "panda-setup/references/stacks/react-vite.md": [
+        1890,
+        "1ca9b69092cca7c4b4499a2df1f8b42752f3833fa1b43ba18f622162a96c606f"
+      ],
+      "panda-setup/references/stacks/vue-vite.md": [
+        1539,
+        "d6aff99d684769ff66947bf5ddba9c11242dc249f37547d55372d388dc43e7b6"
+      ],
+      "panda-simplify/SKILL.md": [
+        3139,
+        "0b2e6f0a4410266d415e27b449a0c16f5d66e9824fc77706c9d698c0949bffa3"
+      ],
+      "panda-skill-lab/SKILL.md": [
+        5141,
+        "7e81c63ff6becb48aa0f878f73ede737ff05264ddd85269b972fb33658ce2130"
+      ],
+      "panda-skill-lab/assets/cases.md": [
+        683,
+        "621e14efecfee1ffb6ec3f54884b53249e81c9ac062961aa2f7889fbbc3ccc54"
+      ],
+      "panda-skill-lab/assets/scorecard.md": [
+        1171,
+        "12574466415a20048caf4c21dfa799487d455fbfacdc203ef2a8d980299c8f28"
+      ],
+      "panda-skill-lab/references/benchmark.md": [
+        5066,
+        "532812ecf15c929ec9bcb60dd40d01d9c0b25c8ee568db807cda3c5d4b0ef55e"
+      ],
+      "panda-skill-lab/scripts/task.py": [
+        2436,
+        "a44bee832081a567dbeb92600eb833408cba32548d73f068dd01705b2091ecc6"
+      ],
+      "panda-spec/SKILL.md": [
+        4332,
+        "2c2864b544a49e540594d627dbb7df755826f58e8770479d7b8597f1e5a5e5fc"
+      ],
+      "panda-spec/references/specification.md": [
+        2183,
+        "a7380d1a37d047585cc6274b85be9392f162cbbfe58dbc830e242124d130cd0b"
+      ],
+      "panda-test/SKILL.md": [
+        6224,
+        "bc51a8690bc45ee02df69f8961c8035fb854ca756db07775ec6be2d2c4e96e44"
+      ],
+      "panda-test/references/focused-mutation.md": [
+        2990,
+        "22536343f9da5969492058ea350d673ed5ff723ad155fabdc354617c497032a9"
+      ],
+      "panda-write/SKILL.md": [
+        6685,
+        "cd54d756e5c74481bdb917fabed6f33dbf107f61ca43a16975f4529330d84652"
+      ],
+      "panda-write/references/document-formatting.md": [
+        1390,
+        "763ddd3214f7f6a2080f59e90c84499165342d2ccc5487271cb7524c743722ee"
+      ],
+      "panda-write/references/engineering-documents.md": [
+        3180,
+        "b927ac8e486a2742981c87efab8e57067fc6a63d25c80b026f35ee3cc5a736f9"
+      ],
+      "panda-write/references/prose-and-inventories.md": [
+        1551,
+        "c2567b7c8e857ed91dea923c8d7e1b41c3e21fde33621e0260f7d4a85d4bf949"
+      ],
+      "panda-write/references/saved-documents.md": [
+        1435,
+        "f0359a25e35331d0b339f7ed71a058cf36db09a741086926f708a5b874a947ac"
+      ]
+    }
+  },
+  "base": {
+    "revision": "4e803befb142d8f2240192aef5b0dff8486c8700",
+    "skills": {
+      "buddhist-method": {
+        "discovery": 64,
+        "body": 357,
+        "references": 6883,
+        "largest": 4143,
+        "entry_bytes": 1694
+      },
+      "panda-blue": {
+        "discovery": 110,
+        "body": 1474,
+        "references": 5862,
+        "largest": 1924,
+        "entry_bytes": 6331
+      },
+      "panda-brainstorm": {
+        "discovery": 52,
+        "body": 947,
+        "references": 0,
+        "largest": 0,
+        "entry_bytes": 4001
+      },
+      "panda-clean": {
+        "discovery": 64,
+        "body": 596,
+        "references": 0,
+        "largest": 0,
+        "entry_bytes": 2643
+      },
+      "panda-cognitive": {
+        "discovery": 56,
+        "body": 407,
+        "references": 3577,
+        "largest": 1308,
+        "entry_bytes": 1848
+      },
+      "panda-craft": {
+        "discovery": 84,
+        "body": 1801,
+        "references": 1750,
+        "largest": 842,
+        "entry_bytes": 7597
+      },
+      "panda-debugger": {
+        "discovery": 72,
+        "body": 1974,
+        "references": 4288,
+        "largest": 871,
+        "entry_bytes": 8184
+      },
+      "panda-evaris": {
+        "discovery": 51,
+        "body": 675,
+        "references": 140,
+        "largest": 140,
+        "entry_bytes": 2903
+      },
+      "panda-execute": {
+        "discovery": 57,
+        "body": 1981,
+        "references": 1388,
+        "largest": 1253,
+        "entry_bytes": 8150
+      },
+      "panda-git": {
+        "discovery": 58,
+        "body": 1696,
+        "references": 2757,
+        "largest": 1134,
+        "entry_bytes": 7020
+      },
+      "panda-impact": {
+        "discovery": 64,
+        "body": 911,
+        "references": 0,
+        "largest": 0,
+        "entry_bytes": 3903
+      },
+      "panda-invaris": {
+        "discovery": 52,
+        "body": 714,
+        "references": 0,
+        "largest": 0,
+        "entry_bytes": 3062
+      },
+      "panda-lead": {
+        "discovery": 54,
+        "body": 1701,
+        "references": 4610,
+        "largest": 2066,
+        "entry_bytes": 7019
+      },
+      "panda-learn": {
+        "discovery": 64,
+        "body": 1273,
+        "references": 0,
+        "largest": 0,
+        "entry_bytes": 5346
+      },
+      "panda-logo": {
+        "discovery": 89,
+        "body": 982,
+        "references": 937,
+        "largest": 937,
+        "entry_bytes": 4280
+      },
+      "panda-manual": {
+        "discovery": 55,
+        "body": 701,
+        "references": 413,
+        "largest": 413,
+        "entry_bytes": 3023
+      },
+      "panda-perf": {
+        "discovery": 63,
+        "body": 1313,
+        "references": 762,
+        "largest": 762,
+        "entry_bytes": 5504
+      },
+      "panda-plan": {
+        "discovery": 81,
+        "body": 1951,
+        "references": 2848,
+        "largest": 1066,
+        "entry_bytes": 8131
+      },
+      "panda-red": {
+        "discovery": 101,
+        "body": 1567,
+        "references": 6367,
+        "largest": 1427,
+        "entry_bytes": 6669
+      },
+      "panda-refactor": {
+        "discovery": 90,
+        "body": 1773,
+        "references": 1135,
+        "largest": 658,
+        "entry_bytes": 7451
+      },
+      "panda-release": {
+        "discovery": 62,
+        "body": 1220,
+        "references": 0,
+        "largest": 0,
+        "entry_bytes": 5127
+      },
+      "panda-requirements": {
+        "discovery": 60,
+        "body": 894,
+        "references": 0,
+        "largest": 0,
+        "entry_bytes": 3813
+      },
+      "panda-research": {
+        "discovery": 62,
+        "body": 978,
+        "references": 0,
+        "largest": 0,
+        "entry_bytes": 4159
+      },
+      "panda-review": {
+        "discovery": 54,
+        "body": 1392,
+        "references": 0,
+        "largest": 0,
+        "entry_bytes": 5788
+      },
+      "panda-security": {
+        "discovery": 63,
+        "body": 1825,
+        "references": 4693,
+        "largest": 1154,
+        "entry_bytes": 7549
+      },
+      "panda-setup": {
+        "discovery": 83,
+        "body": 1379,
+        "references": 7507,
+        "largest": 967,
+        "entry_bytes": 5843
+      },
+      "panda-simplify": {
+        "discovery": 56,
+        "body": 725,
+        "references": 0,
+        "largest": 0,
+        "entry_bytes": 3139
+      },
+      "panda-skill-lab": {
+        "discovery": 58,
+        "body": 1339,
+        "references": 1263,
+        "largest": 1263,
+        "entry_bytes": 5586
+      },
+      "panda-spec": {
+        "discovery": 57,
+        "body": 1175,
+        "references": 534,
+        "largest": 534,
+        "entry_bytes": 4934
+      },
+      "panda-test": {
+        "discovery": 55,
+        "body": 1724,
+        "references": 748,
+        "largest": 748,
+        "entry_bytes": 7117
+      },
+      "panda-write": {
+        "discovery": 59,
+        "body": 1613,
+        "references": 1868,
+        "largest": 795,
+        "entry_bytes": 6685
+      }
+    },
+    "totals": {
+      "discovery": 2050,
+      "body": 39058,
+      "references": 60330,
+      "fixed": 16117,
+      "expanded": 21726
+    },
+    "files": {
+      "buddhist-method/LICENSE": [
+        1064,
+        "efb22e2ac42a78b3351c7fb0339590e7ba3c2036aa388f4ed65c3cbc558aedb4"
+      ],
+      "buddhist-method/README.md": [
+        7953,
+        "0ae19cac5e80b65aacadaf1724260c4d210c18a4a1568756afc4d67742616824"
+      ],
+      "buddhist-method/README.th.md": [
+        13135,
+        "368ca11b0bfcb55adaae22ec458669da5bb20038dbc12a79ae1a30e33981c3ef"
+      ],
+      "buddhist-method/SKILL.md": [
+        1694,
+        "3de497d618cf810ae70353cd7cd6b0b32cad022217d32aff6f7cb1bc6f6a8f25"
+      ],
+      "buddhist-method/references/ariyasacca-debug.md": [
+        3112,
+        "8345e2d85c6757678349d32e8635a736e4d2c0822390c4cf09fc452579908a1b"
+      ],
+      "buddhist-method/references/extended-principles.md": [
+        17390,
+        "63418b4bb5ecb41eb68538b4bde42bf47d36272e9d73714ed95168d891dae88a"
+      ],
+      "buddhist-method/references/working-method.md": [
+        8160,
+        "497c44204d01ae76863073e6ebb66b90dc365b29030c87394e218121006af5c6"
+      ],
+      "buddhist-method/tests/pressure-baseline.md": [
+        5040,
+        "080aa7b5a1cf4e0d1fa20a6cc6706bd0d1e0e005009e525e4481dc5dc4be17b1"
+      ],
+      "panda-blue/SKILL.md": [
+        6331,
+        "8f2aa7238ef03a803aa248a79490b885abd995d70619c75e995fd87a48c2a94c"
+      ],
+      "panda-blue/assets/command-contract.json": [
+        1648,
+        "4679e184620356411866f38cd362094e33bb2fedb5f090a495400c6e90782b39"
+      ],
+      "panda-blue/assets/intelligence-sources.json": [
+        2866,
+        "19672aeab71ac911862c5a7d9c2121ffe9b13d72b2d8ad3b8c193ed9a59df017"
+      ],
+      "panda-blue/assets/report-templates/CASE_SUMMARY.md": [
+        1008,
+        "45f7350acdc6e1b2f44d9da8138a0bebf8bfc99fae834338f9ccb4203a850e3c"
+      ],
+      "panda-blue/assets/report-templates/DETECTION_COVERAGE.md": [
+        797,
+        "ea789a16eacda7c2535965e820ab88c69bdc0fe2a066f18912af30d58d86de69"
+      ],
+      "panda-blue/assets/report-templates/INCIDENT_REPORT.md": [
+        719,
+        "16e6f5fc2d06246e4f16d6c9c22f856c8557a827f8f82878ac04d6d8414a4cd6"
+      ],
+      "panda-blue/assets/report-templates/INCIDENT_TIMELINE.md": [
+        604,
+        "35032125133b37c6c3df4afd7100b9e2eb610316e7b33f8c5e242867e76ad887"
+      ],
+      "panda-blue/assets/report-templates/THREAT_HUNT_REPORT.md": [
+        710,
+        "8a7bccfebd5e58bc47d40b39ea368695add7cfca439d5162234b13e10dd24590"
+      ],
+      "panda-blue/assets/report-templates/VERIFICATION_REPORT.md": [
+        857,
+        "acde40f1c895e3d2d79a098874e55a14579a21f8efb81c5f0a87d03c9f1ade38"
+      ],
+      "panda-blue/references/commands.md": [
+        1742,
+        "41c5ff2d6c77886487496fb2f79a4b8d481dd4741f2054991aff128fd0c99075"
+      ],
+      "panda-blue/references/evidence.md": [
+        2590,
+        "c9ee8f6e47c3acb48f63fb0b5acd460238ffd16988d25eea325048e9a4ad45cf"
+      ],
+      "panda-blue/references/helpers.md": [
+        2731,
+        "f704c9a84a94c81f27d73ad7fddfed47d461c473f2a0e2ec277a62f7d2b948f9"
+      ],
+      "panda-blue/references/integrations.md": [
+        2284,
+        "d33f5df85ece04d4761329526d0ca2a11e40490d418e20ff8e9c079996e21fe0"
+      ],
+      "panda-blue/references/investigation.md": [
+        2637,
+        "13680fbe6b51a982a0177511ce3dfa45c7e608b217a37a75466f88c9a9b420c1"
+      ],
+      "panda-blue/references/reporting.md": [
+        2734,
+        "ee1ec126444f4a1b395c2e802a977c50331e48edce944cd24e8a720f6168eacd"
+      ],
+      "panda-blue/references/threat-intelligence.md": [
+        7696,
+        "6e14acf677d6d1737927ce72dcf03cb6cef8e1d55bdc5366b2a1b7260b9808d0"
+      ],
+      "panda-blue/references/verification.md": [
+        1039,
+        "408f6979f5cc9067b112948919ffb941947e48c9ff4f2958f4c4e31591c406a1"
+      ],
+      "panda-blue/schemas/asset.schema.json": [
+        1587,
+        "a900642ea1d5f3503978931acc6dedf98540d619e1e41822ee26c50b42e745c0"
+      ],
+      "panda-blue/schemas/case.schema.json": [
+        3483,
+        "cd34a3422c2a88f69c85993da733b903bee3e7ca20d009721724467823352c7a"
+      ],
+      "panda-blue/schemas/evidence.schema.json": [
+        1982,
+        "5ff544afaa6ac2fb51859cc097f1d7b52f8f0af5759a892d45c6a938ba433d6a"
+      ],
+      "panda-blue/schemas/finding.schema.json": [
+        6110,
+        "44fa927b78047ad4fcaa894ed4fc6b9d581e9d2e023d6ebc94d1983ec0949eef"
+      ],
+      "panda-blue/schemas/intelligence.schema.json": [
+        8351,
+        "fb2c67ef35dc4a3af058077c254f21ebaed76e5fe1fb623e5f9d9c6d26807889"
+      ],
+      "panda-blue/scripts/blue.py": [
+        5101,
+        "867c3d4604af0131527fe78f9396599e23a91e1bb9d802017921b6714a70bbaf"
+      ],
+      "panda-blue/scripts/case_core.py": [
+        10321,
+        "32f511bcd6ce5c86e1468ad72a753d5660984bf5fdd9b3eac72deb510141e18d"
+      ],
+      "panda-blue/scripts/commands.py": [
+        4795,
+        "9b923d0579a0cccc448cafcb3530585d5314cdc3ba11d64313a488dbbf66c0fd"
+      ],
+      "panda-blue/scripts/components.py": [
+        5687,
+        "80831b29992f404727061e520667270c9fa09fd448aa4be862e6fe59f10b130b"
+      ],
+      "panda-blue/scripts/intel.py": [
+        34790,
+        "020866dc7dcdf7a48b40b94c8c940381e68fec73fa965a9df2f805545b56c11d"
+      ],
+      "panda-blue/scripts/intel_net.py": [
+        6306,
+        "046a2d2bad8a191e5f62578733b53fcc04228dba0c7eee044d5904fe9c9990db"
+      ],
+      "panda-blue/scripts/intel_sources.py": [
+        12126,
+        "7ce0e2515c94d0ff06c0c9c9755389c6f9fc6801a42e86f647599d293fc79ff9"
+      ],
+      "panda-blue/scripts/intel_store.py": [
+        4808,
+        "7c470e49a02c2a7a57234c8ba06e07304f5850df35a588768d5ec4d1d9190fb1"
+      ],
+      "panda-brainstorm/SKILL.md": [
+        4001,
+        "b63db623da82dc6fd0ee0b6f8117eeef8df40dc0ccc80730eb7a4a96856bd607"
+      ],
+      "panda-clean/SKILL.md": [
+        2643,
+        "58602a8b3ed2cd33b563540537493c8b56d06731e159d19b7bfa7837f2c4b7ab"
+      ],
+      "panda-clean/agents/openai.yaml": [
+        205,
+        "2ac1e47cc4489c90d55a62d784de6ab70905cad41b0de7ad9881b538a415a0e2"
+      ],
+      "panda-cognitive/SKILL.md": [
+        1848,
+        "b9fa344fba9d772068728fbd040ec5e777934b8f39839b5864b6b54389f387c1"
+      ],
+      "panda-cognitive/assets/state.example.json": [
+        794,
+        "4d17eb6de787b787dcdfe53b0f1a7dbf19b81c8382ebf56fd5c5ebcd49ec141c"
+      ],
+      "panda-cognitive/assets/state.schema.json": [
+        2589,
+        "689c86d5b8175d0fc215e882f0584fe30332407a10539abf687ee1a0835d8ec6"
+      ],
+      "panda-cognitive/references/handoff.md": [
+        1606,
+        "548f6519804380d7f328631d8360c69300bddc11e8c766b2be763105c4d1c513"
+      ],
+      "panda-cognitive/references/lookup.md": [
+        349,
+        "edda7c26b4af27bda8d4779ddf7faec25c1f329c19fe31573ab3bcedefc36c75"
+      ],
+      "panda-cognitive/references/reasoning.md": [
+        2405,
+        "d516a328d1bd59fb8d5c244a2c13fb794dd42160ca4622a35b365514e4233abb"
+      ],
+      "panda-cognitive/references/recovery.md": [
+        4025,
+        "faa75200911f787c7d85f5286e93de9b89518112cadb9cca221b957e59b99dee"
+      ],
+      "panda-cognitive/references/state.md": [
+        5232,
+        "077052916a6afabf0880f03b4d6f1f1026ba4b73a9217a478be59886ccc43d40"
+      ],
+      "panda-cognitive/references/transfer.md": [
+        699,
+        "6f9823a9c0de623c4636975dec5bc30f7fde6455d470b50f2299bc2a51c814a2"
+      ],
+      "panda-cognitive/scripts/checkpoint_handoff.py": [
+        1537,
+        "d593510a345fcfea250db27a0653b5b4500a8b0db337ef58aac7d158c82c0425"
+      ],
+      "panda-cognitive/scripts/checkpoint_inventory.py": [
+        1534,
+        "dbb8c247f428058d2710c58313b85c184a231ece17abb818986bd9c0931747d4"
+      ],
+      "panda-cognitive/scripts/cognitive_host.py": [
+        7410,
+        "e757d77f24d7d66405f9a91c78476c6786b22fd21a4f4fbc04dc080c831b14df"
+      ],
+      "panda-craft/SKILL.md": [
+        7597,
+        "a4f1e9eeb896238b64407ba656b1e56d71a1c1d2f34da10e2b040df71bd49a2f"
+      ],
+      "panda-craft/references/adlc.md": [
+        3367,
+        "25d822c2d561028bac1ecca118fb4103ad1b8497e28c28b35dc30c737c45f364"
+      ],
+      "panda-craft/references/loop.md": [
+        2250,
+        "a2daa6f57d8a9c5be308be95d53e09ac029a8414a4256cb46c4c40f010b97234"
+      ],
+      "panda-craft/references/storage.md": [
+        1378,
+        "471ecce32dc68c78b8fc8b324d9dc10277e24bcb209a2891f5f228e7aeb3b5a0"
+      ],
+      "panda-debugger/README.md": [
+        3918,
+        "ac2c04c16413c01a88d9d9dc40318fc02cba5e9ab0457f6db19e0970af1baefc"
+      ],
+      "panda-debugger/SKILL.md": [
+        8184,
+        "75bc60293449185c4eb610fa90248b63b44de4388e848a6a5e541c0e1ea93980"
+      ],
+      "panda-debugger/references/backend-evidence.md": [
+        2232,
+        "5eb5c6e06791665a1402973bc8c6ecefb5b785a597b22a6ebb63ac1e10384237"
+      ],
+      "panda-debugger/references/causal-evidence.md": [
+        2832,
+        "fd6a9b769e34e2608316bb4e684ca6c8273429fd05dc40a59428a1a1c905b584"
+      ],
+      "panda-debugger/references/chat-handoff.md": [
+        3375,
+        "b66dc8b96b031701e6864966d67f64c992588766012a5292743a8df03c7dc1f9"
+      ],
+      "panda-debugger/references/frontend-browser.md": [
+        2079,
+        "36c97988c239d06b750d74656679784701907114e830e3a1b505b055a32d6533"
+      ],
+      "panda-debugger/references/investigation-guide.md": [
+        3191,
+        "becbfd6b1dc4c82f5b304f462d990292632909dc0ac325f2903feff8d5793741"
+      ],
+      "panda-debugger/references/report-template.md": [
+        3521,
+        "8ad771df678f14944e5a42c22bd5c285b5659030748e66b27ecc8cc49b3fe81d"
+      ],
+      "panda-debugger/source-metadata/.agents/plugins/marketplace.json": [
+        367,
+        "c57607db63599b3e29c249933b8d184dee8f0f6c603cc396115c82270700b33c"
+      ],
+      "panda-debugger/source-metadata/.claude-plugin/marketplace.json": [
+        438,
+        "1251eeac1730f00627a544f99c34ec14c2a91a95089eed47428730e210ff3b11"
+      ],
+      "panda-debugger/source-metadata/.claude-plugin/plugin.json": [
+        500,
+        "7533bf9e73140de40526c867f469750aea4b028bd2bf5559b6672f5d78417425"
+      ],
+      "panda-debugger/source-metadata/.codex-plugin/plugin.json": [
+        1152,
+        "825494abfe66a51d700105a423efa7e2b767e776283dcf1eac4cc07234f86fdc"
+      ],
+      "panda-debugger/source-metadata/.gitignore": [
+        19,
+        "862263fa1f46c20f0d1e4dac5ffcc75abd55c08211b2c3864c5f8764b9d87793"
+      ],
+      "panda-debugger/tests/evaluation.md": [
+        8036,
+        "0db933d331e1ff8485c590dc18fbbdca0f757e19aa87014da76c4fa1ed2ba355"
+      ],
+      "panda-debugger/tests/fixtures/backend-uncommitted-transfer/README.md": [
+        741,
+        "0a412a4a8ac541f5fc00936cdb867680c90cdc2867216c6ae0cfbcb100015869"
+      ],
+      "panda-debugger/tests/fixtures/backend-uncommitted-transfer/test_transfer.py": [
+        1313,
+        "536f31ce03e7372c5fa62a7f361c807f017f818d4b2dc536c575bef8cc6b6d69"
+      ],
+      "panda-debugger/tests/fixtures/backend-uncommitted-transfer/transfer.py": [
+        910,
+        "3ee53bc14182ef1062307d5115fb4740513f14fbc3b707d602e189efede73caf"
+      ],
+      "panda-debugger/tests/fixtures/frontend-stale-results/README.md": [
+        1095,
+        "e793dd605a2fa85094558abf472ddab2fc71be0954300a8dd817b772915a2010"
+      ],
+      "panda-debugger/tests/fixtures/frontend-stale-results/index.html": [
+        1220,
+        "595f4249ad2d0d10406012cb9414b2887514e2bbdc8ff09edc572b60433d7555"
+      ],
+      "panda-debugger/tests/fixtures/frontend-stale-results/search.mjs": [
+        284,
+        "ef0d9a65f8cd5efa49cb8660f8f064849e73086257bd75528ad4c2bbeef1494f"
+      ],
+      "panda-debugger/tests/fixtures/frontend-stale-results/server.py": [
+        1357,
+        "217a6ca54736e054421998900cdae481f6ebec7c2701921686acbb3e751369de"
+      ],
+      "panda-debugger/tests/fixtures/frontend-stale-results/test_search.mjs": [
+        731,
+        "4738e0ac743e5b9270b83463c51870393f2385b9b46b15d2f2f0b519b5d20f69"
+      ],
+      "panda-debugger/tests/scenarios/concurrency-bug.md": [
+        2038,
+        "0b39ba60f0d65de99afc2e8a0b4c82e39f7c639b86ad7bcd10e480c692831141"
+      ],
+      "panda-debugger/tests/scenarios/nil-pointer.md": [
+        2463,
+        "cbf003ea31e5c8610373a65f0b0aaaee8ee9416891c4a90545141ebe59d90676"
+      ],
+      "panda-debugger/tests/scenarios/transaction-failure.md": [
+        2126,
+        "8f778c86e1690b8a19331868cfaef3a1abee9ebcc8d50347f6e9e4d801f7844b"
+      ],
+      "panda-evaris/SKILL.md": [
+        2903,
+        "74b8aa619558352fde7b81a3a0b613391775e1476a28a32e11d6aa590891a944"
+      ],
+      "panda-evaris/references/invaris-integration.md": [
+        559,
+        "f34f5dd1ce5809ee9826c3dc11abfe3a1583b585bd08a25f8a1ef93276b00821"
+      ],
+      "panda-execute/SKILL.md": [
+        8150,
+        "a4ca664e9698b6ac7b23d85cd42d944b916f9da1e3724a18263ea1024108ea76"
+      ],
+      "panda-execute/references/failure-recovery.md": [
+        5011,
+        "bf2e287a290e2cad5b287aff0f90431e09dd8e1f0d912657558c7254379bcec9"
+      ],
+      "panda-execute/references/subagent-execution.md": [
+        539,
+        "3299e3cffe4a055180184dbfc1413ee0ec76ca7a90d2848fb2d9a8a60ef6d7c9"
+      ],
+      "panda-git/README.md": [
+        1065,
+        "eaaa7ed5b1ca0342f9cd9f51245fd8a0f6c698b19595ef9638a3522eee122206"
+      ],
+      "panda-git/SKILL.md": [
+        7020,
+        "aba4ece74ffa122743ef66b85414c9858ed6c91fa50a53f36558c52daad6227b"
+      ],
+      "panda-git/references/commit-conventions.md": [
+        4536,
+        "6c17b4ba4c8d76e23571f682cbec6575b4ed6f02e5d229dea23f717eb2018934"
+      ],
+      "panda-git/references/conflict-resolution.md": [
+        1233,
+        "1a90918c5aa125658505e73f03f16b78e54bde64f65521ad8c35b653e18c895c"
+      ],
+      "panda-git/references/history-and-recovery.md": [
+        2017,
+        "1bdad788aa9a2eef1839c7b912a506d2c4a68b0f83cc8d7a98bcd6e1b72d0cd2"
+      ],
+      "panda-git/references/pre-commit-inspection.md": [
+        1798,
+        "9152d699451528187408479722775a58f4700aa4008559b49ea8408e6a21451f"
+      ],
+      "panda-git/references/repository-inspection.md": [
+        1438,
+        "3be0ced2b03470bcc6c7210d728686dbe1016088752016d59c37fa374a536094"
+      ],
+      "panda-impact/SKILL.md": [
+        3903,
+        "c4b6cef8f5a73fa6b5c9708e39d260e4c8d8f4ea15eb0b01a111f2da9f9bcbf1"
+      ],
+      "panda-invaris/SKILL.md": [
+        3062,
+        "4dad6bca56dd927ad448ecfbd646ca2f09c6a389c155d3950e8e5dae935cb9be"
+      ],
+      "panda-lead/SKILL.md": [
+        7019,
+        "95b8d54eedcc022c38708f3967a65352b954e98f4c97ecabdca4a5416b4890d5"
+      ],
+      "panda-lead/references/adlc.md": [
+        4837,
+        "9a0137d5410ef98c39c954d80dd1a497bfa4ce50f394bb9737d0609b6575c877"
+      ],
+      "panda-lead/references/handoff.md": [
+        3940,
+        "47193082b695c18a02e5101c70a432eab787be94f16ea21e28aed2692cd3bd77"
+      ],
+      "panda-lead/references/loop.md": [
+        1413,
+        "4b40eeee522dba195e102de26f7408dbc0061a411e3395868b928b91a1c87b7a"
+      ],
+      "panda-lead/references/routing.md": [
+        8403,
+        "3d281b7199fff45c5a6daf0e2ea78f5e5f711550ac8244278d9007e03b5b7133"
+      ],
+      "panda-learn/SKILL.md": [
+        5346,
+        "eea85ca05c8cbfceae5bd1415a786b2fcb8bd85867fc392bf558800296c6dca9"
+      ],
+      "panda-logo/SKILL.md": [
+        4280,
+        "549cf172842828cb2b5aad2079871f8d04aa740ef06721664f66dac114b3bc7e"
+      ],
+      "panda-logo/references/production.md": [
+        3752,
+        "245639e52b594e04e39f4a96febe91168a9e76e367cc65fbdebb737b55d88e8e"
+      ],
+      "panda-manual/SKILL.md": [
+        3023,
+        "8df7c062a3929c1ff58510b5bee97323c88349ebb4b0f295bd127f28d9033e88"
+      ],
+      "panda-manual/references/manual.md": [
+        1661,
+        "6663bd391b723d9a54c7f8dfb153e9a0c5a7dd5b31eed868c41915713aa03fe5"
+      ],
+      "panda-perf/SKILL.md": [
+        5504,
+        "cd149c47e38d88ed46f14f05bd6351a352f9c495a88705f9fd31a6b79c4a52f0"
+      ],
+      "panda-perf/references/profiling.md": [
+        3047,
+        "355564bf414ec2850001573b6f0deebce92811f2a20f50df182ac1ca68bb5b88"
+      ],
+      "panda-plan/SKILL.md": [
+        8131,
+        "7c0ef7609a82359bce70aa444c8f59c9b246fa5aaec0420bfc49dcf5a356ed4c"
+      ],
+      "panda-plan/references/dependencies.md": [
+        2930,
+        "5c9bbb18062f13b717025ba4584e2e9c305a0d43dbfb1dc8478da5dfb9309d90"
+      ],
+      "panda-plan/references/execution-handoff.md": [
+        4270,
+        "5203678a7126bad8203cda839e10b080c116e3b1e6057207cc0c79ae5122587a"
+      ],
+      "panda-plan/references/processed-plans.md": [
+        1634,
+        "cfc444b681a3ee45f6e8b04cc5d94405cc1a2c2672a59b37ba67c5efccf299ee"
+      ],
+      "panda-plan/references/release-gates.md": [
+        1925,
+        "83f6c4e284840a54af2dd87d844a2584a4cddc654feef22bc74e590864fdd927"
+      ],
+      "panda-plan/references/saving-plans.md": [
+        631,
+        "9f39c81ca7c2a0d143e65bfe36abdc4fd1d109e04970ced802e565749e95ea1d"
+      ],
+      "panda-red/SKILL.md": [
+        6669,
+        "8f806fb3b3339577e0de062a8993af74d59ce094e963a712ab31551d6980d055"
+      ],
+      "panda-red/assets/command-contract.json": [
+        1511,
+        "efa898ee0ab7528e6713f9214508487994c94b151cc36fb053b77c991714acc2"
+      ],
+      "panda-red/assets/report-templates/ATTACK_SURFACE.md": [
+        560,
+        "cb0dade6994b59b88719d249c67a5b074ed83be7b10feb13fc77993b05c19489"
+      ],
+      "panda-red/assets/report-templates/BUG_BOUNTY_REPORT.md": [
+        828,
+        "ec85985f1a6e2f103a582eaef0944e0c3e05ed42fffc23068f5eccb2b5b43ddd"
+      ],
+      "panda-red/assets/report-templates/CASE_SUMMARY.md": [
+        1008,
+        "45f7350acdc6e1b2f44d9da8138a0bebf8bfc99fae834338f9ccb4203a850e3c"
+      ],
+      "panda-red/assets/report-templates/DETECTION_COVERAGE.md": [
+        797,
+        "ea789a16eacda7c2535965e820ab88c69bdc0fe2a066f18912af30d58d86de69"
+      ],
+      "panda-red/assets/report-templates/RECON_REPORT.md": [
+        574,
+        "44908947ea4ac2f9ee645b2c852fb51cddf6fe893f73fcae33ace29793610569"
+      ],
+      "panda-red/assets/report-templates/SECURITY_SCAN.md": [
+        1267,
+        "5a704ddbb67ac00aaa00dfdad4f5b80e5ab6005ecfbe2b0a10033ff55e110b99"
+      ],
+      "panda-red/assets/report-templates/SIMULATION_REPORT.md": [
+        707,
+        "a673de10887488061183de714540eb969c6a44a4aa91a906f771095821d59c8b"
+      ],
+      "panda-red/references/commands.md": [
+        2431,
+        "1acc76398ea876d411a2f2c90b66df9a5ceddb6c5c842039ad9ad0d54e99c6c7"
+      ],
+      "panda-red/references/engagement.md": [
+        2078,
+        "f0003dfc45222d858e49209abd49d9b441cae2ffa0f0da366c91ffb96f52fca5"
+      ],
+      "panda-red/references/evidence.md": [
+        2590,
+        "c9ee8f6e47c3acb48f63fb0b5acd460238ffd16988d25eea325048e9a4ad45cf"
+      ],
+      "panda-red/references/helpers.md": [
+        4438,
+        "981288e4d1a5b8523947697e48ce065de43e7102121166b4a9d89e515405d2c3"
+      ],
+      "panda-red/references/integrations.md": [
+        2072,
+        "58b5b4e17da880695a4382ae4d1e887c4c48bf7915efbeee32b790ba36fbaf2e"
+      ],
+      "panda-red/references/reconnaissance.md": [
+        1581,
+        "fb27f0549acca6b33e5e1578bf97e0ec50896a3f3ecafcf42e57604153bd02d6"
+      ],
+      "panda-red/references/reporting.md": [
+        2360,
+        "f38d56c19decf5472f5ebfa4dffb46895bef0a176f0cfa486d8788f83956281c"
+      ],
+      "panda-red/references/scan.md": [
+        5705,
+        "360dc6aecfb1752f5d04ff8079a93b57e124b0b72a130513930b7ffa2faf466d"
+      ],
+      "panda-red/references/validation.md": [
+        2226,
+        "cbf08665d16a111edcd7d7df1e9d77cd4cf2cbcbfae077b09540614d87d32c65"
+      ],
+      "panda-red/schemas/asset.schema.json": [
+        1587,
+        "a900642ea1d5f3503978931acc6dedf98540d619e1e41822ee26c50b42e745c0"
+      ],
+      "panda-red/schemas/case.schema.json": [
+        3483,
+        "cd34a3422c2a88f69c85993da733b903bee3e7ca20d009721724467823352c7a"
+      ],
+      "panda-red/schemas/engagement.schema.json": [
+        4517,
+        "df79b4cc0eb2e0550d5812f766e6217fb8ac2400f50e2c5e5720f4c75978a4a9"
+      ],
+      "panda-red/schemas/evidence.schema.json": [
+        1982,
+        "5ff544afaa6ac2fb51859cc097f1d7b52f8f0af5759a892d45c6a938ba433d6a"
+      ],
+      "panda-red/schemas/finding.schema.json": [
+        6110,
+        "44fa927b78047ad4fcaa894ed4fc6b9d581e9d2e023d6ebc94d1983ec0949eef"
+      ],
+      "panda-red/schemas/scan-metadata.schema.json": [
+        6374,
+        "8b4d6a6e54dd0364d409c9af7259e5065039b27cf972bbc6c439d75107a7fc10"
+      ],
+      "panda-red/scripts/case_core.py": [
+        10321,
+        "32f511bcd6ce5c86e1468ad72a753d5660984bf5fdd9b3eac72deb510141e18d"
+      ],
+      "panda-red/scripts/commands.py": [
+        4519,
+        "127b3928ec4508a7343c1c4c431b225d40582c606ebc2a4c210bbc403b83baca"
+      ],
+      "panda-red/scripts/red.py": [
+        15820,
+        "d7827b3e9b8dec414fa80423d9c08feeee44a11ff904badf922f38859b2db53e"
+      ],
+      "panda-red/scripts/scan.py": [
+        25307,
+        "6466fdc3dcd74d4feda3e546105ebf917050b588dbc617b6df368885dfc201d5"
+      ],
+      "panda-refactor/SKILL.md": [
+        7451,
+        "e55f01ed50d8758cfb96f70af62feb63b97474037ddd7a78fafe17e2bbca4f94"
+      ],
+      "panda-refactor/references/compatibility.md": [
+        2633,
+        "6a5343eccc1d6b9bf414b635a1b0908d4cea09e31dd192e55483798bda8777db"
+      ],
+      "panda-refactor/references/saved-plan.md": [
+        469,
+        "0ab0287df0a053c1d0cafa4447a81c86a227e481f60fb51e8640fcbea711d442"
+      ],
+      "panda-refactor/references/specialist-routing.md": [
+        1435,
+        "3ebb97446679bde5266cd59122f98137ee831e8ba42779fa026b4a2399441d58"
+      ],
+      "panda-release/SKILL.md": [
+        5127,
+        "d212bd94a0aa321f8cbbeda77d18fba532350e07f8f8566dc2382d8f7d9dded0"
+      ],
+      "panda-requirements/SKILL.md": [
+        3813,
+        "15fce05afc11c340fabe3155a06ba83f7d8449e632e0cb1e7fb1f4fc4c342233"
+      ],
+      "panda-research/SKILL.md": [
+        4159,
+        "7c7a7b586e4b9858a3f7ef8f8953fce7c424929d045e1a129d20d462924a87bb"
+      ],
+      "panda-review/SKILL.md": [
+        5788,
+        "6f51deffe12f38788f6fb343d1adbe4fbaee1f318b17d99b3c02d1367c67109f"
+      ],
+      "panda-security/SKILL.md": [
+        7549,
+        "339f7db49b0a133ee027fd152fcfa4512af1385756273551c64264855a7f1702"
+      ],
+      "panda-security/assets/findings.example.json": [
+        2395,
+        "4af5fd5c1a60019b80b9985e45d4589b8129d1f094f879529243ab9cb6009585"
+      ],
+      "panda-security/assets/findings.schema.json": [
+        7864,
+        "944e25f7cb35657b67fdcb3f6620c9ba3ed2b0e82b6f84e2fb87e594f6d07b89"
+      ],
+      "panda-security/references/agent-security.md": [
+        3439,
+        "8cf0ee7891d772aea84366285d62c40054a488932db62834b21dffbed56aa420"
+      ],
+      "panda-security/references/audit-guide.md": [
+        3950,
+        "0bc293d1371441b1a4ce226f7915f08023ab3eb4778d9b7262b4721577add713"
+      ],
+      "panda-security/references/harness-security.md": [
+        4630,
+        "67d800ce00e8ab123802cf8cd231569bfa910416eba582699483e2e26e06222f"
+      ],
+      "panda-security/references/reporting.md": [
+        3162,
+        "5300e1e0e8d22c11d7ecca085c702b34851f406615d9ffafe28a10def72f586e"
+      ],
+      "panda-security/references/supply-chain.md": [
+        1757,
+        "e6fcfe6b58f58f5860c22c2a591cb0e71825b1f75f6081875df74c9ad6a20741"
+      ],
+      "panda-security/references/tooling.md": [
+        1845,
+        "04dee10cdc4f0084f4d46e57c0f2095b45dfe968f87aa130480895dc49edbba8"
+      ],
+      "panda-setup/README.md": [
+        1314,
+        "56947aa2e73f7cca1c7be076301f14f5f68d15834147642b75a0c39898798672"
+      ],
+      "panda-setup/SKILL.md": [
+        5843,
+        "1a3b9feb7dcc1dbe6e2a10e6d5e4bb413861ab7dd1a4a53f801e801f9ea9b791"
+      ],
+      "panda-setup/references/agent-harness.md": [
+        3519,
+        "0f7d54fefc743383a9c80c716d0e422980e9354ccdc8b91f41bf36c1153869e5"
+      ],
+      "panda-setup/references/combined-projects.md": [
+        1735,
+        "de2657f4a11414acb423421594f162dc58194b91e6cd63e195a0b1c609bb0566"
+      ],
+      "panda-setup/references/discovery-and-versions.md": [
+        3865,
+        "b2ad61616a89f1e165c56b33d712b20cd342c81affbc9c39ec5a0f948b27cf17"
+      ],
+      "panda-setup/references/gitignore-and-artifacts.md": [
+        2345,
+        "3763613b0d33dcd1632aea69d9d7417095adb09fc283bdd205b187a02118c978"
+      ],
+      "panda-setup/references/readiness.md": [
+        2287,
+        "86cda1a9cdc67db9245f2200d9b848f004e183e4f66adafeee3e38539475799b"
+      ],
+      "panda-setup/references/stack-discovery.md": [
+        3223,
+        "3b5ccd33f5f778f6aba3327595ff76e90434308cb8ea5a95dea93113aeca760b"
+      ],
+      "panda-setup/references/stack-notes.md": [
+        508,
+        "96692dfccaefc418db899d5aca52799e3a9a33bd1dbf371bdb664c293a806066"
+      ],
+      "panda-setup/references/stacks/go-fiber.md": [
+        2220,
+        "82e4ad2baf374515de4f4c099fcc2d630ebe41d102f8ff790add38d1a0e1cb7a"
+      ],
+      "panda-setup/references/stacks/nextjs.md": [
+        2621,
+        "84e922b4ccc3b647537f70cac00e6da24fe4d028a572f9a6a0d68d5c8a90c8c4"
+      ],
+      "panda-setup/references/stacks/node-fastify.md": [
+        2134,
+        "e7a2f14877574255d7354d1d1297ba3329dc62b9afb961907df5d02cf6d95566"
+      ],
+      "panda-setup/references/stacks/python-fastapi.md": [
+        2138,
+        "18a40e0e86afadf56b07ad8f294ac1710152cfd8ac9ae65358859654a468f11f"
+      ],
+      "panda-setup/references/stacks/react-vite.md": [
+        1890,
+        "1ca9b69092cca7c4b4499a2df1f8b42752f3833fa1b43ba18f622162a96c606f"
+      ],
+      "panda-setup/references/stacks/vue-vite.md": [
+        1539,
+        "d6aff99d684769ff66947bf5ddba9c11242dc249f37547d55372d388dc43e7b6"
+      ],
+      "panda-simplify/SKILL.md": [
+        3139,
+        "0b2e6f0a4410266d415e27b449a0c16f5d66e9824fc77706c9d698c0949bffa3"
+      ],
+      "panda-skill-lab/SKILL.md": [
+        5586,
+        "0aacf30fff9184cd993fad3d14a40c5f6ce10ec19530ee5a93d605d125ae8b4a"
+      ],
+      "panda-skill-lab/assets/cases.md": [
+        683,
+        "621e14efecfee1ffb6ec3f54884b53249e81c9ac062961aa2f7889fbbc3ccc54"
+      ],
+      "panda-skill-lab/assets/scorecard.md": [
+        1171,
+        "12574466415a20048caf4c21dfa799487d455fbfacdc203ef2a8d980299c8f28"
+      ],
+      "panda-skill-lab/references/benchmark.md": [
+        5066,
+        "532812ecf15c929ec9bcb60dd40d01d9c0b25c8ee568db807cda3c5d4b0ef55e"
+      ],
+      "panda-skill-lab/scripts/task.py": [
+        2436,
+        "a44bee832081a567dbeb92600eb833408cba32548d73f068dd01705b2091ecc6"
+      ],
+      "panda-spec/SKILL.md": [
+        4934,
+        "d4e935fcac4dda677fa5b8a9888192a9a3fa5cd77809e677c86f5bd98b4016f9"
+      ],
+      "panda-spec/references/specification.md": [
+        2183,
+        "a7380d1a37d047585cc6274b85be9392f162cbbfe58dbc830e242124d130cd0b"
+      ],
+      "panda-test/SKILL.md": [
+        7117,
+        "57b553cf2ca25cff1bf5d73ace8528148aff4f9c2a98ed373473359003ee3f97"
+      ],
+      "panda-test/references/focused-mutation.md": [
+        2990,
+        "22536343f9da5969492058ea350d673ed5ff723ad155fabdc354617c497032a9"
+      ],
+      "panda-write/SKILL.md": [
+        6685,
+        "cd54d756e5c74481bdb917fabed6f33dbf107f61ca43a16975f4529330d84652"
+      ],
+      "panda-write/references/document-formatting.md": [
+        1390,
+        "763ddd3214f7f6a2080f59e90c84499165342d2ccc5487271cb7524c743722ee"
+      ],
+      "panda-write/references/engineering-documents.md": [
+        3180,
+        "b927ac8e486a2742981c87efab8e57067fc6a63d25c80b026f35ee3cc5a736f9"
+      ],
+      "panda-write/references/prose-and-inventories.md": [
+        1551,
+        "c2567b7c8e857ed91dea923c8d7e1b41c3e21fde33621e0260f7d4a85d4bf949"
+      ],
+      "panda-write/references/saved-documents.md": [
+        1435,
+        "f0359a25e35331d0b339f7ed71a058cf36db09a741086926f708a5b874a947ac"
+      ]
+    }
+  }
+}

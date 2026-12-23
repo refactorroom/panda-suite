@@ -1,0 +1,491 @@
+{
+  "buddhist-method": {
+    "copies": [],
+    "loads": {
+      "SKILL.md": {
+        "references/ariyasacca-debug.md": "For hard or poorly defined bugs, use [Four Noble Truths debugging](references/ariyasacca-debug.md).",
+        "references/extended-principles.md": "For long tasks, incomplete work, retry loops, trade-offs, audience, scope, interface design, failed checks, or emotional register, consult the applicable [extended principle](references/extended-principles.md).",
+        "references/working-method.md": "For examples or combining principles, read [working method](references/working-method.md)."
+      }
+    },
+    "excluded": {
+      "LICENSE": "distribution metadata or provenance",
+      "README.md": "distribution metadata or provenance",
+      "README.th.md": "distribution metadata or provenance",
+      "tests/pressure-baseline.md": "executable or fixture"
+    }
+  },
+  "panda-blue": {
+    "copies": [],
+    "loads": {
+      "SKILL.md": {
+        "assets/command-contract.json": "When the associated command contract procedure needs detail",
+        "assets/intelligence-sources.json": "When the associated intelligence sources procedure needs detail",
+        "assets/report-templates/CASE_SUMMARY.md": "When the associated CASE_SUMMARY procedure needs detail",
+        "assets/report-templates/DETECTION_COVERAGE.md": "When the associated DETECTION_COVERAGE procedure needs detail",
+        "assets/report-templates/INCIDENT_REPORT.md": "When the associated INCIDENT_REPORT procedure needs detail",
+        "assets/report-templates/INCIDENT_TIMELINE.md": "When the associated INCIDENT_TIMELINE procedure needs detail",
+        "assets/report-templates/THREAT_HUNT_REPORT.md": "When the associated THREAT_HUNT_REPORT procedure needs detail",
+        "assets/report-templates/VERIFICATION_REPORT.md": "When the associated VERIFICATION_REPORT procedure needs detail",
+        "references/commands.md": "Use [command/help routing](references/commands.md) for mode/target/options, `help`",
+        "references/evidence.md": "2. **Preserve provenance.** Use [evidence and case handling](references/evidence.md).",
+        "references/helpers.md": "The [optional offline helper](references/helpers.md) validates records, handles",
+        "references/integrations.md": "only when needed; see [handoffs](references/integrations.md). No mandatory chain",
+        "references/investigation.md": "| `hunt` | [Telemetry investigation](references/investigation.md): THREAT_HUNT_REPORT.md, timeline.json, detection-findings.json. |",
+        "references/reporting.md": "and retain contradictions. Use [structured reporting](references/reporting.md).",
+        "references/threat-intelligence.md": "| `intel` | [Threat intelligence](references/threat-intelligence.md): dated CVE/KEV/EPSS/OSV/OWASP/ATT&CK/advisory lookups; THREAT_INTELLIGENCE.md or topic report, intelligence.json, source-status.json, PROJECT_EXPOSURE.md only for local matches. |",
+        "references/verification.md": "| `verify` | [Remediation recheck](references/verification.md): VERIFICATION_REPORT.md, verification-results.json. |",
+        "schemas/asset.schema.json": "When the associated asset.schema procedure needs detail",
+        "schemas/case.schema.json": "When the associated case.schema procedure needs detail",
+        "schemas/evidence.schema.json": "When the associated evidence.schema procedure needs detail",
+        "schemas/finding.schema.json": "When the associated finding.schema procedure needs detail",
+        "schemas/intelligence.schema.json": "When the associated intelligence.schema procedure needs detail"
+      }
+    },
+    "excluded": {
+      "scripts/blue.py": "executable or fixture",
+      "scripts/case_core.py": "executable or fixture",
+      "scripts/commands.py": "executable or fixture",
+      "scripts/components.py": "executable or fixture",
+      "scripts/intel.py": "executable or fixture",
+      "scripts/intel_net.py": "executable or fixture",
+      "scripts/intel_sources.py": "executable or fixture",
+      "scripts/intel_store.py": "executable or fixture"
+    }
+  },
+  "panda-brainstorm": {
+    "copies": [
+      "adr.md",
+      "principles.md",
+      "spike.md"
+    ],
+    "loads": {
+      "SKILL.md": {
+        "references/adr.md": "For public contracts, persistence, dependencies or cross-boundary shifts, link or propose an [ADR](references/adr.md). Skip trivial edits.",
+        "references/principles.md": "For contested trade-offs apply [P1–P8](references/principles.md).",
+        "references/spike.md": "For uncertain competing designs propose a [bounded spike](references/spike.md). Execution needs authorization."
+      }
+    },
+    "excluded": {}
+  },
+  "panda-clean": {
+    "copies": [],
+    "loads": {
+      "SKILL.md": {}
+    },
+    "excluded": {
+      "agents/openai.yaml": "distribution metadata or provenance"
+    }
+  },
+  "panda-cognitive": {
+    "copies": [],
+    "loads": {
+      "SKILL.md": {
+        "assets/state.example.json": "When the associated state.example procedure needs detail",
+        "assets/state.schema.json": "When the associated state.schema procedure needs detail",
+        "references/handoff.md": "[combined verification](references/handoff.md). Self-review is never independent.",
+        "references/lookup.md": "or joint work. Use [lookup checks](references/lookup.md) for status reads.",
+        "references/reasoning.md": "Keep reasoning private. Use only the [effort](references/reasoning.md) needed.",
+        "references/recovery.md": "For [tool recovery](references/recovery.md), use the latest matching result.",
+        "references/state.md": "entirely. Save [state](references/state.md) only with permission and redaction.",
+        "references/transfer.md": "Load [handoff checks](references/transfer.md) for resumption, compression"
+      }
+    },
+    "excluded": {
+      "scripts/checkpoint_handoff.py": "executable or fixture",
+      "scripts/checkpoint_inventory.py": "executable or fixture",
+      "scripts/cognitive_host.py": "executable or fixture"
+    }
+  },
+  "panda-craft": {
+    "copies": [
+      "plan-graph.md",
+      "principles.md",
+      "worker-contract.md"
+    ],
+    "loads": {
+      "SKILL.md": {
+        "references/acceptance.md": "Before delivery reconcile each criterion and disclose gaps using [acceptance](references/acceptance.md).",
+        "references/adlc.md": "v1.1.0-draft.1, read the [active protocol](references/adlc.md) first.",
+        "references/loop.md": "apply the [loop companion](references/loop.md) alongside the active ADLC.",
+        "references/plan-graph.md": "For graph work follow [ready batches](references/plan-graph.md). Never merge before shared verification.",
+        "references/principles.md": "For contested trade-offs apply [P1–P8](references/principles.md).",
+        "references/storage.md": "On every permitted local task follow [storage checks](references/storage.md)",
+        "references/worker-contract.md": "Before permitted delegation validate the [worker brief](references/worker-contract.md). Never expand authority or delegate recursively."
+      }
+    },
+    "excluded": {}
+  },
+  "panda-debugger": {
+    "copies": [],
+    "loads": {
+      "SKILL.md": {
+        "references/backend-evidence.md": "For a frontend issue with an accessible application, read [the browser investigation guide](references/frontend-browser.md) and use the available browser tools to observe the real page. For a backend issue that crosses storage, queues, or services, read [the backend evidence guide](references/backend-evidence.md). If access is unavailable, state which checks could not be performed instead of claiming a full runtime investigation.",
+        "references/causal-evidence.md": "failed repair, read [causal evidence](references/causal-evidence.md). Even in",
+        "references/chat-handoff.md": "[chat handoff](references/chat-handoff.md). For a confirmed cause, route an",
+        "references/frontend-browser.md": "For a frontend issue with an accessible application, read [the browser investigation guide](references/frontend-browser.md) and use the available browser tools to observe the real page. For a backend issue that crosses storage, queues, or services, read [the backend evidence guide](references/backend-evidence.md). If access is unavailable, state which checks could not be performed instead of claiming a full runtime investigation.",
+        "references/investigation-guide.md": "Read [the investigation guide](references/investigation-guide.md) when the defect involves multiple layers, transactions, asynchronous work, or conflicting evidence. It contains phase gates and examples of how to separate observations from inferences.",
+        "references/report-template.md": "Use [the report template](references/report-template.md) for a substantial investigation. Keep each section concise and mark unavailable evidence explicitly. For a small bug, compress the presentation while preserving the causal trace, confidence level, verification status, and remaining risk."
+      }
+    },
+    "excluded": {
+      "README.md": "distribution metadata or provenance",
+      "source-metadata/.agents/plugins/marketplace.json": "distribution metadata or provenance",
+      "source-metadata/.claude-plugin/marketplace.json": "distribution metadata or provenance",
+      "source-metadata/.claude-plugin/plugin.json": "distribution metadata or provenance",
+      "source-metadata/.codex-plugin/plugin.json": "distribution metadata or provenance",
+      "source-metadata/.gitignore": "distribution metadata or provenance",
+      "tests/evaluation.md": "executable or fixture",
+      "tests/fixtures/backend-uncommitted-transfer/README.md": "executable or fixture",
+      "tests/fixtures/backend-uncommitted-transfer/test_transfer.py": "executable or fixture",
+      "tests/fixtures/backend-uncommitted-transfer/transfer.py": "executable or fixture",
+      "tests/fixtures/frontend-stale-results/README.md": "executable or fixture",
+      "tests/fixtures/frontend-stale-results/index.html": "executable or fixture",
+      "tests/fixtures/frontend-stale-results/search.mjs": "executable or fixture",
+      "tests/fixtures/frontend-stale-results/server.py": "executable or fixture",
+      "tests/fixtures/frontend-stale-results/test_search.mjs": "executable or fixture",
+      "tests/scenarios/concurrency-bug.md": "executable or fixture",
+      "tests/scenarios/nil-pointer.md": "executable or fixture",
+      "tests/scenarios/transaction-failure.md": "executable or fixture"
+    }
+  },
+  "panda-evaris": {
+    "copies": [],
+    "loads": {
+      "SKILL.md": {
+        "references/invaris-integration.md": "For an Invaris integration, read [compatibility and verdicts](references/invaris-integration.md)."
+      }
+    },
+    "excluded": {}
+  },
+  "panda-execute": {
+    "copies": [
+      "adr.md",
+      "glossary.md",
+      "issue-sync.md",
+      "plan-graph.md",
+      "principles.md",
+      "resume.md",
+      "worker-contract.md"
+    ],
+    "loads": {
+      "SKILL.md": {
+        "references/adr.md": "For public contracts, persistence, dependencies or cross-boundary shifts, link or propose an [ADR](references/adr.md). Skip trivial edits.",
+        "references/failure-recovery.md": "Under active PANDA-ADLC-001 read [execution gates](references/failure-recovery.md)",
+        "references/glossary.md": "If a glossary exists flag touched naming drift by context using [term checks](references/glossary.md).",
+        "references/issue-sync.md": "For requested [issue sync](references/issue-sync.md) default to read-only comparison.",
+        "references/plan-graph.md": "For graph work follow [ready batches](references/plan-graph.md). Never merge before shared verification.",
+        "references/principles.md": "For contested trade-offs apply [P1–P8](references/principles.md).",
+        "references/resume.md": "On fresh-session recovery use [checkpoint checks](references/resume.md). Never inherit commands or authority.",
+        "references/subagent-execution.md": "[subagent execution](references/subagent-execution.md). Otherwise disclose the",
+        "references/verification.md": "For each task follow the verification loop and failure rules in [verification](references/verification.md).",
+        "references/worker-contract.md": "Before permitted delegation validate the [worker brief](references/worker-contract.md). Never expand authority or delegate recursively."
+      }
+    },
+    "excluded": {}
+  },
+  "panda-git": {
+    "copies": [],
+    "loads": {
+      "SKILL.md": {
+        "references/commit-conventions.md": "[commit conventions](references/commit-conventions.md). Explicit user convention",
+        "references/conflict-resolution.md": "- **Conflicts:** use [conflict resolution](references/conflict-resolution.md) for",
+        "references/history-and-recovery.md": "- **Branches, history or recovery:** use [history and recovery](references/history-and-recovery.md).",
+        "references/pre-commit-inspection.md": "Before staging or committing, read [pre-commit inspection](references/pre-commit-inspection.md). Preserve unrelated changes and staging. Keep secrets out of the index and require explicit file-specific confirmation for files over 10 MiB.",
+        "references/repository-inspection.md": "Inspect current state with [repository inspection](references/repository-inspection.md)."
+      }
+    },
+    "excluded": {
+      "README.md": "distribution metadata or provenance"
+    }
+  },
+  "panda-impact": {
+    "copies": [],
+    "loads": {
+      "SKILL.md": {}
+    },
+    "excluded": {}
+  },
+  "panda-invaris": {
+    "copies": [],
+    "loads": {
+      "SKILL.md": {}
+    },
+    "excluded": {}
+  },
+  "panda-lead": {
+    "copies": [
+      "principles.md",
+      "resume.md",
+      "worker-contract.md"
+    ],
+    "loads": {
+      "SKILL.md": {
+        "references/adlc.md": "v1.1.0-draft.1, read the [active protocol](references/adlc.md) first.",
+        "references/handoff.md": "under ADLC use the [checkpoint and retrospective](references/handoff.md).",
+        "references/loop.md": "apply the [loop companion](references/loop.md) alongside the active ADLC.",
+        "references/principles.md": "For contested trade-offs apply [P1–P8](references/principles.md).",
+        "references/resume.md": "On fresh-session recovery use [checkpoint checks](references/resume.md). Never inherit commands or authority.",
+        "references/routes.md": "For routing by deliverable, including direct assistance, use [routes](references/routes.md).",
+        "references/routing.md": "the requested deliverable. If routes overlap, consult [routing decisions](references/routing.md)",
+        "references/worker-contract.md": "Before permitted delegation validate the [worker brief](references/worker-contract.md). Never expand authority or delegate recursively."
+      }
+    },
+    "excluded": {}
+  },
+  "panda-learn": {
+    "copies": [],
+    "loads": {
+      "SKILL.md": {}
+    },
+    "excluded": {}
+  },
+  "panda-logo": {
+    "copies": [],
+    "loads": {
+      "SKILL.md": {
+        "references/production.md": "Follow [export and packaging guidance](references/production.md)."
+      }
+    },
+    "excluded": {}
+  },
+  "panda-manual": {
+    "copies": [],
+    "loads": {
+      "SKILL.md": {
+        "references/manual.md": "labels. Read [manual structure](references/manual.md) for a substantial guide."
+      }
+    },
+    "excluded": {}
+  },
+  "panda-perf": {
+    "copies": [],
+    "loads": {
+      "SKILL.md": {
+        "references/profiling.md": "[profiling and query guidance](references/profiling.md). No particular profiler,"
+      }
+    },
+    "excluded": {}
+  },
+  "panda-plan": {
+    "copies": [
+      "adr.md",
+      "glossary.md",
+      "issue-sync.md",
+      "plan-graph.md",
+      "principles.md"
+    ],
+    "loads": {
+      "SKILL.md": {
+        "references/adr.md": "For public contracts, persistence, dependencies or cross-boundary shifts, link or propose an [ADR](references/adr.md). Skip trivial edits.",
+        "references/dependencies.md": "For branches, contradictions or revisions use [dependency checks](references/dependencies.md).",
+        "references/execution-handoff.md": "For active PANDA-ADLC-001 read [gate rules](references/execution-handoff.md)",
+        "references/glossary.md": "If a glossary exists flag touched naming drift by context using [term checks](references/glossary.md).",
+        "references/issue-sync.md": "For requested [issue sync](references/issue-sync.md) default to read-only comparison.",
+        "references/plan-graph.md": "New executable plans require the [task graph](references/plan-graph.md) alongside checkboxes.",
+        "references/planning.md": "For new or revised plans apply all six evidence, dependency and verification steps in [planning](references/planning.md).",
+        "references/principles.md": "For contested trade-offs apply [P1–P8](references/principles.md).",
+        "references/processed-plans.md": "before planning. For review or archival see [processed plans](references/processed-plans.md).",
+        "references/release-gates.md": "[release gate planning](references/release-gates.md) and define proportional gates.",
+        "references/saving-plans.md": "When saving under `.panda-suite` in Git, follow [saving plans](references/saving-plans.md) to verify ignore coverage and preserve tracked files and the index."
+      }
+    },
+    "excluded": {}
+  },
+  "panda-red": {
+    "copies": [],
+    "loads": {
+      "SKILL.md": {
+        "assets/command-contract.json": "When the associated command contract procedure needs detail",
+        "assets/report-templates/ATTACK_SURFACE.md": "When the associated ATTACK_SURFACE procedure needs detail",
+        "assets/report-templates/BUG_BOUNTY_REPORT.md": "When the associated BUG_BOUNTY_REPORT procedure needs detail",
+        "assets/report-templates/CASE_SUMMARY.md": "When the associated CASE_SUMMARY procedure needs detail",
+        "assets/report-templates/DETECTION_COVERAGE.md": "When the associated DETECTION_COVERAGE procedure needs detail",
+        "assets/report-templates/RECON_REPORT.md": "When the associated RECON_REPORT procedure needs detail",
+        "assets/report-templates/SECURITY_SCAN.md": "When the associated SECURITY_SCAN procedure needs detail",
+        "assets/report-templates/SIMULATION_REPORT.md": "When the associated SIMULATION_REPORT procedure needs detail",
+        "references/commands.md": "Use [command/help routing](references/commands.md) for mode/target/options, `help`,",
+        "references/engagement.md": "contact targets. Read [engagement rules](references/engagement.md) before any",
+        "references/evidence.md": "2. **Preserve provenance.** Use [evidence and case handling](references/evidence.md).",
+        "references/helpers.md": "The [optional offline helper](references/helpers.md) validates records, checks",
+        "references/integrations.md": "only when needed; see [handoffs](references/integrations.md). No mandatory chain,",
+        "references/reconnaissance.md": "| `recon` | [Offline surface mapping](references/reconnaissance.md): ATTACK_SURFACE.md, asset-inventory.json, RECON_REPORT.md. |",
+        "references/reporting.md": "and retain contradictions. Use [structured reporting](references/reporting.md).",
+        "references/scan.md": "| `scan` | [Repository security scan](references/scan.md): SECURITY_SCAN.md, canonical findings.json and scan-metadata.json. |",
+        "references/validation.md": "| `simulate` | [Controlled validation](references/validation.md): SIMULATION_REPORT.md, simulation-results.json, DETECTION_COVERAGE.md when telemetry exists. |",
+        "schemas/asset.schema.json": "When the associated asset.schema procedure needs detail",
+        "schemas/case.schema.json": "When the associated case.schema procedure needs detail",
+        "schemas/engagement.schema.json": "When the associated engagement.schema procedure needs detail",
+        "schemas/evidence.schema.json": "When the associated evidence.schema procedure needs detail",
+        "schemas/finding.schema.json": "When the associated finding.schema procedure needs detail",
+        "schemas/scan-metadata.schema.json": "When the associated scan metadata.schema procedure needs detail"
+      }
+    },
+    "excluded": {
+      "scripts/case_core.py": "executable or fixture",
+      "scripts/commands.py": "executable or fixture",
+      "scripts/red.py": "executable or fixture",
+      "scripts/scan.py": "executable or fixture"
+    }
+  },
+  "panda-refactor": {
+    "copies": [
+      "principles.md"
+    ],
+    "loads": {
+      "SKILL.md": {
+        "references/compatibility.md": "[compatibility guidance](references/compatibility.md).",
+        "references/modes.md": "For the editing limits of a requested mode see [modes](references/modes.md).",
+        "references/principles.md": "For contested trade-offs apply [P1–P8](references/principles.md).",
+        "references/saved-plan.md": "When saving a refactor plan, follow [saved plan rules](references/saved-plan.md).",
+        "references/specialist-routing.md": "When choosing or loading optional specialist guidance, use [specialist routing](references/specialist-routing.md). Refactor can run independently."
+      }
+    },
+    "excluded": {}
+  },
+  "panda-release": {
+    "copies": [],
+    "loads": {
+      "SKILL.md": {}
+    },
+    "excluded": {}
+  },
+  "panda-requirements": {
+    "copies": [
+      "glossary.md",
+      "principles.md"
+    ],
+    "loads": {
+      "SKILL.md": {
+        "references/glossary.md": "For terminology work offer the [glossary](references/glossary.md) without automatic creation.",
+        "references/principles.md": "For contested trade-offs apply [P1–P8](references/principles.md)."
+      }
+    },
+    "excluded": {}
+  },
+  "panda-research": {
+    "copies": [
+      "spike.md"
+    ],
+    "loads": {
+      "SKILL.md": {
+        "references/spike.md": "For uncertain competing designs propose a [bounded spike](references/spike.md). Execution needs authorization."
+      }
+    },
+    "excluded": {}
+  },
+  "panda-review": {
+    "copies": [
+      "glossary.md",
+      "principles.md"
+    ],
+    "loads": {
+      "SKILL.md": {
+        "references/glossary.md": "If a glossary exists flag touched naming drift by context using [term checks](references/glossary.md).",
+        "references/principles.md": "For contested trade-offs apply [P1–P8](references/principles.md)."
+      }
+    },
+    "excluded": {}
+  },
+  "panda-security": {
+    "copies": [],
+    "loads": {
+      "SKILL.md": {
+        "assets/findings.example.json": "When the associated findings.example procedure needs detail",
+        "assets/findings.schema.json": "When the associated findings.schema procedure needs detail",
+        "references/agent-security.md": "[agent/skill/MCP security](references/agent-security.md),",
+        "references/audit-guide.md": "certification. Read [audit guidance](references/audit-guide.md) for category",
+        "references/harness-security.md": "[verification harnesses and Panda integrations](references/harness-security.md),",
+        "references/reporting.md": "use the [reporting contract](references/reporting.md) and versioned schema. An audit",
+        "references/supply-chain.md": "[supply chain and CI/CD](references/supply-chain.md), and",
+        "references/tooling.md": "[optional scanner execution](references/tooling.md)."
+      }
+    },
+    "excluded": {}
+  },
+  "panda-setup": {
+    "copies": [
+      "glossary.md"
+    ],
+    "loads": {
+      "SKILL.md": {
+        "references/agent-harness.md": "selected host file per [agent harness](references/agent-harness.md).",
+        "references/combined-projects.md": "When the associated combined projects procedure needs detail",
+        "references/discovery-and-versions.md": "files accurately. Use [discovery and versions](references/discovery-and-versions.md).",
+        "references/gitignore-and-artifacts.md": "6. **Configure ignore rules** per [gitignore and artifacts](references/gitignore-and-artifacts.md):",
+        "references/glossary.md": "For terminology work offer the [glossary](references/glossary.md) without automatic creation.",
+        "references/readiness.md": "7. **Verify and report** per [readiness](references/readiness.md). Run the",
+        "references/stack-discovery.md": "follow [stack discovery](references/stack-discovery.md) to find its official",
+        "references/stack-notes.md": "For a matching stack or several applications in one repository, consult [stack notes](references/stack-notes.md) alongside current official sources.",
+        "references/stacks/go-fiber.md": "When the associated go fiber procedure needs detail",
+        "references/stacks/nextjs.md": "When the associated nextjs procedure needs detail",
+        "references/stacks/node-fastify.md": "When the associated node fastify procedure needs detail",
+        "references/stacks/python-fastapi.md": "When the associated python fastapi procedure needs detail",
+        "references/stacks/react-vite.md": "When the associated react vite procedure needs detail",
+        "references/stacks/vue-vite.md": "When the associated vue vite procedure needs detail"
+      }
+    },
+    "excluded": {
+      "README.md": "distribution metadata or provenance"
+    }
+  },
+  "panda-simplify": {
+    "copies": [
+      "principles.md"
+    ],
+    "loads": {
+      "SKILL.md": {
+        "references/principles.md": "For contested trade-offs apply [P1–P8](references/principles.md)."
+      }
+    },
+    "excluded": {}
+  },
+  "panda-skill-lab": {
+    "copies": [],
+    "loads": {
+      "SKILL.md": {
+        "assets/cases.md": "When the associated cases procedure needs detail",
+        "assets/scorecard.md": "When the associated scorecard procedure needs detail",
+        "references/benchmark.md": "For benchmark design or comparison, use the [benchmark guide](references/benchmark.md)"
+      }
+    },
+    "excluded": {
+      "scripts/task.py": "executable or fixture"
+    }
+  },
+  "panda-spec": {
+    "copies": [
+      "adr.md",
+      "glossary.md"
+    ],
+    "loads": {
+      "SKILL.md": {
+        "references/adr.md": "For public contracts, persistence, dependencies or cross-boundary shifts, link or propose an [ADR](references/adr.md). Skip trivial edits.",
+        "references/glossary.md": "For terminology work offer the [glossary](references/glossary.md) without automatic creation.",
+        "references/specification.md": "[specification structure](references/specification.md) when producing a substantial"
+      }
+    },
+    "excluded": {}
+  },
+  "panda-test": {
+    "copies": [],
+    "loads": {
+      "SKILL.md": {
+        "references/focused-mutation.md": "For a specific fault-detection question, consult [focused mutation](references/focused-mutation.md)."
+      }
+    },
+    "excluded": {}
+  },
+  "panda-write": {
+    "copies": [],
+    "loads": {
+      "SKILL.md": {
+        "references/document-formatting.md": "For DOCX, a supplied formatting template, or Thai paragraph formatting, read [document formatting](references/document-formatting.md) before drafting. In authored prose, avoid em dashes.",
+        "references/engineering-documents.md": "handover, read [engineering document guidance](references/engineering-documents.md).",
+        "references/prose-and-inventories.md": "source-defined model/table inventories, read [prose and inventories](references/prose-and-inventories.md).",
+        "references/saved-documents.md": "When saving or exporting a document, follow [saved documents](references/saved-documents.md) for story folders, filenames, format and preservation. Explicit destinations and chat-only requests take precedence."
+      }
+    },
+    "excluded": {}
+  }
+}

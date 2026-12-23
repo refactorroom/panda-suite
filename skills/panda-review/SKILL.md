@@ -1,6 +1,11 @@
 ---
 name: panda-review
-description: Review a pull request, diff, or bounded code change for material correctness, security, reliability, data integrity, compatibility, and regression risks with precise evidence.
+description: Review a pull request, diff, or bounded code change for material correctness, security, reliability, data integrity, compatibility, and regression risks with precise evidence. No implicit edits.
+metadata:
+  invocation_mode: model-allowed
+  profile: core
+  token_budget: "1900"
+  capabilities: review
 ---
 
 # Panda Review
@@ -96,3 +101,9 @@ observations bound to scope, revision, environment and policy. Check spec
 compliance before quality. A changed compliance decision invalidates quality.
 Keep dissent and its disposition. Block if mandatory independence is absent.
 Never infer live behavior or authority from a synthetic case.
+
+Finish with a hygiene pass on introduced changes only. Check unused imports, variables, unreachable branches, orphan helpers, scaffolding, echo comments and redundant wrappers. Protect exports, denial checks and unrelated edits. Report only in read-only mode. Reverify after authorized edits.
+
+For contested trade-offs apply [P1–P8](references/principles.md).
+
+If a glossary exists flag touched naming drift by context using [term checks](references/glossary.md).

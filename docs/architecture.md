@@ -67,10 +67,19 @@ instructions, ignore rules and verified commands. It does not start a lifecycle
 for later feature work. See [Setup design and evaluation](panda-setup.md).
 
 Craft coordinates explicitly selected Panda or external specialists. For new
-plans and substantive revisions, Plan selects Craft, Brainstorm and Impact,
+plans and substantive revisions, Plan coordinates Brainstorm and Impact directly,
 adding Debugger for unexplained behavior, defects or regressions. Honor
 exclusions, disclose missing peers and perform available checks directly.
 Reuse active coordination and return one handoff from Plan. Lead retains general workflow selection and coordination;
 Craft focuses on their shared outcome contract, handoffs and acceptance evidence.
 Neither is a prerequisite for the other. This overlap is intentional; added
 behavioral benefit remains an evaluation question. See [Craft design and checks](panda-craft.md).
+
+## Portable contracts
+
+Shared sources in contracts/ produce checked-in local references. The suite does not depend on
+a daemon. Current host projections keep unsupported routing fields out of plugin manifests.
+Check [the matrix](invocation-matrix.md) before extending discovery. The installer uses a
+per-destination lock and journal with verified files and state publication as commit point.
+A previous generation is private and adjacent to the destination. Snapshot storage and
+the project graph checkpoint serve different purposes and cannot substitute for each other.

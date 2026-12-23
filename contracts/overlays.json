@@ -1,0 +1,20 @@
+{
+  "buddhist-method": {
+    "sha256": "3de497d618cf810ae70353cd7cd6b0b32cad022217d32aff6f7cb1bc6f6a8f25",
+    "metadata": {
+      "invocation_mode": "hybrid",
+      "profile": "full",
+      "token_budget": "1900",
+      "capabilities": "buddhist-method"
+    }
+  },
+  "panda-debugger": {
+    "sha256": "75bc60293449185c4eb610fa90248b63b44de4388e848a6a5e541c0e1ea93980",
+    "metadata": {
+      "invocation_mode": "model-allowed",
+      "profile": "core",
+      "token_budget": "1900",
+      "capabilities": "debugger"
+    }
+  }
+}

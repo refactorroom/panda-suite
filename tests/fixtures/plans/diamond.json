@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "plan_id": "orders",
+  "integration_cmd": "check all",
+  "tasks": [
+    {
+      "id": "T1",
+      "title": "Check a",
+      "depends_on": [],
+      "owns_paths": [
+        "src/a"
+      ],
+      "read_paths": [],
+      "acceptance": [
+        "A1"
+      ],
+      "verify_cmd": "check a",
+      "size": "S",
+      "risk": "low"
+    },
+    {
+      "id": "T2",
+      "title": "Check b",
+      "depends_on": [
+        "T1"
+      ],
+      "owns_paths": [
+        "src/b"
+      ],
+      "read_paths": [],
+      "acceptance": [
+        "A2"
+      ],
+      "verify_cmd": "check b",
+      "size": "S",
+      "risk": "low"
+    },
+    {
+      "id": "T3",
+      "title": "Check c",
+      "depends_on": [
+        "T1"
+      ],
+      "owns_paths": [
+        "src/c"
+      ],
+      "read_paths": [],
+      "acceptance": [
+        "A3"
+      ],
+      "verify_cmd": "check c",
+      "size": "S",
+      "risk": "low"
+    },
+    {
+      "id": "T4",
+      "title": "Check d",
+      "depends_on": [
+        "T2",
+        "T3"
+      ],
+      "owns_paths": [
+        "src/d"
+      ],
+      "read_paths": [],
+      "acceptance": [
+        "A4"
+      ],
+      "verify_cmd": "check d",
+      "size": "S",
+      "risk": "low"
+    }
+  ]
+}

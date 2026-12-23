@@ -1,6 +1,11 @@
 ---
 name: panda-test
-description: Design, add, run, or assess effective unit, integration, API, regression, and end-to-end tests when behavior needs verification or existing coverage may miss meaningful failures.
+description: Design, add, run, or assess effective unit, integration, API, regression, and end-to-end tests when behavior needs verification or existing coverage may miss meaningful failures. Gate writes.
+metadata:
+  invocation_mode: hybrid
+  profile: core
+  token_budget: "1900"
+  capabilities: test
 ---
 
 # Panda Test

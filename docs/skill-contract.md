@@ -33,3 +33,20 @@ To add a capability:
    what the comparison actually supports. Keep baseline failures and successes.
 
 The essential expansion adds requirements, testing, impact, release, and skill evaluation. Advanced standalone skills require a demonstrated distinct need.
+
+## Validation thresholds
+
+Tier 0 is YAML including delimiters. Tier 1 is the remaining body. Tier 2 is triggered text.
+Estimate each independently with LF-normalized Unicode characters divided by four, rounded up.
+Warn/fail above 120/160 discovery tokens, 3000/3600 in aggregate, 1400/1900 body,
+1500/2500 per lazy file and 350/500 per worker brief. Preserve stricter byte and line checks.
+Check `contracts/resources.json` for triggers and `profiles.json` for membership. Generate
+copies with `python scripts/resources.py --write`, refresh `python scripts/package_inventory.py`,
+then `python scripts/check_manifest_parity.py --write`. Review generated diffs and bound exceptions
+to approved content. Never regenerate the baseline simply to clear a failing check.
+
+Later bounded increases require a previously reviewed `grants` map on the PR base
+in `tests/baselines/exceptions.json`. Keys are total names, `skills.<name>.<field>`
+or `chains.<name>.session`. Record old, limit, reason, review, trigger, from_revision
+and to_revision. Revisions are the source inventory digests in the two profiles.
+A candidate-only snapshot or grant cannot approve an increase.

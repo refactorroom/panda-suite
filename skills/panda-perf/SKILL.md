@@ -1,6 +1,11 @@
 ---
 name: panda-perf
-description: Investigate performance and memory bottlenecks, algorithmic complexity, redundant queries or N+1 patterns, and query plans; produce evidence-backed optimization diffs and validate behavior and resource trade-offs.
+description: Investigate performance and memory bottlenecks, algorithmic complexity, redundant queries or N+1 patterns, and query plans; produce evidence-backed optimization diffs and validate behavior and resource trade-offs. Gate writes.
+metadata:
+  invocation_mode: hybrid
+  profile: full
+  token_budget: "1900"
+  capabilities: perf
 ---
 
 # Panda Perf

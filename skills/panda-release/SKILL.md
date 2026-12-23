@@ -1,6 +1,11 @@
 ---
 name: panda-release
-description: Prepare release notes, readiness assessments, deployment checklists, rollback considerations, and delivery handoffs when changes need verification against a defined release boundary and target environment.
+description: Explicit invocation only. Prepare release notes, readiness assessments, deployment checklists, rollback considerations, and delivery handoffs when changes need verification against a defined release boundary and target environment.
+metadata:
+  invocation_mode: user-only
+  profile: full
+  token_budget: "1900"
+  capabilities: release
 ---
 
 # Panda Release

@@ -30,12 +30,19 @@ function fixture(t) {
     fs.writeFileSync(path.join(dir, 'old.md'), 'old');
   }
   const dest = path.join(tmp, 'dest');
+  function freeze() {
+    const {tree} = require('../bin/inventory');
+    const skills = path.join(pkg,'skills');
+    const manifest=Object.fromEntries(fs.readdirSync(skills).map(n=>[n,tree(path.join(skills,n))]));
+    fs.writeFileSync(path.join(pkg,'bin/skill-inventory.json'),JSON.stringify(manifest));
+  }
+  freeze();
   const runWith = (env, ...args) => spawnSync(process.execPath, [path.join(pkg, 'bin/panda-suite.js'), ...args, '--destination', dest], { encoding: 'utf8', env: { ...process.env, ...env } });
   const run = (...args) => runWith({}, ...args);
-  return { pkg, dest, run, runWith, tmp };
+  return { pkg, dest, run, runWith, tmp, freeze };
 }
 test('install tracks selected files and refuses collisions and unsafe inputs', t => {
-  const { pkg, dest, run } = fixture(t);
+  const { pkg, dest, run, freeze } = fixture(t);
   assert.equal(run('install', '--skill', 'panda-one', '--skill', 'panda-one').status, 0);
   const state = JSON.parse(fs.readFileSync(path.join(dest, '.panda-suite-state.json')));
   assert.deepEqual(Object.keys(state.skills), ['panda-one']);
@@ -51,11 +58,12 @@ test('install tracks selected files and refuses collisions and unsafe inputs', t
   assert.notEqual(run('install', '--skill', 'panda-two').status, 0);
 });
 test('update replaces full content and preserves missing upstream skills', t => {
-  const { pkg, dest, run } = fixture(t);
+  const { pkg, dest, run, freeze } = fixture(t);
   assert.equal(run('install', '--all').status, 0);
   fs.writeFileSync(path.join(pkg, 'skills/panda-one/SKILL.md'), 'v2');
   fs.rmSync(path.join(pkg, 'skills/panda-one/old.md'));
   fs.rmSync(path.join(pkg, 'skills/panda-two'), { recursive: true });
+  freeze();
   const result = run('update'); assert.equal(result.status, 0, result.stderr);
   assert.match(result.stdout, /Skipped panda-two/);
   assert.equal(fs.readFileSync(path.join(dest, 'panda-one/SKILL.md'), 'utf8'), 'v2');
@@ -99,11 +107,12 @@ test('corrupt state, locks and interrupted journal refuse writes', t => {
 });
 test('failure during replacement or state commit restores earlier data', t => {
   for (const point of ['second', 'state']) {
-    const { pkg, dest, run, runWith, tmp } = fixture(t);
+    const { pkg, dest, run, runWith, tmp, freeze } = fixture(t);
     assert.equal(run('install', '--all').status, 0);
     const statePath = path.join(dest, '.panda-suite-state.json');
     const before = fs.readFileSync(statePath, 'utf8');
     for (const name of ['panda-one', 'panda-two']) fs.writeFileSync(path.join(pkg, 'skills', name, 'SKILL.md'), 'new');
+    freeze();
     const hook = path.join(tmp, 'inject.cjs');
     fs.writeFileSync(hook, `const fs = require('fs'); const original = fs.renameSync; let thrown = false; fs.renameSync = function(a,b) { if (!thrown && (${point === 'state' ? "String(a).endsWith('state.after')" : "String(a).includes('/staged/panda-two')"})) { thrown = true; throw new Error('injected failure'); } return original.apply(this, arguments); };`);
     const result = runWith({ NODE_OPTIONS: `--require=${hook}` }, 'update');

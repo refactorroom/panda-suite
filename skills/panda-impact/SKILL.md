@@ -1,6 +1,11 @@
 ---
 name: panda-impact
-description: Analyze dependencies and compatibility risks of proposed code, API, database, or architecture changes when a developer needs to know affected components, business behavior, rollout risks, and required verification.
+description: Analyze dependencies and compatibility risks of proposed code, API, database, or architecture changes when a developer needs to know affected components, business behavior, rollout risks, and required verification. No implicit edits.
+metadata:
+  invocation_mode: model-allowed
+  profile: architect
+  token_budget: "1900"
+  capabilities: impact
 ---
 
 # Panda Impact
@@ -64,3 +69,5 @@ Anāgataṃsa-ñāṇa: When a contract changes, inspect immediate consumers and
 
 Under active PANDA-LOOP-001 return verified terminology, remaining assumptions,
 blocked decisions and the evidence needed to resolve them before Gate 1.
+
+Before asking, inspect available conventions, callers, types, schemas, ADRs, configs, fixtures, tests and decisions. Cite facts as path:line. Separate policy unknowns and missing evidence. Never ask what the project answers.

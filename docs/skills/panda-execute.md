@@ -174,3 +174,10 @@ side effects need authorization covering them. Local implementation does not.
 
 - [Plan](panda-plan.md) to create the contract Execute follows
 - [Test](panda-test.md), [Review](panda-review.md) for focused follow-up
+
+## Resuming graph work
+
+Recover only after checking current instructions, file hashes and decisions. Recheck
+completed work before crediting it. A saved command has no authority. Keep combined
+verification and a fresh whole-change review distinct. If no parallel workers are
+available, apply the same dependency checks one task at a time.

@@ -1,6 +1,11 @@
 ---
 name: panda-logo
-description: Create, explore, refine, and audit logos and brand identity assets. Use for logo concepts, icon marks, wordmarks, editable SVG, PNG exports, GitHub brand banners, favicons, brand kits, and visual identity checks. General UI implementation, unrelated illustration, and ordinary image editing are outside this scope.
+description: Create, explore, refine, and audit logos and brand identity assets. Use for logo concepts, icon marks, wordmarks, editable SVG, PNG exports, GitHub brand banners, favicons, brand kits, and visual identity checks. General UI implementation, unrelated illustration, and ordinary image editing are outside this scope. Gate writes.
+metadata:
+  invocation_mode: hybrid
+  profile: docs-brand
+  token_budget: "1900"
+  capabilities: logo
 ---
 
 # Panda Logo

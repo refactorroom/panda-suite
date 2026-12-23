@@ -8,43 +8,14 @@ from pathlib import Path
 from urllib.parse import urlsplit
 
 import markdown
+from catalog import resolve_catalog
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / 'dist'
 REPO = 'https://github.com/refactorroom/panda-suite'
-SKILLS = [
-    ('panda-lead', 'Panda Lead'),
-    ('panda-cognitive', 'Panda Cognitive'),
-    ('panda-craft', 'Panda Craft'),
-    ('panda-logo', 'Panda Logo'),
-    ('panda-git', 'Panda Git'),
-    ('panda-brainstorm', 'Panda Brainstorm'),
-    ('panda-research', 'Panda Research'),
-    ('panda-learn', 'Panda Learn'),
-    ('panda-requirements', 'Panda Requirements'),
-    ('panda-impact', 'Panda Impact'),
-    ('panda-plan', 'Panda Plan'),
-    ('panda-spec', 'Panda Spec'),
-    ('panda-execute', 'Panda Execute'),
-    ('panda-test', 'Panda Test'),
-    ('panda-debugger', 'Panda Debugger'),
-    ('panda-security', 'Panda Security'),
-    ('panda-red', 'Panda Red'),
-    ('panda-blue', 'Panda Blue'),
-    ('panda-perf', 'Panda Perf'),
-    ('panda-review', 'Panda Review'),
-    ('panda-simplify', 'Panda Simplify'),
-    ('panda-refactor', 'Panda Refactor'),
-    ('buddhist-method', 'Buddhist Method'),
-    ('panda-write', 'Panda Write'),
-    ('panda-manual', 'Panda Manual'),
-    ('panda-release', 'Panda Release'),
-    ('panda-skill-lab', 'Panda Skill Lab'),
-    ('panda-setup', 'Panda Setup'),
-    ('panda-clean', 'Panda Clean'),
-    ('panda-invaris', 'Panda Invaris'),
-    ('panda-evaris', 'Panda Evaris'),
-]
+
+CATALOG = resolve_catalog(ROOT)
+SKILLS = [(n, n.replace('-', ' ').title()) for n in CATALOG]
 
 
 def build():
@@ -65,15 +36,12 @@ def build():
     add('index', 'Welcome', 'site/index.md')
     install = readme.split('## Install from this checkout\n', 1)[1].split('\n## Examples', 1)[0]
     add('installation', 'Installation', 'README.md', '# Install Panda Suite\n\n' + install)
+    add('invocation-matrix', 'Invocation matrix', 'docs/invocation-matrix.md')
     add('usage', 'Complete usage guide', 'docs/usage.md')
     catalog = '# Find your skill\n\nChoose a specialist directly, or let [Panda Lead](panda-lead.html) select the activities your task needs. Each guide explains when to use the skill, what to provide, how it works, its authorization boundaries, and many copyable example prompts with the results to expect.\n\n'
     catalog += '| Skill | Use it for |\n| --- | --- |\n'
-    table = readme.split('| Skill | Use it for |', 1)[1].split('\n\n', 1)[0]
-    for line in table.splitlines():
-        match = re.match(r'\| `([^`]+)` \| (.+) \|', line)
-        if match:
-            name, desc = match.groups()
-            catalog += f'| [{name}]({name}.html) | {desc} |\n'
+    for name, entry in CATALOG.items():
+        catalog += f"| [{name}]({name}.html) | {entry['description']} ({entry['metadata']['invocation_mode']}) |\n"
     add('skills', 'Skill directory', 'README.md', catalog)
     packaged = {p.parent.name for p in (ROOT / 'skills').glob('*/SKILL.md')}
     assert packaged == {slug for slug, _ in SKILLS}, 'Update the site skill list for the packaged catalog'

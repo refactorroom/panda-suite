@@ -45,7 +45,7 @@ explanation stays direct unless a specialist is explicitly selected. Learning do
 not authorize application edits or execution. See [Learn design and trials](panda-learn.md).
 
 Craft coordinates explicitly selected Panda or external specialists. For new
-plans and substantive revisions, Plan selects Craft, Brainstorm and Impact,
+plans and substantive revisions, Plan coordinates Brainstorm and Impact directly,
 adding Debugger for unexplained behavior, defects or regressions. Honor
 exclusions, disclose missing peers and perform available checks directly.
 Reuse active coordination and return one handoff from Plan. Lead retains general workflow selection and coordination;

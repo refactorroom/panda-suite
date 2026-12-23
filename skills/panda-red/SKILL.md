@@ -1,8 +1,12 @@
 ---
 name: panda-red
-description: Run requested repository scan workflows using available security analysis, or assess authorized surfaces through reconnaissance, bounded lab validation and bug-bounty preparation, with engagement-scoped evidence. Offensive and assessment work; defensive hunting, incidents, fix verification and threat intelligence belong to panda-blue.
+description: Explicit invocation only. Run requested repository scan workflows using available security analysis, or assess authorized surfaces through reconnaissance, bounded lab validation and bug-bounty preparation, with engagement-scoped evidence. Offensive and assessment work; defensive hunting, incidents, fix verification and threat intelligence belong to panda-blue.
 metadata:
   version: "0.4.0"
+  invocation_mode: user-only
+  profile: security
+  token_budget: "1900"
+  capabilities: red
 ---
 
 # Panda Red

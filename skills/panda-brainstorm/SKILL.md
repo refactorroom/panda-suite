@@ -1,6 +1,11 @@
 ---
 name: panda-brainstorm
-description: Explore product or engineering ideas when the problem, constraints, assumptions, or choice of approach still needs clarification before committing to a solution.
+description: Explore product or engineering ideas when the problem, constraints, assumptions, or choice of approach still needs clarification before committing to a solution. No implicit edits.
+metadata:
+  invocation_mode: model-allowed
+  profile: architect
+  token_budget: "1900"
+  capabilities: brainstorm
 ---
 
 # Panda Brainstorm
@@ -69,3 +74,15 @@ Kalāma: When a recommendation depends on an assumption, identify the evidence t
 
 Under active PANDA-LOOP-001 return verified terminology, remaining assumptions,
 blocked decisions and the evidence needed to resolve them before Gate 1.
+
+Before decomposition test the premise against smaller existing options. Preserve explicit requirements. For consequential scope distinguish Must-Have (Now), Deferrable and Out-of-Scope.
+
+For contested trade-offs apply [P1–P8](references/principles.md).
+
+Before asking, inspect available conventions, callers, types, schemas, ADRs, configs, fixtures, tests and decisions. Cite facts as path:line. Separate policy unknowns and missing evidence. Never ask what the project answers.
+
+If blocked, ask 1–3 independent questions together by cost of reversal. Give mutually exclusive options and reasoned defaults. Accept “confirm defaults” or numbered overrides. Silence grants nothing. Stop once actors, invariants, boundaries and acceptance tests are clear.
+
+For public contracts, persistence, dependencies or cross-boundary shifts, link or propose an [ADR](references/adr.md). Skip trivial edits.
+
+For uncertain competing designs propose a [bounded spike](references/spike.md). Execution needs authorization.

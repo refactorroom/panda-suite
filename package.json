@@ -17,6 +17,7 @@
     "bin",
     "skills",
     "LICENSE",
-    "SOURCE_NOTICES.md"
+    "SOURCE_NOTICES.md",
+    "profiles.json"
   ]
 }

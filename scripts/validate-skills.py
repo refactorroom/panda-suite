@@ -15,12 +15,8 @@ import yaml
 PREPARATION = runpy.run_path(str(Path(__file__).with_name("prepare-evaluation.py")))
 MAX_SKILL_BYTES = 8192
 MAX_SKILL_LINES = 500
-EXPECTED = {
-    "panda-lead", "panda-cognitive", "panda-craft", "panda-logo", "panda-brainstorm", "panda-research", "panda-learn", "panda-plan", "panda-execute",
-    "panda-debugger", "panda-review", "panda-security", "panda-red", "panda-blue", "panda-perf", "panda-simplify", "panda-refactor", "buddhist-method",
-    "panda-write", "panda-spec", "panda-manual",
-    "panda-requirements", "panda-test", "panda-impact", "panda-release", "panda-skill-lab", "panda-git", "panda-setup", "panda-clean", "panda-invaris", "panda-evaris",
-}
+PROFILES = json.loads((Path(__file__).resolve().parents[1] / "profiles.json").read_text())
+EXPECTED = {name for row in PROFILES["profiles"].values() for name in row["members"]}
 FIELDS = {"name", "description", "license", "compatibility", "metadata", "allowed-tools"}
 
 

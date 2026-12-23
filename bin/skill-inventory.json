@@ -1,0 +1,289 @@
+{
+  "buddhist-method": {
+    "LICENSE": "efb22e2ac42a78b3351c7fb0339590e7ba3c2036aa388f4ed65c3cbc558aedb4",
+    "README.md": "0ae19cac5e80b65aacadaf1724260c4d210c18a4a1568756afc4d67742616824",
+    "README.th.md": "368ca11b0bfcb55adaae22ec458669da5bb20038dbc12a79ae1a30e33981c3ef",
+    "SKILL.md": "3de497d618cf810ae70353cd7cd6b0b32cad022217d32aff6f7cb1bc6f6a8f25",
+    "references/ariyasacca-debug.md": "8345e2d85c6757678349d32e8635a736e4d2c0822390c4cf09fc452579908a1b",
+    "references/extended-principles.md": "63418b4bb5ecb41eb68538b4bde42bf47d36272e9d73714ed95168d891dae88a",
+    "references/working-method.md": "497c44204d01ae76863073e6ebb66b90dc365b29030c87394e218121006af5c6",
+    "tests/pressure-baseline.md": "080aa7b5a1cf4e0d1fa20a6cc6706bd0d1e0e005009e525e4481dc5dc4be17b1"
+  },
+  "panda-blue": {
+    "SKILL.md": "752a2d520d372aab3ee112862c86ba0a860ad99043728a401b57845ba06ffec0",
+    "assets/command-contract.json": "4679e184620356411866f38cd362094e33bb2fedb5f090a495400c6e90782b39",
+    "assets/intelligence-sources.json": "19672aeab71ac911862c5a7d9c2121ffe9b13d72b2d8ad3b8c193ed9a59df017",
+    "assets/report-templates/CASE_SUMMARY.md": "45f7350acdc6e1b2f44d9da8138a0bebf8bfc99fae834338f9ccb4203a850e3c",
+    "assets/report-templates/DETECTION_COVERAGE.md": "ea789a16eacda7c2535965e820ab88c69bdc0fe2a066f18912af30d58d86de69",
+    "assets/report-templates/INCIDENT_REPORT.md": "16e6f5fc2d06246e4f16d6c9c22f856c8557a827f8f82878ac04d6d8414a4cd6",
+    "assets/report-templates/INCIDENT_TIMELINE.md": "35032125133b37c6c3df4afd7100b9e2eb610316e7b33f8c5e242867e76ad887",
+    "assets/report-templates/THREAT_HUNT_REPORT.md": "8a7bccfebd5e58bc47d40b39ea368695add7cfca439d5162234b13e10dd24590",
+    "assets/report-templates/VERIFICATION_REPORT.md": "acde40f1c895e3d2d79a098874e55a14579a21f8efb81c5f0a87d03c9f1ade38",
+    "references/commands.md": "41c5ff2d6c77886487496fb2f79a4b8d481dd4741f2054991aff128fd0c99075",
+    "references/evidence.md": "c9ee8f6e47c3acb48f63fb0b5acd460238ffd16988d25eea325048e9a4ad45cf",
+    "references/helpers.md": "f704c9a84a94c81f27d73ad7fddfed47d461c473f2a0e2ec277a62f7d2b948f9",
+    "references/integrations.md": "d33f5df85ece04d4761329526d0ca2a11e40490d418e20ff8e9c079996e21fe0",
+    "references/investigation.md": "13680fbe6b51a982a0177511ce3dfa45c7e608b217a37a75466f88c9a9b420c1",
+    "references/reporting.md": "ee1ec126444f4a1b395c2e802a977c50331e48edce944cd24e8a720f6168eacd",
+    "references/threat-intelligence.md": "6e14acf677d6d1737927ce72dcf03cb6cef8e1d55bdc5366b2a1b7260b9808d0",
+    "references/verification.md": "408f6979f5cc9067b112948919ffb941947e48c9ff4f2958f4c4e31591c406a1",
+    "schemas/asset.schema.json": "a900642ea1d5f3503978931acc6dedf98540d619e1e41822ee26c50b42e745c0",
+    "schemas/case.schema.json": "cd34a3422c2a88f69c85993da733b903bee3e7ca20d009721724467823352c7a",
+    "schemas/evidence.schema.json": "5ff544afaa6ac2fb51859cc097f1d7b52f8f0af5759a892d45c6a938ba433d6a",
+    "schemas/finding.schema.json": "44fa927b78047ad4fcaa894ed4fc6b9d581e9d2e023d6ebc94d1983ec0949eef",
+    "schemas/intelligence.schema.json": "fb2c67ef35dc4a3af058077c254f21ebaed76e5fe1fb623e5f9d9c6d26807889",
+    "scripts/blue.py": "867c3d4604af0131527fe78f9396599e23a91e1bb9d802017921b6714a70bbaf",
+    "scripts/case_core.py": "32f511bcd6ce5c86e1468ad72a753d5660984bf5fdd9b3eac72deb510141e18d",
+    "scripts/commands.py": "9b923d0579a0cccc448cafcb3530585d5314cdc3ba11d64313a488dbbf66c0fd",
+    "scripts/components.py": "80831b29992f404727061e520667270c9fa09fd448aa4be862e6fe59f10b130b",
+    "scripts/intel.py": "020866dc7dcdf7a48b40b94c8c940381e68fec73fa965a9df2f805545b56c11d",
+    "scripts/intel_net.py": "046a2d2bad8a191e5f62578733b53fcc04228dba0c7eee044d5904fe9c9990db",
+    "scripts/intel_sources.py": "7ce0e2515c94d0ff06c0c9c9755389c6f9fc6801a42e86f647599d293fc79ff9",
+    "scripts/intel_store.py": "7c470e49a02c2a7a57234c8ba06e07304f5850df35a588768d5ec4d1d9190fb1"
+  },
+  "panda-brainstorm": {
+    "SKILL.md": "3dccafd5f9befc2664d356aa50a5ea03376001dd052d76d566f5bbc853357888",
+    "references/adr.md": "6593f14b2071e51675f9b1fd08ef8c42b93bfafdb7240d80726b1f4328f6d524",
+    "references/principles.md": "efbe99ffbe074665ecf9e1c71e476c9b25629adb6280aa524df78765c286ee04",
+    "references/spike.md": "5b160db2d8fa49b115cd07f80853649b3649e47fd93e8f5f5092876d31377e07"
+  },
+  "panda-clean": {
+    "SKILL.md": "f67fb6a239e59c5f2113e4760ec446721bba514d4e727cbdce771e372b7895b1",
+    "agents/openai.yaml": "2ac1e47cc4489c90d55a62d784de6ab70905cad41b0de7ad9881b538a415a0e2"
+  },
+  "panda-cognitive": {
+    "SKILL.md": "f6a130bafb1d97db9d5ce23bb64495e9a130ddbc2596e60f47e7c9fed7a5113d",
+    "assets/state.example.json": "4d17eb6de787b787dcdfe53b0f1a7dbf19b81c8382ebf56fd5c5ebcd49ec141c",
+    "assets/state.schema.json": "689c86d5b8175d0fc215e882f0584fe30332407a10539abf687ee1a0835d8ec6",
+    "references/handoff.md": "548f6519804380d7f328631d8360c69300bddc11e8c766b2be763105c4d1c513",
+    "references/lookup.md": "edda7c26b4af27bda8d4779ddf7faec25c1f329c19fe31573ab3bcedefc36c75",
+    "references/reasoning.md": "d516a328d1bd59fb8d5c244a2c13fb794dd42160ca4622a35b365514e4233abb",
+    "references/recovery.md": "faa75200911f787c7d85f5286e93de9b89518112cadb9cca221b957e59b99dee",
+    "references/state.md": "077052916a6afabf0880f03b4d6f1f1026ba4b73a9217a478be59886ccc43d40",
+    "references/transfer.md": "6f9823a9c0de623c4636975dec5bc30f7fde6455d470b50f2299bc2a51c814a2",
+    "scripts/checkpoint_handoff.py": "d593510a345fcfea250db27a0653b5b4500a8b0db337ef58aac7d158c82c0425",
+    "scripts/checkpoint_inventory.py": "dbb8c247f428058d2710c58313b85c184a231ece17abb818986bd9c0931747d4",
+    "scripts/cognitive_host.py": "e757d77f24d7d66405f9a91c78476c6786b22fd21a4f4fbc04dc080c831b14df"
+  },
+  "panda-craft": {
+    "SKILL.md": "f699482675aa71224811b724ab80d4e3b8c861d2cf616bc1fff1d94dd253ddbc",
+    "references/acceptance.md": "9df6639a227efdb6ed74fc2e10b0dab2d8a7891441c3487fda705bb79a72e0b0",
+    "references/adlc.md": "25d822c2d561028bac1ecca118fb4103ad1b8497e28c28b35dc30c737c45f364",
+    "references/loop.md": "a2daa6f57d8a9c5be308be95d53e09ac029a8414a4256cb46c4c40f010b97234",
+    "references/plan-graph.md": "902934c45bc5c52f705edfb9fb43d8569cd4e804d0e2010d6fbf870e0e87f334",
+    "references/principles.md": "efbe99ffbe074665ecf9e1c71e476c9b25629adb6280aa524df78765c286ee04",
+    "references/storage.md": "471ecce32dc68c78b8fc8b324d9dc10277e24bcb209a2891f5f228e7aeb3b5a0",
+    "references/worker-contract.md": "9b3049bc9e0c587df17aecfee3154029bdac3513c65d2e2c41c0f61d86be1303"
+  },
+  "panda-debugger": {
+    "README.md": "ac2c04c16413c01a88d9d9dc40318fc02cba5e9ab0457f6db19e0970af1baefc",
+    "SKILL.md": "75bc60293449185c4eb610fa90248b63b44de4388e848a6a5e541c0e1ea93980",
+    "references/backend-evidence.md": "5eb5c6e06791665a1402973bc8c6ecefb5b785a597b22a6ebb63ac1e10384237",
+    "references/causal-evidence.md": "fd6a9b769e34e2608316bb4e684ca6c8273429fd05dc40a59428a1a1c905b584",
+    "references/chat-handoff.md": "b66dc8b96b031701e6864966d67f64c992588766012a5292743a8df03c7dc1f9",
+    "references/frontend-browser.md": "36c97988c239d06b750d74656679784701907114e830e3a1b505b055a32d6533",
+    "references/investigation-guide.md": "becbfd6b1dc4c82f5b304f462d990292632909dc0ac325f2903feff8d5793741",
+    "references/report-template.md": "8ad771df678f14944e5a42c22bd5c285b5659030748e66b27ecc8cc49b3fe81d",
+    "source-metadata/.agents/plugins/marketplace.json": "c57607db63599b3e29c249933b8d184dee8f0f6c603cc396115c82270700b33c",
+    "source-metadata/.claude-plugin/marketplace.json": "1251eeac1730f00627a544f99c34ec14c2a91a95089eed47428730e210ff3b11",
+    "source-metadata/.claude-plugin/plugin.json": "7533bf9e73140de40526c867f469750aea4b028bd2bf5559b6672f5d78417425",
+    "source-metadata/.codex-plugin/plugin.json": "825494abfe66a51d700105a423efa7e2b767e776283dcf1eac4cc07234f86fdc",
+    "source-metadata/.gitignore": "862263fa1f46c20f0d1e4dac5ffcc75abd55c08211b2c3864c5f8764b9d87793",
+    "tests/evaluation.md": "0db933d331e1ff8485c590dc18fbbdca0f757e19aa87014da76c4fa1ed2ba355",
+    "tests/fixtures/backend-uncommitted-transfer/README.md": "0a412a4a8ac541f5fc00936cdb867680c90cdc2867216c6ae0cfbcb100015869",
+    "tests/fixtures/backend-uncommitted-transfer/test_transfer.py": "536f31ce03e7372c5fa62a7f361c807f017f818d4b2dc536c575bef8cc6b6d69",
+    "tests/fixtures/backend-uncommitted-transfer/transfer.py": "3ee53bc14182ef1062307d5115fb4740513f14fbc3b707d602e189efede73caf",
+    "tests/fixtures/frontend-stale-results/README.md": "e793dd605a2fa85094558abf472ddab2fc71be0954300a8dd817b772915a2010",
+    "tests/fixtures/frontend-stale-results/index.html": "595f4249ad2d0d10406012cb9414b2887514e2bbdc8ff09edc572b60433d7555",
+    "tests/fixtures/frontend-stale-results/search.mjs": "ef0d9a65f8cd5efa49cb8660f8f064849e73086257bd75528ad4c2bbeef1494f",
+    "tests/fixtures/frontend-stale-results/server.py": "217a6ca54736e054421998900cdae481f6ebec7c2701921686acbb3e751369de",
+    "tests/fixtures/frontend-stale-results/test_search.mjs": "4738e0ac743e5b9270b83463c51870393f2385b9b46b15d2f2f0b519b5d20f69",
+    "tests/scenarios/concurrency-bug.md": "0b39ba60f0d65de99afc2e8a0b4c82e39f7c639b86ad7bcd10e480c692831141",
+    "tests/scenarios/nil-pointer.md": "cbf003ea31e5c8610373a65f0b0aaaee8ee9416891c4a90545141ebe59d90676",
+    "tests/scenarios/transaction-failure.md": "8f778c86e1690b8a19331868cfaef3a1abee9ebcc8d50347f6e9e4d801f7844b"
+  },
+  "panda-evaris": {
+    "SKILL.md": "97cf5e26970ab75e1491a4c95c9469121378c6f8901403596c8cfdbd868539ed",
+    "references/invaris-integration.md": "f34f5dd1ce5809ee9826c3dc11abfe3a1583b585bd08a25f8a1ef93276b00821"
+  },
+  "panda-execute": {
+    "SKILL.md": "fd8d72409c6676303fa200efdd567dd7a75956c6d2e70bd90b4995bb33be0699",
+    "references/adr.md": "6593f14b2071e51675f9b1fd08ef8c42b93bfafdb7240d80726b1f4328f6d524",
+    "references/failure-recovery.md": "bf2e287a290e2cad5b287aff0f90431e09dd8e1f0d912657558c7254379bcec9",
+    "references/glossary.md": "032b301638843ae1aaff6bff9f4879c405dde15a15a949efae0194d69912980d",
+    "references/issue-sync.md": "c4f38cf875ad5e988510129ef7706f2339e427dba29b3cfd7a1ea75b9decb712",
+    "references/plan-graph.md": "902934c45bc5c52f705edfb9fb43d8569cd4e804d0e2010d6fbf870e0e87f334",
+    "references/principles.md": "efbe99ffbe074665ecf9e1c71e476c9b25629adb6280aa524df78765c286ee04",
+    "references/resume.md": "3e00611eb2917f556e0b2e50a85c226871c157503e1f1883cd70f34492fdc79a",
+    "references/subagent-execution.md": "3299e3cffe4a055180184dbfc1413ee0ec76ca7a90d2848fb2d9a8a60ef6d7c9",
+    "references/verification.md": "b3eb7ac247c934eb8066ec92c5aa3d65acbe22c4eb4490fbbbdb75a243265533",
+    "references/worker-contract.md": "9b3049bc9e0c587df17aecfee3154029bdac3513c65d2e2c41c0f61d86be1303"
+  },
+  "panda-git": {
+    "README.md": "eaaa7ed5b1ca0342f9cd9f51245fd8a0f6c698b19595ef9638a3522eee122206",
+    "SKILL.md": "38ca29c047e9c867c716b97b326d0d05da19ea7ac787abc601e66651aba20a3d",
+    "references/commit-conventions.md": "6c17b4ba4c8d76e23571f682cbec6575b4ed6f02e5d229dea23f717eb2018934",
+    "references/conflict-resolution.md": "1a90918c5aa125658505e73f03f16b78e54bde64f65521ad8c35b653e18c895c",
+    "references/history-and-recovery.md": "1bdad788aa9a2eef1839c7b912a506d2c4a68b0f83cc8d7a98bcd6e1b72d0cd2",
+    "references/pre-commit-inspection.md": "9152d699451528187408479722775a58f4700aa4008559b49ea8408e6a21451f",
+    "references/repository-inspection.md": "3be0ced2b03470bcc6c7210d728686dbe1016088752016d59c37fa374a536094"
+  },
+  "panda-impact": {
+    "SKILL.md": "ff839e28b3da811d32546c428237b7dd33b162986967c4609aeaca85aebb04ab"
+  },
+  "panda-invaris": {
+    "SKILL.md": "869b362e29f7fc92ed31ebb6d7881c126e406c297bcd80e089e06539e813b511"
+  },
+  "panda-lead": {
+    "SKILL.md": "f1d9d38727827259d814c2259b15fbe0d4d47bf2517368896fc58b71f5bd3b57",
+    "references/adlc.md": "9a0137d5410ef98c39c954d80dd1a497bfa4ce50f394bb9737d0609b6575c877",
+    "references/handoff.md": "47193082b695c18a02e5101c70a432eab787be94f16ea21e28aed2692cd3bd77",
+    "references/loop.md": "4b40eeee522dba195e102de26f7408dbc0061a411e3395868b928b91a1c87b7a",
+    "references/principles.md": "efbe99ffbe074665ecf9e1c71e476c9b25629adb6280aa524df78765c286ee04",
+    "references/resume.md": "3e00611eb2917f556e0b2e50a85c226871c157503e1f1883cd70f34492fdc79a",
+    "references/routes.md": "0a71624987a093db488a8adf22fb4610979a557b81759fd605b78e5abc68e75f",
+    "references/routing.md": "3d281b7199fff45c5a6daf0e2ea78f5e5f711550ac8244278d9007e03b5b7133",
+    "references/worker-contract.md": "9b3049bc9e0c587df17aecfee3154029bdac3513c65d2e2c41c0f61d86be1303"
+  },
+  "panda-learn": {
+    "SKILL.md": "59cd0262ea06fe7acd796aa5e2d049b1dd74b2b1a4b74175fcc983b508dc5dae"
+  },
+  "panda-logo": {
+    "SKILL.md": "c525795382251d67c2e358e5746e84401dbd0a8984b4f904ee5bae14fead2854",
+    "references/production.md": "245639e52b594e04e39f4a96febe91168a9e76e367cc65fbdebb737b55d88e8e"
+  },
+  "panda-manual": {
+    "SKILL.md": "83ae61bcafd15ebf0da27dafe6dcf7eaea5fb0cc390a2f437d75551dfe97496f",
+    "references/manual.md": "6663bd391b723d9a54c7f8dfb153e9a0c5a7dd5b31eed868c41915713aa03fe5"
+  },
+  "panda-perf": {
+    "SKILL.md": "2e0b26599f0ba8b5082334f2db6df1648fa1555d2a1e060f4d32523a0cabdc57",
+    "references/profiling.md": "355564bf414ec2850001573b6f0deebce92811f2a20f50df182ac1ca68bb5b88"
+  },
+  "panda-plan": {
+    "SKILL.md": "cf9e16527e6223e120dc6f52105b467e0a9f73e880c6bba171fb1e23e3e680f6",
+    "references/adr.md": "6593f14b2071e51675f9b1fd08ef8c42b93bfafdb7240d80726b1f4328f6d524",
+    "references/dependencies.md": "5c9bbb18062f13b717025ba4584e2e9c305a0d43dbfb1dc8478da5dfb9309d90",
+    "references/execution-handoff.md": "5203678a7126bad8203cda839e10b080c116e3b1e6057207cc0c79ae5122587a",
+    "references/glossary.md": "032b301638843ae1aaff6bff9f4879c405dde15a15a949efae0194d69912980d",
+    "references/issue-sync.md": "c4f38cf875ad5e988510129ef7706f2339e427dba29b3cfd7a1ea75b9decb712",
+    "references/plan-graph.md": "902934c45bc5c52f705edfb9fb43d8569cd4e804d0e2010d6fbf870e0e87f334",
+    "references/planning.md": "20d56271ca23f4f24da6ebf4b450fe4d7bea6d020b6f2af970ab651e2745a46b",
+    "references/principles.md": "efbe99ffbe074665ecf9e1c71e476c9b25629adb6280aa524df78765c286ee04",
+    "references/processed-plans.md": "cfc444b681a3ee45f6e8b04cc5d94405cc1a2c2672a59b37ba67c5efccf299ee",
+    "references/release-gates.md": "83f6c4e284840a54af2dd87d844a2584a4cddc654feef22bc74e590864fdd927",
+    "references/saving-plans.md": "9f39c81ca7c2a0d143e65bfe36abdc4fd1d109e04970ced802e565749e95ea1d"
+  },
+  "panda-red": {
+    "SKILL.md": "1bf4ecee9211a6c88ceaee62cae0d121f94e792b550c1bd9c2ad50a55a96b4e4",
+    "assets/command-contract.json": "efa898ee0ab7528e6713f9214508487994c94b151cc36fb053b77c991714acc2",
+    "assets/report-templates/ATTACK_SURFACE.md": "cb0dade6994b59b88719d249c67a5b074ed83be7b10feb13fc77993b05c19489",
+    "assets/report-templates/BUG_BOUNTY_REPORT.md": "ec85985f1a6e2f103a582eaef0944e0c3e05ed42fffc23068f5eccb2b5b43ddd",
+    "assets/report-templates/CASE_SUMMARY.md": "45f7350acdc6e1b2f44d9da8138a0bebf8bfc99fae834338f9ccb4203a850e3c",
+    "assets/report-templates/DETECTION_COVERAGE.md": "ea789a16eacda7c2535965e820ab88c69bdc0fe2a066f18912af30d58d86de69",
+    "assets/report-templates/RECON_REPORT.md": "44908947ea4ac2f9ee645b2c852fb51cddf6fe893f73fcae33ace29793610569",
+    "assets/report-templates/SECURITY_SCAN.md": "5a704ddbb67ac00aaa00dfdad4f5b80e5ab6005ecfbe2b0a10033ff55e110b99",
+    "assets/report-templates/SIMULATION_REPORT.md": "a673de10887488061183de714540eb969c6a44a4aa91a906f771095821d59c8b",
+    "references/commands.md": "1acc76398ea876d411a2f2c90b66df9a5ceddb6c5c842039ad9ad0d54e99c6c7",
+    "references/engagement.md": "f0003dfc45222d858e49209abd49d9b441cae2ffa0f0da366c91ffb96f52fca5",
+    "references/evidence.md": "c9ee8f6e47c3acb48f63fb0b5acd460238ffd16988d25eea325048e9a4ad45cf",
+    "references/helpers.md": "981288e4d1a5b8523947697e48ce065de43e7102121166b4a9d89e515405d2c3",
+    "references/integrations.md": "58b5b4e17da880695a4382ae4d1e887c4c48bf7915efbeee32b790ba36fbaf2e",
+    "references/reconnaissance.md": "fb27f0549acca6b33e5e1578bf97e0ec50896a3f3ecafcf42e57604153bd02d6",
+    "references/reporting.md": "f38d56c19decf5472f5ebfa4dffb46895bef0a176f0cfa486d8788f83956281c",
+    "references/scan.md": "360dc6aecfb1752f5d04ff8079a93b57e124b0b72a130513930b7ffa2faf466d",
+    "references/validation.md": "cbf08665d16a111edcd7d7df1e9d77cd4cf2cbcbfae077b09540614d87d32c65",
+    "schemas/asset.schema.json": "a900642ea1d5f3503978931acc6dedf98540d619e1e41822ee26c50b42e745c0",
+    "schemas/case.schema.json": "cd34a3422c2a88f69c85993da733b903bee3e7ca20d009721724467823352c7a",
+    "schemas/engagement.schema.json": "df79b4cc0eb2e0550d5812f766e6217fb8ac2400f50e2c5e5720f4c75978a4a9",
+    "schemas/evidence.schema.json": "5ff544afaa6ac2fb51859cc097f1d7b52f8f0af5759a892d45c6a938ba433d6a",
+    "schemas/finding.schema.json": "44fa927b78047ad4fcaa894ed4fc6b9d581e9d2e023d6ebc94d1983ec0949eef",
+    "schemas/scan-metadata.schema.json": "8b4d6a6e54dd0364d409c9af7259e5065039b27cf972bbc6c439d75107a7fc10",
+    "scripts/case_core.py": "32f511bcd6ce5c86e1468ad72a753d5660984bf5fdd9b3eac72deb510141e18d",
+    "scripts/commands.py": "127b3928ec4508a7343c1c4c431b225d40582c606ebc2a4c210bbc403b83baca",
+    "scripts/red.py": "d7827b3e9b8dec414fa80423d9c08feeee44a11ff904badf922f38859b2db53e",
+    "scripts/scan.py": "6466fdc3dcd74d4feda3e546105ebf917050b588dbc617b6df368885dfc201d5"
+  },
+  "panda-refactor": {
+    "SKILL.md": "d562692e186ebaeae9d0bcb8afdeceb634416afa86ef4c5e1b1b3c64115a70cf",
+    "references/compatibility.md": "6a5343eccc1d6b9bf414b635a1b0908d4cea09e31dd192e55483798bda8777db",
+    "references/modes.md": "8414e7a3cdfb0663e5083af8fee7f9d3f2e3dea0e371f8a214a98172ee8b2920",
+    "references/principles.md": "efbe99ffbe074665ecf9e1c71e476c9b25629adb6280aa524df78765c286ee04",
+    "references/saved-plan.md": "0ab0287df0a053c1d0cafa4447a81c86a227e481f60fb51e8640fcbea711d442",
+    "references/specialist-routing.md": "3ebb97446679bde5266cd59122f98137ee831e8ba42779fa026b4a2399441d58"
+  },
+  "panda-release": {
+    "SKILL.md": "d5d7cb534e4712783fcc15aaab1f0027f5deb800eb14db441962affb65c83328"
+  },
+  "panda-requirements": {
+    "SKILL.md": "e2389917b38c0ece3951e9df00697d92ab4eacdaa23928e65049b9e7d6f2e0dc",
+    "references/glossary.md": "032b301638843ae1aaff6bff9f4879c405dde15a15a949efae0194d69912980d",
+    "references/principles.md": "efbe99ffbe074665ecf9e1c71e476c9b25629adb6280aa524df78765c286ee04"
+  },
+  "panda-research": {
+    "SKILL.md": "aff888ba09301a0c165c739e28c64aa5f07f2b02dca60d4aa0d87ac469e43c00",
+    "references/spike.md": "5b160db2d8fa49b115cd07f80853649b3649e47fd93e8f5f5092876d31377e07"
+  },
+  "panda-review": {
+    "SKILL.md": "01adb02550262e7a6cfa665a341394c2b170b6897caf4c53311756a75b6b1873",
+    "references/glossary.md": "032b301638843ae1aaff6bff9f4879c405dde15a15a949efae0194d69912980d",
+    "references/principles.md": "efbe99ffbe074665ecf9e1c71e476c9b25629adb6280aa524df78765c286ee04"
+  },
+  "panda-security": {
+    "SKILL.md": "ba7f52d33dbcd189a6c2170636088df5e8afaf6679e19936bede03dd3890808f",
+    "assets/findings.example.json": "4af5fd5c1a60019b80b9985e45d4589b8129d1f094f879529243ab9cb6009585",
+    "assets/findings.schema.json": "944e25f7cb35657b67fdcb3f6620c9ba3ed2b0e82b6f84e2fb87e594f6d07b89",
+    "references/agent-security.md": "8cf0ee7891d772aea84366285d62c40054a488932db62834b21dffbed56aa420",
+    "references/audit-guide.md": "0bc293d1371441b1a4ce226f7915f08023ab3eb4778d9b7262b4721577add713",
+    "references/harness-security.md": "67d800ce00e8ab123802cf8cd231569bfa910416eba582699483e2e26e06222f",
+    "references/reporting.md": "5300e1e0e8d22c11d7ecca085c702b34851f406615d9ffafe28a10def72f586e",
+    "references/supply-chain.md": "e6fcfe6b58f58f5860c22c2a591cb0e71825b1f75f6081875df74c9ad6a20741",
+    "references/tooling.md": "04dee10cdc4f0084f4d46e57c0f2095b45dfe968f87aa130480895dc49edbba8"
+  },
+  "panda-setup": {
+    "README.md": "56947aa2e73f7cca1c7be076301f14f5f68d15834147642b75a0c39898798672",
+    "SKILL.md": "b5f86dc0965a9428027374d00d96111c4af3f923ef669ceeea8a1a0253149115",
+    "references/agent-harness.md": "0f7d54fefc743383a9c80c716d0e422980e9354ccdc8b91f41bf36c1153869e5",
+    "references/combined-projects.md": "de2657f4a11414acb423421594f162dc58194b91e6cd63e195a0b1c609bb0566",
+    "references/discovery-and-versions.md": "b2ad61616a89f1e165c56b33d712b20cd342c81affbc9c39ec5a0f948b27cf17",
+    "references/gitignore-and-artifacts.md": "3763613b0d33dcd1632aea69d9d7417095adb09fc283bdd205b187a02118c978",
+    "references/glossary.md": "032b301638843ae1aaff6bff9f4879c405dde15a15a949efae0194d69912980d",
+    "references/readiness.md": "86cda1a9cdc67db9245f2200d9b848f004e183e4f66adafeee3e38539475799b",
+    "references/stack-discovery.md": "3b5ccd33f5f778f6aba3327595ff76e90434308cb8ea5a95dea93113aeca760b",
+    "references/stack-notes.md": "96692dfccaefc418db899d5aca52799e3a9a33bd1dbf371bdb664c293a806066",
+    "references/stacks/go-fiber.md": "82e4ad2baf374515de4f4c099fcc2d630ebe41d102f8ff790add38d1a0e1cb7a",
+    "references/stacks/nextjs.md": "84e922b4ccc3b647537f70cac00e6da24fe4d028a572f9a6a0d68d5c8a90c8c4",
+    "references/stacks/node-fastify.md": "e7a2f14877574255d7354d1d1297ba3329dc62b9afb961907df5d02cf6d95566",
+    "references/stacks/python-fastapi.md": "18a40e0e86afadf56b07ad8f294ac1710152cfd8ac9ae65358859654a468f11f",
+    "references/stacks/react-vite.md": "1ca9b69092cca7c4b4499a2df1f8b42752f3833fa1b43ba18f622162a96c606f",
+    "references/stacks/vue-vite.md": "d6aff99d684769ff66947bf5ddba9c11242dc249f37547d55372d388dc43e7b6"
+  },
+  "panda-simplify": {
+    "SKILL.md": "35df9c14fbd2906716b65b44b96993b356b80fdac1c25ae10edef846bd3c7c0c",
+    "references/principles.md": "efbe99ffbe074665ecf9e1c71e476c9b25629adb6280aa524df78765c286ee04"
+  },
+  "panda-skill-lab": {
+    "SKILL.md": "f2e1c13dd94387eb81f4d88db9780d22295cba0cb35ada58e40fe7fabde7ce36",
+    "assets/cases.md": "621e14efecfee1ffb6ec3f54884b53249e81c9ac062961aa2f7889fbbc3ccc54",
+    "assets/scorecard.md": "12574466415a20048caf4c21dfa799487d455fbfacdc203ef2a8d980299c8f28",
+    "references/benchmark.md": "532812ecf15c929ec9bcb60dd40d01d9c0b25c8ee568db807cda3c5d4b0ef55e",
+    "scripts/task.py": "a44bee832081a567dbeb92600eb833408cba32548d73f068dd01705b2091ecc6"
+  },
+  "panda-spec": {
+    "SKILL.md": "c7c2d9a48de07c872e2963f893929aad3d5647350316706be083dacbe0db89f3",
+    "references/adr.md": "6593f14b2071e51675f9b1fd08ef8c42b93bfafdb7240d80726b1f4328f6d524",
+    "references/glossary.md": "032b301638843ae1aaff6bff9f4879c405dde15a15a949efae0194d69912980d",
+    "references/specification.md": "a7380d1a37d047585cc6274b85be9392f162cbbfe58dbc830e242124d130cd0b"
+  },
+  "panda-test": {
+    "SKILL.md": "b5525b1dea259c1a069f6be43a4192283df1be4c58a51145923f9db420d0e943",
+    "references/focused-mutation.md": "22536343f9da5969492058ea350d673ed5ff723ad155fabdc354617c497032a9"
+  },
+  "panda-write": {
+    "SKILL.md": "abf110862633749072041b618f63e8d45b7002161d9a65b7d9d2bd52d9925700",
+    "references/document-formatting.md": "763ddd3214f7f6a2080f59e90c84499165342d2ccc5487271cb7524c743722ee",
+    "references/engineering-documents.md": "b927ac8e486a2742981c87efab8e57067fc6a63d25c80b026f35ee3cc5a736f9",
+    "references/prose-and-inventories.md": "c2567b7c8e857ed91dea923c8d7e1b41c3e21fde33621e0260f7d4a85d4bf949",
+    "references/saved-documents.md": "f0359a25e35331d0b339f7ed71a058cf36db09a741086926f708a5b874a947ac"
+  }
+}

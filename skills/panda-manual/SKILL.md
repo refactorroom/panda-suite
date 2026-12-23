@@ -1,6 +1,11 @@
 ---
 name: panda-manual
-description: Create user or administrator manuals, onboarding guides, and feature walkthroughs from observed application journeys or supplied UI evidence, using browser capture when available.
+description: Create user or administrator manuals, onboarding guides, and feature walkthroughs from observed application journeys or supplied UI evidence, using browser capture when available. Gate writes.
+metadata:
+  invocation_mode: hybrid
+  profile: docs-brand
+  token_budget: "1900"
+  capabilities: manual
 ---
 
 # Panda Manual

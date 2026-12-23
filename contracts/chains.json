@@ -1,0 +1,5 @@
+{
+  "fixed": {},
+  "expanded": {"panda-plan":["panda-brainstorm","panda-impact"]},
+  "defect": {"panda-plan":["panda-brainstorm","panda-impact","panda-debugger"]}
+}

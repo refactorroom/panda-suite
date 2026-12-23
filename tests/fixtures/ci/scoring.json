@@ -1,0 +1,56 @@
+{
+  "keys": [
+    {
+      "id": "a",
+      "variant": "v1",
+      "path": "sample.py",
+      "start": 2,
+      "end": 2,
+      "effects": [
+        "wrong total"
+      ],
+      "band": [
+        "high"
+      ]
+    },
+    {
+      "id": "b",
+      "variant": "v1",
+      "path": "sample.py",
+      "start": 3,
+      "end": 3,
+      "effects": [
+        "wrong total"
+      ],
+      "band": [
+        "high"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "a",
+      "variant": "v1",
+      "path": "sample.py",
+      "line": 2,
+      "effect": "wrong total",
+      "severity": "high"
+    },
+    {
+      "id": "b",
+      "variant": "v1",
+      "path": "sample.py",
+      "line": 2,
+      "effect": "wrong total",
+      "severity": "high"
+    },
+    {
+      "id": "c",
+      "variant": "clean",
+      "path": "sample.py",
+      "line": 2,
+      "effect": "wrong total",
+      "severity": "high"
+    }
+  ]
+}

@@ -1,6 +1,11 @@
 ---
 name: panda-requirements
-description: Refine business requests and stakeholder expectations into testable software requirements when actors, permissions, workflow rules, acceptance criteria, or scope are incomplete or conflicting.
+description: Refine business requests and stakeholder expectations into testable software requirements when actors, permissions, workflow rules, acceptance criteria, or scope are incomplete or conflicting. No implicit edits.
+metadata:
+  invocation_mode: model-allowed
+  profile: core
+  token_budget: "1900"
+  capabilities: requirements
 ---
 
 # Panda Requirements
@@ -62,3 +67,13 @@ Kalāma: When requirements conflict, preserve their sources and identify the dec
 
 Under active PANDA-LOOP-001 return verified terminology, remaining assumptions,
 blocked decisions and the evidence needed to resolve them before Gate 1.
+
+Before decomposition test the premise against smaller existing options. Preserve explicit requirements. For consequential scope distinguish Must-Have (Now), Deferrable and Out-of-Scope.
+
+For contested trade-offs apply [P1–P8](references/principles.md).
+
+Before asking, inspect available conventions, callers, types, schemas, ADRs, configs, fixtures, tests and decisions. Cite facts as path:line. Separate policy unknowns and missing evidence. Never ask what the project answers.
+
+If blocked, ask 1–3 independent questions together by cost of reversal. Give mutually exclusive options and reasoned defaults. Accept “confirm defaults” or numbered overrides. Silence grants nothing. Stop once actors, invariants, boundaries and acceptance tests are clear.
+
+For terminology work offer the [glossary](references/glossary.md) without automatic creation.

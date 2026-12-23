@@ -1,6 +1,11 @@
 ---
 name: panda-git
-description: Inspect Git repository state, recommend or create meaningful commits, and handle branching, conflicts, history, and recovery when a task explicitly involves Git operations or commit messages.
+description: Inspect Git repository state, recommend or create meaningful commits, and handle branching, conflicts, history, and recovery when a task explicitly involves Git operations or commit messages. Gate writes.
+metadata:
+  invocation_mode: hybrid
+  profile: core
+  token_budget: "1900"
+  capabilities: git
 ---
 
 # Panda Git

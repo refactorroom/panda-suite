@@ -1,6 +1,11 @@
 ---
 name: panda-clean
-description: Preview and clear development tool caches or explicitly requested generated files. Use for cache cleanup, freeing local build space, or choosing what to clean. Excludes code cleanup, Git history and task archival.
+description: Explicit invocation only. Preview and clear development tool caches or explicitly requested generated files. Use for cache cleanup, freeing local build space, or choosing what to clean. Excludes code cleanup, Git history and task archival.
+metadata:
+  invocation_mode: user-only
+  profile: full
+  token_budget: "1900"
+  capabilities: clean
 ---
 
 # Panda Clean

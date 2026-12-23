@@ -1,6 +1,11 @@
 ---
 name: panda-spec
-description: Write implementation-oriented backend, frontend, API, database, integration, architecture, RFC, or ADR specifications from requirements and source evidence, in professional Thai or English.
+description: Write implementation-oriented backend, frontend, API, database, integration, architecture, RFC, or ADR specifications from requirements and source evidence, in professional Thai or English. Gate writes.
+metadata:
+  invocation_mode: hybrid
+  profile: architect
+  token_budget: "1900"
+  capabilities: spec
 ---
 
 # Panda Spec
@@ -81,3 +86,11 @@ Kalāma: Connect claims about current contracts to sources and label proposed be
 
 Under active PANDA-LOOP-001 return verified terminology, remaining assumptions,
 blocked decisions and the evidence needed to resolve them before Gate 1.
+
+Before asking, inspect available conventions, callers, types, schemas, ADRs, configs, fixtures, tests and decisions. Cite facts as path:line. Separate policy unknowns and missing evidence. Never ask what the project answers.
+
+For terminology work offer the [glossary](references/glossary.md) without automatic creation.
+
+If a glossary exists flag touched naming drift by context using [term checks](references/glossary.md).
+
+For public contracts, persistence, dependencies or cross-boundary shifts, link or propose an [ADR](references/adr.md). Skip trivial edits.
