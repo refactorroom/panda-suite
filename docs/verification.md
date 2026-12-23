@@ -1,6 +1,7 @@
-[v2.0.0 local candidate](v2.0.0.md) awaits formal qualification. Local checks
-cover a specific tree. Earlier host inventories and trial results apply only
-to their recorded revisions. No v2 improvement or release approval is claimed.
+See [v2.1.0 upgrade and recovery](v2.1.0.md) for managed installations and
+[v2.0.0 migration](v2.0.0.md) for the previous release. Checks and host trials
+apply only to their recorded revisions. Offline comparisons do not measure
+live model quality, latency or token use.
 
 ## Historical results
 

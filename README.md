@@ -1,6 +1,6 @@
 # Panda Suite
 
-Version **2.0.0** · 31 independent skills
+Version **2.1.0** · 31 independent skills
 
 For explicit approval gates and evidence-based handoffs, [opt into PANDA-ADLC-001](docs/usage.md#opt-into-the-development-lifecycle). Standalone skills remain available.
 
@@ -20,7 +20,7 @@ multi-agent execution.
 Start with the [complete usage guide](docs/usage.md): invocation syntax, inputs,
 copyable examples and expected outputs for every skill.
 
-**Unpublished local candidate.** In the source checkout, see [v2 migration and host limits](docs/v2.0.0.md).
+See the [v2.1.0 release notes and upgrade guide](docs/v2.1.0.md) before updating managed skills.
 Execute reports **failed** for any outstanding required failure. Otherwise it
 reports **verified** for all checks passed, **partially verified** for some
 passes with gaps, or **unverified** for no demonstrated pass. Implementation
@@ -94,7 +94,7 @@ boundaries. Use `quick`, `deep`, `skills` or `verify` as request cues. Invaris,
 Evaris and Itervyn guidance is conditional and version-aware; none is required.
 This checkout renames `panda-sec` to `panda-security` without adding a second skill.
 See [design, migration and evaluation](docs/panda-security.md). Historical trials
-retain the old name; this change has not been published or globally installed.
+retain the old name.
 
 `panda-perf` traces algorithmic cost, memory retention, redundant queries, N+1
 patterns, and query plans. It delivers concrete optimization diffs, preserves
@@ -125,7 +125,7 @@ documentation; Spec defines proposed contracts and design.
 Use one method to avoid duplicate skill names. Check out the versioned release once the tag is available. For the latest merged code, use `main` in place of the tag.
 
 ```sh
-git clone --branch v2.0.0 https://github.com/refactorroom/panda-suite.git
+git clone --branch v2.1.0 https://github.com/refactorroom/panda-suite.git
 cd panda-suite
 ```
 
@@ -196,7 +196,7 @@ CLI checks for a newer npm release and asks whether to run the requested command
 with that version. Declining, offline use, and non-interactive runs continue with
 the current version; set `PANDA_SUITE_SKIP_UPDATE_CHECK=1` to skip the check.
 
-#### Profiles and recovery in the v2.x checkout
+#### Profiles and recovery in v2.1.0
 
 Run these examples from the checkout. Use an explicit destination outside the suite when
 trying changes. Published versions can have different commands.
@@ -251,7 +251,7 @@ the release commit for `npm pack --dry-run` and `npm pack`. This keeps local
 test artifacts out of the tarball. Smoke-test the tarball before publishing it
 manually. Verify package name ownership and all bundled redistribution rights
 in `SOURCE_NOTICES.md`. GitHub Actions runs source tests on Linux and deploys
-the documentation from `dev`.
+the documentation from `main`.
 
 ### Standalone skills and compatible hosts
 

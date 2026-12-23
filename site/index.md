@@ -17,11 +17,11 @@
 <section id="quick-start" class="home-band home-section" aria-labelledby="quick-heading">
   <div class="home-wrap">
     <h2 id="quick-heading">Quick start</h2>
-    <p>In the v2.x checkout, preview <code>init --dry-run</code> and choose <code>--profile</code> core, architect, security, docs-brand or full. See <a href="installation.html">installation, doctor and rollback</a> and <a href="invocation-matrix.html">invocation modes</a>.</p>
+    <p>In the v{{version}} checkout, preview <code>init --dry-run</code> and choose <code>--profile</code> core, architect, security, docs-brand or full. See <a href="installation.html">installation, doctor and rollback</a> and <a href="invocation-matrix.html">invocation modes</a>.</p>
     <div class="home-grid">
       <article class="home-card">
         <h3>Install the plugin</h3>
-        <p>Use the GitHub release for the v{{version}} skill set. Clone it, then follow the instructions for your host.</p>
+        <p>Once tagged, use the GitHub release for the v{{version}} skill set. Clone it, then follow the instructions for your host.</p>
         <pre data-copy-label="Copy plugin checkout commands"><code>git clone --branch v{{version}} https://github.com/refactorroom/panda-suite.git
 cd panda-suite</code></pre>
         <p class="home-links"><a href="installation.html#openai-codex">Install in Codex</a><a href="installation.html#claude-code">Load in Claude Code</a></p>
@@ -67,7 +67,7 @@ cd panda-suite</code></pre>
     <div class="home-resources">
       <div><h3>Use an existing skill</h3><p><a href="usage.html">Complete usage guide</a> · <a href="routing.html">Routing rules</a></p></div>
       <div><h3>Verify an outcome</h3><p><a href="panda-invaris.html">Invaris checks and campaigns</a> · <a href="panda-evaris.html">Evaris evaluations</a></p></div>
-      <div id="latest-release-v1-9-0"><h3>GitHub release v{{version}}</h3><p><a href="https://github.com/refactorroom/panda-suite/releases/tag/v{{version}}">Release notes</a> · <a href="verification.html">Verification record</a></p></div>
+      <div id="latest-release-v1-9-0"><h3>Panda Suite v{{version}}</h3><p><a href="release-v2-1-0.html">Release notes</a> · <a href="verification.html">Verification record</a></p></div>
     </div>
   </div>
 </section>
