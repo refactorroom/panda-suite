@@ -1,5 +1,6 @@
 import copy
 import unittest
+from unittest.mock import patch
 
 from reviewer.adlc import ede
 
@@ -16,6 +17,14 @@ class Evidence(unittest.TestCase):
             change(bad["cases"])
             with self.assertRaisesRegex(ValueError, "INCOMPLETE_SCOPE"):
                 ede.validate(bad)
+
+    def test_pilot_binding_rejects_unreviewed_bytes(self):
+        # Valid JSON with identical semantics must still match the frozen bytes.
+        changed = ede.PILOT.read_bytes() + b"\n"
+        with patch.object(ede, "PILOT") as pilot:
+            pilot.read_bytes.return_value = changed
+            with self.assertRaisesRegex(ValueError, "^STALE_BINDING$"):
+                ede.freeze()
 
     def test_T03_T04(self):
         original = ede.control("q-01")
