@@ -30,10 +30,9 @@ The builder checks that every packaged skill has a usage page. The link checker 
 ## Reader appearance
 
 The header's **Dark mode** toggle switches between light and dark appearance.
-The first visit follows the browser's system color preference; a manual choice is
-stored locally and reused across guides and reloads. Until a manual choice is
-made, system preference changes update the current page. If browser storage is
-unavailable, the toggle still works for the current page.
+The first visit opens in light mode. The site remembers your choice across
+guides and reloads. If browser storage is unavailable, the toggle still works
+for the current page.
 
 Theme colors live in `site/assets/style.css`. `site/assets/theme.js` applies the
 initial preference before the stylesheet loads and connects the accessible toggle.
