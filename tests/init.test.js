@@ -70,3 +70,37 @@ test('failure creating an authorized stub leaves the successful installation int
   );
   assert.equal(Object.keys(read().skills).length, 8);
 });
+
+test('classify declared packages without counting samples or prose', (t) => {
+  const { cwd } = fixture(t);
+  for (const dir of [
+    'tests/fixtures/app',
+    'examples/demo',
+    '.pytest_cache',
+    'packages/real',
+    'packages/bad',
+  ])
+    fs.mkdirSync(path.join(cwd, dir), { recursive: true });
+  fs.writeFileSync(
+    path.join(cwd, 'package.json'),
+    JSON.stringify({
+      workspaces: { packages: ['packages/*', 'examples/demo'] },
+      description: 'jest',
+    }),
+  );
+  for (const dir of ['tests/fixtures/app', 'packages/real', 'examples/demo', '.pytest_cache'])
+    fs.writeFileSync(
+      path.join(cwd, dir, 'package.json'),
+      JSON.stringify({ devDependencies: { vitest: '1' } }),
+    );
+  fs.writeFileSync(path.join(cwd, 'packages/bad/package.json'), '{');
+  fs.symlinkSync(cwd, path.join(cwd, 'packages/link'));
+  const { observations, warnings } = require('../bin/bootstrap').detect(cwd);
+  assert.deepEqual(
+    observations.filter((x) => x.signal === 'vitest').map((x) => x.origin),
+    ['workspace', 'workspace', 'incidental'],
+  );
+  assert(!observations.some((x) => x.signal === 'jest'));
+  assert.equal(warnings.length, 1);
+  assert.equal(observations.find((x) => x.path === 'packages/bad/package.json').unverified, true);
+});

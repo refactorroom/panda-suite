@@ -5,14 +5,21 @@ import json
 
 if __package__:
     from .catalog import ROOT, matrix, read_json, resolve_catalog
+    from .export_catalog import public_catalog
     from .package_inventory import inventory
 else:
     from catalog import ROOT, matrix, read_json, resolve_catalog
+    from export_catalog import public_catalog
     from package_inventory import inventory
 
 
 def docs_errors(path, text):
     words = (
+        "profiles list",
+        "explain panda-plan",
+        "doctor --json",
+        "validate plan",
+        "--root",
         "--all",
         "--skill",
         "--profile",
@@ -110,7 +117,11 @@ def parity(root=ROOT, write=False):
         errors.append("bin/skill-inventory.json: package files drift")
     if "Panda Debugger" not in (root / "SOURCE_NOTICES.md").read_text():
         errors.append("Debugger notice missing")
-    generated = {rules["invocation"]: matrix(catalog)}
+    generated = {
+        rules["invocation"]: matrix(catalog),
+        "bin/public-catalog.json": json.dumps(public_catalog(root), indent=2, ensure_ascii=False)
+        + "\n",
+    }
     table = ["| Name | Primary profile | Mode | Entry |", "| --- | --- | --- | --- |"]
     for name, entry in catalog.items():
         meta = entry["metadata"]

@@ -25,7 +25,10 @@ def validate_checkpoint(record, plan_bytes, root):
         return errors
     if hashlib.sha256(plan_bytes).hexdigest() != record["plan_hash"]:
         return ["plan digest mismatch"]
-    graph = parse_plan(plan_bytes.decode().replace("\r\n", "\n"))
+    try:
+        graph = parse_plan(plan_bytes.decode(), root=root)
+    except ValueError as error:
+        return [str(error)]
     if not graph or graph["plan_id"] != record["plan_id"] or validate_graph(graph, root):
         return ["plan mismatch"]
     plan = root / record["plan_path"]
@@ -43,6 +46,7 @@ def validate_checkpoint(record, plan_bytes, root):
     if joint - tasks.keys():
         errors.append("unknown joint task")
     proof = {}
+    revisions = {}
     for e in record["evidence"]:
         k = e["task"]
         if k not in tasks or e["criterion"] not in tasks[k]["acceptance"] + ["integration"]:
@@ -50,7 +54,15 @@ def validate_checkpoint(record, plan_bytes, root):
         if (k, e["criterion"]) in proof:
             errors.append(f"{k}: ambiguous criterion evidence")
         proof[k, e["criterion"]] = e["result"]
+        revisions.setdefault(k, set()).add(e["revision"])
+    if joint.intersection(record["completed"]):
+        if not joint.issubset(record["completed"]):
+            errors.append("incomplete joint batch")
+        if len({r for k in joint for r in revisions.get(k, ())}) != 1:
+            errors.append("joint tasks must share a combined revision")
     for k in record["completed"]:
+        if k in joint and len(revisions.get(k, set())) != 1:
+            errors.append(f"{k}: integration revision mismatch")
         if (k in joint or (k, "integration") in proof) and proof.get((k, "integration")) != "pass":
             errors.append(f"{k}: missing or unsuccessful integration")
         if set(tasks[k]["depends_on"]) - set(record["completed"]):
@@ -81,15 +93,66 @@ def reconcile(record, current):
     deps = {t["id"]: set(t["depends_on"]) for t in graph["tasks"]}
     done = set(record["completed"])
     eligible = done & set(current["passes"]) & deps.keys()
-    if any(
-        record[k] != current[k]
-        for k in ("plan_hash", "base_revision", "decisions", "modified_files")
+    if (
+        current.get("project_verified") is not True
+        or current.get("scope_verified") is not True
+        or any(
+            record[k] != current[k]
+            for k in ("plan_hash", "base_revision", "decisions", "modified_files")
+        )
     ):
         eligible.clear()
-    while any(deps[k] - eligible for k in eligible):
+    joint = set(record.get("joint_tasks", []))
+    eligible -= set(current.get("blocked", []))
+    while True:
+        prior = eligible.copy()
+        if not joint <= eligible.intersection(current.get("integration_passes", [])):
+            eligible -= joint
         eligible = {k for k in eligible if deps[k] <= eligible}
-    blocked = set(record["blocked"]) & deps.keys()
+        if prior == eligible:
+            break
+    blocked = (set(record["blocked"]) | set(current.get("blocked", []))) & deps.keys()
     return sorted(deps.keys() - eligible - blocked), sorted(done - eligible), sorted(blocked)
+
+
+def review_trace(record, current):
+    pending, reopened, blocked = reconcile(record, current)
+    links = current.get("links") or []
+    trace = []
+    for task in current["graph"]["tasks"]:
+        for criterion in task["acceptance"] + (
+            ["integration"] if task["id"] in record.get("joint_tasks", []) else []
+        ):
+            key = dict(plan_hash=record["plan_hash"], task=task["id"], criterion=criterion)
+            linked = [link for link in links if all(link.get(k) == v for k, v in key.items())]
+            evidence = [
+                entry
+                for entry in record["evidence"]
+                if entry["task"] == key["task"] and entry["criterion"] == criterion
+            ]
+            trace.append(
+                dict(
+                    **key,
+                    links=linked or None,
+                    evidence=evidence or None,
+                    current=task["id"] not in pending + reopened + blocked,
+                )
+            )
+    return dict(
+        trace=trace,
+        plan_hash=record["plan_hash"],
+        decisions=record["decisions"],
+        links=current.get("links"),
+        files=record["modified_files"],
+        evidence=record["evidence"],
+        pending=pending,
+        reopened=reopened,
+        blocked=blocked,
+        review=record["review"],
+        findings=current.get("findings"),
+        approvals=current.get("approvals"),
+        last_check_complete=(record["last_check"] or {}).get("exit") is not None,
+    )
 
 
 def save(record, plan_bytes, root, *, authorized=False, redacted=False):

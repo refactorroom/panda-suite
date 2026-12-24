@@ -58,3 +58,6 @@ Only eligible authorized work runs. Observe before accepting or correcting.
 Require fresh eligibility after correction. Exhaustion stops redispatch.
 Blocked, escalated or interrupted work must reconcile before eligibility.
 Material invalidation opens a new assessment linked to the old verdict.
+
+For review, link requirement and decision locations to plan hash, task, criterion,
+revision, evidence and findings. Preserve missing links and pending approvals.

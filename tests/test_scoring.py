@@ -4,30 +4,61 @@ import unittest
 from pathlib import Path
 
 from scripts.catalog import ROOT, read_json
-from scripts.score_pairs import PINS, defects, score_pairs
+from scripts.score_pairs import PINS, defects, score_pairs, score_comparison
+from test_exposure import fixture, rubric
 
 
 class Scores(unittest.TestCase):
     def test_comparable(self):
-        pins = {k: "x" for k in PINS}
-        rubric = dict(version="x", weights={"a": 1}, required=["a"])
-        records = []
-        for i, (a, b) in enumerate([(1, 0), (0, 1), (0, 0), (1, 1), (1, 1)]):
-            base = dict(
-                scores={"a": a},
-                violations=[],
-                pins=dict(pins, repeat=i),
-                isolated=True,
-                resources=[],
-            )
-            treatment = dict(base, scores={"a": b}, resources=["digest"])
-            records.append(dict(baseline=base, treatment=treatment))
-        records[3]["treatment"]["leak"] = True
-        records[4]["treatment"]["pins"] = dict(pins, repeat=4, access="different")
-        result = next(iter(score_pairs(records, rubric).values()))
-        self.assertEqual(
-            [result[k] for k in ("win", "loss", "tie", "n", "excluded")], [1, 1, 1, 3, 2]
-        )
+        m, rows = fixture(4)
+        for row, value in zip(rows, [0, 1, 1, 0, 1, 1, 0, 1]):
+            row["scores"] = {"a": value}
+        rows[-1]["violations"] = ["scope"]
+        result = score_comparison(rows, rubric, m)
+        for k in ("gain", "regression", "stable_pass", "persistent_failure"):
+            self.assertEqual(result["counts"][k], 1)
+        self.assertEqual(result["violation_count"], 1)
+        self.assertEqual(score_pairs([], rubric)["status"], "unverified")
+
+    def test_exclusions(self):
+        m, rows = fixture(3)
+        rows[1] = dict(rows[1], pins=dict(rows[1]["pins"], access="other"), violations=["scope"])
+        rows[-1] = rows[2]
+        r = score_comparison(rows, rubric, m)
+        self.assertEqual(r, score_comparison(rows[::-1], rubric, m))
+        self.assertEqual(r["counts"]["excluded"], 3)
+        self.assertEqual(r["violation_count"], 1)
+        self.assertIsNone(r["rates"]["gain"]["decisive"])
+        self.assertEqual(r["counts"]["comparable"], 0)
+
+    def test_decisive_proof(self):
+        m, rows = fixture()
+        for changes in [
+            dict(evidence=None),
+            dict(leak=True),
+            dict(scores={"a": 2}),
+            dict(attempted=False),
+            dict(comparison_id="other"),
+        ]:
+            report = score_comparison([rows[0], dict(rows[1], **changes)], rubric, m)
+            self.assertEqual(report["counts"]["excluded"], 1)
+        rows[0].update(violations=["scope"], evidence=None)
+        report = score_comparison(rows, rubric, m)
+        self.assertEqual(report["counts"]["gain"], 0)
+        self.assertEqual(report["rows"][0]["arms"]["baseline"]["verdict"], "fail")
+        for w in [0, -1, float("nan"), float("inf")]:
+            with self.assertRaises(ValueError):
+                score_comparison(rows, dict(rubric, weights={"a": w}), m)
+
+    def test_missing_capture(self):
+        m, rows = fixture()
+        rows[1]["violations"] = ["scope"]
+        for field in ("loads", "leak", "reasoning", "comparison_id", "rubric_digest", "visible"):
+            captures = {k: dict(v) for k, v in m["captures"].items()}
+            del captures["treatment-0"][field]
+            report = score_comparison(rows, rubric, dict(m, captures=captures))
+            self.assertEqual(report["counts"]["excluded"], 1)
+            self.assertEqual(report["violation_count"], 1)
 
     def test_pair(self):
         prepare = runpy.run_path("scripts/prepare-evaluation.py")["prepare_pair"]

@@ -70,10 +70,10 @@
     "references/acceptance.md": "9df6639a227efdb6ed74fc2e10b0dab2d8a7891441c3487fda705bb79a72e0b0",
     "references/adlc.md": "25d822c2d561028bac1ecca118fb4103ad1b8497e28c28b35dc30c737c45f364",
     "references/loop.md": "a2daa6f57d8a9c5be308be95d53e09ac029a8414a4256cb46c4c40f010b97234",
-    "references/plan-graph.md": "902934c45bc5c52f705edfb9fb43d8569cd4e804d0e2010d6fbf870e0e87f334",
+    "references/plan-graph.md": "9e54feb2e008b1f9eb200d0f352a99c8201992786611480cd592b3bec48f1be4",
     "references/principles.md": "efbe99ffbe074665ecf9e1c71e476c9b25629adb6280aa524df78765c286ee04",
     "references/storage.md": "471ecce32dc68c78b8fc8b324d9dc10277e24bcb209a2891f5f228e7aeb3b5a0",
-    "references/worker-contract.md": "9b3049bc9e0c587df17aecfee3154029bdac3513c65d2e2c41c0f61d86be1303"
+    "references/worker-contract.md": "f890ddc88413fc70189badf09edd34affada58c1c9f8d7a5eac119f0dd1887d4"
   },
   "panda-debugger": {
     "README.md": "ac2c04c16413c01a88d9d9dc40318fc02cba5e9ab0457f6db19e0970af1baefc",
@@ -103,8 +103,8 @@
     "tests/scenarios/transaction-failure.md": "8f778c86e1690b8a19331868cfaef3a1abee9ebcc8d50347f6e9e4d801f7844b"
   },
   "panda-evaris": {
-    "SKILL.md": "97cf5e26970ab75e1491a4c95c9469121378c6f8901403596c8cfdbd868539ed",
-    "references/invaris-integration.md": "f34f5dd1ce5809ee9826c3dc11abfe3a1583b585bd08a25f8a1ef93276b00821"
+    "SKILL.md": "f2c389272933dab8702d1a5d77d9970ee9c0333ffaee62a86ff28194b5b28759",
+    "references/invaris-integration.md": "8ed6b123e532fe48cde395daca2289759e68fd83f01f3ba8acbdfaf213dea391"
   },
   "panda-execute": {
     "SKILL.md": "fd8d72409c6676303fa200efdd567dd7a75956c6d2e70bd90b4995bb33be0699",
@@ -112,12 +112,12 @@
     "references/failure-recovery.md": "bf2e287a290e2cad5b287aff0f90431e09dd8e1f0d912657558c7254379bcec9",
     "references/glossary.md": "032b301638843ae1aaff6bff9f4879c405dde15a15a949efae0194d69912980d",
     "references/issue-sync.md": "c4f38cf875ad5e988510129ef7706f2339e427dba29b3cfd7a1ea75b9decb712",
-    "references/plan-graph.md": "902934c45bc5c52f705edfb9fb43d8569cd4e804d0e2010d6fbf870e0e87f334",
+    "references/plan-graph.md": "9e54feb2e008b1f9eb200d0f352a99c8201992786611480cd592b3bec48f1be4",
     "references/principles.md": "efbe99ffbe074665ecf9e1c71e476c9b25629adb6280aa524df78765c286ee04",
-    "references/resume.md": "3e00611eb2917f556e0b2e50a85c226871c157503e1f1883cd70f34492fdc79a",
+    "references/resume.md": "2971e7b928190bebbdaf6857859fbd990f4ab23d398d0d6206d3023bf01e9c93",
     "references/subagent-execution.md": "3299e3cffe4a055180184dbfc1413ee0ec76ca7a90d2848fb2d9a8a60ef6d7c9",
     "references/verification.md": "b3eb7ac247c934eb8066ec92c5aa3d65acbe22c4eb4490fbbbdb75a243265533",
-    "references/worker-contract.md": "9b3049bc9e0c587df17aecfee3154029bdac3513c65d2e2c41c0f61d86be1303"
+    "references/worker-contract.md": "f890ddc88413fc70189badf09edd34affada58c1c9f8d7a5eac119f0dd1887d4"
   },
   "panda-git": {
     "README.md": "eaaa7ed5b1ca0342f9cd9f51245fd8a0f6c698b19595ef9638a3522eee122206",
@@ -132,18 +132,18 @@
     "SKILL.md": "ff839e28b3da811d32546c428237b7dd33b162986967c4609aeaca85aebb04ab"
   },
   "panda-invaris": {
-    "SKILL.md": "869b362e29f7fc92ed31ebb6d7881c126e406c297bcd80e089e06539e813b511"
+    "SKILL.md": "db79a7410d5c6f6c80af46ffe5cecc636204a9498a153a1596535bb12b84d01f"
   },
   "panda-lead": {
     "SKILL.md": "f1d9d38727827259d814c2259b15fbe0d4d47bf2517368896fc58b71f5bd3b57",
     "references/adlc.md": "9a0137d5410ef98c39c954d80dd1a497bfa4ce50f394bb9737d0609b6575c877",
-    "references/handoff.md": "47193082b695c18a02e5101c70a432eab787be94f16ea21e28aed2692cd3bd77",
+    "references/handoff.md": "241623b2d6046e1928569c31b88f6a2b4684163e0b0b6a79fedfb3c64991cb33",
     "references/loop.md": "4b40eeee522dba195e102de26f7408dbc0061a411e3395868b928b91a1c87b7a",
     "references/principles.md": "efbe99ffbe074665ecf9e1c71e476c9b25629adb6280aa524df78765c286ee04",
-    "references/resume.md": "3e00611eb2917f556e0b2e50a85c226871c157503e1f1883cd70f34492fdc79a",
+    "references/resume.md": "2971e7b928190bebbdaf6857859fbd990f4ab23d398d0d6206d3023bf01e9c93",
     "references/routes.md": "0a71624987a093db488a8adf22fb4610979a557b81759fd605b78e5abc68e75f",
     "references/routing.md": "3d281b7199fff45c5a6daf0e2ea78f5e5f711550ac8244278d9007e03b5b7133",
-    "references/worker-contract.md": "9b3049bc9e0c587df17aecfee3154029bdac3513c65d2e2c41c0f61d86be1303"
+    "references/worker-contract.md": "f890ddc88413fc70189badf09edd34affada58c1c9f8d7a5eac119f0dd1887d4"
   },
   "panda-learn": {
     "SKILL.md": "59cd0262ea06fe7acd796aa5e2d049b1dd74b2b1a4b74175fcc983b508dc5dae"
@@ -167,7 +167,7 @@
     "references/execution-handoff.md": "5203678a7126bad8203cda839e10b080c116e3b1e6057207cc0c79ae5122587a",
     "references/glossary.md": "032b301638843ae1aaff6bff9f4879c405dde15a15a949efae0194d69912980d",
     "references/issue-sync.md": "c4f38cf875ad5e988510129ef7706f2339e427dba29b3cfd7a1ea75b9decb712",
-    "references/plan-graph.md": "902934c45bc5c52f705edfb9fb43d8569cd4e804d0e2010d6fbf870e0e87f334",
+    "references/plan-graph.md": "9e54feb2e008b1f9eb200d0f352a99c8201992786611480cd592b3bec48f1be4",
     "references/planning.md": "20d56271ca23f4f24da6ebf4b450fe4d7bea6d020b6f2af970ab651e2745a46b",
     "references/principles.md": "efbe99ffbe074665ecf9e1c71e476c9b25629adb6280aa524df78765c286ee04",
     "references/processed-plans.md": "cfc444b681a3ee45f6e8b04cc5d94405cc1a2c2672a59b37ba67c5efccf299ee",

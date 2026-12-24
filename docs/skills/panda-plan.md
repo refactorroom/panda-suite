@@ -204,4 +204,4 @@ contains `/.panda-suite/` and verifies it with `git check-ignore`.
 Keep checkboxes and acceptance IDs alongside a single v1 JSON task graph. Each task
 owns relative subtrees and declares its inputs. Order overlapping writes by dependency.
 No graph means sequential execution. Validate a saved plan with
-`python scripts/validate_plan_dag.py --plan PATH`. Validation never executes its commands.
+`python scripts/validate_plan_dag.py --root "$PWD" --plan PATH`. Validation never executes its commands.

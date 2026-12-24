@@ -6,7 +6,8 @@ from scripts.validate_plan_dag import ROOT, frontier, parse_plan, read_json
 class Workflow(unittest.TestCase):
     def test_embedded(self):
         self.assertEqual(
-            parse_plan((ROOT / "contracts/plan-graph.md").read_text())["plan_id"], "orders"
+            parse_plan((ROOT / "contracts/plan-graph.md").read_text(), root=ROOT)["plan_id"],
+            "orders",
         )
         graph = read_json(ROOT / "tests/fixtures/plans/diamond.json")
         for capacity in [1, 2]:

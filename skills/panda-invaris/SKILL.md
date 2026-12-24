@@ -10,45 +10,39 @@ metadata:
 
 # Panda Invaris
 
-Run configured checks or test whether they detect a specified change.
-Use Evaris for agent and skill evaluation. Invaris can run independently.
+Run configured checks or assess detection of a specific change. Use Evaris
+for agent or skill evaluation. Invaris works independently.
 
 ## Workflow
 
-1. Establish the requested outcome and authorization: inspect or explain only,
-   author or edit a harness, or run specific checks. Locate the project and the
-   selected harness, inspect its version, commands, paths, policies, and potential
-   side effects before running. Commands execute with the user's permissions;
-   temporary workspaces do not isolate external services. Preserve existing
-   configuration and user changes. Do not run untrusted commands.
-2. Check the installed CLI and its version or available usage, and consult the
-   matching Invaris documentation and schema. Do not assume a newer command or
-   schema is supported. If unavailable, describe the missing prerequisite and
-   continue with authorized inspection; do not invent execution evidence or
-   install tools without authorization. When authoring, select checks that match
-   the project and user request. `init` may create an empty harness; that alone
-   is not verification. Use `doctor` and migration only if supported; preview
-   migration and account for backups and existing files before writing.
-3. Choose the action that answers the request: `check` runs guards, `run` runs
-   steps and guards, `challenge` tests detection of a specified guard violation,
-   `mutate` tests whether selected tests detect a specified code change, and
-   `campaign` aggregates defined experiments under a policy. Inspect the selected
-   action's prerequisites and actual command syntax. Run only authorized work;
-   report actual command, harness, relevant version, exit status and evidence.
-4. Interpret the native report, including coverage and policy. A passing check
-   or baseline does not prove that a guard detects violations. Distinguish strong
-   structured proof from legacy weak marker evidence; PROVEN from UNPROVEN and
-   INCONCLUSIVE; KILLED from SURVIVED, INVALID and INCONCLUSIVE. For campaigns,
-   preserve mixed, incomplete, filtered and ineligible results; do not treat a
-   missing score as success. Exit 2, missing tools, timeout, refusal or invalid
-   evidence is not a pass. Use the relevant action's documented exit semantics.
-5. If Evaris integration is requested, consult its current compatibility contract:
-   integration is optional and narrower than Invaris itself. Do not imply that
-   a standalone campaign is an Evaris evaluation or that Invaris ACCEPT proves
-   task completion. Report verification and Evaris assessment separately.
+1. Confirm authority for inspection, harness edits or execution separately.
+   Inspect the selected harness, version, policies, paths, commands and effects.
+   Commands inherit user permissions. Temporary workspaces do not isolate
+   services. Preserve existing work and never run untrusted commands.
+2. Verify installed CLI usage, version, matching docs and schema. Report
+   unavailable prerequisites and continue authorized inspection. Never invent
+   results or install without consent. Match checks to project and request.
+   An empty init harness proves nothing. Check doctor and migration support.
+   Preview migration and protect prior files and backups before writing.
+3. Verify action syntax and prerequisites. Use check for guards, run for
+   steps and guards, challenge for a defined violation, mutate for selected
+   test sensitivity and campaign for policy-based aggregation.
+   From 0.5.1 run the full suite and convert with repeated --test-id in
+   requested order. Missing, skipped or duplicate selections exit 2.
+   With validity-result tsc distinguish source diagnostics from inconclusive
+   setup failures. Include available failed-stage and baseline explain details.
+4. Inspect native evidence, coverage and policy. A passing baseline cannot
+   prove detection. Separate structured proof from weak legacy markers,
+   PROVEN from UNPROVEN and INCONCLUSIVE, KILLED from SURVIVED, INVALID
+   and INCONCLUSIVE. Preserve mixed, incomplete, filtered and ineligible
+   results. Never count missing scores, exit 2, timeout, missing tools,
+   refusal or invalid evidence as success. Use action-specific exit semantics.
+5. For optional Evaris integration verify current compatibility. Standalone
+   campaigns have broader capabilities. ACCEPT alone never proves completion.
 
 ## Output
 
-Give the outcome, executed or proposed action, configuration and evidence paths,
-actual verdicts and meaningful limitations. State unrun checks and reasons.
-Never change a report or weaken a guard to manufacture a passing result.
+Report proposed versus executed action, command, versions, harness, report
+format, exit, evidence paths and limitations. Separate native verification
+from Evaris assessment. Explain unrun checks. Never edit reports or weaken
+guards to manufacture success.

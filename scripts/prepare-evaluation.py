@@ -79,9 +79,9 @@ def prepare_pair(case, pins, roots):
     import hashlib
     import re
     if __name__ == '__main__':
-        from score_pairs import PINS
+        from evaluation_manifest import PINS
     else:
-        from scripts.score_pairs import PINS
+        from scripts.evaluation_manifest import PINS
     root = Path(__file__).resolve().parents[1]
     if 'specialist' not in allowed_arms(case) or 'baseline' not in allowed_arms(case):
         raise ValueError("requires comparable quality arms")

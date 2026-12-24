@@ -508,9 +508,23 @@ host-rendered pass into the primary model scores.
 
 Use prepare_pair for matched neutral tasks. Supply specialist instructions separately
 to treatment only. Verify fresh host isolation independently. Preserve legacy forced
-arms as a separate study. Pass reviewed observations and a frozen rubric to score_pairs.
-Report win, loss, tie, exclusions and n per host, model and rubric. The synthetic corpus
+arms as a separate study. Pass observations, a frozen rubric and the reviewer manifest to score_comparison.
+Report four outcomes and exclusions per host, model and rubric. The synthetic corpus
 under fixtures/defects pairs with reviewer/defects/key.json outside task roots. Score
 one-to-one consequences and ranges, count duplicates as false positives, and report
 severity separately. An undefined ratio is unavailable. Offline controls prove the
 scoring behavior only. Live trials still require the sealed inputs and launch review.
+
+### Offline comparison report v2
+
+Use scripts.score_pairs.score_comparison(records, rubric, manifest) with one
+reviewer-controlled manifest per contrast. See tests/test_exposure.py for the
+executable manifest shape. Pin the rubric with evaluation_manifest.digest
+(sorted compact JSON) and resource bytes with lowercase SHA-256. Each resource
+is a [relative path, digest] pair. Preserve raw observations including evidence,
+violations and inapplicable criteria. Keep captures keyed by unique observation ID
+in the trusted reviewer input only. Independently verify host provenance before
+adding them. Never derive captures from agent claims. Missing proof excludes the
+pair. A pass/fail transition counts once regardless of score. Both failures
+remain persistent failures. Keep violations even for exclusions and unplanned
+observations. The two-argument adapter retains historical data as unverified.

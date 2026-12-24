@@ -15,7 +15,13 @@ else:
     from catalog import ROOT, read_json, unique
 
 
+def trusted_root(root):
+    return root.is_absolute() and root.is_dir() and root.resolve() == root
+
+
 def safe(path, root):
+    if not trusted_root(root):
+        return False
     if any(c in path for c in "\\:*?[]\0") or any(x in ("", ".", "..") for x in path.split("/")):
         return False
     p = root
@@ -70,33 +76,113 @@ def validate_graph(graph, root=ROOT):
     return errors
 
 
-def parse_plan(markdown):
-    parts = re.split(r"(?m)^## Task graph[ \t]*$", markdown)
-    if len(parts) == 1:
-        return None
-    if len(parts) != 2:
-        raise ValueError("duplicate graph")
-    match = re.match(r"\s*```json\n(.*?)\n```", parts[1], re.S)
-    if not match:
-        raise ValueError("missing JSON fence")
-    graph = json.loads(match[1], object_pairs_hook=unique)
-    if errors := validate_graph(graph):
-        raise ValueError(errors)
-    narrative = parts[0] + parts[1][match.end() :]
-    entries = re.split(r"(?m)^- \[[ xX]\] (?:\*\*)?([A-Za-z][\w-]*)\b", narrative)
-    if sorted(entries[1::2]) != sorted(t["id"] for t in graph["tasks"]):
-        raise ValueError("task IDs differ from narrative")
-    sections = dict(zip(entries[1::2], entries[2::2]))
-    for t in graph["tasks"]:
-        body = sections[t["id"]]
-        if t["title"] not in body.splitlines()[0] or not set(t["acceptance"]) <= set(
-            re.findall(r"[\w-]+", body)
+class PlanIssue(ValueError):
+    """Only fixed messages and schema-validated task IDs reach portable diagnostics."""
+
+    def __init__(self, message, task=None):
+        super().__init__(message)
+        self.diagnostic = dict(code="PLAN_MISMATCH", severity="error", message=message)
+        if task:
+            self.diagnostic["task"] = task
+
+
+def manual(body, prefix, task=None):
+    for field in ("action", "expected"):
+        matches = re.findall(r"(?mi)^[ \t]*" + prefix + " " + field + r":[ \t]*(.*)$", body)
+        if len(matches) != 1 or matches[0].strip().lower() in (
+            "",
+            "todo",
+            "tbd",
+            "...",
+            "-",
+            "n/a",
+            "none",
         ):
-            raise ValueError(f"{t['id']}: title or acceptance mismatch")
-        if t["verify_cmd"] is None and "manual" not in body.lower():
-            raise ValueError("missing manual verification")
-    if graph["integration_cmd"] is None and "manual integration" not in narrative.lower():
-        raise ValueError("missing manual integration")
+            raise PlanIssue(
+                "Provide exactly one non-placeholder " + prefix + " " + field + ": line.", task
+            )
+
+
+def parse_plan(markdown, *, root):
+    if not trusted_root(root):
+        raise ValueError("invalid project root")
+    lines = markdown.splitlines()
+    prose = []
+    graph = None
+    in_graph = False
+    i = 0
+    while i < len(lines):
+        line = lines[i]
+        i += 1
+        if re.match(r"^ {0,3}#{1,2}\s", line):
+            in_graph = False
+        if re.fullmatch(r" {0,3}##[ \t]+Task graph(?:[ \t]+#+)?[ \t]*", line):
+            in_graph = True
+            if graph is not None:
+                raise ValueError("duplicate graph")
+            while i < len(lines) and not lines[i].strip():
+                i += 1
+            if i == len(lines) or lines[i].strip() != "```json":
+                raise ValueError("missing JSON fence")
+            start = i + 1
+            i = start
+            while i < len(lines) and lines[i].strip() != "```":
+                i += 1
+            if i == len(lines):
+                raise ValueError("unclosed graph")
+            graph = json.loads("\n".join(lines[start:i]), object_pairs_hook=unique)
+            if errors := validate_graph(graph, root):
+                raise ValueError(errors)
+            i += 1
+            prose.append(line)
+        elif fence := re.match(r"^ {0,3}([~]{3,}|\x60{3,})", line):
+            if in_graph and line.strip()[len(fence[1]) :].strip().lower() == "json":
+                raise PlanIssue("Keep exactly one JSON fence in the Task graph section.")
+            marker = fence[1]
+            while i < len(lines) and not re.fullmatch(
+                r" {0,3}" + marker[0] + "{" + str(len(marker)) + r",}\s*", lines[i]
+            ):
+                i += 1
+            i += 1
+        else:
+            prose.append(line)
+    if graph is None:
+        return None
+    sections = {}
+    outside = []
+    current = None
+    for line in prose:
+        if re.match(r"^- \[[ xX]\]", line):
+            m = re.fullmatch(r"- \[[ xX]\] (\*\*|)([A-Za-z][\w-]*)\1 — (.+)", line)
+            if not m or m[2] in sections:
+                raise ValueError("invalid or duplicate task")
+            current = m[2]
+            sections[current] = (m[3].strip(), [])
+        elif current and line.startswith((" ", "\t")) and not line.startswith("    "):
+            sections[current][1].append(line)
+        else:
+            if line.strip():
+                current = None
+            outside.append(line)
+    if sections.keys() != {t["id"] for t in graph["tasks"]}:
+        raise ValueError("task IDs differ from narrative")
+    for task in graph["tasks"]:
+        title, body = sections[task["id"]]
+        ids = set()
+        for line in body:
+            for token in line.strip().split():
+                if token not in task["acceptance"]:
+                    break
+                ids.add(token)
+        if title != task["title"].strip() or ids != set(task["acceptance"]):
+            raise PlanIssue(
+                "Match the full checkbox title and list each acceptance ID on an indented line.",
+                task["id"],
+            )
+        if task["verify_cmd"] is None:
+            manual("\n".join(body), "Manual", task["id"])
+    if graph["integration_cmd"] is None:
+        manual("\n".join(outside), "Manual integration")
     return graph
 
 
@@ -124,10 +210,14 @@ if __name__ == "__main__":
     cli = argparse.ArgumentParser()
     group = cli.add_mutually_exclusive_group(required=True)
     group.add_argument("--fixtures", type=Path)
-    group.add_argument("--plan", type=Path)
+    group.add_argument("--plan")
+    cli.add_argument("--root")
     args = cli.parse_args()
-    if args.plan:
-        plan = parse_plan(args.plan.read_text())
+    if args.plan is not None:
+        root = Path(args.root or ".")
+        if str(root) != args.root or not safe(args.plan, root) or not (root / args.plan).is_file():
+            cli.error("require --root and safe relative plan")
+        plan = parse_plan((root / args.plan).read_text(), root=root)
         print(len(plan["tasks"]) if plan else "Legacy sequential plan")
     else:
         files = list(args.fixtures.glob("*.json"))

@@ -1,0 +1,160 @@
+{
+  "buddhist-method": {
+    "trigger": "Apply Buddhist work disciplines to verify claims, diagnose stubborn failures, recheck state, reconsider drafts, choose fixes over workarounds, and maintain discipline through long tasks or pushback.",
+    "mode": "hybrid",
+    "collaborators": []
+  },
+  "panda-blue": {
+    "trigger": "Investigate supplied security evidence defensively through threat hunting, incident reconstruction and remediation verification, or retrieve dated public threat intelligence (CVE, CISA KEV, EPSS, OSV, OWASP, ATT&CK) and correlate it with project components. Never contacts assessment targets; scanning, reconnaissance, lab validation and bounty work belong to panda-red. Gate writes.",
+    "mode": "hybrid",
+    "collaborators": []
+  },
+  "panda-brainstorm": {
+    "trigger": "Explore product or engineering ideas when the problem, constraints, assumptions, or choice of approach still needs clarification before committing to a solution. No implicit edits.",
+    "mode": "model-allowed",
+    "collaborators": []
+  },
+  "panda-clean": {
+    "trigger": "Explicit invocation only. Preview and clear development tool caches or explicitly requested generated files. Use for cache cleanup, freeing local build space, or choosing what to clean. Excludes code cleanup, Git history and task archival.",
+    "mode": "user-only",
+    "collaborators": []
+  },
+  "panda-cognitive": {
+    "trigger": "Recover constraints, evidence and unfinished work after interruptions, context loss or repeated failure. Use for explicit adaptive reasoning support. Ordinary tasks stay direct. No implicit edits.",
+    "mode": "model-allowed",
+    "collaborators": []
+  },
+  "panda-craft": {
+    "trigger": "Explicit invocation only. Compose explicitly selected Agent Skills toward a shared outcome when the user asks Panda Craft to coordinate their execution, handoffs, and acceptance verification. Use for named Panda or external specialists; ordinary direct specialist tasks and general workflow selection do not require Craft.",
+    "mode": "user-only",
+    "collaborators": []
+  },
+  "panda-debugger": {
+    "trigger": "Investigate frontend and backend bugs across programming languages using available source, runtime, browser, log, and test evidence. Use for exceptions, failing tests, API errors, incidents, or unexpected behavior that needs a proven root cause.",
+    "mode": "model-allowed",
+    "collaborators": []
+  },
+  "panda-evaris": {
+    "trigger": "Design and run Evaris agent and skill evaluations, including experiments, external-result import, grading, reports, comparisons, and optional Invaris verification. Gate writes.",
+    "mode": "hybrid",
+    "collaborators": []
+  },
+  "panda-execute": {
+    "trigger": "Implement an approved engineering plan or explicitly requested scoped changes, preserving task dependencies, existing conventions, acceptance criteria, and honest verification status. Gate writes.",
+    "mode": "hybrid",
+    "collaborators": []
+  },
+  "panda-git": {
+    "trigger": "Inspect Git repository state, recommend or create meaningful commits, and handle branching, conflicts, history, and recovery when a task explicitly involves Git operations or commit messages. Gate writes.",
+    "mode": "hybrid",
+    "collaborators": []
+  },
+  "panda-impact": {
+    "trigger": "Analyze dependencies and compatibility risks of proposed code, API, database, or architecture changes when a developer needs to know affected components, business behavior, rollout risks, and required verification. No implicit edits.",
+    "mode": "model-allowed",
+    "collaborators": []
+  },
+  "panda-invaris": {
+    "trigger": "Inspect, author, run, and interpret Invaris harnesses, guardrail challenges, mutations, and campaigns when project verification or check effectiveness needs evidence. Gate writes.",
+    "mode": "hybrid",
+    "collaborators": []
+  },
+  "panda-lead": {
+    "trigger": "Coordinate engineering and product delivery when a request spans discovery, planning, implementation, review, or documentation, or the user wants help choosing a Panda workflow. Gate writes.",
+    "mode": "hybrid",
+    "collaborators": []
+  },
+  "panda-learn": {
+    "trigger": "Use when learning an unfamiliar codebase, tracing existing execution paths, understanding architecture or language concepts in source, or requesting an adaptive engineering walkthrough with optional guided practice. Gate writes.",
+    "mode": "hybrid",
+    "collaborators": []
+  },
+  "panda-logo": {
+    "trigger": "Create, explore, refine, and audit logos and brand identity assets. Use for logo concepts, icon marks, wordmarks, editable SVG, PNG exports, GitHub brand banners, favicons, brand kits, and visual identity checks. General UI implementation, unrelated illustration, and ordinary image editing are outside this scope. Gate writes.",
+    "mode": "hybrid",
+    "collaborators": []
+  },
+  "panda-manual": {
+    "trigger": "Create user or administrator manuals, onboarding guides, and feature walkthroughs from observed application journeys or supplied UI evidence, using browser capture when available. Gate writes.",
+    "mode": "hybrid",
+    "collaborators": []
+  },
+  "panda-perf": {
+    "trigger": "Investigate performance and memory bottlenecks, algorithmic complexity, redundant queries or N+1 patterns, and query plans; produce evidence-backed optimization diffs and validate behavior and resource trade-offs. Gate writes.",
+    "mode": "hybrid",
+    "collaborators": []
+  },
+  "panda-plan": {
+    "trigger": "Create engineering implementation plans from requirements and existing source when the user needs ordered tasks, dependencies, acceptance criteria, risks, and verification before execution; review and archive completed or explicitly superseded saved plans when asked to process them. Gate writes.",
+    "mode": "hybrid",
+    "collaborators": [
+      "panda-brainstorm",
+      "panda-impact"
+    ]
+  },
+  "panda-red": {
+    "trigger": "Explicit invocation only. Run requested repository scan workflows using available security analysis, or assess authorized surfaces through reconnaissance, bounded lab validation and bug-bounty preparation, with engagement-scoped evidence. Offensive and assessment work; defensive hunting, incidents, fix verification and threat intelligence belong to panda-blue.",
+    "mode": "user-only",
+    "collaborators": []
+  },
+  "panda-refactor": {
+    "trigger": "Assess, plan, or implement structural improvements to existing code while preserving observable behavior and supported contracts. Use for refactoring responsibilities, dependencies, duplication, or module boundaries with baseline checks and incremental verification; respect requests limited to analysis or planning. Gate writes.",
+    "mode": "hybrid",
+    "collaborators": []
+  },
+  "panda-release": {
+    "trigger": "Explicit invocation only. Prepare release notes, readiness assessments, deployment checklists, rollback considerations, and delivery handoffs when changes need verification against a defined release boundary and target environment.",
+    "mode": "user-only",
+    "collaborators": []
+  },
+  "panda-requirements": {
+    "trigger": "Refine business requests and stakeholder expectations into testable software requirements when actors, permissions, workflow rules, acceptance criteria, or scope are incomplete or conflicting. No implicit edits.",
+    "mode": "model-allowed",
+    "collaborators": []
+  },
+  "panda-research": {
+    "trigger": "Investigate engineering questions, verify technical claims, or compare capabilities using repository evidence, official documentation, specifications, and papers when evidence gathering is the main task. No implicit edits.",
+    "mode": "model-allowed",
+    "collaborators": []
+  },
+  "panda-review": {
+    "trigger": "Review a pull request, diff, or bounded code change for material correctness, security, reliability, data integrity, compatibility, and regression risks with precise evidence. No implicit edits.",
+    "mode": "model-allowed",
+    "collaborators": []
+  },
+  "panda-security": {
+    "trigger": "Audit application code, dependencies, CI/CD, Agent Skills, MCP integrations, and verification harnesses for security weaknesses; verify remediation with evidence-ranked findings and explicit coverage limits. Gate writes.",
+    "mode": "hybrid",
+    "collaborators": []
+  },
+  "panda-setup": {
+    "trigger": "Explicit invocation only. Initialize a new project or prepare an existing repository for agent-assisted development, including stack and version selection from current official sources, minimal working structure, agent instructions, Git ignore rules, and verified commands; or audit setup readiness without changes.",
+    "mode": "user-only",
+    "collaborators": []
+  },
+  "panda-simplify": {
+    "trigger": "Assess unnecessary complexity in code, architecture, documentation, or agent workflows when the user wants fewer layers, clearer responsibilities, or a simpler maintainable design. No implicit edits.",
+    "mode": "model-allowed",
+    "collaborators": []
+  },
+  "panda-skill-lab": {
+    "trigger": "Create, review, evaluate, or improve Agent Skills. Use for skill routing, reusable benchmarks, regression comparisons, host compatibility, and evidence about workflow quality or overhead. Gate writes.",
+    "mode": "hybrid",
+    "collaborators": []
+  },
+  "panda-spec": {
+    "trigger": "Write implementation-oriented backend, frontend, API, database, integration, architecture, RFC, or ADR specifications from requirements and source evidence, in professional Thai or English. Gate writes.",
+    "mode": "hybrid",
+    "collaborators": []
+  },
+  "panda-test": {
+    "trigger": "Design, add, run, or assess effective unit, integration, API, regression, and end-to-end tests when behavior needs verification or existing coverage may miss meaningful failures. Gate writes.",
+    "mode": "hybrid",
+    "collaborators": []
+  },
+  "panda-write": {
+    "trigger": "Create, review, or update evidence-based engineering documentation such as READMEs, developer guides, API guides, runbooks, architecture explanations, and technical handovers in English or Thai. Gate writes.",
+    "mode": "hybrid",
+    "collaborators": []
+  }
+}
