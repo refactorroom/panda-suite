@@ -3,7 +3,6 @@ html { scroll-padding: 0; }
 body {
   font: 15px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   color: var(--deep);
-  --bar-height: 77px;
 }
 [hidden] { display: none !important; }
 svg:not([xmlns]) {
@@ -19,30 +18,13 @@ svg:not([xmlns]) {
 a { text-decoration: none; }
 h1, h2, h3, p, pre, dd { margin: 0; padding: 0; }
 code { background: none; padding: 0; font-size: inherit; }
-header { border-bottom: 1px solid var(--line); }
-.bar, main { width: min(1250px, 92%); margin: auto; }
-.bar, header nav, .item, .heading, .search, .action, .copy, dl, dl div {
+main { width: min(1250px, 92%); margin: auto; }
+.item, .heading, .search, .action, .copy, dl, dl div {
   display: flex;
   align-items: center;
   gap: 10px;
 }
-.bar, .heading { justify-content: space-between; }
-.bar { min-height: calc(var(--bar-height) - 1px); }
-.brand { font-size: 20px; letter-spacing: -.8px; }
-header nav { gap: 20px; font-size: 14px; font-weight: 550; }
-header nav a:hover { text-decoration: underline; }
-#theme-toggle {
-  border: 0;
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
-  font-size: 0;
-}
-.theme { display: grid; place-items: center; }
-.theme > * { grid-area: 1 / 1; }
-.theme svg { pointer-events: none; position: relative; }
-.theme button[hidden] ~ svg, :root:not([data-theme=dark]) .sun, [data-theme=dark] .moon { display: none; }
-#theme-toggle:hover { background-color: var(--hover); }
+.heading { justify-content: space-between; }
 main { display: grid; grid-template-columns: 310px minmax(0, 1fr); padding: 0; }
 aside {
   border-right: 1px solid var(--line);
@@ -134,13 +116,9 @@ pre code { display: block; white-space: pre-wrap; overflow-wrap: anywhere; font:
   .item { min-height: 44px; white-space: nowrap; border: 1px solid var(--line); }
   .reader { padding: 24px 0; }
   .reader .summary { font-size: 18px; }
-  .copy, header nav a { min-height: 44px; display: flex; align-items: center; }
-  .brand { font-size: 18px; gap: 7px; }
-  .brand img { width: 30px; height: 30px; }
-  header nav { gap: 10px; }
+  .copy { min-height: 44px; display: flex; align-items: center; }
 }
 @media (max-width: 520px) {
-  header nav a[href="usage.html"] { display: none; }
   .prompt .heading { padding-left: 10px; }
   dl { display: grid; }
 }
