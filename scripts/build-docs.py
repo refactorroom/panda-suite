@@ -215,7 +215,7 @@ def build():
         if slug == 'skills':
             result, rendered = render_directory(pages, skills, icons, header)
         elif slug == 'index':
-            result = home_template.replace('{{content}}', rendered)
+            result = home_template.format(icons=icons, header=header, content=rendered)
         else:
             nav = []
             for group, rows in groups.items():
