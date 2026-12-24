@@ -18,13 +18,19 @@ CATALOG = resolve_catalog(ROOT)
 SKILLS = [(n, n.replace('-', ' ').title()) for n in CATALOG]
 
 
-def render_directory(pages):
-    groups = json.loads((ROOT / 'site/reader.json').read_text())
+def reader_link(href, title, icon, current=False):
+    active = ' aria-current="page"' if current else ''
+    return (f'<a class="item" href="{href}"{active}>'
+            f'<svg aria-hidden="true"><use href="#icon-{icon}"/></svg>'
+            f'{html.escape(title)}<svg class="end" aria-hidden="true">'
+            '<use href="#icon-arrow-right"/></svg></a>')
+
+
+def render_directory(pages, groups, icons, header):
     entries = [slug for rows in groups.values() for slug, _, _ in rows]
     if sorted(entries) != sorted(CATALOG):
         raise ValueError('List every catalog skill exactly once in site/reader.json')
 
-    icons = (ROOT / 'site/reader-icons.svg').read_text()
     template = (ROOT / 'site/reader-template.html').read_text()
     panel = (ROOT / 'site/reader-panel.html').read_text()
     navigation, panels = [], []
@@ -40,9 +46,7 @@ def render_directory(pages):
                                   r'\b.*?)^```', guide, re.M | re.S)
             # The specification guide opens with a Thai example. Prefer its English prompts here.
             prompt = next((text.strip() for text in examples if not re.search('[ก-๙]', text)), '$' + slug)
-            navigation.append(
-                f'<a class="item" href="#{slug}"><svg aria-hidden="true"><use href="#icon-{icon}"/></svg>'
-                f'{html.escape(title)}<svg class="end" aria-hidden="true"><use href="#icon-arrow-right"/></svg></a>')
+            navigation.append(reader_link('#' + slug, title, icon))
             panels.append(panel.format(
                 slug=slug, icon=icon, group=html.escape(group), title=html.escape(title),
                 summary=html.escape(summary), description=html.escape(entry['description']),
@@ -50,8 +54,29 @@ def render_directory(pages):
                 heading='Example prompt' if prompt != '$' + slug else 'Skill command',
                 prompt=html.escape(prompt)))
         navigation.append('</section>')
-    return template.format(icons=icons, count=len(entries), navigation='\n'.join(navigation),
+    return template.format(icons=icons, header=header, count=len(entries), navigation='\n'.join(navigation),
                            panels='\n'.join(panels)), ' '.join(panels)
+
+
+def guide_groups(pages, skills):
+    groups = {
+        'Get started': [('index', 'book-open'), ('installation', 'box'), ('skills', 'blocks'),
+                        ('usage', 'book-text'), ('invocation-matrix', 'file-code'), ('thai', 'book-open')],
+        **{name: [(slug, icon) for slug, icon, _ in rows] for name, rows in skills.items()},
+        'Project': [('routing', 'route'), ('architecture', 'network'), ('skill-contract', 'file-code'),
+                    ('integration', 'git-branch'), ('verification', 'clipboard-check'),
+                    ('validator-distribution', 'package-check'), ('maintaining', 'pen-line'),
+                    ('notices', 'book-text')],
+    }
+    for team in ('red', 'blue'):
+        groups['Panda ' + team.title()] = [
+            (slug, 'shield') for slug in pages if slug.startswith(team + '-')]
+    releases = [slug for slug in pages if slug.startswith('release-v')]
+    releases.sort(key=lambda slug: tuple(map(int, slug.removeprefix('release-v').split('-'))), reverse=True)
+    groups['Releases'] = [(slug, 'package-check') for slug in releases]
+    if sorted(slug for rows in groups.values() for slug, _ in rows) != sorted(pages):
+        raise ValueError('List each documentation page once in guide_groups')
+    return groups
 
 
 def build():
@@ -173,11 +198,11 @@ def build():
             return 'assets/' + Path(path).name
         return REPO + '/blob/dev/' + path + frag
 
-    groups = [
-        ('Get started', [('index', 'Welcome'), ('installation', 'Installation'), ('skills', 'Skill directory'), ('usage', 'Complete usage guide')]),
-        ('Skills', SKILLS),
-        ('Project', [('routing', 'Workflows and routing'), ('architecture', 'Architecture'), ('skill-contract', 'Extend the suite'), ('integration', 'Upstream maintenance'), ('verification', 'Verification record'), ('release-v2-2-0', 'Release v2.2.0'), ('validator-distribution', 'Offline validator'), ('release-v2-1-0', 'Release v2.1.0'), ('release-v2-0-0', 'Release v2.0.0'), ('release-v1-10-0', 'Release v1.10.0'), ('release-v1-9-0', 'Release v1.9.0'), ('release-v1-8-0', 'Release v1.8.0'), ('release-v1-7-2', 'Release v1.7.2'), ('release-v1-7-1', 'Release v1.7.1'), ('release-v1-7-0', 'Release v1.7.0'), ('release-v1-6-3', 'Release v1.6.3'), ('release-v1-6-2', 'Release v1.6.2'), ('release-v1-6-1', 'Release v1.6.1'), ('release-v1-6-0', 'Release v1.6.0'), ('release-v1-5-1', 'Release v1.5.1'), ('release-v1-5-0', 'Release v1.5.0'), ('release-v1-4-0', 'Release v1.4.0'), ('release-v1-3-0', 'Release v1.3.0'), ('release-v1-2-0', 'Release v1.2.0'), ('release-v1-1-1', 'Release v1.1.1'), ('notices', 'Source and licenses'), ('thai', 'ภาษาไทย'), ('maintaining', 'Maintain this site')]),
-    ]
+    skills = json.loads((ROOT / 'site/reader.json').read_text())
+    icons = (ROOT / 'site/reader-icons.svg').read_text()
+    header = (ROOT / 'site/reader-header.html').read_text()
+    groups = guide_groups(pages, skills)
+    page_info = {slug: (group, icon) for group, rows in groups.items() for slug, icon in rows}
     search = []
     template = (ROOT / 'site/template.html').read_text()
     home_template = (ROOT / 'site/home-template.html').read_text()
@@ -187,20 +212,27 @@ def build():
         md = markdown.Markdown(extensions=['fenced_code', 'tables', 'toc', 'sane_lists'], extension_configs={'toc': {'permalink': False}})
         rendered = md.convert(content)
         rendered = re.sub(r'(href|src)="([^"]+)"', lambda m: m[1] + '="' + html.escape(url_rewrite(html.unescape(m[2]), source), quote=True) + '"', rendered)
-        nav = ''
-        for group, entries in groups:
-            nav += f'<div class="nav-group"><p>{group}</p>'
-            for target, label in entries:
-                current = ' aria-current="page"' if target == slug else ''
-                nav += f'<a href="{target}.html"{current}>{label}</a>'
-            nav += '</div>'
-        toc = md.toc if len(md.toc_tokens) else ''
-        values = {'title': html.escape(title), 'nav': nav, 'toc': toc, 'content': rendered, 'version': html.escape(version), 'source': REPO + '/blob/dev/' + source, 'lang': 'th' if slug == 'thai' else 'en', 'page': slug}
-        result = home_template if slug == 'index' else template
-        for key, value in values.items():
-            result = result.replace('{{' + key + '}}', value)
         if slug == 'skills':
-            result, rendered = render_directory(pages)
+            result, rendered = render_directory(pages, skills, icons, header)
+        elif slug == 'index':
+            result = home_template.replace('{{content}}', rendered)
+        else:
+            nav = []
+            for group, rows in groups.items():
+                nav.append(f'<section><h2>{html.escape(group)}</h2>')
+                for target, icon in rows:
+                    nav.append(reader_link(target + '.html', pages[target][0], icon, target == slug))
+                nav.append('</section>')
+            group, icon = page_info[slug]
+            toc = ''
+            if any(token['children'] for token in md.toc_tokens) or len(md.toc_tokens) > 1:
+                toc = ('<details class="outline"><summary>On this page</summary>'
+                       + md.toc + '</details>')
+            result = template.format(
+                title=html.escape(title), nav='\n'.join(nav), toc=toc, content=rendered,
+                version=html.escape(version), source=REPO + '/blob/dev/' + source,
+                lang='th' if slug == 'thai' else 'en', page=slug, header=header, icons=icons,
+                group=html.escape(group), icon=icon)
         (OUT / (slug + '.html')).write_text(result)
         plain = html.unescape(re.sub('<[^>]+>', ' ', rendered))
         search.append({'title': title, 'url': slug + '.html', 'text': re.sub(r'\s+', ' ', plain)})

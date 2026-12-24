@@ -1,43 +1,82 @@
-const menu = document.querySelector('#menu');
 const sidebar = document.querySelector('#sidebar');
-menu?.addEventListener('click', () => {
-  const open = menu.getAttribute('aria-expanded') !== 'true';
-  menu.setAttribute('aria-expanded', String(open));
-  sidebar.classList.toggle('open', open);
-});
-document.addEventListener('keydown', event => {
-  if (event.key === 'Escape' && sidebar?.classList.contains('open')) {
-    menu.click();
-    menu.focus();
+const input = document.querySelector('#search');
+const nav = sidebar?.querySelector('nav');
+const outline = document.querySelector('.outline');
+
+if (sidebar) {
+  // Scroll only the list, leaving deep links in the article undisturbed.
+  const current = nav.querySelector('[aria-current]');
+  if (current) {
+    const offset = current.getBoundingClientRect();
+    const bounds = nav.getBoundingClientRect();
+    nav.scrollLeft += offset.left - bounds.left;
+    if (offset.bottom > bounds.bottom) nav.scrollTop += offset.top - bounds.top - 44;
   }
-});
+  document.addEventListener('keydown', event => {
+    if (event.key === '/' && !event.ctrlKey && !event.metaKey && !event.altKey && event.target !== input) {
+      event.preventDefault();
+      input.focus();
+    }
+    if (event.key === 'Escape' && outline?.open) {
+      outline.open = false;
+      outline.querySelector('summary').focus();
+    }
+  });
+  document.addEventListener('click', event => {
+    if (outline?.open && (!outline.contains(event.target) || event.target.closest('a'))) {
+      outline.open = false;
+    }
+  });
+}
+
+function addCodeToolbar(pre, code, button) {
+  const prompt = document.createElement('div');
+  prompt.className = 'prompt';
+  const toolbar = document.createElement('div');
+  toolbar.className = 'heading';
+  const language = code.className.replace('language-', '');
+  const label = document.createElement('span');
+  label.textContent = { sh: 'Shell', python: 'Python', text: 'Text' }[language] || language || 'Code';
+  const icon = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  icon.setAttribute('aria-hidden', 'true');
+  const use = document.createElementNS(icon.namespaceURI, 'use');
+  use.setAttribute('href', '#icon-copy');
+  icon.append(use);
+  button.prepend(icon);
+  toolbar.append(label, button);
+  pre.before(prompt);
+  prompt.append(toolbar, pre);
+}
+
 document.querySelectorAll('pre').forEach(pre => {
   const code = pre.querySelector('code');
   if (!code) return;
   const button = document.createElement('button');
   button.className = 'copy';
-  button.textContent = 'Copy';
+  const caption = document.createElement('span');
+  caption.setAttribute('aria-live', 'polite');
+  caption.textContent = 'Copy';
+  button.append(caption);
   button.setAttribute('aria-label', pre.dataset.copyLabel || 'Copy code example');
   button.addEventListener('click', async () => {
     try {
       await navigator.clipboard.writeText(code.textContent);
-      button.textContent = 'Copied';
+      caption.textContent = 'Copied';
     } catch {
-      button.textContent = 'Select to copy';
+      caption.textContent = 'Select to copy';
       const range = document.createRange();
       range.selectNodeContents(code);
       const selection = window.getSelection();
       selection.removeAllRanges();
       selection.addRange(range);
     }
-    setTimeout(() => { button.textContent = 'Copy'; }, 2200);
+    setTimeout(() => { caption.textContent = 'Copy'; }, 2200);
   });
-  pre.prepend(button);
+  if (sidebar) addCodeToolbar(pre, code, button);
+  else pre.prepend(button);
 });
-const input = document.querySelector('#search');
 const results = document.querySelector('#search-results');
 const status = document.querySelector('#search-status');
-const nav = sidebar?.querySelector('nav');
 let indexPromise;
 let sequence = 0;
 document.querySelector('#search-form').addEventListener('submit', event => event.preventDefault());
