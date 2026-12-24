@@ -2,6 +2,7 @@
   <div>
     <h1 id="home-title">Engineering skills for your coding agent.</h1>
     <p class="home-intro">Plan a change, investigate a bug, review a diff, or write a guide. Ask Panda Lead to choose a workflow, or go straight to the specialist you need.</p>
+    <p><a href="release-v2-2-0.html">Version 2.2.0</a> lets you inspect profiles with <code>profiles list --json</code> and review recovery state with <code>doctor --json</code>. Project validation uses an optional offline runtime.</p>
     <div class="home-ctas">
       <a class="home-button primary" href="#quick-start">Get started</a>
       <a class="home-button" href="skills.html">Browse {{skill_count}} skills</a>

@@ -30,3 +30,24 @@ class Workers(unittest.TestCase):
         with self.assertWarns(UserWarning):
             self.assertFalse(validate_brief(brief, parent, exact))
         self.assertTrue(validate_brief(brief, parent, exact + " "))
+
+    def test_context(self):
+        from scripts.validate_worker import validate_worker_input
+        import tempfile
+        from pathlib import Path
+
+        rendered = (ROOT / "contracts/worker-contract.md").read_text().split("```")[1][4:]
+        parent = dict(json.loads(rendered), step_worker=False, final_reviewer=False)
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp).resolve()
+            self.assertFalse(validate_worker_input(rendered, parent, root=root))
+            for bad in (
+                None,
+                {},
+                dict(parent, step_worker=True),
+                dict(parent, max_tokens=True),
+                dict(parent, read_paths=["other"]),
+            ):
+                self.assertTrue(validate_worker_input(rendered, bad, root=root))
+            (root / "src").symlink_to(root)
+            self.assertTrue(validate_worker_input(rendered, parent, root=root))

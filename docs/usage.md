@@ -794,3 +794,30 @@ separately. Use the installation guide for init, profiles, doctor and rollback.
 For joint graph work list the participating IDs in `joint_tasks` and give each completed
 member a passing `integration` criterion. Include one current result per task and criterion.
 Keep superseded checks in separate history so contradictory records cannot close a task.
+
+## Inspect a project offline
+
+In the development checkout set CLI to the absolute path of bin/panda-suite.js.
+Use real, absolute project roots and relative artifact paths. Choose the command
+for the files you have. The optional self-contained validator must match the CLI
+version and platform. The installer and inspection commands work without it.
+
+```sh
+node "$CLI" profiles list --json
+node "$CLI" explain panda-plan --destination "$SKILLS_DIR" --json
+node "$CLI" doctor --destination "$SKILLS_DIR" --json
+node "$CLI" validate plan plan.md --root "$PWD" --json
+node "$CLI" validate checkpoint state.json --plan plan.md --root "$PWD" --json
+node "$CLI" validate worker brief.json --parent parent.json --root "$PWD" --json
+```
+
+Each JSON response has schema_version 1, command, status, data and diagnostics.
+Exit 0 means ok or legacy_sequential. The latter requires sequential handling.
+Exit 1 means invalid input artifacts or an unhealthy installation. Exit 2 means
+unavailable tooling, invalid options or I/O error. Recheck manually if unavailable.
+Never treat a checked file as a grant to run commands. A parent record must come
+from the coordinator and include current scope, remaining limits and role flags.
+
+Init previews label root, declared workspace and incidental signals. Only explicit
+selection changes the default core profile. Missing collaborators use the skill's
+standalone fallback. Managed presence cannot establish host discovery.

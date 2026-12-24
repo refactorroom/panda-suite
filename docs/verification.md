@@ -1,5 +1,7 @@
+See [v2.2.0 validation and upgrade notes](v2.2.0.md) for this release.
+
 See [v2.1.0 upgrade and recovery](v2.1.0.md) for managed installations and
-[v2.0.0 migration](v2.0.0.md) for the previous release. Checks and host trials
+[v2.0.0 migration](v2.0.0.md) for older installations. Checks and host trials
 apply only to their recorded revisions. Offline comparisons do not measure
 live model quality, latency or token use.
 

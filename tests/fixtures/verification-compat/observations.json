@@ -1,0 +1,164 @@
+{
+  "evaris": "0.5.0",
+  "verification": [
+    {
+      "invaris": "0.5.0",
+      "verification": {
+        "status": "ACCEPT",
+        "exitCode": 0,
+        "reason": "",
+        "required": true
+      },
+      "task": "PASS",
+      "expected": "PASS"
+    },
+    {
+      "invaris": "0.5.2",
+      "verification": {
+        "status": "ACCEPT",
+        "exitCode": 0,
+        "reason": "",
+        "required": true
+      },
+      "task": "FAIL",
+      "expected": "FAIL"
+    },
+    {
+      "invaris": "0.5.2",
+      "verification": {
+        "status": "ACCEPT",
+        "exitCode": 0,
+        "reason": "",
+        "required": true
+      },
+      "task": "UNAVAILABLE",
+      "expected": "INCONCLUSIVE"
+    },
+    {
+      "invaris": "0.5.0",
+      "verification": {
+        "status": "REJECT",
+        "exitCode": 1,
+        "reason": "",
+        "required": true
+      },
+      "task": "PASS",
+      "expected": "FAIL"
+    },
+    {
+      "invaris": "0.5.0",
+      "verification": {
+        "status": "REFUSE",
+        "exitCode": 2,
+        "reason": "",
+        "required": true
+      },
+      "task": "PASS",
+      "expected": "INCONCLUSIVE"
+    },
+    {
+      "invaris": null,
+      "verification": {
+        "status": "ERROR",
+        "exitCode": null,
+        "reason": "TOOL_MISSING",
+        "required": true
+      },
+      "task": "PASS",
+      "expected": "INCONCLUSIVE"
+    },
+    {
+      "invaris": "0.5.2",
+      "verification": {
+        "status": "ERROR",
+        "exitCode": null,
+        "reason": "PATH_UNSAFE",
+        "required": true
+      },
+      "task": "PASS",
+      "expected": "INCONCLUSIVE"
+    },
+    {
+      "invaris": "0.6.0",
+      "verification": {
+        "status": "UNAVAILABLE",
+        "exitCode": null,
+        "reason": "UNSUPPORTED_TOOL_VERSION",
+        "required": true
+      },
+      "task": "PASS",
+      "expected": "INCONCLUSIVE"
+    },
+    {
+      "invaris": "0.5.0",
+      "verification": {
+        "status": "ACCEPT",
+        "exitCode": 1,
+        "reason": "",
+        "required": true
+      },
+      "task": "PASS",
+      "expected": "INCONCLUSIVE"
+    }
+  ],
+  "conversions": [
+    {
+      "testIds": [
+        "B",
+        "A"
+      ],
+      "exit": 1,
+      "stdout": {
+        "version": "invaris.test-result/v1alpha1",
+        "tests": [
+          {
+            "id": "B",
+            "status": "ASSERTION_FAILED"
+          },
+          {
+            "id": "A",
+            "status": "PASS"
+          }
+        ]
+      }
+    },
+    {
+      "testIds": [
+        "missing"
+      ],
+      "exit": 2,
+      "stdout": null,
+      "reason": "missing"
+    },
+    {
+      "testIds": [
+        "skipped"
+      ],
+      "exit": 2,
+      "stdout": null,
+      "reason": "skipped"
+    },
+    {
+      "testIds": [
+        "A",
+        "A"
+      ],
+      "exit": 2,
+      "stdout": null,
+      "reason": "duplicate"
+    },
+    {
+      "tsc": "source",
+      "exit": 1,
+      "stdout": {
+        "version": "invaris.validity-result/v1alpha1",
+        "status": "INVALID"
+      }
+    },
+    {
+      "tsc": "setup",
+      "exit": 2,
+      "stdout": null
+    }
+  ]
+}

@@ -1,9 +1,9 @@
 {
   "chains": {
     "defect": {
-      "all_text": 30695,
+      "all_text": 30458,
       "missing": [],
-      "session": 32996,
+      "session": 32759,
       "skills": [
         "panda-lead",
         "panda-plan",
@@ -15,9 +15,9 @@
       ]
     },
     "expanded": {
-      "all_text": 24361,
+      "all_text": 24124,
       "missing": [],
-      "session": 26734,
+      "session": 26497,
       "skills": [
         "panda-lead",
         "panda-plan",
@@ -28,9 +28,9 @@
       ]
     },
     "fixed": {
-      "all_text": 21508,
+      "all_text": 21271,
       "missing": [],
-      "session": 24062,
+      "session": 23825,
       "skills": [
         "panda-lead",
         "panda-plan",
@@ -42,7 +42,7 @@
   "distribution": "standalone",
   "estimator": "lf-ceil4-v1",
   "profile": "full",
-  "revision": "9ce63ac11bf26c53df08432ee14ec40fb03807f3bf2524aaf65b220f46c9d0a1",
+  "revision": "25b85b687e80d7919af550d3e75520d363c29dad1da7945c521fae574ff50706",
   "skills": {
     "buddhist-method": {
       "body": 357,
@@ -138,18 +138,18 @@
       "cap": 1900,
       "discovery": 116,
       "largest": 842,
-      "references": 3096,
+      "references": 3008,
       "resources": {
         "references/acceptance.md": 364,
         "references/adlc.md": 842,
         "references/loop.md": 563,
-        "references/plan-graph.md": 509,
+        "references/plan-graph.md": 462,
         "references/principles.md": 120,
         "references/storage.md": 345,
-        "references/worker-contract.md": 353
+        "references/worker-contract.md": 312
       },
       "single": 2499,
-      "worst": 4753
+      "worst": 4665
     },
     "panda-debugger": {
       "body": 1974,
@@ -169,37 +169,37 @@
       "worst": 6334
     },
     "panda-evaris": {
-      "body": 675,
+      "body": 536,
       "cap": 1900,
       "discovery": 80,
-      "largest": 140,
-      "references": 140,
+      "largest": 122,
+      "references": 122,
       "resources": {
-        "references/invaris-integration.md": 140
+        "references/invaris-integration.md": 122
       },
-      "single": 895,
-      "worst": 895
+      "single": 738,
+      "worst": 738
     },
     "panda-execute": {
       "body": 1531,
       "cap": 1900,
       "discovery": 85,
       "largest": 1253,
-      "references": 4148,
+      "references": 4009,
       "resources": {
         "references/adr.md": 186,
         "references/failure-recovery.md": 1253,
         "references/glossary.md": 177,
         "references/issue-sync.md": 230,
-        "references/plan-graph.md": 509,
+        "references/plan-graph.md": 462,
         "references/principles.md": 120,
-        "references/resume.md": 420,
+        "references/resume.md": 369,
         "references/subagent-execution.md": 135,
         "references/verification.md": 765,
-        "references/worker-contract.md": 353
+        "references/worker-contract.md": 312
       },
       "single": 2869,
-      "worst": 5764
+      "worst": 5625
     },
     "panda-git": {
       "body": 1696,
@@ -228,33 +228,33 @@
       "worst": 1063
     },
     "panda-invaris": {
-      "body": 714,
+      "body": 555,
       "cap": 1900,
       "discovery": 81,
       "largest": 0,
       "references": 0,
       "resources": {},
-      "single": 795,
-      "worst": 795
+      "single": 636,
+      "worst": 636
     },
     "panda-lead": {
       "body": 1209,
       "cap": 1900,
       "discovery": 82,
       "largest": 2066,
-      "references": 6173,
+      "references": 6122,
       "resources": {
         "references/adlc.md": 1205,
-        "references/handoff.md": 985,
+        "references/handoff.md": 1026,
         "references/loop.md": 354,
         "references/principles.md": 120,
-        "references/resume.md": 420,
+        "references/resume.md": 369,
         "references/routes.md": 670,
         "references/routing.md": 2066,
-        "references/worker-contract.md": 353
+        "references/worker-contract.md": 312
       },
       "single": 3357,
-      "worst": 7464
+      "worst": 7413
     },
     "panda-learn": {
       "body": 1273,
@@ -307,14 +307,14 @@
       "cap": 1900,
       "discovery": 108,
       "largest": 1066,
-      "references": 4880,
+      "references": 4833,
       "resources": {
         "references/adr.md": 186,
         "references/dependencies.md": 733,
         "references/execution-handoff.md": 1066,
         "references/glossary.md": 177,
         "references/issue-sync.md": 230,
-        "references/plan-graph.md": 509,
+        "references/plan-graph.md": 462,
         "references/planning.md": 810,
         "references/principles.md": 120,
         "references/processed-plans.md": 409,
@@ -322,7 +322,7 @@
         "references/saving-plans.md": 158
       },
       "single": 2576,
-      "worst": 6390
+      "worst": 6343
     },
     "panda-red": {
       "body": 1567,
@@ -535,12 +535,12 @@
     }
   },
   "totals": {
-    "body": 38499,
-    "defect": 30695,
+    "body": 38201,
+    "defect": 30458,
     "discovery": 2914,
-    "expanded": 24361,
-    "fixed": 21508,
-    "references": 70306
+    "expanded": 24124,
+    "fixed": 21271,
+    "references": 69963
   },
-  "version": "2.1.0"
+  "version": "2.2.0"
 }

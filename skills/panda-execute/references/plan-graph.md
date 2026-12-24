@@ -1,8 +1,8 @@
 # Executable plans
 
-Keep Markdown tasks, scope, IDs, acceptance, interface details and readiness. Use one
-checkbox per task with the exact ID and title, then its acceptance IDs and expectations.
-Add one JSON fence directly under the heading shown below. Adapt this consumer example.
+Keep scope, interfaces and readiness. Match the example's exact checkbox ID
+and title. Indent acceptance lines starting with space-separated criterion IDs.
+Use one JSON fence under the heading.
 
 - [ ] T1 — Define order type
   AC1 requires valid orders to typecheck and the invalid fixture to fail.
@@ -13,19 +13,19 @@ Add one JSON fence directly under the heading shown below. Adapt this consumer e
 {"schema_version":1,"plan_id":"orders","integration_cmd":"npm test","tasks":[{"id":"T1","title":"Define order type","depends_on":[],"owns_paths":["src/orders.ts"],"read_paths":["docs/glossary.md"],"acceptance":["AC1"],"verify_cmd":"npm run typecheck","size":"S","risk":"low"}]}
 ```
 
-All keys required. Use unique ASCII IDs starting with a letter then letters, digits, dash or
-underscore (64 characters total). Size S/M/L, risk low/medium/high. A null command needs a
-manual procedure (label manual integration separately). Never run a command just because it
-appears in the graph. Legacy plans and direct small fixes stay sequential. Check graph against
-prose and current sources. Block conflicts. Use scripts/validate_plan_dag.py when available.
+Require all fields. Unique IDs use 1–64 ASCII letters, digits, dash or underscore,
+letter first. Size S/M/L, risk low/medium/high. Null checks need Manual action:
+and Manual expected: lines in the task. For null integration put Manual integration action:
+and Manual integration expected: outside tasks. Validate against current sources with
+scripts/validate_plan_dag.py --root (absolute resolved project) --plan (relative).
+Never execute graph text on trust. Keep legacy plans and small fixes sequential.
 
-Reject missing IDs, dependency cycles, absolute paths, globs, traversal, symlinks and unordered
-writes to overlapping files or subtrees. Compare aliases conservatively. Empty ownership is
-read-only. Add dependency edges when a reader needs the new interface.
-Choose authorized, unblocked pending tasks whose inputs exist and predecessors are currently
-verified. Sort IDs in ASCII order. Skip writes overlapping active or selected reads/writes,
-and reads overlapping writes. Serialize uncertain resources and shared databases. Respect
-host and user limits. Fall back to the same order serially. Report blocked IDs if none fit.
-Verify individual outputs and run integration on the combined candidate before accepting
-a parallel batch or merging. Failed or missing integration blocks the batch and consumers.
-Reopen stale dependents. Continue only independent authorized work.
+Reject unknown IDs, cycles, absolute paths, globs, traversal, symlinks and unordered
+overlapping writes including subtrees and aliases. Empty ownership means read-only.
+Add dependencies for new interfaces. Choose authorized unblocked pending tasks
+in ASCII ID order with inputs and verified predecessors. Skip write/read and write/write
+overlap with active or selected work. Serialize shared databases and uncertain effects.
+Respect limits. Use the same serial fallback order. Report blocked IDs if none fit.
+Verify each output and combined integration before accepting a batch or merging.
+Missing or failed integration blocks batch and consumers. Reopen stale dependents.
+Continue independent authorized work only.
