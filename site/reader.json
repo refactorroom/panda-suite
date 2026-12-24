@@ -1,0 +1,45 @@
+{
+  "Coordinate": [
+    ["panda-lead", "route", "Choose the right specialists and coordinate a task across several skills."],
+    ["panda-craft", "workflow", "Combine the skills you name and check their shared result."],
+    ["panda-cognitive", "brain", "Recover context, constraints and unfinished work after an interruption."],
+    ["buddhist-method", "flower-2", "Recheck assumptions and revisit the evidence when work stalls."]
+  ],
+  "Planning": [
+    ["panda-plan", "list-tree", "Turn agreed requirements into ordered tasks with dependencies and checks."],
+    ["panda-brainstorm", "lightbulb", "Explore possible approaches and challenge assumptions before choosing one."],
+    ["panda-requirements", "clipboard-list", "Turn stakeholder requests into requirements you can test."],
+    ["panda-research", "telescope", "Check technical claims and compare engineering options using evidence."],
+    ["panda-spec", "file-code", "Specify API contracts, data models and implementation details."],
+    ["panda-impact", "network", "Trace the callers and dependencies a proposed change could affect."]
+  ],
+  "Engineering": [
+    ["panda-debugger", "bug", "Trace a failure from logs and test results to the code that caused it."],
+    ["panda-learn", "book-open", "Explore an unfamiliar repository and follow a request through the code."],
+    ["panda-setup", "box", "Prepare a project for development or initialize a new one."],
+    ["panda-execute", "play", "Implement an approved plan and verify each task against its criteria."],
+    ["panda-refactor", "blocks", "Improve the structure of existing code while preserving its behavior."],
+    ["panda-simplify", "scissors", "Find unnecessary complexity and decide what can safely be removed."],
+    ["panda-perf", "gauge", "Investigate slow code, memory use and performance bottlenecks."],
+    ["panda-git", "git-branch", "Inspect changes, prepare commits and resolve branch conflicts."],
+    ["panda-clean", "brush", "Preview development caches and generated files before removing them."],
+    ["panda-release", "package-check", "Assess release readiness and prepare notes for a version change."]
+  ],
+  "Quality": [
+    ["panda-review", "git-pull-request", "Review a diff for regressions, missed edge cases and gaps in test coverage."],
+    ["panda-test", "flask-conical", "Design and run tests for a change, from a single function to a complete API."],
+    ["panda-evaris", "chart-no-axes-combined", "Design experiments and compare results across agent evaluations."],
+    ["panda-invaris", "clipboard-check", "Inspect verification harnesses and interpret guardrail checks."],
+    ["panda-skill-lab", "microscope", "Create or evaluate an agent skill and refine its instructions."]
+  ],
+  "Docs & design": [
+    ["panda-write", "pen-line", "Write technical guides that match the behavior of the code."],
+    ["panda-logo", "shapes", "Design a new logo or check how an existing mark reads at small sizes."],
+    ["panda-manual", "book-text", "Create step-by-step instructions for users and administrators."]
+  ],
+  "Security": [
+    ["panda-security", "shield-check", "Audit application code, dependencies and delivery workflows."],
+    ["panda-blue", "shield", "Reconstruct incidents from supplied evidence and verify remediation."],
+    ["panda-red", "scan-line", "Run an explicitly requested repository security scan."]
+  ]
+}

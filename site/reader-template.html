@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Search Panda Suite skills by task, copy a prompt and open the full guide.">
+  <meta name="theme-color" content="#ffffff">
+  <title>Skill directory · Panda Suite</title>
+  <link rel="icon" href="assets/panda.svg?v=smiling-panda-black" type="image/svg+xml">
+  <script src="assets/theme.js"></script>
+  <link rel="stylesheet" href="assets/style.css">
+  <link rel="stylesheet" href="assets/reader.css">
+  <script src="assets/reader.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  {icons}
+  <header>
+    <div class="bar">
+      <a class="brand" href="index.html"><img width="36" height="36" alt="" src="assets/panda.svg?v=smiling-panda-black">Panda Suite</a>
+      <nav aria-label="Documentation">
+        <a href="installation.html">Install</a>
+        <a href="usage.html">Usage guide</a>
+        <span class="theme">
+          <button id="theme-toggle" type="button" hidden>Dark mode</button>
+          <svg class="moon" aria-hidden="true"><use href="#icon-moon"/></svg>
+          <svg class="sun" aria-hidden="true"><use href="#icon-sun"/></svg>
+        </span>
+      </nav>
+    </div>
+  </header>
+  <main id="main" tabindex="-1">
+    <aside aria-labelledby="find-your-skill">
+      <div class="heading">
+        <h1 id="find-your-skill">Skills</h1>
+        <span id="count" role="status">{count} skills</span>
+      </div>
+      <label class="search" hidden>
+        <svg aria-hidden="true"><use href="#icon-search"/></svg>
+        <input aria-label="Search skills" type="search" placeholder="Search by name or task" aria-keyshortcuts="/">
+        <kbd aria-hidden="true">/</kbd>
+      </label>
+      <nav class="list" aria-label="Skills by task">{navigation}</nav>
+    </aside>
+    <div class="reader">
+      <div id="empty" hidden>
+        <h2>No matching skills</h2>
+        <p>Try a shorter search or clear the search field.</p>
+        <button class="action" type="button">Show all skills</button>
+      </div>
+      {panels}
+    </div>
+  </main>
+</body>
+</html>

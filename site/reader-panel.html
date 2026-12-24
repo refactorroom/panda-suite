@@ -1,0 +1,26 @@
+<article id="{slug}" aria-labelledby="{slug}-name" tabindex="-1">
+  <div class="heading">
+    <span class="mark" data-group="{group}"><svg aria-hidden="true"><use href="#icon-{icon}"/></svg></span>
+    <span>{group}</span>
+  </div>
+  <h2 id="{slug}-name">{title}</h2>
+  <p class="summary">{summary}</p>
+  <dl>
+    <div><dt>Skill</dt><dd><code>{slug}</code></dd></div>
+    <div><dt>Invocation</dt><dd><code>{mode}</code></dd></div>
+  </dl>
+  <h3>When to use it</h3>
+  <p>{description}</p>
+  <h3>{heading}</h3>
+  <div class="prompt">
+    <div class="heading">
+      <span>Standalone Codex</span>
+      <button class="copy" type="button" hidden>
+        <svg aria-hidden="true"><use href="#icon-copy"/></svg>
+        <span aria-live="polite">Copy</span>
+      </button>
+    </div>
+    <pre><code>{prompt}</code></pre>
+  </div>
+  <a class="action" href="{slug}.html">Open guide <svg aria-hidden="true"><use href="#icon-arrow-up-right"/></svg></a>
+</article>
