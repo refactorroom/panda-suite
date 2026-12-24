@@ -10,44 +10,35 @@ metadata:
 
 # Panda Evaris
 
-Use Evaris for evidence-backed agent or skill evaluation. A standalone project
-check is an Invaris task; ordinary test design does not require Evaris. This
-skill works independently without Panda Lead or Invaris.
+Evaluate agents and skills independently of Panda Lead. Use Invaris for standalone checks.
 
-## Workflow
-
-1. Define the evaluation question, arms, cases, criteria, authorized actions,
-   and comparable conditions. Inspect existing experiment configuration,
-   fixtures and outputs before changing them. Author or edit only within the
-   requested scope. Check installed Evaris usage and matching documentation:
-   versions differ, including availability of initialization. If a binary or
-   feature is missing, report the limitation; do not invent results or install
-   software without authorization.
-2. Validate the configuration and prepare separate workspaces when requested
-   and supported. Evaris prepares tasks but does not launch the external agent.
-   Keep `.evaris/`, reviewer oracles, private configuration, evidence stores and
-   import requests away from task-performing agents; give each agent only its
-   assigned task workspace. Directory separation alone is not a security sandbox.
-   Use fresh comparable contexts for each arm when available and authorized.
-3. Import only actual external results and metadata observed for the matching
-   prepared case and arm. Preserve missing values as unknown; identify authored
-   synthetic controls as such. Do not invent agent responses, execution, model
-   settings, loaded instructions or provenance. Inspect configured graders and
-   side effects before running; enable command execution only within authorized
-   scope. Evaluate and report actual evidence and limitations.
-4. Compare arms or revisions only using the tool's comparability result. A
-   non-comparable or incomplete comparison does not establish a regression or
-   improvement. Separate correctness, evidence, scope and overhead; do not
-   claim effectiveness from configuration validity or synthetic controls alone.
-5. Optional Invaris verification requires a harness that matches a profile the
-   installed Evaris documents, a supported evidence schema, an explicit
-   executable and permission to run commands. Check the installed Evaris
-   compatibility table rather than assuming the two versions work together.
-   For an Invaris integration, read [compatibility and verdicts](references/invaris-integration.md).
+1. Define question, arms, comparable conditions, cases, criteria and authorized
+   actions. Inspect configuration, fixtures, outputs, installed CLI usage and
+   matching docs before edits. Check version-specific features including init.
+   Report missing prerequisites. Never install or execute without permission.
+2. Validate and prepare isolated workspaces when requested. Evaris does not run
+   the external agent. Give each agent only its assigned task workspace. Keep
+   .evaris/, private config, reviewer keys, evidence and import requests outside.
+   A directory alone cannot isolate agents. Use fresh authorized contexts.
+3. Import only actual matching case and arm results with observed provenance.
+   Keep unknown metadata unknown. Label synthetic controls. Inspect graders,
+   commands and effects first. Trusted commands require explicit consent and
+   --allow-commands. They are unsandboxed.
+4. Respect the tool's comparability verdict. Separate correctness, evidence,
+   scope and overhead. Incomplete or incomparable results, validation and
+   synthetic controls cannot establish improvement.
+5. For optional Invaris verification require an explicit executable, supported
+   harness profile and evidence schema. Read [compatibility and verdicts](references/invaris-integration.md).
+   Only campaigns carry challenges or mutations. For 0.5.0 check or campaign,
+   verification.dependencies links absolute sources into scratch. These
+   unfrozen write-through links can change their sources. Prefer dedicated
+   copies. Missing source yields ERROR/TOOL_MISSING and collisions PATH_UNSAFE.
+   Inspect evidence/source-authorization.json for changed paths and rules.
+   Preserve literal bracketed routes.
 
 ## Output
 
-Report experiment and evidence paths, conditions, actual outcomes, observations,
-comparability, limitations and unrun steps. If no compatible authorized agent
-runner is available, provide runnable cases and mark behavioral comparison
-**Not Run**; never simulate independent runs or claim an improvement.
+Record versions, action, harness and report versions, exit, native verdict,
+assessment, experiment and evidence paths, conditions, comparisons, limitations
+and unrun steps. Without an authorized compatible runner give runnable cases
+and mark behavioral results **Not Run**. Never simulate independent runs.

@@ -47,3 +47,34 @@ def validate_brief(brief, parent, rendered):
             ):
                 errors.append("scope: " + path)
     return errors
+
+
+def validate_worker_input(rendered, parent, *, root):
+    from .validate_plan_dag import safe, trusted_root
+
+    if not trusted_root(root) or not isinstance(parent, dict):
+        return ["missing parent context"]
+    if (
+        parent.get("access") not in ("write", "read-only")
+        or any(type(parent.get(k)) is not bool for k in ("step_worker", "final_reviewer"))
+        or any(type(parent.get(k)) is not int or parent[k] < 1 for k in ("max_tokens", "max_turns"))
+    ):
+        return ["invalid authority"]
+    try:
+        brief = json.loads(rendered, object_pairs_hook=unique)
+    except (TypeError, ValueError):
+        return ["invalid rendering"]
+    for item in (parent, brief):
+        if not isinstance(item, dict):
+            return ["invalid worker"]
+        for key in ("read_paths", "owns_paths"):
+            paths = item.get(key)
+            if (
+                not isinstance(paths, list)
+                or any(not isinstance(p, str) or not safe(p, root) for p in paths)
+                or len(set(paths)) != len(paths)
+                or (key == "read_paths" and not paths)
+                or (key == "owns_paths" and paths and item.get("access") == "read-only")
+            ):
+                return ["invalid scope"]
+    return validate_brief(brief, parent, rendered)

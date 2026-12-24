@@ -9,6 +9,11 @@ class Documentation(unittest.TestCase):
             text = (ROOT / path).read_text()
             self.assertFalse(docs_errors(path, text))
             for flag in (
+                "profiles list",
+                "explain panda-plan",
+                "doctor --json",
+                "validate plan",
+                "--root",
                 "--yes",
                 "--stub",
                 "--non-interactive",

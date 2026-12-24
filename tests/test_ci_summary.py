@@ -51,7 +51,13 @@ class CI(unittest.TestCase):
             self.assertEqual(len(data["base"]["skills"]), count)
             if name == "prior":
                 no_prior = dict(policy, other_initial={})
-                self.assertEqual(initial_limits(no_prior, ref, current), {})
+                # The one-time grant predates this working inventory.
+                historical = {
+                    "revision": "9ce63ac11bf26c53df08432ee14ec40fb03807f3bf2524aaf65b220f46c9d0a1"
+                }
+                self.assertEqual(initial_limits(no_prior, ref, historical), {})
+                with self.assertRaisesRegex(ValueError, "different candidate"):
+                    initial_limits(policy, ref, current)
                 self.assertTrue(regressions(current, data, policy["initial"], True))
         with self.assertRaisesRegex(ValueError, "initialization required"):
             select_cohort(rows, "0" * 40)
@@ -67,3 +73,10 @@ class CI(unittest.TestCase):
                     self.assertIn(
                         "github.event_name == 'push' && github.ref == 'refs/heads/main'", job["if"]
                     )
+
+    def test_shifted_session(self):
+        base = report()
+        candidate = copy.deepcopy(base)
+        candidate["chains"]["fixed"]["session"] += 1
+        candidate["totals"]["body"] -= 1
+        self.assertIn("fixed increased session", regressions(candidate, base, {}))

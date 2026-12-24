@@ -1,6 +1,6 @@
 # Panda Suite
 
-Version **2.1.0** · 31 independent skills
+Version **2.2.0** · 31 independent skills
 
 For explicit approval gates and evidence-based handoffs, [opt into PANDA-ADLC-001](docs/usage.md#opt-into-the-development-lifecycle). Standalone skills remain available.
 
@@ -20,7 +20,7 @@ multi-agent execution.
 Start with the [complete usage guide](docs/usage.md): invocation syntax, inputs,
 copyable examples and expected outputs for every skill.
 
-See the [v2.1.0 release notes and upgrade guide](docs/v2.1.0.md) before updating managed skills.
+See the [v2.2.0 release notes and upgrade guide](docs/v2.2.0.md) before updating managed skills.
 Execute reports **failed** for any outstanding required failure. Otherwise it
 reports **verified** for all checks passed, **partially verified** for some
 passes with gaps, or **unverified** for no demonstrated pass. Implementation
@@ -125,7 +125,7 @@ documentation; Spec defines proposed contracts and design.
 Use one method to avoid duplicate skill names. Check out the versioned release once the tag is available. For the latest merged code, use `main` in place of the tag.
 
 ```sh
-git clone --branch v2.1.0 https://github.com/refactorroom/panda-suite.git
+git clone --branch v2.2.0 https://github.com/refactorroom/panda-suite.git
 cd panda-suite
 ```
 
@@ -196,7 +196,7 @@ CLI checks for a newer npm release and asks whether to run the requested command
 with that version. Declining, offline use, and non-interactive runs continue with
 the current version; set `PANDA_SUITE_SKIP_UPDATE_CHECK=1` to skip the check.
 
-#### Profiles and recovery in v2.1.0
+#### Profiles and recovery in v2.2.0
 
 Run these examples from the checkout. Use an explicit destination outside the suite when
 trying changes. Published versions can have different commands.
@@ -467,3 +467,18 @@ Explicitly request PANDA-LOOP-001 to add bounded corrections, checkpoints
 and evidence-based acceptance to the [development lifecycle](docs/usage.md#opt-into-the-development-lifecycle).
 For example, ask Panda Lead to resume a failed slice under PANDA-LOOP-001
 and reconcile effects before retrying. Standalone skills require no runner.
+
+## Read-only checks in the 2.2.0 checkout
+
+Run `node bin/panda-suite.js profiles list --json` or
+`node bin/panda-suite.js explain panda-plan --json` to inspect profile membership
+and optional collaborators. Add `--destination "$SKILLS_DIR"` to explain for managed
+presence. Host discovery remains unknown. Use `node bin/panda-suite.js doctor --json
+--destination "$SKILLS_DIR"` to inspect drift and recovery state without repair.
+
+With the matching optional self-contained runtime installed, run
+`node bin/panda-suite.js validate plan plan.md --root "$PWD" --json` from a real
+project root containing the CLI and plan. Otherwise use the absolute CLI path.
+No system Python is required. Exit 0 includes sequential legacy plans, 1 means
+invalid or unhealthy and 2 means usage, I/O or unavailable tooling. Use manual
+checks when unavailable. Validation never runs embedded commands.

@@ -23,6 +23,9 @@ class Parity(unittest.TestCase):
                 "plugin.json",
             ]:
                 shutil.copy(ROOT / p, root / p)
+            (root / "bin/public-catalog.json").write_text("{}")
+            self.assertTrue(parity(root))
+            self.assertFalse(parity(root, True))
             path = root / "plugin.json"
             original = path.read_text()
             for change in [
