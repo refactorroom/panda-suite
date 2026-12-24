@@ -104,3 +104,9 @@ header { border-bottom: 1px solid var(--line); }
 @media (max-width: 520px) {
   .bar nav a[href="usage.html"] { display: none; }
 }
+@media (max-width: 380px) {
+  .bar { width: 94%; }
+  .bar .brand { font-size: 15px; gap: 4px; }
+  .bar .brand img { width: 24px; height: 24px; }
+  .bar nav { font-size: 13px; gap: 7px; }
+}
