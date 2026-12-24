@@ -87,5 +87,70 @@
       "tokens": 1974,
       "trigger": "Any file digest or size change"
     }
+  },
+  "grants": {
+    "discovery": {
+      "old": 2914,
+      "limit": 2944,
+      "reason": "Add Panda Design to the full profile alongside the 2.2.1 routing changes",
+      "review": "Maintainer approved seven exact limits on 2026-12-24",
+      "trigger": "Re-review on any inventory change or increase beyond this limit",
+      "from_revision": "25b85b687e80d7919af550d3e75520d363c29dad1da7945c521fae574ff50706",
+      "to_revision": "cf1e3c6e11e6bd658c1a5f5cf643dd5b89f709dacf8439a9043ad835fe0b68b8"
+    },
+    "body": {
+      "old": 38201,
+      "limit": 38790,
+      "reason": "Add Panda Design to the full profile alongside the 2.2.1 routing changes",
+      "review": "Maintainer approved seven exact limits on 2026-12-24",
+      "trigger": "Re-review on any inventory change or increase beyond this limit",
+      "from_revision": "25b85b687e80d7919af550d3e75520d363c29dad1da7945c521fae574ff50706",
+      "to_revision": "cf1e3c6e11e6bd658c1a5f5cf643dd5b89f709dacf8439a9043ad835fe0b68b8"
+    },
+    "references": {
+      "old": 69963,
+      "limit": 74594,
+      "reason": "Add Panda Design to the full profile alongside the 2.2.1 routing changes",
+      "review": "Maintainer approved seven exact limits on 2026-12-24",
+      "trigger": "Re-review on any inventory change or increase beyond this limit",
+      "from_revision": "25b85b687e80d7919af550d3e75520d363c29dad1da7945c521fae574ff50706",
+      "to_revision": "cf1e3c6e11e6bd658c1a5f5cf643dd5b89f709dacf8439a9043ad835fe0b68b8"
+    },
+    "skills.panda-design.discovery": {
+      "old": 0,
+      "limit": 93,
+      "reason": "Add Panda Design to the full profile alongside the 2.2.1 routing changes",
+      "review": "Maintainer approved seven exact limits on 2026-12-24",
+      "trigger": "Re-review on any inventory change or increase beyond this limit",
+      "from_revision": "25b85b687e80d7919af550d3e75520d363c29dad1da7945c521fae574ff50706",
+      "to_revision": "cf1e3c6e11e6bd658c1a5f5cf643dd5b89f709dacf8439a9043ad835fe0b68b8"
+    },
+    "skills.panda-design.body": {
+      "old": 0,
+      "limit": 785,
+      "reason": "Add Panda Design to the full profile alongside the 2.2.1 routing changes",
+      "review": "Maintainer approved seven exact limits on 2026-12-24",
+      "trigger": "Re-review on any inventory change or increase beyond this limit",
+      "from_revision": "25b85b687e80d7919af550d3e75520d363c29dad1da7945c521fae574ff50706",
+      "to_revision": "cf1e3c6e11e6bd658c1a5f5cf643dd5b89f709dacf8439a9043ad835fe0b68b8"
+    },
+    "skills.panda-design.largest": {
+      "old": 0,
+      "limit": 927,
+      "reason": "Add Panda Design to the full profile alongside the 2.2.1 routing changes",
+      "review": "Maintainer approved seven exact limits on 2026-12-24",
+      "trigger": "Re-review on any inventory change or increase beyond this limit",
+      "from_revision": "25b85b687e80d7919af550d3e75520d363c29dad1da7945c521fae574ff50706",
+      "to_revision": "cf1e3c6e11e6bd658c1a5f5cf643dd5b89f709dacf8439a9043ad835fe0b68b8"
+    },
+    "skills.panda-design.worst": {
+      "old": 0,
+      "limit": 6752,
+      "reason": "Add Panda Design to the full profile alongside the 2.2.1 routing changes",
+      "review": "Maintainer approved seven exact limits on 2026-12-24",
+      "trigger": "Re-review on any inventory change or increase beyond this limit",
+      "from_revision": "25b85b687e80d7919af550d3e75520d363c29dad1da7945c521fae574ff50706",
+      "to_revision": "cf1e3c6e11e6bd658c1a5f5cf643dd5b89f709dacf8439a9043ad835fe0b68b8"
+    }
   }
 }
