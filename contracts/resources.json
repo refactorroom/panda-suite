@@ -171,7 +171,7 @@
     "loads": {
       "SKILL.md": {
         "references/adr.md": "For public contracts, persistence, dependencies or cross-boundary shifts, link or propose an [ADR](references/adr.md). Skip trivial edits.",
-        "references/failure-recovery.md": "Under active PANDA-ADLC-001 read [execution gates](references/failure-recovery.md)",
+        "references/failure-recovery.md": "Under active PANDA-ADLC read [execution gates](references/failure-recovery.md)",
         "references/glossary.md": "If a glossary exists flag touched naming drift by context using [term checks](references/glossary.md).",
         "references/issue-sync.md": "For requested [issue sync](references/issue-sync.md) default to read-only comparison.",
         "references/plan-graph.md": "For graph work follow [ready batches](references/plan-graph.md). Never merge before shared verification.",
@@ -279,7 +279,7 @@
       "SKILL.md": {
         "references/adr.md": "For public contracts, persistence, dependencies or cross-boundary shifts, link or propose an [ADR](references/adr.md). Skip trivial edits.",
         "references/dependencies.md": "For branches, contradictions or revisions use [dependency checks](references/dependencies.md).",
-        "references/execution-handoff.md": "For active PANDA-ADLC-001 read [gate rules](references/execution-handoff.md)",
+        "references/execution-handoff.md": "For active PANDA-ADLC read [gate rules](references/execution-handoff.md)",
         "references/glossary.md": "If a glossary exists flag touched naming drift by context using [term checks](references/glossary.md).",
         "references/issue-sync.md": "For requested [issue sync](references/issue-sync.md) default to read-only comparison.",
         "references/plan-graph.md": "New executable plans require the [task graph](references/plan-graph.md) alongside checkboxes.",

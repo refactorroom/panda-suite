@@ -5,7 +5,7 @@
 Ask Lead to apply the protocol, or enable it in trusted project instructions.
 
 ```text
-$panda-lead $panda-craft Apply PANDA-ADLC-001 v1.1.0-draft.1.
+$panda-lead $panda-craft Apply PANDA-ADLC v1.1.0-draft.1.
 Add team invitations across UI, API and storage. Start with discovery.
 ```
 
@@ -744,16 +744,16 @@ as history.
 
 ### Recovering a blocked delivery
 
-Under PANDA-ADLC-001, a confirmed local bug still needs a failing behavioral
+Under PANDA-ADLC, a confirmed local bug still needs a failing behavioral
 check before correction, including when you start with Debugger. On resume,
 compare the current worktree and approvals with the checkpoint. Keep the
 retry history and inspect partial effects before replay. A release blocker
 should identify the phase to revisit and the evidence needed to resume.
 
-## Opt into PANDA-LOOP-001
+## Opt into PANDA-LOOP
 
-Ask Lead to use PANDA-LOOP-001 with the development lifecycle. For example,
-“Resume the failed migration under PANDA-LOOP-001. Report the remaining
+Ask Lead to use PANDA-LOOP with the development lifecycle. For example,
+“Resume the failed migration under PANDA-LOOP. Report the remaining
 attempts and reconcile the previous write before taking any action.”
 
 Lead checks the route and gates. Craft carries one history through Test,

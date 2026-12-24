@@ -32,7 +32,7 @@ Do not estimate duration without evidence. Saving a plan or choosing a mode
 alone never authorizes implementation. Plan itself makes no source or test
 edits and works without Lead.
 
-## Active PANDA-ADLC-001 full lifecycle
+## Active PANDA-ADLC full lifecycle
 
 These constraints take precedence over ordinary saving and execution defaults.
 Before Gate 1 do not plan or write files, except for a separately approved
@@ -62,7 +62,7 @@ Require panda-git isolation, passing mandatory baseline and resolved blockers.
 Present the ordered plan and evidence. Stop for explicit user confirmation of
 Gate 2 even with prior implementation intent. No source or test edits until then.
 
-For active PANDA-LOOP-001 select only slices with satisfied hard dependencies.
+For active PANDA-LOOP select only slices with satisfied hard dependencies.
 Advance an independent eligible slice or state the blocker. Preserve expand,
 migrate and contract stages, proving consumer migration and rollback before
 removal. Retain inapplicable steps verbatim with the reason and evidence.

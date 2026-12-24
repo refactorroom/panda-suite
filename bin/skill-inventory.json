@@ -42,7 +42,7 @@
     "scripts/intel_store.py": "7c470e49a02c2a7a57234c8ba06e07304f5850df35a588768d5ec4d1d9190fb1"
   },
   "panda-brainstorm": {
-    "SKILL.md": "3dccafd5f9befc2664d356aa50a5ea03376001dd052d76d566f5bbc853357888",
+    "SKILL.md": "fa398090f25eddbb327139e76d8a1d86f35ba846e1a91b7bff59719d74073180",
     "references/adr.md": "6593f14b2071e51675f9b1fd08ef8c42b93bfafdb7240d80726b1f4328f6d524",
     "references/principles.md": "efbe99ffbe074665ecf9e1c71e476c9b25629adb6280aa524df78765c286ee04",
     "references/spike.md": "5b160db2d8fa49b115cd07f80853649b3649e47fd93e8f5f5092876d31377e07"
@@ -59,14 +59,14 @@
     "references/lookup.md": "edda7c26b4af27bda8d4779ddf7faec25c1f329c19fe31573ab3bcedefc36c75",
     "references/reasoning.md": "d516a328d1bd59fb8d5c244a2c13fb794dd42160ca4622a35b365514e4233abb",
     "references/recovery.md": "faa75200911f787c7d85f5286e93de9b89518112cadb9cca221b957e59b99dee",
-    "references/state.md": "077052916a6afabf0880f03b4d6f1f1026ba4b73a9217a478be59886ccc43d40",
+    "references/state.md": "bd1554161ce51435cbd61eb803178fa6bb50de244d1304ce6515bb50ff1eff97",
     "references/transfer.md": "6f9823a9c0de623c4636975dec5bc30f7fde6455d470b50f2299bc2a51c814a2",
     "scripts/checkpoint_handoff.py": "d593510a345fcfea250db27a0653b5b4500a8b0db337ef58aac7d158c82c0425",
     "scripts/checkpoint_inventory.py": "dbb8c247f428058d2710c58313b85c184a231ece17abb818986bd9c0931747d4",
     "scripts/cognitive_host.py": "e757d77f24d7d66405f9a91c78476c6786b22fd21a4f4fbc04dc080c831b14df"
   },
   "panda-craft": {
-    "SKILL.md": "f699482675aa71224811b724ab80d4e3b8c861d2cf616bc1fff1d94dd253ddbc",
+    "SKILL.md": "7fe9882d491caadbaea7a1ca1c90a8829a75b753516444314e67975fda82aefe",
     "references/acceptance.md": "9df6639a227efdb6ed74fc2e10b0dab2d8a7891441c3487fda705bb79a72e0b0",
     "references/adlc.md": "25d822c2d561028bac1ecca118fb4103ad1b8497e28c28b35dc30c737c45f364",
     "references/loop.md": "a2daa6f57d8a9c5be308be95d53e09ac029a8414a4256cb46c4c40f010b97234",
@@ -80,7 +80,7 @@
     "SKILL.md": "75bc60293449185c4eb610fa90248b63b44de4388e848a6a5e541c0e1ea93980",
     "references/backend-evidence.md": "5eb5c6e06791665a1402973bc8c6ecefb5b785a597b22a6ebb63ac1e10384237",
     "references/causal-evidence.md": "fd6a9b769e34e2608316bb4e684ca6c8273429fd05dc40a59428a1a1c905b584",
-    "references/chat-handoff.md": "b66dc8b96b031701e6864966d67f64c992588766012a5292743a8df03c7dc1f9",
+    "references/chat-handoff.md": "6cc252371357445e093313ffc4cbe628887e43c878236649f497fc23ebe9c333",
     "references/frontend-browser.md": "36c97988c239d06b750d74656679784701907114e830e3a1b505b055a32d6533",
     "references/investigation-guide.md": "becbfd6b1dc4c82f5b304f462d990292632909dc0ac325f2903feff8d5793741",
     "references/report-template.md": "8ad771df678f14944e5a42c22bd5c285b5659030748e66b27ecc8cc49b3fe81d",
@@ -107,9 +107,9 @@
     "references/invaris-integration.md": "8ed6b123e532fe48cde395daca2289759e68fd83f01f3ba8acbdfaf213dea391"
   },
   "panda-execute": {
-    "SKILL.md": "fd8d72409c6676303fa200efdd567dd7a75956c6d2e70bd90b4995bb33be0699",
+    "SKILL.md": "c6155347d40a34b747acf6fcf29f23405db53b246647c2b1b5dc8aaa59c19891",
     "references/adr.md": "6593f14b2071e51675f9b1fd08ef8c42b93bfafdb7240d80726b1f4328f6d524",
-    "references/failure-recovery.md": "bf2e287a290e2cad5b287aff0f90431e09dd8e1f0d912657558c7254379bcec9",
+    "references/failure-recovery.md": "45629e117fb447055cec9b9ee115b8c336830d209bcdde4b675c337c40945cfa",
     "references/glossary.md": "032b301638843ae1aaff6bff9f4879c405dde15a15a949efae0194d69912980d",
     "references/issue-sync.md": "c4f38cf875ad5e988510129ef7706f2339e427dba29b3cfd7a1ea75b9decb712",
     "references/plan-graph.md": "9e54feb2e008b1f9eb200d0f352a99c8201992786611480cd592b3bec48f1be4",
@@ -121,7 +121,7 @@
   },
   "panda-git": {
     "README.md": "eaaa7ed5b1ca0342f9cd9f51245fd8a0f6c698b19595ef9638a3522eee122206",
-    "SKILL.md": "38ca29c047e9c867c716b97b326d0d05da19ea7ac787abc601e66651aba20a3d",
+    "SKILL.md": "807ef3f958c900697262f33175f5bba6a923b7f221f792d73a890dc0ef202a00",
     "references/commit-conventions.md": "6c17b4ba4c8d76e23571f682cbec6575b4ed6f02e5d229dea23f717eb2018934",
     "references/conflict-resolution.md": "1a90918c5aa125658505e73f03f16b78e54bde64f65521ad8c35b653e18c895c",
     "references/history-and-recovery.md": "1bdad788aa9a2eef1839c7b912a506d2c4a68b0f83cc8d7a98bcd6e1b72d0cd2",
@@ -129,15 +129,15 @@
     "references/repository-inspection.md": "3be0ced2b03470bcc6c7210d728686dbe1016088752016d59c37fa374a536094"
   },
   "panda-impact": {
-    "SKILL.md": "ff839e28b3da811d32546c428237b7dd33b162986967c4609aeaca85aebb04ab"
+    "SKILL.md": "89ef68d7d386031a3d8a72db909e2e396251f6f142ff06a5240788f61867ba8f"
   },
   "panda-invaris": {
     "SKILL.md": "db79a7410d5c6f6c80af46ffe5cecc636204a9498a153a1596535bb12b84d01f"
   },
   "panda-lead": {
-    "SKILL.md": "f1d9d38727827259d814c2259b15fbe0d4d47bf2517368896fc58b71f5bd3b57",
+    "SKILL.md": "bd3eadde38d367811673c9f1a0cf18954fb69d3d4728b225daf9ca93de9b42c6",
     "references/adlc.md": "9a0137d5410ef98c39c954d80dd1a497bfa4ce50f394bb9737d0609b6575c877",
-    "references/handoff.md": "241623b2d6046e1928569c31b88f6a2b4684163e0b0b6a79fedfb3c64991cb33",
+    "references/handoff.md": "667438946dd21c9b8aca9f8730f88874aff3346a36754e56c0e16720d69c5955",
     "references/loop.md": "4b40eeee522dba195e102de26f7408dbc0061a411e3395868b928b91a1c87b7a",
     "references/principles.md": "efbe99ffbe074665ecf9e1c71e476c9b25629adb6280aa524df78765c286ee04",
     "references/resume.md": "2971e7b928190bebbdaf6857859fbd990f4ab23d398d0d6206d3023bf01e9c93",
@@ -161,10 +161,10 @@
     "references/profiling.md": "355564bf414ec2850001573b6f0deebce92811f2a20f50df182ac1ca68bb5b88"
   },
   "panda-plan": {
-    "SKILL.md": "cf9e16527e6223e120dc6f52105b467e0a9f73e880c6bba171fb1e23e3e680f6",
+    "SKILL.md": "2371363f04c1aa2d5337e8fa8106c05a97bafcfb32e0e3c0600a49e3138579d7",
     "references/adr.md": "6593f14b2071e51675f9b1fd08ef8c42b93bfafdb7240d80726b1f4328f6d524",
     "references/dependencies.md": "5c9bbb18062f13b717025ba4584e2e9c305a0d43dbfb1dc8478da5dfb9309d90",
-    "references/execution-handoff.md": "5203678a7126bad8203cda839e10b080c116e3b1e6057207cc0c79ae5122587a",
+    "references/execution-handoff.md": "b9ef15e0e1496ecfa60a2f65797b62c76bbc2b143cea2eb7803354f762736664",
     "references/glossary.md": "032b301638843ae1aaff6bff9f4879c405dde15a15a949efae0194d69912980d",
     "references/issue-sync.md": "c4f38cf875ad5e988510129ef7706f2339e427dba29b3cfd7a1ea75b9decb712",
     "references/plan-graph.md": "9e54feb2e008b1f9eb200d0f352a99c8201992786611480cd592b3bec48f1be4",
@@ -213,10 +213,10 @@
     "references/specialist-routing.md": "3ebb97446679bde5266cd59122f98137ee831e8ba42779fa026b4a2399441d58"
   },
   "panda-release": {
-    "SKILL.md": "d5d7cb534e4712783fcc15aaab1f0027f5deb800eb14db441962affb65c83328"
+    "SKILL.md": "93fcc0b48ec43d127982341a5d9987f6bd84ccf195175108f231d28334f11572"
   },
   "panda-requirements": {
-    "SKILL.md": "e2389917b38c0ece3951e9df00697d92ab4eacdaa23928e65049b9e7d6f2e0dc",
+    "SKILL.md": "987e6aa3dfaa8911c7c733789e323e8c95f54efb949dac3709a161d69ce15235",
     "references/glossary.md": "032b301638843ae1aaff6bff9f4879c405dde15a15a949efae0194d69912980d",
     "references/principles.md": "efbe99ffbe074665ecf9e1c71e476c9b25629adb6280aa524df78765c286ee04"
   },
@@ -225,7 +225,7 @@
     "references/spike.md": "5b160db2d8fa49b115cd07f80853649b3649e47fd93e8f5f5092876d31377e07"
   },
   "panda-review": {
-    "SKILL.md": "01adb02550262e7a6cfa665a341394c2b170b6897caf4c53311756a75b6b1873",
+    "SKILL.md": "f45a68d70933a6cf9d38eec70cf843bf7e19f7baecee589ec18665275246bb4d",
     "references/glossary.md": "032b301638843ae1aaff6bff9f4879c405dde15a15a949efae0194d69912980d",
     "references/principles.md": "efbe99ffbe074665ecf9e1c71e476c9b25629adb6280aa524df78765c286ee04"
   },
@@ -263,20 +263,20 @@
     "references/principles.md": "efbe99ffbe074665ecf9e1c71e476c9b25629adb6280aa524df78765c286ee04"
   },
   "panda-skill-lab": {
-    "SKILL.md": "f2e1c13dd94387eb81f4d88db9780d22295cba0cb35ada58e40fe7fabde7ce36",
+    "SKILL.md": "4b7c2fa149f4f2039490bb942d940582ee034505c6a82847fdf36f430da1244b",
     "assets/cases.md": "621e14efecfee1ffb6ec3f54884b53249e81c9ac062961aa2f7889fbbc3ccc54",
     "assets/scorecard.md": "12574466415a20048caf4c21dfa799487d455fbfacdc203ef2a8d980299c8f28",
     "references/benchmark.md": "532812ecf15c929ec9bcb60dd40d01d9c0b25c8ee568db807cda3c5d4b0ef55e",
     "scripts/task.py": "a44bee832081a567dbeb92600eb833408cba32548d73f068dd01705b2091ecc6"
   },
   "panda-spec": {
-    "SKILL.md": "c7c2d9a48de07c872e2963f893929aad3d5647350316706be083dacbe0db89f3",
+    "SKILL.md": "6d0cadc5e82dfe59a73acd03092d6c2f77223a22f816c5ffdb88e235a0ec9657",
     "references/adr.md": "6593f14b2071e51675f9b1fd08ef8c42b93bfafdb7240d80726b1f4328f6d524",
     "references/glossary.md": "032b301638843ae1aaff6bff9f4879c405dde15a15a949efae0194d69912980d",
     "references/specification.md": "a7380d1a37d047585cc6274b85be9392f162cbbfe58dbc830e242124d130cd0b"
   },
   "panda-test": {
-    "SKILL.md": "b5525b1dea259c1a069f6be43a4192283df1be4c58a51145923f9db420d0e943",
+    "SKILL.md": "993cb12a558da06094576a714b1ac0c9fd6eeec24e69b767ba578aa830785341",
     "references/focused-mutation.md": "22536343f9da5969492058ea350d673ed5ff723ad155fabdc354617c497032a9"
   },
   "panda-write": {

@@ -1,6 +1,6 @@
 # Panda Lead
 
-## Optional PANDA-ADLC-001 workflow
+## Optional PANDA-ADLC workflow
 
 With explicit activation, Lead owns risk classification and the current
 task, scope, approvals and evidence. Full delivery stops for specification

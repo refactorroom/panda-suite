@@ -22,7 +22,7 @@ def verify(root):
         tasks = run['tasks']
         if [t['caseId'] for t in tasks] != list(CASES):
             raise ValueError('incomplete cases')
-        if run['mode'] != 'acceptance' or run['experimentId'] != 'panda-loop-001':
+        if run['mode'] != 'acceptance' or run['experimentId'] != 'panda-loop':
             raise ValueError('unexpected experiment')
         for t in tasks:
             expected = f"{run['id']}/{t['caseId']}/specialist"

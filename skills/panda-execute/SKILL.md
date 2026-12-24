@@ -10,7 +10,7 @@ metadata:
 
 # Panda Execute
 
-Under active PANDA-ADLC-001 read [execution gates](references/failure-recovery.md)
+Under active PANDA-ADLC read [execution gates](references/failure-recovery.md)
 before acting. Use panda-craft only if explicitly selected. Block an active gate requiring absent authority.
 These gates constrain the authorization and recovery defaults below.
 

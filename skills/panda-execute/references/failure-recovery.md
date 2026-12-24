@@ -39,7 +39,7 @@ the untested portion open. Record unresolved failures even when other checks
 pass. After fixes, submit the complete current change and evidence for the
 mandatory review. Keep the prior verdict tied to its original revision.
 
-## Active PANDA-ADLC-001 execution gates
+## Active PANDA-ADLC execution gates
 
 For full delivery verify both scoped approvals through Gate 2 and an unblocked
 slice before editing. Before any test or code edits require a current Data Shape
@@ -69,7 +69,7 @@ prediction with the new observation before another correction. When no
 safe distinguishing check or budget remains, report the blocker, evidence
 and resume condition. Do not replay an uncertain effect.
 
-## Active PANDA-LOOP-001
+## Active PANDA-LOOP
 
 Declare or revalidate Data Shape before edits. Capture expected and actual
 behavior and a discriminating RED. Classify before retry. Debugger must trace

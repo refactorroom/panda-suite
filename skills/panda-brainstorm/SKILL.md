@@ -72,7 +72,7 @@ Panda Lead or another installed skill.
 
 Kalāma: When a recommendation depends on an assumption, identify the evidence that would change it.
 
-Under active PANDA-LOOP-001 return verified terminology, remaining assumptions,
+Under active PANDA-LOOP return verified terminology, remaining assumptions,
 blocked decisions and the evidence needed to resolve them before Gate 1.
 
 Before decomposition test the premise against smaller existing options. Preserve explicit requirements. For consequential scope distinguish Must-Have (Now), Deferrable and Out-of-Scope.

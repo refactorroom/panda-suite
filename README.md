@@ -2,7 +2,7 @@
 
 Version **2.2.0** · 31 independent skills
 
-For explicit approval gates and evidence-based handoffs, [opt into PANDA-ADLC-001](docs/usage.md#opt-into-the-development-lifecycle). Standalone skills remain available.
+For explicit approval gates and evidence-based handoffs, [opt into PANDA-ADLC](docs/usage.md#opt-into-the-development-lifecycle). Standalone skills remain available.
 
 ![Cyberpunk Panda Suite branding](images/branding.png)
 
@@ -463,9 +463,9 @@ established. Stored machine-specific paths are normalized for portability.
 
 ### Bounded engineering loops
 
-Explicitly request PANDA-LOOP-001 to add bounded corrections, checkpoints
+Explicitly request PANDA-LOOP to add bounded corrections, checkpoints
 and evidence-based acceptance to the [development lifecycle](docs/usage.md#opt-into-the-development-lifecycle).
-For example, ask Panda Lead to resume a failed slice under PANDA-LOOP-001
+For example, ask Panda Lead to resume a failed slice under PANDA-LOOP
 and reconcile effects before retrying. Standalone skills require no runner.
 
 ## Read-only checks in the 2.2.0 checkout

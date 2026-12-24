@@ -65,7 +65,7 @@ works independently; no master or peer skill is required.
 
 Kalāma: When requirements conflict, preserve their sources and identify the decision needed.
 
-Under active PANDA-LOOP-001 return verified terminology, remaining assumptions,
+Under active PANDA-LOOP return verified terminology, remaining assumptions,
 blocked decisions and the evidence needed to resolve them before Gate 1.
 
 Before decomposition test the premise against smaller existing options. Preserve explicit requirements. For consequential scope distinguish Must-Have (Now), Deferrable and Out-of-Scope.

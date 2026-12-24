@@ -10,7 +10,7 @@ metadata:
 
 # Panda Spec
 
-For explicitly active PANDA-ADLC-001 full work apply the Gate 1 boundary
+For explicitly active PANDA-ADLC full work apply the Gate 1 boundary
 before saving defaults. Coordinate Brainstorm, Requirements, Impact and Spec
 in order. Present the draft in chat and stop. No plans or edits before explicit
 approval except separately authorized isolated experiments. Save only the
@@ -84,7 +84,7 @@ the actual permission to implement, if any.
 
 Kalāma: Connect claims about current contracts to sources and label proposed behavior.
 
-Under active PANDA-LOOP-001 return verified terminology, remaining assumptions,
+Under active PANDA-LOOP return verified terminology, remaining assumptions,
 blocked decisions and the evidence needed to resolve them before Gate 1.
 
 Before asking, inspect available conventions, callers, types, schemas, ADRs, configs, fixtures, tests and decisions. Cite facts as path:line. Separate policy unknowns and missing evidence. Never ask what the project answers.

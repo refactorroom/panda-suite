@@ -85,7 +85,7 @@ repeated-failure decision, without adding it to every evaluation stage.
 
 Anatta: When evaluation challenges a favored revision, retain the evidence and reconsider it.
 
-For active PANDA-LOOP-001, deduplicate reports of the same occurrence.
+For active PANDA-LOOP, deduplicate reports of the same occurrence.
 Link distinct recurring failures to a prevention proposal with owner, risk,
 regression case, matched comparison and withdrawal criteria. Prefer a tested
 mechanical guard for repeatable faults. Stop at the proposal until separately

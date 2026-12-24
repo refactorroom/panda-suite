@@ -1,6 +1,6 @@
 # Panda Craft
 
-## Optional PANDA-ADLC-001 workflow
+## Optional PANDA-ADLC workflow
 
 For active full delivery, Craft coordinates specification compliance followed
 by engineering quality on one verified revision. Compare changed prompts with

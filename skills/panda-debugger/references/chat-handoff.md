@@ -1,6 +1,6 @@
 # Chat handoff
 
-Under explicitly active PANDA-ADLC-001 these constraints override every
+Under explicitly active PANDA-ADLC these constraints override every
 direct repair route below, including menu choices. Return embedded findings
 to the caller and respect diagnosis-only scope. For an authorized bounded
 fix, declare the 3–5 line Data Shape before edits. Use panda-test to observe

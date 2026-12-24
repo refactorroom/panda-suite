@@ -126,7 +126,7 @@ Structural validity, host discovery and observed task behavior are separate.
 The initial classification failure is preserved; baseline success means these
 small trials do not establish incremental benefit.
 
-## PANDA-ADLC-001 qualification
+## PANDA-ADLC qualification
 
 Run `python -m unittest discover -s tests -p 'test_adlc*.py'` with the
 development dependencies. The reviewer-only map in `tests/adlc/qualification.json`

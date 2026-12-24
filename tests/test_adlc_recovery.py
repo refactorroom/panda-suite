@@ -31,7 +31,7 @@ class Recovery(unittest.TestCase):
 
     def test_S05_release_routes_blockers(self):
         release = " ".join((SKILLS / "panda-release/SKILL.md").read_text().split())
-        self.assertIn("Under active PANDA-ADLC-001, return each blocker", release)
+        self.assertIn("Under active PANDA-ADLC, return each blocker", release)
         self.assertRegex(release, r"blocker.*responsible phase.*resume")
         self.assertIn("READY grants no permission", release)
 

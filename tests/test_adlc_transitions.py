@@ -93,7 +93,7 @@ def journey():
 class Repair(unittest.TestCase):
     def test_S03_direct_debugger(self):
         text = instruction("debugger", "references/chat-handoff.md")
-        self.assertRegex(text, r"PANDA-ADLC-001.*panda-test.*RED.*panda-execute")
+        self.assertRegex(text, r"PANDA-ADLC.*panda-test.*RED.*panda-execute")
         self.assertIn("diagnosis-only", text)
 
     def test_S03_invalid_red(self):

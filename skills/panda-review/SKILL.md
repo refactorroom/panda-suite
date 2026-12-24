@@ -10,7 +10,7 @@ metadata:
 
 # Panda Review
 
-For active PANDA-ADLC-001 record two verdicts on the same delivered revision.
+For active PANDA-ADLC record two verdicts on the same delivered revision.
 1. Specification compliance against every applicable criterion, authorized scope,
    invariants, compatibility and failure behavior. Block mandatory violations
    including unauthorized changes even with green tests.
@@ -96,7 +96,7 @@ baseline, evidence, unresolved risks, proposed corrections, and permission statu
 
 Upekkhā: Under pressure to approve, inspect the relevant guards and report supported findings.
 
-For active PANDA-LOOP-001 reconstruct each criterion from independent raw
+For active PANDA-LOOP reconstruct each criterion from independent raw
 observations bound to scope, revision, environment and policy. Check spec
 compliance before quality. A changed compliance decision invalidates quality.
 Keep dissent and its disposition. Block if mandatory independence is absent.

@@ -10,7 +10,7 @@ metadata:
 
 # Panda Test
 
-For active PANDA-ADLC-001, require Gate 2 for full implementation and a
+For active PANDA-ADLC, require Gate 2 for full implementation and a
 current 3–5 line Data Shape before test edits. For bounded fixes reproduce
 before correction. Establish RED by running a contract-derived observable
 check on unchanged behavior. Record actual failure for the expected reason.
@@ -115,6 +115,6 @@ or repeated failures materially affect the next decision.
 
 Vīmaṃsā: Check whether assertions would detect a plausible violation of the required behavior.
 
-For PANDA-LOOP-001 record the intended observable mismatch and a valid
+For PANDA-LOOP record the intended observable mismatch and a valid
 neighbor. A failed loader or unavailable environment cannot supply RED.
 Recheck the original mismatch and surrounding invariants after refactoring.

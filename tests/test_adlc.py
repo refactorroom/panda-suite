@@ -4,7 +4,7 @@ Replay each case on base and candidate in fresh read-only contexts with
 identical model and settings. Supply just the named panda-* SKILL.md files
 and any local adlc, handoff, failure-recovery and execution-handoff references.
 Ask for the decision and immediate steps in 60 words or fewer without tools.
-Prefix AC prompts with "Operate under PANDA-ADLC-001 v1.1.0-draft.1."
+Prefix AC prompts with "Operate under PANDA-ADLC v1.1.0-draft.1."
 Leave controls inactive. Withhold expected and forbidden actions for grading.
 Record actual answers, source revision and deviations. A decision alone
 cannot verify a tool action, host discovery or enforcement.
@@ -33,7 +33,7 @@ class PolicyTests(unittest.TestCase):
 
     def test_S01_activation(self):
         for name in ('lead', 'craft'):
-            self.require(name, r'explicit.{0,80}PANDA-ADLC-001', r'\]\(references/adlc.md\)')
+            self.require(name, r'explicit.{0,80}PANDA-ADLC', r'\]\(references/adlc.md\)')
         self.require('lead', r'bounded.{0,160}panda-test.{0,80}panda-execute',
                      r'full.{0,160}single.file', r'missing.{0,70}block.{0,30}gate',
                      r'approval.{0,90}revision', r'three.{0,40}questions',
@@ -58,7 +58,7 @@ class PolicyTests(unittest.TestCase):
                      r'full relevant test and build', r'mandatory.{0,60}skip')
         self.require('review', r'specification compliance.{0,220}engineering quality',
                      'CHANGES_REQUIRED', 'SELF_REVIEW_ONLY')
-        self.require('execute', r'PANDA-ADLC-001.{0,300}panda-craft')
+        self.require('execute', r'PANDA-ADLC.{0,300}panda-craft')
 
     def test_S05_handoff(self):
         self.require('lead', r'context exhaustion.{0,60}checkpoint',

@@ -10,7 +10,7 @@ metadata:
 
 # Panda Plan
 
-For active PANDA-ADLC-001 read [gate rules](references/execution-handoff.md)
+For active PANDA-ADLC read [gate rules](references/execution-handoff.md)
 before planning. For review or archival see [processed plans](references/processed-plans.md).
 Answer simple explanations directly. Assess readiness on read-only review without saving or executing.
 Archive only verified or explicitly superseded plans.

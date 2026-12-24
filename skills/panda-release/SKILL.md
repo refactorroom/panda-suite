@@ -10,13 +10,13 @@ metadata:
 
 # Panda Release
 
-For active PANDA-ADLC-001 Phase 5 reconcile approved specification and plan
+For active PANDA-ADLC Phase 5 reconcile approved specification and plan
 revisions, completed slices, audit records, justified skips, acceptance evidence,
 review verdicts, final commands and diff. Include compatibility, limitations,
 migration and recovery. Mandatory gaps block release. READY grants no permission
 to merge, publish or deploy.
 
-Under active PANDA-ADLC-001, return each blocker to its responsible phase
+Under active PANDA-ADLC, return each blocker to its responsible phase
 with evidence and an exact resume condition. Route a specification conflict
 to discovery, an invalid plan to Phase 2, a defect to execution and stale
 checks to Craft. Reopen both gates for material specification changes or
@@ -82,7 +82,7 @@ evidence freshness, unresolved gates, ownership unknowns, and actual authorizati
 
 Sati-Sampajañña: Match verification evidence to the release revision and environment.
 
-For active PANDA-LOOP-001 match docs, compatibility and release obligations
+For active PANDA-LOOP match docs, compatibility and release obligations
 to verified behavior. Report index, workspace, unrelated changes, remaining
 risks and rollback. READY never authorizes deployment. On rollback disable
 the companion, restore compatible guidance and reconcile pending effects
