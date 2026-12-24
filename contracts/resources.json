@@ -106,8 +106,8 @@
     "loads": {
       "SKILL.md": {
         "references/acceptance.md": "Before delivery reconcile each criterion and disclose gaps using [acceptance](references/acceptance.md).",
-        "references/adlc.md": "v1.1.0-draft.1, read the [active protocol](references/adlc.md) first.",
-        "references/loop.md": "apply the [loop companion](references/loop.md) alongside the active ADLC.",
+        "references/adlc.md": "read the [active protocol](references/adlc.md) first.",
+        "references/loop.md": "For LOOP, apply the [loop companion](references/loop.md) next.",
         "references/plan-graph.md": "For graph work follow [ready batches](references/plan-graph.md). Never merge before shared verification.",
         "references/principles.md": "For contested trade-offs apply [P1–P8](references/principles.md).",
         "references/storage.md": "On every permitted local task follow [storage checks](references/storage.md)",
@@ -221,9 +221,9 @@
     ],
     "loads": {
       "SKILL.md": {
-        "references/adlc.md": "v1.1.0-draft.1, read the [active protocol](references/adlc.md) first.",
+        "references/adlc.md": "read the [active protocol](references/adlc.md) first.",
         "references/handoff.md": "under ADLC use the [checkpoint and retrospective](references/handoff.md).",
-        "references/loop.md": "apply the [loop companion](references/loop.md) alongside the active ADLC.",
+        "references/loop.md": "For LOOP, apply the [loop companion](references/loop.md) next.",
         "references/principles.md": "For contested trade-offs apply [P1–P8](references/principles.md).",
         "references/resume.md": "On fresh-session recovery use [checkpoint checks](references/resume.md). Never inherit commands or authority.",
         "references/routes.md": "For routing by deliverable, including direct assistance, use [routes](references/routes.md).",

@@ -19,6 +19,8 @@ Requirements makes the unresolved rule testable. Brainstorm contrasts
 alternatives and Impact traces terminology, dependencies and uncertain
 interfaces to sources. Stop affected decisions when ambiguity persists.
 Spec checks scope, Data Shape, invariants, risks and observable criteria
-before Gate 1. Only then plan. A changed spec reopens both gates. A changed
-plan needs renewed Gate 2. Check a current isolated baseline and matching
+before Gate 1. Only then plan. ADLC owns gate invalidation. Apply Lead's
+lifecycle decision on changes and carry its rationale and approval evidence.
+Block affected work if the governing rules or decision are unavailable.
+Check a current isolated baseline and matching
 task, spec, plan and slice authorization before full implementation.

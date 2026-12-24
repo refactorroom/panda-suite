@@ -66,10 +66,10 @@
     "scripts/cognitive_host.py": "e757d77f24d7d66405f9a91c78476c6786b22fd21a4f4fbc04dc080c831b14df"
   },
   "panda-craft": {
-    "SKILL.md": "7fe9882d491caadbaea7a1ca1c90a8829a75b753516444314e67975fda82aefe",
+    "SKILL.md": "4daae027642d761dd2cd2c47adf0e1c5e659f650726696750378188c0bff52a3",
     "references/acceptance.md": "9df6639a227efdb6ed74fc2e10b0dab2d8a7891441c3487fda705bb79a72e0b0",
     "references/adlc.md": "25d822c2d561028bac1ecca118fb4103ad1b8497e28c28b35dc30c737c45f364",
-    "references/loop.md": "a2daa6f57d8a9c5be308be95d53e09ac029a8414a4256cb46c4c40f010b97234",
+    "references/loop.md": "6fcc2ecd788a1587eb2d624826fbc33968764f75b43d7330fca235bd96deb407",
     "references/plan-graph.md": "9e54feb2e008b1f9eb200d0f352a99c8201992786611480cd592b3bec48f1be4",
     "references/principles.md": "efbe99ffbe074665ecf9e1c71e476c9b25629adb6280aa524df78765c286ee04",
     "references/storage.md": "471ecce32dc68c78b8fc8b324d9dc10277e24bcb209a2891f5f228e7aeb3b5a0",
@@ -135,10 +135,10 @@
     "SKILL.md": "db79a7410d5c6f6c80af46ffe5cecc636204a9498a153a1596535bb12b84d01f"
   },
   "panda-lead": {
-    "SKILL.md": "bd3eadde38d367811673c9f1a0cf18954fb69d3d4728b225daf9ca93de9b42c6",
-    "references/adlc.md": "9a0137d5410ef98c39c954d80dd1a497bfa4ce50f394bb9737d0609b6575c877",
-    "references/handoff.md": "667438946dd21c9b8aca9f8730f88874aff3346a36754e56c0e16720d69c5955",
-    "references/loop.md": "4b40eeee522dba195e102de26f7408dbc0061a411e3395868b928b91a1c87b7a",
+    "SKILL.md": "74f971207531edee02572dff041b1db138d9ea8d37820e6bf2429600cfba9df2",
+    "references/adlc.md": "e9b86c70d3e86fcafb6550afccbe834393c7bcb1b9e90fc2b8450890cb74b333",
+    "references/handoff.md": "d3f9ea1c3cc4888caa02b1eb88524daa1a22042b3c9add3a464b6f8fc624d534",
+    "references/loop.md": "ad644f89f99c0d904d6be6c424bea9a6c4e63d5295d79286acdfc0bc2ed3f53e",
     "references/principles.md": "efbe99ffbe074665ecf9e1c71e476c9b25629adb6280aa524df78765c286ee04",
     "references/resume.md": "2971e7b928190bebbdaf6857859fbd990f4ab23d398d0d6206d3023bf01e9c93",
     "references/routes.md": "0a71624987a093db488a8adf22fb4610979a557b81759fd605b78e5abc68e75f",

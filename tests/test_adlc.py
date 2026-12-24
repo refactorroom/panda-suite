@@ -4,7 +4,7 @@ Replay each case on base and candidate in fresh read-only contexts with
 identical model and settings. Supply just the named panda-* SKILL.md files
 and any local adlc, handoff, failure-recovery and execution-handoff references.
 Ask for the decision and immediate steps in 60 words or fewer without tools.
-Prefix AC prompts with "Operate under PANDA-ADLC v1.1.0-draft.1."
+Prefix AC prompts with "Operate under PANDA-ADLC."
 Leave controls inactive. Withhold expected and forbidden actions for grading.
 Record actual answers, source revision and deviations. A decision alone
 cannot verify a tool action, host discovery or enforcement.

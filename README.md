@@ -463,7 +463,7 @@ established. Stored machine-specific paths are normalized for portability.
 
 ### Bounded engineering loops
 
-Explicitly request PANDA-LOOP to add bounded corrections, checkpoints
+PANDA-LOOP automatically activates PANDA-ADLC and adds bounded corrections, checkpoints
 and evidence-based acceptance to the [development lifecycle](docs/usage.md#opt-into-the-development-lifecycle).
 For example, ask Panda Lead to resume a failed slice under PANDA-LOOP
 and reconcile effects before retrying. Standalone skills require no runner.

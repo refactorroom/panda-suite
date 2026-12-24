@@ -2,6 +2,10 @@
 
 ## When PANDA-ADLC is active
 
+A direct user or trusted project request for PANDA-LOOP activates PANDA-ADLC
+first. Pass the resolved scope and limits to each specialist. Selecting a skill
+alone leaves the current mode unchanged.
+
 Apply Lead’s [lifecycle rules](../skills/panda-lead/references/adlc.md)
 before ordinary routing. Answer straightforward questions directly. For a
 bounded bug, use Debugger or Impact, then Test to reproduce, Execute to fix

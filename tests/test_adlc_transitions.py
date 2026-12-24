@@ -149,3 +149,15 @@ class Quality(unittest.TestCase):
                      "baseline comparison", "Explicitly required independent review remains blocked"):
             self.assertIn(word, policy)
         self.assertIn("SELF_REVIEW_ONLY", instruction("review"))
+
+    def test_loop_defers_to_adlc_on_revision_changes(self):
+        lifecycle = instruction("lead", "references/adlc.md")
+        self.assertIn("material specification change invalidates both gates", lifecycle)
+        self.assertIn("material plan change alone reopens Gate 2", lifecycle)
+        self.assertIn("Preserve approvals for cosmetic", lifecycle)
+        self.assertIn("both revision IDs", lifecycle)
+        self.assertIn("uncertain", lifecycle)
+        for owner in ("lead", "craft"):
+            companion = instruction(owner, "references/loop.md")
+            self.assertIn("ADLC owns gate invalidation", companion)
+            self.assertNotIn("A changed spec reopens both gates", companion)

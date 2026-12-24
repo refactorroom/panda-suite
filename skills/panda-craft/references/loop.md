@@ -3,6 +3,9 @@
 Only activate from explicit user instructions or trusted project policy.
 Use one accountable coordinator and one dependent writer. Preserve standalone
 operation otherwise. Carry Lead's route and the specialist's stricter limits.
+ADLC owns gate invalidation. Use Lead's lifecycle decision, including when
+Craft coordinates first. If missing, obtain the applicable rules and decision
+before dependent work. Pass the outcome, scope and authority to specialists.
 
 Observe the actual result, compare against criteria, classify the difference,
 choose an authorized step, execute and verify. Continue only on eligible work.

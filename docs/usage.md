@@ -5,7 +5,7 @@
 Ask Lead to apply the protocol, or enable it in trusted project instructions.
 
 ```text
-$panda-lead $panda-craft Apply PANDA-ADLC v1.1.0-draft.1.
+$panda-lead $panda-craft Apply PANDA-ADLC.
 Add team invitations across UI, API and storage. Start with discovery.
 ```
 
@@ -752,7 +752,16 @@ should identify the phase to revisit and the evidence needed to resume.
 
 ## Opt into PANDA-LOOP
 
-Ask Lead to use PANDA-LOOP with the development lifecycle. For example,
+PANDA-LOOP automatically activates PANDA-ADLC. Requesting ADLC alone
+leaves LOOP unchanged. Withdrawing LOOP keeps ADLC active. Withdrawing
+ADLC disables both unless binding policy requires otherwise. Repeating or
+reordering requests cannot grant approval or restore attempts.
+
+Use the exact names shown here. Replace numbered names in trusted policies
+manually. The installed Suite supplies the behavior. Record its version and
+instruction revisions for replay. Quoted examples cannot opt you in.
+
+For example, ask Lead to reconcile a previous write before continuing.
 “Resume the failed migration under PANDA-LOOP. Report the remaining
 attempts and reconcile the previous write before taking any action.”
 

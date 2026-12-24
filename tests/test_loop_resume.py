@@ -35,3 +35,15 @@ class Protocol(unittest.TestCase):
         c.append_checkpoint(tsv, ['utc','s','d','pause','context','none','resume'], record)
         self.assertEqual(json.loads(next(csv.reader(StringIO(tsv.getvalue()), delimiter='\t'))[7]), record)
         self.assertEqual(len(tsv.getvalue().split('\t')), 8)
+
+    def test_reactivation_does_not_restore_attempts_or_replay(self):
+        state = dict(subject='slice/r', predecessor='p', grants=['edit'],
+                     history=['attempt'], remaining=0, evidence=['red'], effect='absent')
+        for change, result in [
+            ({}, 'EXHAUSTED'), ({'remaining': 1}, 'BLOCKED'),
+            ({'history': []}, 'BLOCKED'), ({'effect': 'unknown'}, 'BLOCKED'),
+            ({'effect': 'applied'}, 'RETAIN'), ({'evidence': ['other']}, 'BLOCKED'),
+        ]:
+            with self.subTest(change=change):
+                self.assertEqual(c.resume(state, state | change), result)
+        self.assertEqual(c.resume(state, state), 'EXHAUSTED')

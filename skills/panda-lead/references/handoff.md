@@ -61,3 +61,9 @@ Material invalidation opens a new assessment linked to the old verdict.
 
 For review, link requirement and decision locations to plan hash, task, criterion,
 revision, evidence and findings. Preserve missing links and pending approvals.
+
+At withdrawal and reactivation retain the obstacle, consumed and remaining
+attempts, last observation, predecessor and pending effects. Revalidate the
+task, active protocols and authority against current instructions. Never infer
+a fresh budget from missing history. Reconcile unknown effects before replay,
+refresh stale evidence and keep only independent authorized work eligible.
