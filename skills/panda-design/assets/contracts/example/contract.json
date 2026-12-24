@@ -1,0 +1,77 @@
+{
+  "version": "1.0",
+  "product": {
+    "category": "enterprise-saas",
+    "users": [
+      "reviewer"
+    ],
+    "density": "compact"
+  },
+  "design": {
+    "language": "swiss",
+    "theme": "system"
+  },
+  "implementation": {
+    "framework": "react",
+    "component_library": "shadcn",
+    "styling": "tailwind"
+  },
+  "foundations": {
+    "typography": {
+      "family": "Inter",
+      "scale": "compact"
+    },
+    "colors": {
+      "strategy": "semantic-tokens",
+      "accent": "#EA580C"
+    },
+    "shape": {
+      "radius": "restrained"
+    },
+    "elevation": {
+      "strategy": "minimal"
+    }
+  },
+  "tokens": "tokens.json",
+  "layout": {
+    "navigation": "sidebar",
+    "viewports": [
+      360,
+      768,
+      1440
+    ]
+  },
+  "components": [
+    "DataTable.json"
+  ],
+  "ux": {
+    "navigation": "sidebar",
+    "feedback": "contextual",
+    "forms": "accessible",
+    "responsive": "adaptive",
+    "flows": [
+      "review.json"
+    ]
+  },
+  "accessibility": {
+    "target": "WCAG-2.2-AA",
+    "keyboard": "required",
+    "reduced_motion": "required"
+  },
+  "quality": {
+    "minimum_score": 85,
+    "block_critical_failures": true,
+    "visual_regression": "enabled",
+    "max_repair_iterations": 3
+  },
+  "exceptions": [],
+  "verification": {
+    "revision": "demo-1",
+    "environment": "synthetic",
+    "visual": {
+      "baseline": "review-v1",
+      "tolerance": "0px",
+      "masks": "none"
+    }
+  }
+}

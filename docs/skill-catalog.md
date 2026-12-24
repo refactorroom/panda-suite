@@ -62,6 +62,7 @@ acceptance evidence across interruptions without a coordinator.
 | panda-cognitive | full | model-allowed | [SKILL.md](../skills/panda-cognitive/SKILL.md) |
 | panda-craft | full | user-only | [SKILL.md](../skills/panda-craft/SKILL.md) |
 | panda-debugger | core | model-allowed | [SKILL.md](../skills/panda-debugger/SKILL.md) |
+| panda-design | full | hybrid | [SKILL.md](../skills/panda-design/SKILL.md) |
 | panda-evaris | security | hybrid | [SKILL.md](../skills/panda-evaris/SKILL.md) |
 | panda-execute | core | hybrid | [SKILL.md](../skills/panda-execute/SKILL.md) |
 | panda-git | core | hybrid | [SKILL.md](../skills/panda-git/SKILL.md) |

@@ -34,6 +34,7 @@
   ],
   "Docs & design": [
     ["panda-write", "pen-line", "Write technical guides that match the behavior of the code."],
+    ["panda-design", "shapes", "Design React components and review accessibility, visual consistency and interaction behavior."],
     ["panda-logo", "shapes", "Design a new logo or check how an existing mark reads at small sizes."],
     ["panda-manual", "book-text", "Create step-by-step instructions for users and administrators."]
   ],

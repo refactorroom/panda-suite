@@ -15,7 +15,7 @@ test('expanded profiles and advisory collaboration', (t) => {
   ).data.profiles;
   assert.deepEqual(
     profiles.map((x) => x.count),
-    [14, 8, 4, 31, 5],
+    [14, 8, 4, 32, 5],
   );
   const peers = () =>
     JSON.parse(run(['explain', 'panda-plan', '--json'])).data.collaboration.map((x) => x.managed);

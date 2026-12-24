@@ -10,7 +10,7 @@ class Catalog(unittest.TestCase):
         sets = memberships(profiles, set(catalog))
         self.assertEqual(
             [len(sets[k]) for k in ("core", "architect", "security", "docs-brand", "full")],
-            [8, 14, 5, 4, 31],
+            [8, 14, 5, 4, 32],
         )
         self.assertEqual(sets["full"], set(catalog))
         for issue in ("cycle", "duplicate", "unknown"):

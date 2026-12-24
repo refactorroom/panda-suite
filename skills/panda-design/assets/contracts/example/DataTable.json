@@ -1,0 +1,122 @@
+{
+  "version": "1.0",
+  "id": "DataTable",
+  "responsibility": "Review queue rows by stable ID",
+  "props": "rows, selected or defaultSelected, disabled",
+  "events": "onSelectionChange(ids), onSort(key), onRetry()",
+  "ownership": "Parent when selected supplied, otherwise local",
+  "ref": "table element",
+  "boundary": "interactive client",
+  "keyboard": "Tab headers, Enter sort, Space select",
+  "focus": "retain sort button or return to originating row",
+  "variants": [
+    "compact",
+    "comfortable"
+  ],
+  "slots": [
+    "toolbar",
+    "cell"
+  ],
+  "tokens": [
+    "table.focus"
+  ],
+  "examples": [
+    "<DataTable rows={rows} defaultSelected={[]} />"
+  ],
+  "states": {
+    "default": {
+      "trigger": "Render rows",
+      "output": "Review queue caption and named sort button",
+      "focus": "No automatic focus",
+      "recovery": "Tab to controls",
+      "test": "table.caption",
+      "events": 0
+    },
+    "hover": {
+      "trigger": "Pointer enters header button",
+      "output": "Header remains readable without sorting",
+      "focus": "Unchanged",
+      "recovery": "Move pointer away",
+      "test": "table.hover",
+      "events": 0
+    },
+    "focus-visible": {
+      "trigger": "Tab from sort",
+      "output": "Full checkbox ring remains visible",
+      "focus": "First checkbox",
+      "recovery": "Shift+Tab to sort",
+      "test": "table.focus",
+      "events": 0
+    },
+    "active": {
+      "trigger": "Press and release Enter on Name",
+      "output": "Sort direction reverses",
+      "focus": "Name button",
+      "recovery": "Press Enter again to restore order",
+      "test": "table.sort",
+      "events": 1
+    },
+    "selected": {
+      "trigger": "Space on checkbox",
+      "output": "Emit changed IDs once and await parent selection",
+      "focus": "Same checkbox",
+      "recovery": "Space again after parent update",
+      "test": "table.selection",
+      "events": 1
+    },
+    "disabled": {
+      "trigger": "Attempt sort on disabled table",
+      "output": "Order and selection unchanged",
+      "focus": "Disabled controls skipped",
+      "recovery": "Enable and Tab to sort",
+      "test": "table.disabled",
+      "events": 0
+    },
+    "loading": {
+      "trigger": "Refresh starts",
+      "output": "Table busy and Loading status",
+      "focus": "Existing sort control retained",
+      "recovery": "Settle request and clear busy",
+      "test": "table.loading",
+      "events": 0
+    },
+    "empty": {
+      "trigger": "Render zero rows",
+      "output": "No matches when filtered, otherwise No records",
+      "focus": "Sort button reachable",
+      "recovery": "Clear filters or load rows",
+      "test": "table.empty",
+      "events": 0
+    },
+    "error": {
+      "trigger": "Activate Retry after refresh failure",
+      "output": "Valid rows retained and retry requested",
+      "focus": "Retry button until parent update",
+      "recovery": "Resolve refresh or allow another retry",
+      "test": "table.retry",
+      "events": 1
+    },
+    "success": {
+      "trigger": "Successful refresh",
+      "output": "Status shows current record count",
+      "focus": "Existing sort control retained",
+      "recovery": "Refresh again",
+      "test": "table.count",
+      "events": 0
+    },
+    "read-only": {
+      "trigger": "Render read-only rows",
+      "output": "No selection checkboxes",
+      "focus": "Sort remains reachable",
+      "recovery": "Enable selection explicitly",
+      "test": "table.readonly",
+      "events": 0
+    },
+    "expanded": {
+      "reason": "No row disclosure control"
+    },
+    "collapsed": {
+      "reason": "No row disclosure control"
+    }
+  }
+}

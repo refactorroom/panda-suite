@@ -1,0 +1,13 @@
+{
+  "include": [
+    "frontend UI",
+    "React components",
+    "shadcn/ui",
+    "MUI"
+  ],
+  "exclude": [
+    "standalone logos",
+    "teaching",
+    "generic debugging"
+  ]
+}

@@ -34,6 +34,11 @@
     "mode": "model-allowed",
     "collaborators": []
   },
+  "panda-design": {
+    "trigger": "Design, implement and audit frontend UI, UX flows, design languages, React components, shadcn/ui and MUI themes. Check tokens, accessibility and visual evidence. Exclude standalone logos, teaching and generic debugging. Gate writes.",
+    "mode": "hybrid",
+    "collaborators": []
+  },
   "panda-evaris": {
     "trigger": "Design and run Evaris agent and skill evaluations, including experiments, external-result import, grading, reports, comparisons, and optional Invaris verification. Gate writes.",
     "mode": "hybrid",

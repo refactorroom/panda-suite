@@ -30,6 +30,22 @@ test('offline pack and standalone installs match original release inventory', (t
       env,
     });
     checked(path.join(dest, name), files);
+    if (name === 'panda-design') {
+      const skill = path.join(dest, name);
+      const example = path.join(skill, 'assets/contracts/example');
+      for (const verb of ['check', 'resolve', 'evaluate']) {
+        const args = [path.join(skill, 'scripts/harness.mjs'), verb,
+          '--contract', path.join(example, 'contract.json')];
+        if (verb === 'evaluate') args.push('--evidence', path.join(example, 'evidence.json'));
+        const result = require('node:child_process').spawnSync(process.execPath, args, {cwd, env});
+        assert.equal(result.status, verb === 'evaluate' ? 3 : 0, result.stdout.toString().slice(0, 300));
+        if (verb === 'evaluate') assert.equal(JSON.parse(result.stdout).verdict, 'incomplete');
+      }
+      execFileSync(process.execPath, [cli, 'update', '--profile', 'core', '--destination', dest], {cwd, env});
+      checked(skill, files);
+      execFileSync(process.execPath, [cli, 'rollback', '--destination', dest], {cwd, env});
+      checked(skill, files);
+    }
     assert.deepEqual(
       fs.readdirSync(dest).filter((n) => !n.startsWith('.')),
       [name],

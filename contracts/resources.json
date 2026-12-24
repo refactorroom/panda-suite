@@ -149,6 +149,61 @@
       "tests/scenarios/transaction-failure.md": "executable or fixture"
     }
   },
+  "panda-design": {
+    "copies": [],
+    "loads": {
+      "SKILL.md": {
+        "assets/contracts/README.md": "Load only for assets → contracts",
+        "references/adapters/mui/README.md": "Load only for references → adapters → mui",
+        "references/adapters/next/README.md": "Load only for references → adapters → next",
+        "references/adapters/react/README.md": "Load only for references → adapters → react",
+        "references/adapters/shadcn/README.md": "Load only for references → adapters → shadcn",
+        "references/adapters/vite/README.md": "Load only for references → adapters → vite",
+        "references/components/table.md": "Load only for references → components → table",
+        "references/foundations/README.md": "Load only for references → foundations",
+        "references/languages/ant.md": "Load only for references → languages → ant",
+        "references/languages/apple-inspired.md": "Load only for references → languages → apple-inspired",
+        "references/languages/atlassian.md": "Load only for references → languages → atlassian",
+        "references/languages/carbon-inspired.md": "Load only for references → languages → carbon-inspired",
+        "references/languages/custom-brand.md": "Load only for references → languages → custom-brand",
+        "references/languages/editorial.md": "Load only for references → languages → editorial",
+        "references/languages/enterprise-data.md": "Load only for references → languages → enterprise-data",
+        "references/languages/fluent-inspired.md": "Load only for references → languages → fluent-inspired",
+        "references/languages/material-3.md": "Load only for references → languages → material-3",
+        "references/languages/minimalist.md": "Load only for references → languages → minimalist",
+        "references/languages/neo-brutalism.md": "Load only for references → languages → neo-brutalism",
+        "references/languages/polaris-inspired.md": "Load only for references → languages → polaris-inspired",
+        "references/languages/public-service.md": "Load only for references → languages → public-service",
+        "references/languages/swiss.md": "Load only for references → languages → swiss",
+        "references/patterns/index.json": "Load only for references → patterns → index.json",
+        "references/workflows/examples/README.md": "Load only for references → workflows → examples",
+        "references/workflows/migration/README.md": "Load only for references → workflows → migration",
+        "references/workflows/routing/README.md": "Load only for references → workflows → routing",
+        "references/workflows/ux/README.md": "Load only for references → workflows → ux",
+        "references/workflows/validation/README.md": "Load only for references → workflows → validation"
+      }
+    },
+    "excluded": {
+      "assets/contracts/component.schema.json": "Machine input or executable, loaded by the harness or used as a fixture",
+      "assets/contracts/design.schema.json": "Machine input or executable, loaded by the harness or used as a fixture",
+      "assets/contracts/evidence.schema.json": "Machine input or executable, loaded by the harness or used as a fixture",
+      "assets/contracts/example/DataTable.json": "Machine input or executable, loaded by the harness or used as a fixture",
+      "assets/contracts/example/contract.json": "Machine input or executable, loaded by the harness or used as a fixture",
+      "assets/contracts/example/evidence.json": "Machine input or executable, loaded by the harness or used as a fixture",
+      "assets/contracts/example/review.json": "Machine input or executable, loaded by the harness or used as a fixture",
+      "assets/contracts/example/tokens.json": "Machine input or executable, loaded by the harness or used as a fixture",
+      "assets/contracts/flow.schema.json": "Machine input or executable, loaded by the harness or used as a fixture",
+      "assets/contracts/tokens.schema.json": "Machine input or executable, loaded by the harness or used as a fixture",
+      "assets/evaluators/rubric.json": "Machine input or executable, loaded by the harness or used as a fixture",
+      "references/adapters/mui/map.cjs": "Machine input or executable, loaded by the harness or used as a fixture",
+      "references/adapters/shadcn/map.cjs": "Machine input or executable, loaded by the harness or used as a fixture",
+      "references/workflows/routing/route.cjs": "Machine input or executable, loaded by the harness or used as a fixture",
+      "scripts/contract.mjs": "Machine input or executable, loaded by the harness or used as a fixture",
+      "scripts/evaluate.mjs": "Machine input or executable, loaded by the harness or used as a fixture",
+      "scripts/harness.mjs": "Machine input or executable, loaded by the harness or used as a fixture",
+      "scripts/resolve.mjs": "Machine input or executable, loaded by the harness or used as a fixture"
+    }
+  },
   "panda-evaris": {
     "copies": [],
     "loads": {

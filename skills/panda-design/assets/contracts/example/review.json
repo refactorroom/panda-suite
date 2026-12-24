@@ -1,0 +1,85 @@
+{
+  "version": "1.0",
+  "id": "review",
+  "user": "reviewer",
+  "goal": "Approve one request",
+  "context": "queue",
+  "friction": "ambiguous network outcomes",
+  "hierarchy": "status, details, confirm",
+  "navigation": "sidebar",
+  "completion": "confirmed receipt, selection restored",
+  "branches": [
+    {
+      "id": "confirm",
+      "precondition": "authorized",
+      "action": "approve once",
+      "expected": "one receipt",
+      "recovery": "return focus",
+      "test": "review-confirm"
+    },
+    {
+      "id": "repeat",
+      "precondition": "pending",
+      "action": "confirm again",
+      "expected": "no second write",
+      "recovery": "wait",
+      "test": "review-repeat"
+    },
+    {
+      "id": "timeout",
+      "precondition": "pending",
+      "action": "lose response",
+      "expected": "status unknown",
+      "recovery": "reconcile before retry",
+      "test": "review-timeout"
+    },
+    {
+      "id": "denied",
+      "precondition": "access revoked",
+      "action": "open",
+      "expected": "safe denial",
+      "recovery": "return to queue",
+      "test": "review-denied"
+    },
+    {
+      "id": "cancel",
+      "precondition": "dirty",
+      "action": "exit",
+      "expected": "warn",
+      "recovery": "keep draft",
+      "test": "review-cancel"
+    },
+    {
+      "id": "invalid",
+      "precondition": "missing reason",
+      "action": "submit",
+      "expected": "linked error",
+      "recovery": "focus reason",
+      "test": "review-invalid"
+    },
+    {
+      "id": "partial",
+      "precondition": "one failed",
+      "action": "review batch",
+      "expected": "per-item status",
+      "recovery": "retry failed IDs only",
+      "test": "review-partial"
+    },
+    {
+      "id": "offline",
+      "precondition": "disconnected",
+      "action": "save",
+      "expected": "retain draft",
+      "recovery": "reconnect",
+      "test": "review-offline"
+    },
+    {
+      "id": "alternative",
+      "precondition": "filtered",
+      "action": "clear query",
+      "expected": "all permitted rows",
+      "recovery": "restore filters",
+      "test": "review-alternative"
+    }
+  ]
+}

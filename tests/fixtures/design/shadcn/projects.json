@@ -1,0 +1,31 @@
+[
+  {
+    "expected": "radix",
+    "config": {
+      "aliases": {
+        "ui": "@/ui"
+      },
+      "registry": "local",
+      "tailwind": {
+        "css": "app.css",
+        "cssVariables": true
+      }
+    },
+    "source": "import {Slot} from \"@radix-ui/react-slot\"; export const control = (props: Props) => <Slot {...props} className=\"client-brand focus-visible:ring-blue-500\"/>"
+  },
+  {
+    "expected": "base",
+    "config": {
+      "aliases": {
+        "ui": "@/ui"
+      },
+      "registry": "local",
+      "tailwind": {
+        "css": "app.css",
+        "cssVariables": true
+      }
+    },
+    "source": "import {Slot} from \"@base-ui/react\"; export const control = (props: Props) => <Slot {...props} className=\"client-brand focus-visible:ring-blue-500\"/>"
+  },
+  {}
+]

@@ -1,0 +1,126 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "version": {
+      "enum": [
+        "1.0"
+      ]
+    },
+    "base": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "type": {
+            "enum": [
+              "color",
+              "dimension",
+              "typography",
+              "radius",
+              "shadow",
+              "duration"
+            ]
+          },
+          "layer": {
+            "enum": [
+              "primitive",
+              "semantic",
+              "component"
+            ]
+          },
+          "value": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "ref": {
+            "type": "string",
+            "pattern": "\\S"
+          }
+        },
+        "required": [
+          "id",
+          "type",
+          "layer"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "overrides": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "when": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "tokens": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "pattern": "\\S"
+                },
+                "type": {
+                  "enum": [
+                    "color",
+                    "dimension",
+                    "typography",
+                    "radius",
+                    "shadow",
+                    "duration"
+                  ]
+                },
+                "layer": {
+                  "enum": [
+                    "primitive",
+                    "semantic",
+                    "component"
+                  ]
+                },
+                "value": {
+                  "type": "string",
+                  "pattern": "\\S"
+                },
+                "ref": {
+                  "type": "string",
+                  "pattern": "\\S"
+                }
+              },
+              "required": [
+                "id",
+                "type",
+                "layer"
+              ],
+              "additionalProperties": false
+            },
+            "minItems": 1,
+            "uniqueItems": true
+          }
+        },
+        "required": [
+          "when",
+          "tokens"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 0,
+      "uniqueItems": true
+    }
+  },
+  "required": [
+    "version",
+    "base",
+    "overrides"
+  ],
+  "additionalProperties": false
+}

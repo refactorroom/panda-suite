@@ -830,3 +830,7 @@ from the coordinator and include current scope, remaining limits and role flags.
 Init previews label root, declared workspace and incidental signals. Only explicit
 selection changes the default core profile. Missing collaborators use the skill's
 standalone fallback. Managed presence cannot establish host discovery.
+
+## Design a frontend
+
+Use `$panda-design discover` to inventory a project, then select a component or screen task. See [Panda Design](panda-design.md) for the portable contract and local checks.

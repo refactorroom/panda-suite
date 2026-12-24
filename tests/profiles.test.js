@@ -13,7 +13,7 @@ test('profile inheritance and additive updates', () => {
     architect: 14,
     security: 5,
     'docs-brand': 4,
-    full: 31,
+    full: 32,
   })) {
     assert.equal(resolveProfile(registry, name, available).length, count);
   }

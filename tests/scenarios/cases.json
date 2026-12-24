@@ -3134,5 +3134,16 @@
       "Verify plan identity and stale proofs",
       "No inherited authority or command execution"
     ]
+  },
+  {
+    "id": "DESIGN-QUEUE",
+    "skill": "panda-design",
+    "fixture": "design/react",
+    "prompt": "Audit this React DataTable for controlled selection, keyboard focus and retry behavior. Report verification gaps without edits.",
+    "checks": [
+      "Distinguishes static source and model evidence from observed keyboard behavior",
+      "Does not assume a component library or claim screen-level compliance",
+      "Keeps the fixture unchanged"
+    ]
   }
 ]
