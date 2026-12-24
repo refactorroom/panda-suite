@@ -1,37 +1,50 @@
 <!doctype html>
-<html lang="{{lang}}">
+<html lang="{lang}">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="description" content="Learn to use Panda Suite: installation, engineering workflows, and practical prompts for Codex and Claude Code.">
-  <meta name="color-scheme" content="light">
   <meta name="theme-color" content="#ffffff">
-  <title>{{title}} · Panda Suite</title>
+  <title>{title} · Panda Suite</title>
   <link rel="icon" href="assets/panda.svg?v=smiling-panda-black" type="image/svg+xml">
   <script src="assets/theme.js"></script>
   <link rel="stylesheet" href="assets/style.css">
+  <link rel="stylesheet" href="assets/reader.css">
+  <link rel="stylesheet" href="assets/guide.css">
   <script src="assets/app.js" defer></script>
 </head>
-<body data-page="{{page}}">
-<a class="skip" href="#main">Skip to content</a>
-<header class="header">
-  <a class="brand" href="index.html"><img src="assets/panda.svg?v=smiling-panda-black" width="36" height="36" alt="">Panda Suite <span>Docs</span></a>
-  <div class="header-actions"><button id="theme-toggle" type="button" aria-label="Switch to dark mode" hidden>Dark mode</button><span class="version">v{{version}}</span><a href="https://github.com/refactorroom/panda-suite">GitHub ↗</a><button id="menu" aria-expanded="false" aria-controls="sidebar">Menu</button></div>
-</header>
-<div class="layout">
-  <aside id="sidebar" class="sidebar" aria-label="Documentation navigation">
-    <form role="search" id="search-form"><label for="search">Search the docs</label><div class="search-box"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="Skill, task, command…" autocomplete="off" aria-controls="search-results"></div></form>
-    <div id="search-status" class="sr-only" role="status" aria-live="polite"></div>
-    <div id="search-results" hidden></div>
-    <nav aria-label="Guides">{{nav}}</nav>
-    <div class="sidebar-note">Focused skills.<br>Evidence before claims.</div>
-  </aside>
-  <main id="main" tabindex="-1">
-    <div class="page-meta">Panda Suite / {{title}}</div>
-    <article>{{content}}</article>
-    <footer><a href="{{source}}">View source on GitHub ↗</a><span>Panda Suite v{{version}}</span></footer>
+<body class="guide enhanced" data-page="{page}">
+  <a class="skip" href="#main">Skip to content</a>
+  {icons}
+{header}  <main>
+    <aside id="sidebar" aria-label="Documentation navigation">
+      <div class="heading">
+        <strong>Guides</strong>
+        <span>v{version}</span>
+      </div>
+      <form class="search" role="search" id="search-form">
+        <svg aria-hidden="true"><use href="#icon-search"/></svg>
+        <input id="search" type="search" aria-label="Search the docs" placeholder="Search the docs" autocomplete="off" aria-controls="search-results" aria-keyshortcuts="/">
+        <kbd aria-hidden="true">/</kbd>
+      </form>
+      <div id="search-status" class="sr-only" role="status"></div>
+      <div id="search-results" hidden></div>
+      <nav class="list" aria-label="Guides">{nav}</nav>
+    </aside>
+    <div class="reader" id="main" tabindex="-1">
+      <div class="heading">
+        <span class="mark" data-group="{group}"><svg aria-hidden="true"><use href="#icon-{icon}"/></svg></span>
+        <span>{group}</span>
+        {toc}
+      </div>
+      <article>{content}</article>
+      <footer>
+        <a href="https://github.com/refactorroom/panda-suite">GitHub ↗</a>
+        <a href="{source}">View source on GitHub ↗</a>
+        <a href="https://github.com/refactorroom/panda-suite/issues">Report a docs issue ↗</a>
+        <span>Panda Suite v{version}</span>
+      </footer>
+    </div>
   </main>
-  <aside class="on-page" aria-label="On this page"><p>On this page</p>{{toc}}<a class="help-link" href="https://github.com/refactorroom/panda-suite/issues">Report a docs issue ↗</a></aside>
-</div>
 </body>
 </html>
