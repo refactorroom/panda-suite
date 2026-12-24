@@ -1,8 +1,7 @@
 (() => {
   const root = document.documentElement;
-  const system = window.matchMedia('(prefers-color-scheme: dark)');
   const storageKey = 'panda-docs-theme';
-  let preference;
+  let preference = 'light';
   try {
     const stored = localStorage.getItem(storageKey);
     if (stored === 'light' || stored === 'dark') preference = stored;
@@ -11,10 +10,10 @@
   }
 
   function applyTheme() {
-    const theme = preference || (system.matches ? 'dark' : 'light');
+    const theme = preference;
     root.dataset.theme = theme;
     document.querySelector('meta[name="theme-color"]')
-      ?.setAttribute('content', theme === 'dark' ? '#181818' : '#392c73');
+      ?.setAttribute('content', theme === 'dark' ? '#121214' : '#ffffff');
     const toggle = document.querySelector('#theme-toggle');
     if (toggle) {
       // Name the theme the button switches to, so it never reads "Dark mode" on a dark page.
@@ -27,9 +26,6 @@
 
   // Run before the stylesheet so a saved dark theme does not flash light.
   applyTheme();
-  system.addEventListener('change', () => {
-    if (!preference) applyTheme();
-  });
   document.addEventListener('DOMContentLoaded', () => {
     applyTheme();
     document.querySelector('#theme-toggle').addEventListener('click', () => {
