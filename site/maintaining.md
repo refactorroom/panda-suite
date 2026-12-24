@@ -22,6 +22,7 @@ Open `http://localhost:8000`. The build creates `dist/`, which is ignored by Git
 - Edit `docs/usage.md` to update the complete usage guide. For a skill without a `docs/skills/` guide, the builder extracts its section from this file instead.
 - Edit `README.md` to update installation instructions. The builder extracts its installation section.
 - Edit `site/index.md` for home content, `site/home-template.html` for its layout, and `site/assets/home.css` for home styles. The guide pages use `site/template.html`.
+- Edit `site/reader.json` to group skills in the directory. Each row contains the skill slug, a Lucide icon name from `site/reader-icons.svg`, and a short summary. List each skill once. The builder uses the catalog for descriptions and invocation modes. It takes a standalone Codex prompt from each guide when available and otherwise shows the skill command.
 - Update the page list in `scripts/build-docs.py` when adding a guide. Add new skills to the usage guide and the builder's skill list together.
 - Keep commands grounded in actual host and installer behavior. Discovery checks do not prove interactive invocation.
 

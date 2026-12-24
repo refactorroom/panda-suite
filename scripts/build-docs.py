@@ -18,6 +18,42 @@ CATALOG = resolve_catalog(ROOT)
 SKILLS = [(n, n.replace('-', ' ').title()) for n in CATALOG]
 
 
+def render_directory(pages):
+    groups = json.loads((ROOT / 'site/reader.json').read_text())
+    entries = [slug for rows in groups.values() for slug, _, _ in rows]
+    if sorted(entries) != sorted(CATALOG):
+        raise ValueError('List every catalog skill exactly once in site/reader.json')
+
+    icons = (ROOT / 'site/reader-icons.svg').read_text()
+    template = (ROOT / 'site/reader-template.html').read_text()
+    panel = (ROOT / 'site/reader-panel.html').read_text()
+    navigation, panels = [], []
+    for group, rows in groups.items():
+        navigation.append(f'<section><h2>{html.escape(group)}</h2>')
+        for slug, icon, summary in rows:
+            if f'id="icon-{icon}"' not in icons:
+                raise ValueError(f'Missing icon for {slug}')
+            title, _, guide = pages[slug]
+            entry = CATALOG[slug]
+            # Reuse a standalone Codex example when the guide provides one.
+            examples = re.findall(r'^```[^\n]*\n(\$' + re.escape(slug) +
+                                  r'\b.*?)^```', guide, re.M | re.S)
+            # The specification guide opens with a Thai example. Prefer its English prompts here.
+            prompt = next((text.strip() for text in examples if not re.search('[ก-๙]', text)), '$' + slug)
+            navigation.append(
+                f'<a class="item" href="#{slug}"><svg aria-hidden="true"><use href="#icon-{icon}"/></svg>'
+                f'{html.escape(title)}<svg class="end" aria-hidden="true"><use href="#icon-arrow-right"/></svg></a>')
+            panels.append(panel.format(
+                slug=slug, icon=icon, group=html.escape(group), title=html.escape(title),
+                summary=html.escape(summary), description=html.escape(entry['description']),
+                mode=html.escape(entry['metadata']['invocation_mode']),
+                heading='Example prompt' if prompt != '$' + slug else 'Skill command',
+                prompt=html.escape(prompt)))
+        navigation.append('</section>')
+    return template.format(icons=icons, count=len(entries), navigation='\n'.join(navigation),
+                           panels='\n'.join(panels)), ' '.join(panels)
+
+
 def build():
     if OUT.exists():
         shutil.rmtree(OUT)
@@ -38,11 +74,7 @@ def build():
     add('installation', 'Installation', 'README.md', '# Install Panda Suite\n\n' + install)
     add('invocation-matrix', 'Invocation matrix', 'docs/invocation-matrix.md')
     add('usage', 'Complete usage guide', 'docs/usage.md')
-    catalog = '# Find your skill\n\nChoose a specialist directly, or let [Panda Lead](panda-lead.html) select the activities your task needs. Each guide explains when to use the skill, what to provide, how it works, its authorization boundaries, and many copyable example prompts with the results to expect.\n\n'
-    catalog += '| Skill | Use it for |\n| --- | --- |\n'
-    for name, entry in CATALOG.items():
-        catalog += f"| [{name}]({name}.html) | {entry['description']} ({entry['metadata']['invocation_mode']}) |\n"
-    add('skills', 'Skill directory', 'README.md', catalog)
+    add('skills', 'Skill directory', 'site/reader.json', '')
     packaged = {p.parent.name for p in (ROOT / 'skills').glob('*/SKILL.md')}
     assert packaged == {slug for slug, _ in SKILLS}, 'Update the site skill list for the packaged catalog'
     for slug, title in SKILLS:
@@ -167,6 +199,8 @@ def build():
         result = home_template if slug == 'index' else template
         for key, value in values.items():
             result = result.replace('{{' + key + '}}', value)
+        if slug == 'skills':
+            result, rendered = render_directory(pages)
         (OUT / (slug + '.html')).write_text(result)
         plain = html.unescape(re.sub('<[^>]+>', ' ', rendered))
         search.append({'title': title, 'url': slug + '.html', 'text': re.sub(r'\s+', ' ', plain)})
