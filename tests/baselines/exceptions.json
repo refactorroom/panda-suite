@@ -87,5 +87,160 @@
       "tokens": 1974,
       "trigger": "Any file digest or size change"
     }
+  },
+  "grants": {
+    "discovery": {
+      "old": 2914,
+      "limit": 3007,
+      "reason": "Expose the new design skill in the full profile.",
+      "review": null,
+      "trigger": "Re-review if either inventory changes or a requested limit increases.",
+      "from_revision": "25b85b687e80d7919af550d3e75520d363c29dad1da7945c521fae574ff50706",
+      "to_revision": "c8503c7225457f6004e8e340d58d88898c9a03698d85d46d547c62945df442b2"
+    },
+    "body": {
+      "old": 38201,
+      "limit": 39280,
+      "reason": "Include 785 design tokens and the net prior protocol changes.",
+      "review": null,
+      "trigger": "Re-review if either inventory changes or a requested limit increases.",
+      "from_revision": "25b85b687e80d7919af550d3e75520d363c29dad1da7945c521fae574ff50706",
+      "to_revision": "c8503c7225457f6004e8e340d58d88898c9a03698d85d46d547c62945df442b2"
+    },
+    "references": {
+      "old": 69963,
+      "limit": 75102,
+      "reason": "Include 4869 design tokens and the net prior protocol changes.",
+      "review": null,
+      "trigger": "Re-review if either inventory changes or a requested limit increases.",
+      "from_revision": "25b85b687e80d7919af550d3e75520d363c29dad1da7945c521fae574ff50706",
+      "to_revision": "c8503c7225457f6004e8e340d58d88898c9a03698d85d46d547c62945df442b2"
+    },
+    "fixed": {
+      "old": 21271,
+      "limit": 21619,
+      "reason": "Earlier protocol changes in Craft and Lead predate the design commit.",
+      "review": null,
+      "trigger": "Re-review if either inventory changes or a requested limit increases.",
+      "from_revision": "25b85b687e80d7919af550d3e75520d363c29dad1da7945c521fae574ff50706",
+      "to_revision": "c8503c7225457f6004e8e340d58d88898c9a03698d85d46d547c62945df442b2"
+    },
+    "expanded": {
+      "old": 24124,
+      "limit": 24470,
+      "reason": "Earlier protocol changes in Craft and Lead predate the design commit.",
+      "review": null,
+      "trigger": "Re-review if either inventory changes or a requested limit increases.",
+      "from_revision": "25b85b687e80d7919af550d3e75520d363c29dad1da7945c521fae574ff50706",
+      "to_revision": "c8503c7225457f6004e8e340d58d88898c9a03698d85d46d547c62945df442b2"
+    },
+    "defect": {
+      "old": 30458,
+      "limit": 30803,
+      "reason": "Earlier protocol changes in Craft and Lead predate the design commit.",
+      "review": null,
+      "trigger": "Re-review if either inventory changes or a requested limit increases.",
+      "from_revision": "25b85b687e80d7919af550d3e75520d363c29dad1da7945c521fae574ff50706",
+      "to_revision": "c8503c7225457f6004e8e340d58d88898c9a03698d85d46d547c62945df442b2"
+    },
+    "skills.panda-craft.body": {
+      "old": 1541,
+      "limit": 1716,
+      "reason": "Earlier protocol changes in Craft and Lead predate the design commit.",
+      "review": null,
+      "trigger": "Re-review if either inventory changes or a requested limit increases.",
+      "from_revision": "25b85b687e80d7919af550d3e75520d363c29dad1da7945c521fae574ff50706",
+      "to_revision": "c8503c7225457f6004e8e340d58d88898c9a03698d85d46d547c62945df442b2"
+    },
+    "skills.panda-craft.worst": {
+      "old": 4665,
+      "limit": 4897,
+      "reason": "Earlier protocol changes in Craft and Lead predate the design commit.",
+      "review": null,
+      "trigger": "Re-review if either inventory changes or a requested limit increases.",
+      "from_revision": "25b85b687e80d7919af550d3e75520d363c29dad1da7945c521fae574ff50706",
+      "to_revision": "c8503c7225457f6004e8e340d58d88898c9a03698d85d46d547c62945df442b2"
+    },
+    "skills.panda-design.discovery": {
+      "old": 0,
+      "limit": 93,
+      "reason": "Add the full-profile React and frontend design harness.",
+      "review": null,
+      "trigger": "Re-review if either inventory changes or a requested limit increases.",
+      "from_revision": "25b85b687e80d7919af550d3e75520d363c29dad1da7945c521fae574ff50706",
+      "to_revision": "c8503c7225457f6004e8e340d58d88898c9a03698d85d46d547c62945df442b2"
+    },
+    "skills.panda-design.body": {
+      "old": 0,
+      "limit": 785,
+      "reason": "Add the full-profile React and frontend design harness.",
+      "review": null,
+      "trigger": "Re-review if either inventory changes or a requested limit increases.",
+      "from_revision": "25b85b687e80d7919af550d3e75520d363c29dad1da7945c521fae574ff50706",
+      "to_revision": "c8503c7225457f6004e8e340d58d88898c9a03698d85d46d547c62945df442b2"
+    },
+    "skills.panda-design.largest": {
+      "old": 0,
+      "limit": 927,
+      "reason": "Add the full-profile React and frontend design harness.",
+      "review": null,
+      "trigger": "Re-review if either inventory changes or a requested limit increases.",
+      "from_revision": "25b85b687e80d7919af550d3e75520d363c29dad1da7945c521fae574ff50706",
+      "to_revision": "c8503c7225457f6004e8e340d58d88898c9a03698d85d46d547c62945df442b2"
+    },
+    "skills.panda-design.worst": {
+      "old": 0,
+      "limit": 7036,
+      "reason": "Add the full-profile React and frontend design harness.",
+      "review": null,
+      "trigger": "Re-review if either inventory changes or a requested limit increases.",
+      "from_revision": "25b85b687e80d7919af550d3e75520d363c29dad1da7945c521fae574ff50706",
+      "to_revision": "c8503c7225457f6004e8e340d58d88898c9a03698d85d46d547c62945df442b2"
+    },
+    "skills.panda-lead.body": {
+      "old": 1209,
+      "limit": 1346,
+      "reason": "Earlier protocol changes in Craft and Lead predate the design commit.",
+      "review": null,
+      "trigger": "Re-review if either inventory changes or a requested limit increases.",
+      "from_revision": "25b85b687e80d7919af550d3e75520d363c29dad1da7945c521fae574ff50706",
+      "to_revision": "c8503c7225457f6004e8e340d58d88898c9a03698d85d46d547c62945df442b2"
+    },
+    "skills.panda-lead.worst": {
+      "old": 7413,
+      "limit": 7769,
+      "reason": "Earlier protocol changes in Craft and Lead predate the design commit.",
+      "review": null,
+      "trigger": "Re-review if either inventory changes or a requested limit increases.",
+      "from_revision": "25b85b687e80d7919af550d3e75520d363c29dad1da7945c521fae574ff50706",
+      "to_revision": "c8503c7225457f6004e8e340d58d88898c9a03698d85d46d547c62945df442b2"
+    },
+    "chains.fixed.session": {
+      "old": 23825,
+      "limit": 24266,
+      "reason": "Include 93 additional discovery tokens plus inherited protocol costs.",
+      "review": null,
+      "trigger": "Re-review if either inventory changes or a requested limit increases.",
+      "from_revision": "25b85b687e80d7919af550d3e75520d363c29dad1da7945c521fae574ff50706",
+      "to_revision": "c8503c7225457f6004e8e340d58d88898c9a03698d85d46d547c62945df442b2"
+    },
+    "chains.expanded.session": {
+      "old": 26497,
+      "limit": 26936,
+      "reason": "Include 93 additional discovery tokens plus inherited protocol costs.",
+      "review": null,
+      "trigger": "Re-review if either inventory changes or a requested limit increases.",
+      "from_revision": "25b85b687e80d7919af550d3e75520d363c29dad1da7945c521fae574ff50706",
+      "to_revision": "c8503c7225457f6004e8e340d58d88898c9a03698d85d46d547c62945df442b2"
+    },
+    "chains.defect.session": {
+      "old": 32759,
+      "limit": 33197,
+      "reason": "Include 93 additional discovery tokens plus inherited protocol costs.",
+      "review": null,
+      "trigger": "Re-review if either inventory changes or a requested limit increases.",
+      "from_revision": "25b85b687e80d7919af550d3e75520d363c29dad1da7945c521fae574ff50706",
+      "to_revision": "c8503c7225457f6004e8e340d58d88898c9a03698d85d46d547c62945df442b2"
+    }
   }
 }
