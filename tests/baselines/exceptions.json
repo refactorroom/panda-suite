@@ -241,6 +241,249 @@
       "trigger": "Re-review if either inventory changes or a requested limit increases.",
       "from_revision": "25b85b687e80d7919af550d3e75520d363c29dad1da7945c521fae574ff50706",
       "to_revision": "c8503c7225457f6004e8e340d58d88898c9a03698d85d46d547c62945df442b2"
+    },
+    "skills.panda-brainstorm.body": {
+      "old": 1197,
+      "limit": 1198,
+      "from_revision": "c8503c7225457f6004e8e340d58d88898c9a03698d85d46d547c62945df442b2",
+      "to_revision": "25b85b687e80d7919af550d3e75520d363c29dad1da7945c521fae574ff50706",
+      "review": "Maintainer approved 27 T27 local transition limits for c8503c72 to 25b85b68.",
+      "reason": "Temporary reviewed restoration of the exact prior main inventory before policy-only promotion.",
+      "trigger": "Stop on either inventory, target, preservation or limit drift."
+    },
+    "skills.panda-brainstorm.worst": {
+      "old": 1789,
+      "limit": 1790,
+      "from_revision": "c8503c7225457f6004e8e340d58d88898c9a03698d85d46d547c62945df442b2",
+      "to_revision": "25b85b687e80d7919af550d3e75520d363c29dad1da7945c521fae574ff50706",
+      "review": "Maintainer approved 27 T27 local transition limits for c8503c72 to 25b85b68.",
+      "reason": "Temporary reviewed restoration of the exact prior main inventory before policy-only promotion.",
+      "trigger": "Stop on either inventory, target, preservation or limit drift."
+    },
+    "skills.panda-cognitive.largest": {
+      "old": 1307,
+      "limit": 1308,
+      "from_revision": "c8503c7225457f6004e8e340d58d88898c9a03698d85d46d547c62945df442b2",
+      "to_revision": "25b85b687e80d7919af550d3e75520d363c29dad1da7945c521fae574ff50706",
+      "review": "Maintainer approved 27 T27 local transition limits for c8503c72 to 25b85b68.",
+      "reason": "Temporary reviewed restoration of the exact prior main inventory before policy-only promotion.",
+      "trigger": "Stop on either inventory, target, preservation or limit drift."
+    },
+    "skills.panda-cognitive.worst": {
+      "old": 4917,
+      "limit": 4918,
+      "from_revision": "c8503c7225457f6004e8e340d58d88898c9a03698d85d46d547c62945df442b2",
+      "to_revision": "25b85b687e80d7919af550d3e75520d363c29dad1da7945c521fae574ff50706",
+      "review": "Maintainer approved 27 T27 local transition limits for c8503c72 to 25b85b68.",
+      "reason": "Temporary reviewed restoration of the exact prior main inventory before policy-only promotion.",
+      "trigger": "Stop on either inventory, target, preservation or limit drift."
+    },
+    "skills.panda-debugger.worst": {
+      "old": 6333,
+      "limit": 6334,
+      "from_revision": "c8503c7225457f6004e8e340d58d88898c9a03698d85d46d547c62945df442b2",
+      "to_revision": "25b85b687e80d7919af550d3e75520d363c29dad1da7945c521fae574ff50706",
+      "review": "Maintainer approved 27 T27 local transition limits for c8503c72 to 25b85b68.",
+      "reason": "Temporary reviewed restoration of the exact prior main inventory before policy-only promotion.",
+      "trigger": "Stop on either inventory, target, preservation or limit drift."
+    },
+    "skills.panda-execute.body": {
+      "old": 1530,
+      "limit": 1531,
+      "from_revision": "c8503c7225457f6004e8e340d58d88898c9a03698d85d46d547c62945df442b2",
+      "to_revision": "25b85b687e80d7919af550d3e75520d363c29dad1da7945c521fae574ff50706",
+      "review": "Maintainer approved 27 T27 local transition limits for c8503c72 to 25b85b68.",
+      "reason": "Temporary reviewed restoration of the exact prior main inventory before policy-only promotion.",
+      "trigger": "Stop on either inventory, target, preservation or limit drift."
+    },
+    "skills.panda-execute.largest": {
+      "old": 1251,
+      "limit": 1253,
+      "from_revision": "c8503c7225457f6004e8e340d58d88898c9a03698d85d46d547c62945df442b2",
+      "to_revision": "25b85b687e80d7919af550d3e75520d363c29dad1da7945c521fae574ff50706",
+      "review": "Maintainer approved 27 T27 local transition limits for c8503c72 to 25b85b68.",
+      "reason": "Temporary reviewed restoration of the exact prior main inventory before policy-only promotion.",
+      "trigger": "Stop on either inventory, target, preservation or limit drift."
+    },
+    "skills.panda-execute.worst": {
+      "old": 5622,
+      "limit": 5625,
+      "from_revision": "c8503c7225457f6004e8e340d58d88898c9a03698d85d46d547c62945df442b2",
+      "to_revision": "25b85b687e80d7919af550d3e75520d363c29dad1da7945c521fae574ff50706",
+      "review": "Maintainer approved 27 T27 local transition limits for c8503c72 to 25b85b68.",
+      "reason": "Temporary reviewed restoration of the exact prior main inventory before policy-only promotion.",
+      "trigger": "Stop on either inventory, target, preservation or limit drift."
+    },
+    "skills.panda-git.body": {
+      "old": 1693,
+      "limit": 1696,
+      "from_revision": "c8503c7225457f6004e8e340d58d88898c9a03698d85d46d547c62945df442b2",
+      "to_revision": "25b85b687e80d7919af550d3e75520d363c29dad1da7945c521fae574ff50706",
+      "review": "Maintainer approved 27 T27 local transition limits for c8503c72 to 25b85b68.",
+      "reason": "Temporary reviewed restoration of the exact prior main inventory before policy-only promotion.",
+      "trigger": "Stop on either inventory, target, preservation or limit drift."
+    },
+    "skills.panda-git.worst": {
+      "old": 4535,
+      "limit": 4538,
+      "from_revision": "c8503c7225457f6004e8e340d58d88898c9a03698d85d46d547c62945df442b2",
+      "to_revision": "25b85b687e80d7919af550d3e75520d363c29dad1da7945c521fae574ff50706",
+      "review": "Maintainer approved 27 T27 local transition limits for c8503c72 to 25b85b68.",
+      "reason": "Temporary reviewed restoration of the exact prior main inventory before policy-only promotion.",
+      "trigger": "Stop on either inventory, target, preservation or limit drift."
+    },
+    "skills.panda-impact.body": {
+      "old": 966,
+      "limit": 967,
+      "from_revision": "c8503c7225457f6004e8e340d58d88898c9a03698d85d46d547c62945df442b2",
+      "to_revision": "25b85b687e80d7919af550d3e75520d363c29dad1da7945c521fae574ff50706",
+      "review": "Maintainer approved 27 T27 local transition limits for c8503c72 to 25b85b68.",
+      "reason": "Temporary reviewed restoration of the exact prior main inventory before policy-only promotion.",
+      "trigger": "Stop on either inventory, target, preservation or limit drift."
+    },
+    "skills.panda-impact.worst": {
+      "old": 1062,
+      "limit": 1063,
+      "from_revision": "c8503c7225457f6004e8e340d58d88898c9a03698d85d46d547c62945df442b2",
+      "to_revision": "25b85b687e80d7919af550d3e75520d363c29dad1da7945c521fae574ff50706",
+      "review": "Maintainer approved 27 T27 local transition limits for c8503c72 to 25b85b68.",
+      "reason": "Temporary reviewed restoration of the exact prior main inventory before policy-only promotion.",
+      "trigger": "Stop on either inventory, target, preservation or limit drift."
+    },
+    "skills.panda-plan.body": {
+      "old": 1401,
+      "limit": 1402,
+      "from_revision": "c8503c7225457f6004e8e340d58d88898c9a03698d85d46d547c62945df442b2",
+      "to_revision": "25b85b687e80d7919af550d3e75520d363c29dad1da7945c521fae574ff50706",
+      "review": "Maintainer approved 27 T27 local transition limits for c8503c72 to 25b85b68.",
+      "reason": "Temporary reviewed restoration of the exact prior main inventory before policy-only promotion.",
+      "trigger": "Stop on either inventory, target, preservation or limit drift."
+    },
+    "skills.panda-plan.largest": {
+      "old": 1064,
+      "limit": 1066,
+      "from_revision": "c8503c7225457f6004e8e340d58d88898c9a03698d85d46d547c62945df442b2",
+      "to_revision": "25b85b687e80d7919af550d3e75520d363c29dad1da7945c521fae574ff50706",
+      "review": "Maintainer approved 27 T27 local transition limits for c8503c72 to 25b85b68.",
+      "reason": "Temporary reviewed restoration of the exact prior main inventory before policy-only promotion.",
+      "trigger": "Stop on either inventory, target, preservation or limit drift."
+    },
+    "skills.panda-plan.worst": {
+      "old": 6340,
+      "limit": 6343,
+      "from_revision": "c8503c7225457f6004e8e340d58d88898c9a03698d85d46d547c62945df442b2",
+      "to_revision": "25b85b687e80d7919af550d3e75520d363c29dad1da7945c521fae574ff50706",
+      "review": "Maintainer approved 27 T27 local transition limits for c8503c72 to 25b85b68.",
+      "reason": "Temporary reviewed restoration of the exact prior main inventory before policy-only promotion.",
+      "trigger": "Stop on either inventory, target, preservation or limit drift."
+    },
+    "skills.panda-release.body": {
+      "old": 1217,
+      "limit": 1220,
+      "from_revision": "c8503c7225457f6004e8e340d58d88898c9a03698d85d46d547c62945df442b2",
+      "to_revision": "25b85b687e80d7919af550d3e75520d363c29dad1da7945c521fae574ff50706",
+      "review": "Maintainer approved 27 T27 local transition limits for c8503c72 to 25b85b68.",
+      "reason": "Temporary reviewed restoration of the exact prior main inventory before policy-only promotion.",
+      "trigger": "Stop on either inventory, target, preservation or limit drift."
+    },
+    "skills.panda-release.worst": {
+      "old": 1311,
+      "limit": 1314,
+      "from_revision": "c8503c7225457f6004e8e340d58d88898c9a03698d85d46d547c62945df442b2",
+      "to_revision": "25b85b687e80d7919af550d3e75520d363c29dad1da7945c521fae574ff50706",
+      "review": "Maintainer approved 27 T27 local transition limits for c8503c72 to 25b85b68.",
+      "reason": "Temporary reviewed restoration of the exact prior main inventory before policy-only promotion.",
+      "trigger": "Stop on either inventory, target, preservation or limit drift."
+    },
+    "skills.panda-requirements.body": {
+      "old": 1105,
+      "limit": 1106,
+      "from_revision": "c8503c7225457f6004e8e340d58d88898c9a03698d85d46d547c62945df442b2",
+      "to_revision": "25b85b687e80d7919af550d3e75520d363c29dad1da7945c521fae574ff50706",
+      "review": "Maintainer approved 27 T27 local transition limits for c8503c72 to 25b85b68.",
+      "reason": "Temporary reviewed restoration of the exact prior main inventory before policy-only promotion.",
+      "trigger": "Stop on either inventory, target, preservation or limit drift."
+    },
+    "skills.panda-requirements.worst": {
+      "old": 1495,
+      "limit": 1496,
+      "from_revision": "c8503c7225457f6004e8e340d58d88898c9a03698d85d46d547c62945df442b2",
+      "to_revision": "25b85b687e80d7919af550d3e75520d363c29dad1da7945c521fae574ff50706",
+      "review": "Maintainer approved 27 T27 local transition limits for c8503c72 to 25b85b68.",
+      "reason": "Temporary reviewed restoration of the exact prior main inventory before policy-only promotion.",
+      "trigger": "Stop on either inventory, target, preservation or limit drift."
+    },
+    "skills.panda-review.body": {
+      "old": 1506,
+      "limit": 1508,
+      "from_revision": "c8503c7225457f6004e8e340d58d88898c9a03698d85d46d547c62945df442b2",
+      "to_revision": "25b85b687e80d7919af550d3e75520d363c29dad1da7945c521fae574ff50706",
+      "review": "Maintainer approved 27 T27 local transition limits for c8503c72 to 25b85b68.",
+      "reason": "Temporary reviewed restoration of the exact prior main inventory before policy-only promotion.",
+      "trigger": "Stop on either inventory, target, preservation or limit drift."
+    },
+    "skills.panda-review.worst": {
+      "old": 1888,
+      "limit": 1890,
+      "from_revision": "c8503c7225457f6004e8e340d58d88898c9a03698d85d46d547c62945df442b2",
+      "to_revision": "25b85b687e80d7919af550d3e75520d363c29dad1da7945c521fae574ff50706",
+      "review": "Maintainer approved 27 T27 local transition limits for c8503c72 to 25b85b68.",
+      "reason": "Temporary reviewed restoration of the exact prior main inventory before policy-only promotion.",
+      "trigger": "Stop on either inventory, target, preservation or limit drift."
+    },
+    "skills.panda-skill-lab.body": {
+      "old": 1474,
+      "limit": 1475,
+      "from_revision": "c8503c7225457f6004e8e340d58d88898c9a03698d85d46d547c62945df442b2",
+      "to_revision": "25b85b687e80d7919af550d3e75520d363c29dad1da7945c521fae574ff50706",
+      "review": "Maintainer approved 27 T27 local transition limits for c8503c72 to 25b85b68.",
+      "reason": "Temporary reviewed restoration of the exact prior main inventory before policy-only promotion.",
+      "trigger": "Stop on either inventory, target, preservation or limit drift."
+    },
+    "skills.panda-skill-lab.worst": {
+      "old": 3288,
+      "limit": 3289,
+      "from_revision": "c8503c7225457f6004e8e340d58d88898c9a03698d85d46d547c62945df442b2",
+      "to_revision": "25b85b687e80d7919af550d3e75520d363c29dad1da7945c521fae574ff50706",
+      "review": "Maintainer approved 27 T27 local transition limits for c8503c72 to 25b85b68.",
+      "reason": "Temporary reviewed restoration of the exact prior main inventory before policy-only promotion.",
+      "trigger": "Stop on either inventory, target, preservation or limit drift."
+    },
+    "skills.panda-spec.body": {
+      "old": 1314,
+      "limit": 1316,
+      "from_revision": "c8503c7225457f6004e8e340d58d88898c9a03698d85d46d547c62945df442b2",
+      "to_revision": "25b85b687e80d7919af550d3e75520d363c29dad1da7945c521fae574ff50706",
+      "review": "Maintainer approved 27 T27 local transition limits for c8503c72 to 25b85b68.",
+      "reason": "Temporary reviewed restoration of the exact prior main inventory before policy-only promotion.",
+      "trigger": "Stop on either inventory, target, preservation or limit drift."
+    },
+    "skills.panda-spec.worst": {
+      "old": 2297,
+      "limit": 2299,
+      "from_revision": "c8503c7225457f6004e8e340d58d88898c9a03698d85d46d547c62945df442b2",
+      "to_revision": "25b85b687e80d7919af550d3e75520d363c29dad1da7945c521fae574ff50706",
+      "review": "Maintainer approved 27 T27 local transition limits for c8503c72 to 25b85b68.",
+      "reason": "Temporary reviewed restoration of the exact prior main inventory before policy-only promotion.",
+      "trigger": "Stop on either inventory, target, preservation or limit drift."
+    },
+    "skills.panda-test.body": {
+      "old": 1722,
+      "limit": 1724,
+      "from_revision": "c8503c7225457f6004e8e340d58d88898c9a03698d85d46d547c62945df442b2",
+      "to_revision": "25b85b687e80d7919af550d3e75520d363c29dad1da7945c521fae574ff50706",
+      "review": "Maintainer approved 27 T27 local transition limits for c8503c72 to 25b85b68.",
+      "reason": "Temporary reviewed restoration of the exact prior main inventory before policy-only promotion.",
+      "trigger": "Stop on either inventory, target, preservation or limit drift."
+    },
+    "skills.panda-test.worst": {
+      "old": 2552,
+      "limit": 2554,
+      "from_revision": "c8503c7225457f6004e8e340d58d88898c9a03698d85d46d547c62945df442b2",
+      "to_revision": "25b85b687e80d7919af550d3e75520d363c29dad1da7945c521fae574ff50706",
+      "review": "Maintainer approved 27 T27 local transition limits for c8503c72 to 25b85b68.",
+      "reason": "Temporary reviewed restoration of the exact prior main inventory before policy-only promotion.",
+      "trigger": "Stop on either inventory, target, preservation or limit drift."
     }
   }
 }
