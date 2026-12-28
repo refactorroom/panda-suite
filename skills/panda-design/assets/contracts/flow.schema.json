@@ -1,0 +1,99 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "version": {
+      "enum": [
+        "1.0"
+      ]
+    },
+    "id": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "user": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "goal": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "context": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "friction": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "hierarchy": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "navigation": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "completion": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "branches": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "precondition": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "action": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "expected": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "recovery": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "test": {
+            "type": "string",
+            "pattern": "\\S"
+          }
+        },
+        "required": [
+          "id",
+          "precondition",
+          "action",
+          "expected",
+          "recovery",
+          "test"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    }
+  },
+  "required": [
+    "version",
+    "id",
+    "user",
+    "goal",
+    "context",
+    "friction",
+    "hierarchy",
+    "navigation",
+    "completion",
+    "branches"
+  ],
+  "additionalProperties": false
+}

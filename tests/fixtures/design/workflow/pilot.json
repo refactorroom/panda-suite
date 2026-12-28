@@ -1,0 +1,14 @@
+{
+  "base": {
+    "provider": "theme",
+    "import": "mui",
+    "api": "approve",
+    "note": "original"
+  },
+  "pilot": {
+    "provider": "local",
+    "import": "shadcn",
+    "api": "approve",
+    "note": "retained"
+  }
+}

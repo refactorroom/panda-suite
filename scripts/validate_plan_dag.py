@@ -42,11 +42,80 @@ def intersects(a, b):
                 return (x, y)
 
 
+PLACEHOLDERS = {"", "todo", "tbd", "...", "-", "n/a", "none"}
+
+
+def resource_id(value):
+    """Use one spelling for equivalent resource names before comparing them."""
+    name = unicodedata.normalize("NFKC", value).strip().casefold()
+    kind, sep, key = name.partition(":")
+    if not sep:
+        return name
+    kind, key = kind.strip(), key.strip()
+    if not kind or not key or kind == "unknown":
+        return "unknown"
+    if kind == "database":
+        kind = "db"
+    if kind == "port" and key.isdecimal():
+        key = str(int(key))
+    return f"{kind}:{key}"
+
+
+def resolve_resources(graph, aliases):
+    """Resolve owner-supplied aliases on a copy before admission, including resume.
+
+    Use alias:<name> for unresolved handles. Without a binding they run alone.
+    Never infer a binding or permission from the plan narrative.
+    """
+    if graph["schema_version"] != 2:
+        raise ValueError("resource aliases require v2")
+    mapping = {}
+    for source, dest in aliases.items():
+        key, target = resource_id(source), resource_id(dest)
+        if not key or not target or key == "unknown" or key in mapping:
+            raise ValueError("invalid or ambiguous resource alias")
+        mapping[key] = target
+
+    def resolve(value):
+        name = resource_id(value)
+        seen = set()
+        while name in mapping:
+            if name in seen:
+                raise ValueError("cyclic resource alias")
+            seen.add(name)
+            name = mapping[name]
+        return name
+
+    tasks = []
+    for task in graph["tasks"]:
+        names = [resolve(name) for name in task["shared_mutable_state"]]
+        if len(set(names)) != len(names):
+            raise ValueError("duplicate resource after alias resolution")
+        tasks.append(dict(task, shared_mutable_state=names))
+    return dict(graph, tasks=tasks)
+
+
 def validate_graph(graph, root=ROOT):
-    schema = read_json(ROOT / "tests/schemas/plan.schema.json")
+    version = graph.get("schema_version") if isinstance(graph, dict) else None
+    if type(version) is not int or version not in (1, 2):
+        return ["unsupported plan schema version"]
+    filename = "plan.schema.json" if version == 1 else "plan-v2.schema.json"
+    schema = read_json(ROOT / "tests/schemas" / filename)
     errors = [e.message for e in jsonschema.Draft202012Validator(schema).iter_errors(graph)]
     if errors:
         return errors
+    if version == 2:
+        try:
+            resolve_resources(graph, {})
+        except ValueError as error:
+            errors.append(str(error))
+        if graph["integration_cmd"] is not None and graph["integration_cmd"].strip().lower() in PLACEHOLDERS:
+            errors.append("placeholder integration check")
+        for task in graph["tasks"]:
+            check = task["acceptance_check"]
+            if (check.get("command") != task["verify_cmd"]
+                    or any(value.strip().lower() in PLACEHOLDERS for value in check.values())):
+                errors.append(f"{task['id']}: invalid acceptance check")
     tasks = {t["id"]: t for t in graph["tasks"]}
     if len(tasks) != len(graph["tasks"]):
         errors.append("duplicate ID")
@@ -86,21 +155,15 @@ class PlanIssue(ValueError):
             self.diagnostic["task"] = task
 
 
-def manual(body, prefix, task=None):
+def manual(body, prefix, task=None, check=None):
     for field in ("action", "expected"):
         matches = re.findall(r"(?mi)^[ \t]*" + prefix + " " + field + r":[ \t]*(.*)$", body)
-        if len(matches) != 1 or matches[0].strip().lower() in (
-            "",
-            "todo",
-            "tbd",
-            "...",
-            "-",
-            "n/a",
-            "none",
-        ):
+        if len(matches) != 1 or matches[0].strip().lower() in PLACEHOLDERS:
             raise PlanIssue(
                 "Provide exactly one non-placeholder " + prefix + " " + field + ": line.", task
             )
+        if check and matches[0].strip() != check[field]:
+            raise PlanIssue("Match the manual acceptance check to its task prose.", task)
 
 
 def parse_plan(markdown, *, root):
@@ -180,29 +243,47 @@ def parse_plan(markdown, *, root):
                 task["id"],
             )
         if task["verify_cmd"] is None:
-            manual("\n".join(body), "Manual", task["id"])
+            manual("\n".join(body), "Manual", task["id"], task.get("acceptance_check"))
     if graph["integration_cmd"] is None:
         manual("\n".join(outside), "Manual integration")
     return graph
 
 
 def frontier(graph, verified, running, blocked, limit):
-    """Caller withholds tasks without authority or inputs. Use limit one for unknown effects."""
+    """Admit from a validated graph. Callers resolve project aliases and block denied IDs."""
+    if type(limit) is not int or limit < 0:
+        raise ValueError("expected nonnegative capacity")
+    if graph["schema_version"] == 2:
+        graph = resolve_resources(graph, {})
     tasks = {t["id"]: t for t in graph["tasks"]}
+    verified, running, blocked = set(verified), set(running), set(blocked)
     active = [tasks[k] for k in running]
+
+    def effects(task):
+        # Preserve distinct handles until the owner has supplied live bindings.
+        return {"unknown" if r.startswith("alias:") else r
+                for r in task.get("shared_mutable_state", ())}
+
+    reserved = {r for task in active for r in effects(task)}
     batch = []
-    for key in sorted(tasks.keys() - set(verified) - set(running) - set(blocked)):
-        t = tasks[key]
-        if len(batch) >= limit or not set(t["depends_on"]) <= set(verified):
+    for key in sorted(tasks.keys() - verified - running - blocked):
+        if len(active) >= limit or "unknown" in reserved:
+            break
+        task = tasks[key]
+        if not set(task["depends_on"]) <= verified - running - blocked:
+            continue
+        resources = effects(task)
+        if reserved.intersection(resources) or (active and "unknown" in resources):
             continue
         if any(
-            intersects(t["owns_paths"], a["read_paths"] + a["owns_paths"])
-            or intersects(t["read_paths"], a["owns_paths"])
+            intersects(task["owns_paths"], a["read_paths"] + a["owns_paths"])
+            or intersects(task["read_paths"], a["owns_paths"])
             for a in active
         ):
             continue
         batch.append(key)
-        active.append(t)
+        active.append(task)
+        reserved.update(resources)
     return batch
 
 

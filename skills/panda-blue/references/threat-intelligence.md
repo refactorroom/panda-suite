@@ -121,5 +121,5 @@ fresh. Exit 3: some source stale, unavailable or failed; the output says which.
 Exit 2: refused input. No scheduler or monitoring is active; scheduled refresh
 needs a user-configured job (see `docs/panda-blue/scheduling.md` in the Suite checkout), and reports must say monitoring is not running.
 
-Use `panda-write` for polished reports when available; keep source URLs, dates and
+Suggest `panda-write` for reports. Keep source URLs, dates and
 limitations from `intelligence.json`.

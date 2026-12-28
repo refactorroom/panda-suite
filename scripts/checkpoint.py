@@ -12,13 +12,22 @@ import jsonschema
 
 if __package__:
     from .catalog import ROOT, digest, read_json
-    from .validate_plan_dag import parse_plan, safe, validate_graph
+    from .validate_plan_dag import frontier, parse_plan, resolve_resources, safe, validate_graph
 else:
     from catalog import ROOT, digest, read_json
-    from validate_plan_dag import parse_plan, safe, validate_graph
+    from validate_plan_dag import frontier, parse_plan, resolve_resources, safe, validate_graph
 
 
-def validate_checkpoint(record, plan_bytes, root):
+def compatible_batch(graph, completed, batch):
+    """Replay admission for exactly these members with their current resource bindings."""
+    if not batch:
+        return True
+    withheld = {t["id"] for t in graph["tasks"]} - batch - completed
+    return set(frontier(graph, completed - batch, (), withheld, len(batch))) == batch
+
+
+def validate_checkpoint(record, plan_bytes, root, *, aliases=None):
+    """Bind exact saved bytes to a validated graph before applying trusted project aliases."""
     schema = read_json(ROOT / "tests/schemas/checkpoint.schema.json")
     errors = [e.message for e in jsonschema.Draft202012Validator(schema).iter_errors(record)]
     if errors:
@@ -55,6 +64,20 @@ def validate_checkpoint(record, plan_bytes, root):
             errors.append(f"{k}: ambiguous criterion evidence")
         proof[k, e["criterion"]] = e["result"]
         revisions.setdefault(k, set()).add(e["revision"])
+    if graph["schema_version"] == 2:
+        if aliases is not None:
+            try:
+                graph = resolve_resources(graph, aliases)
+            except ValueError as error:
+                return [str(error)]
+        # A checkpoint describes one joint batch. Never silently shrink its membership.
+        integrated = {task for task, criterion in proof if criterion == "integration"}
+        if integrated - joint:
+            errors.append("integration evidence outside joint batch")
+        completed = set(record["completed"])
+        for batch in (joint & completed, set(record["in_progress"])):
+            if not compatible_batch(graph, completed, batch):
+                errors.append("incompatible batch or missing predecessor")
     if joint.intersection(record["completed"]):
         if not joint.issubset(record["completed"]):
             errors.append("incomplete joint batch")
@@ -88,7 +111,11 @@ def validate_checkpoint(record, plan_bytes, root):
 
 
 def reconcile(record, current):
-    """current is independently verified graph, scope, decisions and fresh pass IDs."""
+    """Recheck a validated checkpoint against independent present-day evidence.
+
+    For v2 supply the graph resolved with current project aliases, actual
+    joint_tasks, integration_revision and fresh pass IDs. Admission still requires a live frontier with current caller blocks.
+    """
     graph = current["graph"]
     deps = {t["id"]: set(t["depends_on"]) for t in graph["tasks"]}
     done = set(record["completed"])
@@ -103,6 +130,12 @@ def reconcile(record, current):
     ):
         eligible.clear()
     joint = set(record.get("joint_tasks", []))
+    if graph["schema_version"] == 2:
+        observed = set(current.get("joint_tasks", ()))
+        revisions = {e["revision"] for e in record["evidence"] if e["task"] in joint}
+        if (observed != joint or not compatible_batch(graph, done, joint)
+                or (joint and revisions != {current.get("integration_revision")})):
+            eligible -= joint | observed
     eligible -= set(current.get("blocked", []))
     while True:
         prior = eligible.copy()
@@ -155,11 +188,11 @@ def review_trace(record, current):
     )
 
 
-def save(record, plan_bytes, root, *, authorized=False, redacted=False):
+def save(record, plan_bytes, root, *, authorized=False, redacted=False, aliases=None):
     if not authorized or not redacted or not root.is_absolute() or root.resolve() != root:
         raise PermissionError("confirmed root, permission and redaction required")
     record = dict(record, snapshot_id="s" + secrets.token_hex(16))
-    errors = validate_checkpoint(record, plan_bytes, root)
+    errors = validate_checkpoint(record, plan_bytes, root, aliases=aliases)
     if errors:
         raise ValueError(errors)
     relative = f".panda-suite/checkpoints/{record['plan_id']}/{record['snapshot_id']}.json"

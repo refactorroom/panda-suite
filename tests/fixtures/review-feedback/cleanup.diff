@@ -1,0 +1,23 @@
+--- a/adapter.py
++++ b/adapter.py
+@@ -1,18 +1,7 @@
+-def _future(value):
+-    return value
+-
+-
+-def _forward(value):
+-    return _future(value)
+-
+-
+-def quantity(value, allowed):
+-    # Check whether the user is allowed.
++def quantity(value: int, allowed: bool) -> int:
+     if allowed is not True:
+         raise PermissionError("permission required")
+-    if False:
+-        return -1
+-    return _forward(value)
++    return value
+
+
+ def legacy(payload, allowed):

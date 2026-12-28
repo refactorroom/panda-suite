@@ -6,6 +6,9 @@ const { spawnSync } = require('node:child_process');
 const { failure } = require('./diagnostics');
 const version = require('../package.json').version;
 const platform = process.platform + '-' + process.arch;
+// Bind the CLI to the reader sources, schemas and dependency pins even within a suite version.
+const readerDigest = '49c177c12bef11b95cf69152a0b939b2eee91c708eee7ef21ca51a33c248c812';
+const { hash: sha256, strictJSON } = require('./state');
 function location() {
   const home = fs.realpathSync(os.homedir());
   const dir = path.join(home, '.panda-suite', 'validators', version, platform);
@@ -14,15 +17,31 @@ function location() {
     const file = path.join(dir, name);
     if (fs.realpathSync(file) !== file || !fs.statSync(file).isFile()) throw Error();
   }
-  const info = JSON.parse(fs.readFileSync(path.join(dir, 'runtime.json'), 'utf8'));
+  fs.accessSync(path.join(dir, 'bin/python3.12'), fs.constants.X_OK);
+  const info = strictJSON(fs.readFileSync(path.join(dir, 'runtime.json'), 'utf8'));
   if (info.version !== version || info.platform !== platform || !/^3\.12\./.test(info.python))
     throw Error();
+  if (sha256(JSON.stringify([info.dependencies, info.readers])) !== readerDigest) throw Error();
+  for (const [name, expected] of Object.entries(info.readers)) {
+    const file = path.join(dir, name);
+    if (
+      fs.realpathSync(file) !== file ||
+      !fs.statSync(file).isFile() ||
+      sha256(fs.readFileSync(file)) !== expected
+    )
+      throw Error();
+  }
   return dir;
 }
 function validatorAvailability() {
   try {
     location();
-    return { available: true, version, platform };
+    return {
+      available: true,
+      version,
+      platform,
+      artifacts: { plan: [1, 2], worker: [1, 2], checkpoint: [1] },
+    };
   } catch {
     return {
       available: false,

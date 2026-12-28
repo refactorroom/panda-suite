@@ -1,6 +1,8 @@
 ---
 name: panda-invaris
-description: Inspect, author, run, and interpret Invaris harnesses, guardrail challenges, mutations, and campaigns when project verification or check effectiveness needs evidence. Gate writes.
+description: Inspect, author and execute Invaris harnesses, guardrails, mutations and campaigns. Gate writes.
+tier: discipline
+disable-model-invocation: false
 metadata:
   invocation_mode: hybrid
   profile: security
@@ -10,8 +12,7 @@ metadata:
 
 # Panda Invaris
 
-Run configured checks or assess detection of a specific change. Use Evaris
-for agent or skill evaluation. Invaris works independently.
+Check guards or challenge a change independently. Evaris evaluates agents.
 
 ## Workflow
 
@@ -31,9 +32,10 @@ for agent or skill evaluation. Invaris works independently.
    requested order. Missing, skipped or duplicate selections exit 2.
    With validity-result tsc distinguish source diagnostics from inconclusive
    setup failures. Include available failed-stage and baseline explain details.
-4. Inspect native evidence, coverage and policy. A passing baseline cannot
-   prove detection. Separate structured proof from weak legacy markers,
-   PROVEN from UNPROVEN and INCONCLUSIVE, KILLED from SURVIVED, INVALID
+4. Bind evidence, coverage and policy to the revision. Keep fallback results
+   separate. A passing baseline cannot prove detection. Distinguish
+   structured evidence from weak legacy markers, PROVEN from UNPROVEN
+   and INCONCLUSIVE, KILLED from SURVIVED, INVALID
    and INCONCLUSIVE. Preserve mixed, incomplete, filtered and ineligible
    results. Never count missing scores, exit 2, timeout, missing tools,
    refusal or invalid evidence as success. Use action-specific exit semantics.

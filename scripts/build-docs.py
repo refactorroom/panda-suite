@@ -106,8 +106,8 @@ def build():
         if slug in ('panda-red', 'panda-blue'):
             add(slug, title, f'docs/{slug}/README.md')
             continue
-        if slug == 'panda-logo':
-            add(slug, title, 'docs/panda-logo.md')
+        if slug in ('panda-logo', 'panda-design'):
+            add(slug, title, f'docs/{slug}.md')
             continue
         intro = ('Examples use **standalone Codex** names. For a Codex plugin, use '
                  '`$panda-suite:' + slug + '`; for a Claude Code plugin, use '
@@ -137,6 +137,7 @@ def build():
         ('release-v1-1-1', 'Release v1.1.1', 'docs/v1.1.1.md'),
         ('release-v1-2-0', 'Release v1.2.0', 'docs/v1.2.0.md'),
         ('release-v1-6-2', 'Release v1.6.2', 'docs/v1.6.2.md'),
+        ('release-v2-3-0', 'Upgrade to v2.3.0', 'docs/v2.3.0.md'),
         ('release-v2-2-0', 'Release v2.2.0', 'docs/v2.2.0.md'),
         ('validator-distribution', 'Offline validator', 'docs/validator-distribution.md'),
         ('release-v2-1-0', 'Release v2.1.0', 'docs/v2.1.0.md'),
@@ -172,7 +173,8 @@ def build():
                      if slug not in {s for s, _ in SKILLS} | {'skills', 'installation'}}
     source_routes['README.md'] = 'index.html'
     source_routes['docs/usage.md'] = 'usage.html'
-    source_routes['docs/panda-logo.md'] = 'panda-logo.html'
+    for slug in ('panda-logo', 'panda-design'):
+        source_routes[f'docs/{slug}.md'] = slug + '.html'
     source_routes['docs/panda-red/README.md'] = 'panda-red.html'
     source_routes['docs/panda-blue/README.md'] = 'panda-blue.html'
     for slug, _ in SKILLS:

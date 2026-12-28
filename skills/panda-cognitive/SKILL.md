@@ -1,6 +1,8 @@
 ---
 name: panda-cognitive
-description: Recover constraints, evidence and unfinished work after interruptions, context loss or repeated failure. Use for explicit adaptive reasoning support. Ordinary tasks stay direct. No implicit edits.
+description: Recover constraints, evidence and unfinished work after interruption, context loss or repeated failure. No implicit edits.
+tier: discipline
+disable-model-invocation: false
 metadata:
   invocation_mode: model-allowed
   profile: full

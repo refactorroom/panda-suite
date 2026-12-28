@@ -1,0 +1,102 @@
+{
+  "commit": "8155cf9b171bdfdbf357257725a1e04fc0cd07c4",
+  "inventory_sha256": "25b85b687e80d7919af550d3e75520d363c29dad1da7945c521fae574ff50706",
+  "modes": {
+    "buddhist-method": "hybrid",
+    "panda-blue": "hybrid",
+    "panda-brainstorm": "model-allowed",
+    "panda-clean": "user-only",
+    "panda-cognitive": "model-allowed",
+    "panda-craft": "user-only",
+    "panda-debugger": "model-allowed",
+    "panda-evaris": "hybrid",
+    "panda-execute": "hybrid",
+    "panda-git": "hybrid",
+    "panda-impact": "model-allowed",
+    "panda-invaris": "hybrid",
+    "panda-lead": "hybrid",
+    "panda-learn": "hybrid",
+    "panda-logo": "hybrid",
+    "panda-manual": "hybrid",
+    "panda-perf": "hybrid",
+    "panda-plan": "hybrid",
+    "panda-red": "user-only",
+    "panda-refactor": "hybrid",
+    "panda-release": "user-only",
+    "panda-requirements": "model-allowed",
+    "panda-research": "model-allowed",
+    "panda-review": "model-allowed",
+    "panda-security": "hybrid",
+    "panda-setup": "user-only",
+    "panda-simplify": "model-allowed",
+    "panda-skill-lab": "hybrid",
+    "panda-spec": "hybrid",
+    "panda-test": "hybrid",
+    "panda-write": "hybrid"
+  },
+  "profiles": {
+    "architect": {
+      "extends": [
+        "core"
+      ],
+      "members": [
+        "panda-brainstorm",
+        "panda-impact",
+        "panda-refactor",
+        "panda-research",
+        "panda-simplify",
+        "panda-spec"
+      ]
+    },
+    "core": {
+      "extends": [],
+      "members": [
+        "panda-debugger",
+        "panda-execute",
+        "panda-git",
+        "panda-lead",
+        "panda-plan",
+        "panda-requirements",
+        "panda-review",
+        "panda-test"
+      ]
+    },
+    "docs-brand": {
+      "extends": [],
+      "members": [
+        "panda-learn",
+        "panda-logo",
+        "panda-manual",
+        "panda-write"
+      ]
+    },
+    "full": {
+      "extends": [
+        "architect",
+        "docs-brand",
+        "security"
+      ],
+      "members": [
+        "buddhist-method",
+        "panda-clean",
+        "panda-cognitive",
+        "panda-craft",
+        "panda-perf",
+        "panda-release",
+        "panda-setup",
+        "panda-skill-lab"
+      ]
+    },
+    "security": {
+      "extends": [],
+      "members": [
+        "panda-blue",
+        "panda-evaris",
+        "panda-invaris",
+        "panda-red",
+        "panda-security"
+      ]
+    }
+  },
+  "version": "2.2.0"
+}

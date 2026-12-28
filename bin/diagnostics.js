@@ -10,7 +10,9 @@ function print(options, { status, data, diagnostics = [] }) {
     ),
   );
   const report = { schema_version: 1, command: options.command, status, data, diagnostics };
-  console.log(JSON.stringify(report, null, options.json ? 0 : 2));
+  if (!options.json && (options.adlc || options.command === 'suggest'))
+    console.log(require('./discovery').render(report));
+  else console.log(JSON.stringify(report, null, options.json ? 0 : 2));
   process.exitCode =
     { ok: 0, legacy_sequential: 0, invalid: 1, unavailable: 2, error: 2 }[status] ?? 2;
 }

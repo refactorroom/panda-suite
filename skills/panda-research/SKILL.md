@@ -1,6 +1,8 @@
 ---
 name: panda-research
-description: Investigate engineering questions, verify technical claims, or compare capabilities using repository evidence, official documentation, specifications, and papers when evidence gathering is the main task. No implicit edits.
+description: Verify engineering claims and compare capabilities with repository evidence, official docs, standards and research. No implicit edits.
+tier: discipline
+disable-model-invocation: false
 metadata:
   invocation_mode: model-allowed
   profile: architect

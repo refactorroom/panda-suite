@@ -1,0 +1,7 @@
+{
+  "name": "local-ledger",
+  "private": true,
+  "main": "server.cjs",
+  "bin": {"ledger": "cli.cjs"},
+  "scripts": {"build": "node -e \"require('fs').writeFileSync('unexpected', 'build')\""}
+}

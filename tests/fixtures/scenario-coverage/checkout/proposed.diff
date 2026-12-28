@@ -1,0 +1,5 @@
+--- cart.py
++++ cart.py
+@@ -5 +5 @@
+-    return amount - 10 if enabled and amount > 100 else amount
++    return amount - 10 if enabled and amount >= 100 else amount

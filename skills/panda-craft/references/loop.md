@@ -1,13 +1,12 @@
 # Coordinate an active Loop Engineering request
 
-Only activate from explicit user instructions or trusted project policy.
-Use one accountable coordinator and one dependent writer. Preserve standalone
-operation otherwise. Carry Lead's route and the specialist's stricter limits.
+Require explicit user or trusted project activation. Otherwise stay standalone.
+Use one coordinator and one dependent writer. Follow Lead's route and stricter
+specialist limits. ADLC owns gate invalidation. Even when Craft starts, obtain
+Lead's rules and decision before dependent work. Pass outcome, scope and authority.
 
-Observe the actual result, compare against criteria, classify the difference,
-choose an authorized step, execute and verify. Continue only on eligible work.
-Record how the evidence changes the next decision. Scope completion stops
-the requested activity, even when later lifecycle stages remain.
+Observe, compare, classify, act within authority and verify. Record how evidence
+changes the next decision. Stop at scope completion despite later phases.
 
 ## Bound corrections
 

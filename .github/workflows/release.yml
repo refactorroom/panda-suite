@@ -1,0 +1,93 @@
+name: Rehearse versioned publication
+on:
+  push:
+    tags: ['v*']
+
+permissions: {}
+
+jobs:
+  admit:
+    if: >-
+      github.repository == 'refactorroom/panda-suite' &&
+      github.ref_type == 'tag' && github.ref_protected &&
+      github.event.created && !github.event.deleted && !github.event.forced &&
+      github.ref_name == vars.PANDA_RELEASE_TAG && github.sha == vars.PANDA_RELEASE_COMMIT
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      checksum: ${{ steps.source.outputs.checksum }}
+    steps:
+      - id: source
+        name: Check the protected main tip and peeled tag before running repository code
+        shell: bash
+        env:
+          RECORD: ${{ vars.PANDA_RELEASE_SHA256 }}
+        run: |
+          set -euo pipefail
+          part='(0|[1-9][0-9]*)'
+          [[ "$GITHUB_REF_NAME" =~ ^v$part\.$part\.$part$ ]]
+          [[ "$GITHUB_SHA" =~ ^[a-f0-9]{40}$ && "$RECORD" =~ ^[a-f0-9]{64}$ ]]
+          git init -q
+          git fetch --quiet --depth=1 --no-tags https://github.com/refactorroom/panda-suite.git \
+            refs/heads/main:refs/remotes/origin/main "$GITHUB_REF:$GITHUB_REF"
+          test "$(git rev-parse refs/remotes/origin/main)" = "$GITHUB_SHA"
+          test "$(git rev-parse "$GITHUB_REF^{commit}")" = "$GITHUB_SHA"
+          git show "$GITHUB_SHA:package.json" | python3 -c '
+          import json, os, sys
+          p = json.load(sys.stdin)
+          if p["name"] != "panda-suite" or "v" + p["version"] != os.environ["GITHUB_REF_NAME"]:
+              raise SystemExit("Package does not match the release tag")
+          '
+          echo "checksum=$RECORD" >> "$GITHUB_OUTPUT"
+
+  build:
+    name: Verify the retained T23 build on a read-only mount
+    needs: admit
+    runs-on:
+      group: panda-release-readers
+    timeout-minutes: 10
+    outputs:
+      checksum: ${{ steps.verify.outputs.checksum }}
+    steps:
+      - name: Get the admitted source without stored credentials
+        shell: bash
+        run: |
+          set -euo pipefail
+          git clone --quiet --depth=1 --no-tags --branch main https://github.com/refactorroom/panda-suite.git .
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+      - id: verify
+        shell: bash
+        env:
+          RECORD: ${{ needs.admit.outputs.checksum }}
+        run: |
+          set -euo pipefail
+          python3 scripts/publish_release.py check --inputs /mnt/panda-releases \
+            --tag "$GITHUB_REF_NAME" --commit "$GITHUB_SHA" --checksum "$RECORD"
+          echo "checksum=$RECORD" >> "$GITHUB_OUTPUT"
+
+  publish:
+    name: Reconcile local destinations only
+    needs: build
+    environment: panda-release-rehearsal
+    runs-on:
+      group: panda-release-rehearsal
+    timeout-minutes: 15
+    concurrency:
+      group: panda-suite-stable
+      cancel-in-progress: false
+    steps:
+      - name: Get the admitted source without stored credentials
+        shell: bash
+        run: |
+          set -euo pipefail
+          git clone --quiet --depth=1 --no-tags --branch main https://github.com/refactorroom/panda-suite.git .
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+      - name: Reconcile and read back under the shared stable lock
+        shell: bash
+        env:
+          RECORD: ${{ needs.build.outputs.checksum }}
+        run: |
+          set -euo pipefail
+          python3 scripts/publish_release.py rehearse --inputs /mnt/panda-releases \
+            --tag "$GITHUB_REF_NAME" --commit "$GITHUB_SHA" --checksum "$RECORD" \
+            --state /mnt/panda-rehearsal

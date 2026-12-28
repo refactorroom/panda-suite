@@ -1,0 +1,114 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "version": {
+      "enum": [
+        "1.0"
+      ]
+    },
+    "digest": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "revision": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "environment": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "evaluator": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "results": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "status": {
+            "enum": [
+              "pass",
+              "fail",
+              "excluded"
+            ]
+          },
+          "severity": {
+            "enum": [
+              "minor",
+              "major",
+              "inaccessible",
+              "broken-action",
+              "data-loss",
+              "viewport",
+              "runtime",
+              "unauthorized",
+              "feedback"
+            ]
+          },
+          "observed": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "evidence": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "remediation": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "reviewer": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "command": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "baseline": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "tolerance": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "masks": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "exit": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 255
+          }
+        },
+        "required": [
+          "id",
+          "status",
+          "observed",
+          "evidence"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 0,
+      "uniqueItems": true
+    }
+  },
+  "required": [
+    "version",
+    "digest",
+    "revision",
+    "environment",
+    "evaluator",
+    "results"
+  ],
+  "additionalProperties": false
+}

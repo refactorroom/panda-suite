@@ -1,6 +1,8 @@
 ---
 name: panda-spec
-description: Write implementation-oriented backend, frontend, API, database, integration, architecture, RFC, or ADR specifications from requirements and source evidence, in professional Thai or English. Gate writes.
+description: Write backend, frontend, API, data and architecture specifications, RFCs or ADRs from evidence in Thai or English. Gate writes.
+tier: discipline
+disable-model-invocation: false
 metadata:
   invocation_mode: hybrid
   profile: architect
@@ -10,7 +12,7 @@ metadata:
 
 # Panda Spec
 
-For explicitly active PANDA-ADLC-001 full work apply the Gate 1 boundary
+For explicitly active PANDA-ADLC full work apply the Gate 1 boundary
 before saving defaults. Coordinate Brainstorm, Requirements, Impact and Spec
 in order. Present the draft in chat and stop. No plans or edits before explicit
 approval except separately authorized isolated experiments. Save only the
@@ -43,27 +45,20 @@ information materially affects the artifact. Preserve existing terminology.
    Check examples and cross-references. Mark proposed tests versus executed checks.
    Identify contradictions and the evidence or decision needed to close them.
 
-For the section menu and contract prompts, read
-[specification structure](references/specification.md) when producing a substantial
-document. Use the project's own template if supplied; omit irrelevant sections.
+Only for API or schema decisions read [service contracts](references/service-contracts.md).
+For substantial documents use the project template or
+[specification structure](references/specification.md). Omit irrelevant sections.
 
 ## Output and completion
 
-Save the specification as Markdown at `.panda-suite/specs/YYYY-MM-DD-<topic>.md`,
-under the active project root, using the current local date and a short lowercase
-hyphenated topic. In a workspace with multiple projects, use the project identified
-by the request or its source files. If several roots still fit, clarify the target
-before writing. Follow the repository’s existing Git ignore and tracking policy.
-
-Create the directory when needed. Treat requirements, source files and templates
-as inputs. If wording such as “write a spec for the policy in requirements.md”
-could identify either an input or an edit target, ask which meaning is intended
-before replacing that file. Write a separate spec unless the user identifies an existing document
-as the edit target. Edit that document in place by default. An explicit output
-path or move request takes precedence. Avoid overwriting an unrelated spec by choosing a
-distinct descriptive filename. Honor requests for chat-only output. If the
-workspace cannot be written, provide the spec in the response and explain the
-limitation. After a successful write, verify the saved spec and link it in the response.
+Save Markdown under the requested project root at
+`.panda-suite/specs/YYYY-MM-DD-<topic>.md` using today's local date and a
+short lowercase hyphenated topic. Clarify ambiguous roots. Follow local
+tracking and ignore rules. Create directories as needed. Treat requirements,
+source and templates as inputs. Clarify ambiguous replacements. Edit an
+identified spec in place, otherwise choose a distinct filename. Honor explicit
+output paths, moves and chat-only requests. If writing fails, explain and
+return the spec inline. Verify and link the saved result.
 
 Deliver a professional document with scope, evidence-supported current behavior,
 clearly labeled proposed design, relevant contracts and failure paths, verification
@@ -84,7 +79,7 @@ the actual permission to implement, if any.
 
 Kalāma: Connect claims about current contracts to sources and label proposed behavior.
 
-Under active PANDA-LOOP-001 return verified terminology, remaining assumptions,
+Under active PANDA-LOOP return verified terminology, remaining assumptions,
 blocked decisions and the evidence needed to resolve them before Gate 1.
 
 Before asking, inspect available conventions, callers, types, schemas, ADRs, configs, fixtures, tests and decisions. Cite facts as path:line. Separate policy unknowns and missing evidence. Never ask what the project answers.

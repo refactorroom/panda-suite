@@ -1,6 +1,8 @@
 ---
 name: panda-plan
-description: Create engineering implementation plans from requirements and existing source when the user needs ordered tasks, dependencies, acceptance criteria, risks, and verification before execution; review and archive completed or explicitly superseded saved plans when asked to process them. Gate writes.
+description: Create plans with ordered tasks, dependencies and verification gates. Review or archive plans on request. Implementation belongs to panda-execute. Gate writes.
+tier: discipline
+disable-model-invocation: false
 metadata:
   invocation_mode: hybrid
   profile: core
@@ -10,27 +12,21 @@ metadata:
 
 # Panda Plan
 
-For active PANDA-ADLC-001 read [gate rules](references/execution-handoff.md)
+For active PANDA-ADLC read [gate rules](references/execution-handoff.md)
 before planning. For review or archival see [processed plans](references/processed-plans.md).
 Answer simple explanations directly. Assess readiness on read-only review without saving or executing.
 Archive only verified or explicitly superseded plans.
 
-## Automatic planning support
+## Local checks
 
-For new plans and substantive revisions, automatically load and apply
-`panda-brainstorm` and `panda-impact`. Add `panda-debugger`
-only for defects, regressions or unexplained behavior. Bypass composition
-for review or archival alone. Plan coordinates directly. Load Craft only on explicit invocation.
-
-Read each once via host discovery. Respect namespaces and user exclusions.
-Disclose unavailable skills and do their checks directly. Scale analysis to
-risk and complexity. Reuse active coordination and source-checked evidence.
-Plan owns one handoff. No recursion, nested menus, automatic delegation or
-source/test edits.
+Compare alternatives and assumptions. Trace affected consumers, rollout and
+compatibility. For defects reproduce the symptom and trace its cause or mark
+it unresolved. State missing evidence. No peer loads, dispatch or delegation.
+For explicitly selected Craft return the plan to that owner once.
 
 ## Inputs and workflow
 
-A spec is optional. Without source, flag unknowns and provisional paths.
+Spec optional. Without source flag unknowns and provisional paths.
 
 For new or revised plans apply all six evidence, dependency and verification steps in [planning](references/planning.md).
 
@@ -45,7 +41,7 @@ Walk from available inputs. Simulate feasible outputs without checking boxes.
 Propagate every remaining blocker to affected consumers. Clearing one leaves
 others intact. Continue independent branches.
 
-For authorized revisions update in place. Preserve settled choices, IDs, exclusions and unaffected
+Revise in place when authorized. Preserve settled choices, IDs, exclusions and unaffected
 completion. Reopen only invalidated proof and dependent work. Retain results as
 history under **Deviations**. Mark removed work excluded. Reconcile both ends,
 checks, gates and handoff. On read-only review describe changes only.
@@ -69,10 +65,9 @@ Write decisions and expected evidence, not implementation transcripts.
 
 For a defined release, deployment, migration or compatibility boundary, read
 [release gate planning](references/release-gates.md) and define proportional gates.
-Otherwise omit release gates. Planning defines what must be verified;
-`panda-release`, when requested and available, assesses the actual revision and
-its evidence. `panda-execute` owns implementation and check execution; `panda-test`
-owns separately requested test work. These skills are optional, not dependencies.
+Otherwise omit release gates. Optional owners include panda-release for
+requested evidence assessment, panda-execute for implementation and checks,
+and panda-test for separate test work.
 
 Assess remaining in-scope work after step 6. If none remains, report completion
 evidence or gaps and stop.
@@ -89,19 +84,19 @@ conditions. Keep release-only checks pending separately. Readiness grants no
 permission or release verdict. Check off tasks only with current acceptance
 evidence. Link the saved plan. No commit is required.
 
-Follow [execution handoff](references/execution-handoff.md). No mode menu when
-blocked, chat-only, reviewing or told to skip execution. Honor pauses and existing authorization without
-asking again. Planning alone permits no implementation.
-
+Return one [execution handoff](references/execution-handoff.md). Stop at the plan.
 Before decomposition test the premise against smaller existing options. Preserve explicit requirements. For consequential scope distinguish Must-Have (Now), Deferrable and Out-of-Scope.
 
 For contested trade-offs apply [P1–P8](references/principles.md).
 
-Before asking, inspect available conventions, callers, types, schemas, ADRs, configs, fixtures, tests and decisions. Cite facts as path:line. Separate policy unknowns and missing evidence. Never ask what the project answers.
+Before asking check conventions, callers, types, schemas, ADRs, configs, fixtures, tests and decisions. Cite path:line. Separate policy gaps from missing evidence. Ask only unresolved questions.
 
-If a glossary exists flag touched naming drift by context using [term checks](references/glossary.md).
-
-For public contracts, persistence, dependencies or cross-boundary shifts, link or propose an [ADR](references/adr.md). Skip trivial edits.
+For terms follow [context checks](references/glossary.md).
+For settled trade-offs follow [ADR checks](references/adr.md).
+Analysis or denial means inline drafts pending persistence. Require acceptance
+and separate write authority for each record. Preview with
+`python3 scripts/domain_memory.py ROOT` on JSON stdin. For approved writes
+add `--accepted --write PREIMAGE`. Reconcile partial effects before retry.
 
 New executable plans require the [task graph](references/plan-graph.md) alongside checkboxes.
 

@@ -1,6 +1,8 @@
 ---
 name: panda-refactor
-description: Assess, plan, or implement structural improvements to existing code while preserving observable behavior and supported contracts. Use for refactoring responsibilities, dependencies, duplication, or module boundaries with baseline checks and incremental verification; respect requests limited to analysis or planning. Gate writes.
+description: Assess, plan or implement one structural change preserving observable behavior. Check dependencies, boundaries and invariants against a baseline. Respect analysis-only scope. Gate writes.
+tier: discipline
+disable-model-invocation: false
 metadata:
   invocation_mode: hybrid
   profile: architect
@@ -10,10 +12,8 @@ metadata:
 
 # Panda Refactor
 
-Carry a bounded structural improvement from evidence through verification. Combine
-complexity assessment, planning, scoped implementation, and effective testing
-around the behavior that must remain stable. This workflow is complete on its own;
-Panda Lead and peer skills are optional.
+Assess or change one boundary against a chosen invariant. Work locally.
+Never dispatch, load peers or advance to another unit.
 
 ## Resolve the requested outcome
 
@@ -31,7 +31,7 @@ External effects, destructive operations, production changes and publication nee
 authorization covering those actions. A material contract/scope decision is distinct
 from routine reversible engineering choices.
 
-## Preservation loop
+## Preservation checks
 
 1. **Discover the problem and contract.** Trace responsibilities, public entry
    points and consumers. Cite concrete complexity costs rather than stylistic
@@ -54,30 +54,26 @@ from routine reversible engineering choices.
    alternative only when the decision warrants them. Justify abstractions with
    actual coupling, responsibilities or necessary variation. Explain the concrete
    benefit; fewer lines or architectural elegance alone is insufficient.
-4. **Establish baseline and order changes.** Before code edits, run relevant
-   existing checks and record pre-existing failures. Inspect assertions against
-   requirements; green tests may omit a material contract. Add discriminating
-   tests for meaningful gaps when authorized, asserting observable outcomes
-   rather than private structure. Use a compact sequence for small work; for
-   substantial work, order tasks with dependencies, acceptance and verification.
-   Reuse satisfactory completed discovery/plans instead of restarting them.
-5. **Implement and verify increments when authorized.** Make one coherent change,
-   inspect the diff, run relevant checks, and reconcile the invariants before the
-   next dependent change. Investigate a new unexplained failure before continuing
-   affected work. Preserve tests' meaningful assertions; do not weaken tests or
-   alter business rules to achieve green. Keep unrelated fixes and cleanup out
-   of scope. Adapt implementation-coupled tests only with an explanation and
-   preserved coverage of their behavioral purpose.
-6. **Check completion and stop.** Review the final diff, affected consumers and
-   invariant/check mapping. Use compilation, type checks, focused tests, contracts,
-   integration or differential checks as warranted. Differential equality can
-   preserve an existing bug; passing tests bound confidence to exercised behavior.
-   Stop when the requested objective is met, including a justified no-change
-   conclusion. Report unverified boundaries without claiming universal equivalence.
+4. **Characterize before editing.** Link four observations. First run
+   successful and failing inputs on the real surface. Pin revision, artifact,
+   fixture digest, preconditions, environment, expectations, output bytes,
+   status, order and persisted state. Check assertions and prior failures.
+   Add discriminating behavioral coverage when authorized.
+5. **Trace and change.** Second, trace the structural problem at runtime
+   to its source. Third, bind one minimal authorized diff to that trace
+   and new revision. Order substantial work by dependency. Keep business
+   rules and meaningful assertions. Explain any test adaptation.
+6. **Replay.** Fourth, rebuild equivalent clean state. Repeat identical
+   inputs and expectations on the reviewed artifact. Compare both outcomes,
+   prove the structural problem gone and capture regressions. Review the
+   diff, consumers and invariants. Flag environment drift and rebaseline
+   changed premises. Keep original results. Stop on unexplained failures. Inconclusive evidence,
+   compilation, lint or mocks alone cannot prove preservation. Report limits
+   and stop when the goal is met, including justified no-change findings.
 
 When saving a refactor plan, follow [saved plan rules](references/saved-plan.md).
 
-When choosing or loading optional specialist guidance, use [specialist routing](references/specialist-routing.md). Refactor can run independently.
+For advisory alternatives see [specialist routing](references/specialist-routing.md). Refactor can run independently.
 
 ## Limits and report
 
@@ -97,12 +93,7 @@ measurements. No additional architecture report is required for a small extracti
 
 ## Git handoff
 
-When authorized work reaches commit messages or Git operations, load available
-`panda-git` guidance for classification and repository safety. Instruction loading
-is not a separate-agent invocation. If unavailable, report that limit and apply
-repository conventions and ordinary Git safety directly; no mandatory dependency
-is introduced. Preserve existing authorization: implementation alone does not
-authorize commits, pushes, or published-history rewrites.
+Preserve unrelated changes and the index. Do not commit or push without permission.
 
 ## Success discipline
 

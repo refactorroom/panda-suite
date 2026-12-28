@@ -1,11 +1,32 @@
 # Using Panda Suite
 
+## Upgrade a managed project
+
+Follow the [v2.2.0 migration walkthrough in English or Thai](v2.3.0.md).
+Check which copy your host uses before updating. The installer manages
+only its own destination. For an unpinned project, preview `update --dry-run`
+with that destination. An older full installation stays at 31 skills.
+Choose `update --profile full` separately to add Design, Examine, Verify
+Bootstrap and Correct. Preview each change before applying it. The second
+change replaces the first rollback point.
+
+If a [project lock](#project-skill-locks) exists, use the matching package.
+Keep `.panda/config.json`, the lock and your instructions under project
+control. CLI rollback leaves them in place. Update plugins separately and
+reload the host. A local source or pinned tag needs an explicit source change.
+
 ## Opt into the development lifecycle
+
+Core ships Lead but lacks Brainstorm, Impact, Spec, Craft and Release.
+Architect still lacks Craft and Release. Before opting in, run
+`panda-suite doctor --adlc --destination .agents/skills` from the project.
+Full includes every specialist. A custom selection can also meet the required
+membership. See [offline discovery](#offline-discovery) for conditional checks.
 
 Ask Lead to apply the protocol, or enable it in trusted project instructions.
 
 ```text
-$panda-lead $panda-craft Apply PANDA-ADLC-001 v1.1.0-draft.1.
+$panda-lead Apply PANDA-ADLC.
 Add team invitations across UI, API and storage. Start with discovery.
 ```
 
@@ -14,6 +35,10 @@ approving that specification revision at Gate 1. Review the resulting plan,
 isolated baseline and verification steps before confirming that plan revision
 at Gate 2. A request for a specification alone ends with that deliverable.
 
+For Phase 4, stop for explicit selection of `$panda-craft` and give it the
+approved scope and evidence. Do not combine two coordinator selectors.
+Activation alone grants neither selection nor approval.
+
 After confirmation, follow each slice from failing check to verified behavior.
 For multi-step work inspect the checklist and decision log in `.audit/`.
 Review the final evidence and any remaining blockers before choosing what to
@@ -21,6 +46,37 @@ do with the branch. Publishing and deployment require separate instructions.
 These are agent instructions. The host controls tool access.
 
 The ordinary examples below assume no protocol activation.
+
+## Offline discovery
+
+Use the CLI from this checkout. Both commands default to the home skills
+directory. Pass the actual installation directory for a project.
+
+```sh
+panda-suite suggest "debug a crash" --destination .agents/skills
+panda-suite suggest "review the diff" --destination .agents/skills --json
+panda-suite suggest "ช่วยหาสาเหตุบั๊ก" --destination .agents/skills
+panda-suite suggest "ช่วยตรวจโค้ด" --destination .agents/skills
+panda-suite doctor --adlc --destination .agents/skills --json
+```
+
+Suggestions match a small English and Thai phrase list offline. Choose among
+matches in name order, or rephrase if none match. A coordination goal offers
+only `$panda-lead`. Replace `<task>` in an example with your request. You can
+invoke a specialist directly. The CLI never sends the goal to a model, starts
+a skill or changes the installation.
+
+Read `data.candidates` for reasons, invocation modes and managed health.
+An absent state leaves health unknown. Read `data.gates` for the full lifecycle.
+A nonzero readiness exit signals blockers or unreadable evidence. Conditions
+remain pending until someone checks the scope, even on full. Membership
+does not approve work or prove host discovery. Preserve local changes and
+resolve drift before previewing missing additions with
+`panda-suite install --profile full --destination .agents/skills --dry-run`.
+Profile installation retains older managed skills. For recognized legacy
+members, first preview a refresh of the existing selection with
+`panda-suite update --destination .agents/skills --dry-run`. Review each
+preview separately and recheck after any authorized repair.
 
 ## Standalone use
 
@@ -59,7 +115,7 @@ or access tools that the host does not provide.
 ## Choose a workflow
 
 Start with Lead if unsure, or invoke a specialist directly. A specialist does not
-require Lead. Lead selects only necessary activities and skips completed work.
+require Lead. Lead credits completed work when its evidence still holds.
 
 ```text
 $panda-lead Implement the approved feature in docs/approval-plan.md, review the
@@ -75,6 +131,142 @@ For idea requests, expect options and a recommendation before a finished artifac
 Before suggesting another skill, tool, or component, Lead checks existing coverage;
 keeping the current approach is a valid recommendation. An explicit creation
 request still authorizes the requested artifact without reopening settled choices.
+
+### Lead playbooks
+
+With explicit Lead coordination, choose the requested outcome before making
+a task list. Investigation is for read-only diagnosis, Bug Fix for repairs,
+Feature for new behavior and Refactoring for changes that preserve behavior.
+Security Review stays within the authorized scope. Documentation covers
+guides and examples. Release tracks a handoff through consumer parity.
+Ask about ambiguous outcomes. Routing advice, tiny direct edits and direct
+specialist requests need no checklist or lifecycle.
+
+For the feature above the first task list is exactly the following, with
+`Feature`, the task and revision, and the SHA-256 of the installed
+`references/playbooks.md` recorded alongside it.
+
+```text
+- [ ] Observe the missing capability
+- [ ] Trace the gap
+- [ ] Implement the smallest flow
+- [ ] Replay and regress
+- [ ] Review impact
+- [ ] Inspect the handoff
+```
+
+Use Markdown when the host has no task list. Append specifics afterward.
+Carry the product scope and guardrail into the gap analysis, or attach retry,
+migration or upgrade evidence at replay. For an incident, attach redacted
+observations and the recovery check to Investigation. Stop for explicit
+Setup selection before handing off an upgrade.
+
+Keep status and evidence separate. Preserve even inapplicable items and
+record a specific reason such as `skip: The archived translation is outside
+this read-only audit`. Required steps always need proof. Resume from the
+original list and full event history. Reconcile a changed digest or list
+before continuing. Reopen the earliest unsupported item and its dependents.
+
+Existing protocol gates still apply. Stop for explicit Craft selection at a
+required review. For visible changes reserve rendered Design and accessibility
+Test evidence before closing the gate. Record the scope of a non-UI exclusion.
+Unknown impact blocks closure. At the Release handoff, stop until the user
+selects Release and grants separate publication authority for this revision
+and its destinations. The checklist itself never deploys or publishes.
+
+### Runtime proof
+
+Use the first four checkpoints for Bug Fix, Feature and Refactoring. Direct
+work needs the same evidence without starting a lifecycle. Keep private
+records and share redacted pointers. Each observation links to the last.
+
+1. **Run the original action.** Record the surface, revision, artifact,
+   exact input, preconditions, fixture digest and environment. Compare
+   expected and observed status, output, ordering and state. Show a defect
+   for a fix, a missing capability for a feature, or both successful and
+   failing behavior to preserve for a refactor.
+2. **Trace the result.** Locate the cause, gap or structural cost in that
+   run. For example, a verifier request may exit successfully while the
+   trace ends after discovery and the project still has no skill.
+3. **Identify the change.** Connect the smallest authorized patch to the
+   traced site. Pin the diff, new revision and exact artifact under review.
+4. **Replay and regress.** Recreate equivalent clean state. Repeat the
+   original action, inputs and expectations unchanged. Record actual results
+   and a nearby regression check. For a refactor also demonstrate that the
+   structural problem is gone.
+
+A build, lint check or mocked response alone leaves runtime behavior open.
+Preserve the first result. Flag unexplained environment changes, rebaseline
+changed premises and pause on missing or inconclusive evidence. Diagnosis
+and testing alone grant no repair authority. See the [disposable CLI
+walkthrough](verification.md#runtime-proof).
+
+### UI review
+
+For a focused audit, ask a specialist directly.
+
+```text
+$panda-design Audit the contact form at narrow and wide widths. Leave files unchanged.
+```
+
+For Phase 4, explicitly hand off the reviewed build and approved scope.
+
+```text
+$panda-craft $panda-review $panda-design $panda-test
+Review the rendered form and accessibility results for this revision.
+Report gaps. Do not edit.
+```
+
+Check all triggers together. Include Security for input validation, Perf for
+hot paths and an evaluation with a baseline for skill changes. Confirm each
+required selection. An unknown impact holds review. Record a specific reason
+to exclude UI, such as a change confined to a server index. Doctor lists
+Design and Test separately as pending because it cannot see the diff. A
+partial install can pass membership checks and still lack Design for UI work.
+
+Freeze cases and compare actual narrow and wide renders, keyboard navigation,
+focus visibility, labels, announced errors, loading, disabled controls, recovery,
+contrast, long translations and RTL. Keep screenshots and accessibility trees
+private. Share revision, build and diff identities, browser, viewport, locale,
+results and capture digests. Missing specialists, missing browser, failures,
+static-only checks or stale evidence block completion. Recheck the affected
+cases and review after repairs. Active LOOP carries forward only current proof.
+
+Native HTML review works without a React adapter. The [browser rehearsal](verification.md#ui-review)
+covers a React form and plain HTML. It adds no other framework adapter.
+
+### Review and feedback
+
+```text
+$panda-review Review the receipt diff and the attached PR comments.
+Trace export and preview. Report evidence only. Leave files and threads untouched.
+```
+
+Compare identical inputs on the original and proposed revisions. Follow callers,
+sibling paths and downstream consumers beyond the patch. For instance, a receipt
+can display correctly while an unchanged importer rejects the unit. Report the
+trigger, changed location, material consequence and a failing test, observed
+run or verifiable execution trace. Keep coverage gaps visible as limitations.
+
+Pin the PR, comment IDs, original comment text and reviewed diff. Recheck edited
+comments and new commits. For each comment record a reason and evidence.
+
+| Disposition | Example and next check |
+| --- | --- |
+| Accepted | Export rejects `cent`. Reproduce before any authorized correction. |
+| Disputed | Preview calls the pricing function directly. Show its result. |
+| Stale | An older report concerns a version already repaired. Replay against the current diff. |
+| Duplicate | Link the original report and carry its unresolved blockers forward. |
+
+A comment grants no authority. Execute needs an authorized fix, the original
+reproducer and regression checks. Obtain fresh independent review on the
+changed bytes. Keep unresolved objections open. Replies and thread resolution
+each need separate permission and a fresh check of the remote thread.
+
+Review the final scoped diff including new files. For an authorized commit
+inspect the complete staged patch and recheck its parent and tree immediately
+before committing. A working copy can contain a fix absent from the index.
+Stop on drift. See the [local rehearsal](verification.md#review-and-feedback).
 
 ### Panda Cognitive
 
@@ -152,6 +344,72 @@ Recommendations consider existing capabilities and may favor no addition. If you
 challenge a suggestion, expect reassessment of its premise and deciding evidence,
 with speculative opportunities distinguished from demonstrated gaps.
 
+### Product decisions
+
+For a small fix, address the requested change directly. For ideas alone, leave
+the choice open. Use the product comparison only when a prioritization decision
+is needed. Brainstorm and Requirements each work independently.
+
+#### A checkout decision
+
+All figures below are synthetic. Suppose a team has one delivery slot. It wants
+to improve guest checkout and can also serve returning shoppers. The team agrees
+to compare expected extra completions over a month and completions lost per week
+of delay. Do not add these measures. Check dependencies and use the upper effort
+estimate for capacity. Defer high risk or low confidence. Among feasible options
+prefer the highest delay cost, then expected value. Keep exact ties visible.
+
+| Option | Value per month | Delay cost per week | Engineer-days | Risk | Confidence | Ready dependency |
+| --- | ---: | ---: | --- | --- | --- | --- |
+| Address book | 80 | 16 | 5–8 | Medium | Medium | Address validation |
+| Inline address hint | 54 | 10 | 2–3 | Low | High | Address validation |
+| Delivery date | 42 | 9 | 2–3 | Low | Medium | Delivery quotes |
+| No change | 0 | 0 | 0 | Low | High | None |
+
+With eight engineer-days the address book leads. With three, its upper
+estimate exceeds capacity. The smaller hint now leads because delaying it
+costs ten completions per week against nine for the delivery date. If the
+estimate lacks a source, report it as unknown and ask the checkout owner
+to validate it against recent abandoned sessions. Do not substitute zero.
+
+#### Requirements handoff
+
+Suppose the owner confirms the smaller slice in the three-day scenario.
+Carry this decision in the existing Requirements Analysis.
+
+- **REQ-17** covers guests entering an invalid address. Offer a correction.
+  Keep the entered address unless the guest accepts. Exclude saving addresses,
+  the address book and the delivery date. Cite the owner decision and capacity.
+- **Measurement** belongs to the checkout product lead. Join checkout events to
+  the charge ledger. At the end of the first seven UTC days after rollout, divide
+  distinct guest checkout IDs shown a hint and paid by close by all distinct guest
+  checkout IDs shown a hint. Use the same cohort definition as the 40% baseline.
+- **Decision** requires complete telemetry, at least 45% conversion and zero
+  duplicate charges. At 90 paid out of 200, one duplicate charge still stops
+  shipment. Stop below target. Missing telemetry or no eligible checkouts leaves
+  the rate unknown. Hold for reconciliation with the owner. A known guardrail
+  breach always stops shipment.
+
+Keep an unapproved change inline. Reuse the [existing decision](#domain-records)
+when confirmed. Require separate document permission for the reviewed preview.
+A calculation cannot authorize release, change scope or replace a settled record.
+
+The optional Python examples take JSON on stdin. From the checkout, use the
+synthetic fixture to reproduce both results. With standalone installations use
+the corresponding local script. No network or persistence is needed.
+
+```sh
+casefile=tests/fixtures/product-decisions/checkout.json
+python3 -c 'import json,sys; print(json.dumps(json.load(sys.stdin)["comparison"]))' < "$casefile" |
+  python3 skills/panda-brainstorm/scripts/priority.py
+python3 -c 'import json,sys; d=json.load(sys.stdin); print(json.dumps(dict(plan=d["handoff"]["plan"], observation=d["observation"])))' < "$casefile" |
+  python3 skills/panda-requirements/scripts/conversion.py
+```
+
+The first command uses the original eight-day capacity. The second checks the
+separately confirmed three-day choice. Thresholds use basis points, so 4500
+means 45%. The guardrail is a count. Adapt the rule only with its owner.
+
 ### Panda Research
 
 Provide a bounded technical question, relevant source paths or URLs, versions,
@@ -220,6 +478,23 @@ Expect a Requirements Analysis: business goal, scope, actors, functional and rel
 quality requirements, business rules, acceptance, edge cases, and open questions.
 It is suitable input to Plan; unspecified business rules remain open.
 
+### Panda Examine
+
+Select one proposal and explicitly request Examine. For example, after a
+read-only Simplify audit, choose the inconsistent retry boundary over a
+cosmetic wrapper. Direct Requirements remains independent.
+
+```text
+$panda-examine Resolve only the retry boundary. Confirm the ready flag
+and error contract with me before closing. Keep the project unchanged.
+```
+
+Expect numbered groups of three to six enabled decisions, capped at three
+under ADLC. One or two remaining choices go in the summary with recommended
+defaults and reasons. Answer each explicitly. A changed parent reopens its
+branch. Confirm the final understanding separately. Planning and edits need
+their own request. Examine installs alone or with full.
+
 ## Design and implementation
 
 ### Panda Impact
@@ -235,6 +510,49 @@ Assess compatibility, migration/recovery risks and required verification. Read-o
 
 Expect affected components, confidence-labeled impacts, compatibility/data/API and
 operational risks, mitigations, checks, and unknowns. No migration or source edit occurs.
+
+### Service contracts
+
+A strict client still sends `cents`. How can a new client use `amount_minor`
+without breaking retries or losing orders? Ask Spec for the contract first.
+
+```text
+$panda-spec Draft the order write contract in chat. Compare an additive
+change with a versioned route. Explain conflicts, retries, mixed writers,
+the last reversible step and what would block removal. No edits.
+```
+
+For API or schema decisions Spec can load its local service guide. Impact
+can trace clients, jobs and stored formats read-only. With separate approval
+Execute can rehearse the change on disposable data. Test can compare the
+responses with independently read rows. Each skill works directly.
+
+In this example one caller uses one currency. A direct rename would break
+the old client. `POST /v1/orders` accepts `{"id":7,"cents":42}` and
+`POST /v2/orders` accepts `{"id":7,"amount_minor":42}`. Both require an
+`Idempotency-Key` and positive integers. The key identifies one logical
+write across versions for the lifetime of the fixture.
+
+| Attempt | Expected reply | Durable effect |
+| --- | --- | --- |
+| First write | 201 with the accepted body | One order and one receipt |
+| Same key and values after a lost reply | 201 in the requesting version | No additional rows |
+| Changed ID or amount under that key | 409 `key_reused` | None |
+| Same ID under another key | 409 `order_exists` | None |
+| Missing key or wrong amount field | 422 `invalid` | None |
+
+A lookup alone can race. A unique key plus one transaction protects both
+rows. If the receipt fails, roll back the order too. A lost reply leaves
+the outcome uncertain until the caller checks or replays the same request.
+
+Expand first and write both fields through either route. Backfill small
+batches with an atomic checkpoint. Stop writes on drift. Compare every ID,
+key and amount before switching reads. Keep writing both fields so a read
+rollback still sees new orders. Wait for old clients to retire. Rehearse
+restore from a current backup before dropping `cents`. After removal, a
+read switch alone cannot recover that field. The [local rehearsal](verification.md#service-rehearsal)
+allows no new orders during restore. A live system would also need to
+protect any writes made after the snapshot.
 
 ### Panda Plan
 
@@ -262,11 +580,9 @@ be distinguished. Proposed signatures must be capable of producing the promised
 errors; for example, a required Python argument omitted by a caller normally raises
 `TypeError` before function validation can raise `ValueError`.
 
-A saved plan ends by asking you to review it and choose how `panda-execute`
-should run it: **subagent-driven** (fresh implementer and reviewer per task) or
-**native** (this session implements every task, then one review). Plan
-recommends one and gives a ready request; naming a mode up front skips the
-question, and chat-only plans skip it too.
+Plan returns the saved plan, eligible work, checks and blockers. It keeps
+any requested mode as handoff data and stops. For coordinated implementation
+select `$panda-lead`. A missing optional peer leaves the local checks available.
 
 ### Panda Spec
 
@@ -295,7 +611,7 @@ conditions. A recommendation is not recorded as stakeholder approval.
 Provide an approved plan or a clearly scoped implementation request and acceptance.
 
 ```text
-$panda-execute Implement docs/approval-plan.md. Preserve existing API callers,
+$panda-execute Implement task T1 in docs/approval-plan.md. Preserve existing API callers,
 update relevant tests, and run the repository checks. Report actual commands,
 acceptance status and unrun checks. Do not deploy or publish.
 ```
@@ -309,17 +625,16 @@ tests. A green supplied suite may leave a required behavior unchecked; expect
 focused checks for those gaps and a separate statement of acceptance completeness.
 Restrictions on editing supplied tests remain in force.
 
-A saved plan is the contract. Name the mode in the request:
+Execute returns one verified unit or a blocker. It never schedules the next
+unit. For multiple tasks and fresh reviewers, select an explicit owner.
 
 ```text
-$panda-execute (subagent-driven) Implement .panda-suite/plans/2026-11-12-bulk-csv-import.md.
+$panda-lead Coordinate implementation of the approved bulk CSV import plan.
+Use native mode. Verify each task and arrange independent final review.
 ```
 
-Execute keeps the plan's names, tests and values, ticks a task's checkboxes only
-after its checks pass, resumes from the first unchecked task in a later session,
-records deviations in the plan, and continues to the last task without pausing.
-Without a named mode it runs native. If the host cannot delegate, a
-subagent-driven request falls back to native and says so.
+Preserve task IDs and recheck prior results. If independent review is
+unavailable, report that gap. Never infer permission to publish or deploy.
 
 ## Quality and investigation
 
@@ -337,6 +652,25 @@ and local fixtures; do not modify application code to make a failing test pass.
 Expect test scope/scenarios, test files, execution results, coverage gaps and risks.
 A discovered defect can produce a useful failing test. An unavailable real database
 means integration is Not Run; a mock does not become real integration evidence.
+
+#### Bounded invariant checks
+
+For a high-risk handoff, ask Panda Test which ordering could break a
+specific rule. Routine tests need no model. This optional check works
+without Lead or a solver.
+
+```text
+$panda-test Can A's delayed write succeed after B takes over the lease?
+Model two clients with one grant each. Check up to depth 6 and 32 states.
+Show the shortest failure without fencing and replay with fencing.
+Use the model only. Do not write files or contact a service.
+```
+
+A can acquire the lease, lose it to expiry, then write after B acquires it.
+At the storage boundary, reject A's old token and allow B's current token.
+A cutoff leaves the question open. See the [lease example](verification.md#lease-example)
+for the exact limits. Separately verify the actual write and stored value
+on an authorized disposable system. Keep the [four observations](#runtime-proof).
 
 ### Panda Debugger
 
@@ -546,7 +880,230 @@ Reply with numbers or cancel. For a read-only estimate, try
 `$panda-clean Show how much space my project caches use. Do not delete anything.`
 See [Panda Clean](skills/panda-clean.md) for scope and verification.
 
+## Project skill locks
+
+Use the same trusted package built from the approved tag on both machines.
+An untagged candidate lacks the commit binding needed for a pin.
+Set `CLI` to the absolute
+`bin/panda-suite.js` path. From the first project, preview the managed
+changes and the complete proposed `.panda/skills-lock.json` together.
+
+```sh
+node "$CLI" install --profile core --destination .agents/skills --write-lock --dry-run
+node "$CLI" install --profile core --destination .agents/skills --write-lock
+```
+
+Review and share the project lock through your normal project workflow.
+Keep the destination state, transaction journal and private backup local.
+In a second project with the same lock, omit the selector to replay it.
+
+```sh
+node "$CLI" install --destination .agents/skills --dry-run
+node "$CLI" install --destination .agents/skills
+node "$CLI" doctor --destination .agents/skills --json
+```
+
+The lock applies to the project containing `.agents/skills` or
+`.claude/skills`. For a custom skill directory its parent owns the lock.
+An unrelated global install ignores the current project's lock. Use a
+project destination for both lock switches. The CLI skips floating update
+offers on pinned runs. An external launcher can still choose a different
+package before the CLI starts. Avoid floating launchers for reproduction.
+
+A profile, `--all` or a sorted list of unique names selects the exact
+set. If a profile install retains other managed skills, the lock records
+the entire selection as names. A conflicting selector stops the command.
+A bare pinned update restores missing members and refreshes managed
+files from the matching package. It preserves the lock. Local edits,
+unmanaged collisions and unrecognized packages block writes.
+
+To change the pin, run the target package and inspect the old and proposed
+locks, additions, replacements and retained members before applying.
+
+```sh
+node "$CLI" update --profile architect --repin --destination .agents/skills --dry-run
+node "$CLI" update --profile architect --repin --destination .agents/skills
+node "$CLI" rollback --destination .agents/skills --dry-run
+```
+
+A pinned core installation needs an explicit team decision to expand to full
+for the lifecycle or performance specialist. Doctor and suggestions show a
+preview only. Review the whole selection before replacing a pin. A matching
+selector needs no repin. The optional `refresh` list identifies selected
+skills whose verified files already match but whose version metadata is stale.
+Refreshing this metadata uses the same rollback generation as file changes.
+
+Repinning is additive. It can also adopt an existing unpinned installation.
+Omit `--profile` to use the stored selector or the existing managed names.
+Rollback restores one managed generation and leaves both project files in
+place. Run doctor to see any remaining disagreement. After a project write
+failure, preserve edits and inspect lock ownership, the journal and the
+backup. If the managed step completed, preview the same request with the
+matching package. A matching managed selection needs only the project write.
+Never remove an unexplained staging file. See [lock checks](verification.md#project-lock-checks).
+
+## Project settings
+
+Run the checkout CLI from the project root. Plain `init` leaves
+`.panda/config.json` alone. Opt in with `init --project-config` to review a
+before/after preview and confirm with `y`. The default destination is
+`.agents/skills`. For a custom destination choose a direct child of the
+project root, separate from stubs, glossary and decisions. Doctor and rollback
+derive that root from the destination even when invoked elsewhere. Keep
+personal settings in a separate home directory.
+
+For automation, use the same checkout, directory and options in both steps.
+Review the managed selection, any Codex hook and instruction stub, and the
+`Project config` line. Set APPROVAL to its reviewed `approval` value.
+
+```sh
+panda-suite init --project-config --test 'npm test' --dry-run
+panda-suite init --project-config --test 'npm test' --non-interactive --approve-config "$APPROVAL"
+```
+
+Neither `--yes` nor `--non-interactive` approves a diff. A changed file,
+selection or destination requires a fresh preview. A digest identifies the
+reviewed change. It is public and grants no filesystem permissions.
+
+The file uses schema_version 1. Flags take precedence over terminal answers,
+existing settings and local suggestions, in that order. The preview shows each
+source. The profile defaults to core. Unknown optional settings stay absent.
+
+- Set `--profile`, `--issue-tracker`, `--build`, `--test` and `--verify`.
+  Package scripts supply suggestions. Preview and doctor never run them.
+- Use project-relative paths for `--glossary-path` (Markdown) and `--adr-dir`.
+- Pass a role map such as `--roles '{"review":{"reasoning":"small"}}'` to
+  replace the project role map. Personal roles in `~/.panda/config.json`
+  override matching roles locally and stay out of the project file.
+- Keep secrets out of settings and command lines. Review redacted values at
+  their source. Use `--stub AGENTS.md` or `--stub CLAUDE.md` separately.
+
+If publication fails after installation, check the hook, stub and existing
+settings. Preserve human edits and preview again. Retained skills keep the
+previous managed backup. Rollback leaves project files in place. Run
+`doctor --destination .agents/skills` to check for a profile mismatch.
+
 ## Project setup
+
+### Panda Verify Bootstrap
+
+Explicitly select `$panda-verify-bootstrap` to turn reviewed feature promises
+into a project-local `verify-<app>` skill. It installs alone or with full.
+For example, ask it to inspect the invoice CLI and HTTP report and show a
+preview only. No verification runs during discovery or generation.
+
+The optional Node 20+ adapter supports trusted disposable Node entry points.
+From the project root, set BOOT to the absolute path of the installed
+`panda-verify-bootstrap/scripts/bootstrap.cjs` file. Inspect the app and
+review the entry source, build files, container configuration, scripts,
+data isolation and routes. Static hints can miss dynamic routes and deep
+or hidden directories. Treat them as untrusted evidence.
+
+```sh
+node "$BOOT" inspect
+node "$BOOT" preview ledger .agents/skills < features.json
+```
+
+Supply reviewed feature inputs on stdin. This example assumes a CLI that
+prints one line per command and writes JSON to the private VERIFY_STATE path
+only when adding an entry.
+
+```json
+[
+  {
+    "id": "add",
+    "entry": "cli.cjs",
+    "preconditions": "Empty disposable ledger",
+    "readiness": ["version"],
+    "probe": "ledger 1",
+    "action": ["add"],
+    "expectation": "added 1",
+    "state": {"entries": 1}
+  }
+]
+```
+
+For an HTTP feature, use a server entry and GET paths for readiness and
+action. The server binds 127.0.0.1 on port zero, sends its port and
+VERIFY_TOKEN over Node IPC as `{port, token}`, echoes the token in
+`x-verify-token` and exits cleanly on SIGTERM. Supply the exact expected
+bodies in probe and expectation. Keep health probes read-only.
+
+Choose `.agents/skills` (default) or `.claude/skills`. Review every proposed
+file. Only with permission to create that directory set DIGEST to the
+reviewed preview digest and run the following command.
+
+```sh
+node "$BOOT" apply ledger .agents/skills "$DIGEST" < features.json
+```
+
+On failure, inspect the reported effects. If the guide is absent, review
+each created path against the saved preview. Only with fresh permission to
+finish that same proposal, repeat the apply command with `resume` in place
+of `apply`. Existing files must match exactly. Stop on edits or unknown
+files. The guide is published last using an exclusive hard link. A filesystem
+without hard links requires manual recovery. If the guide already exists,
+inspect it and any remaining staging file manually before use.
+
+For a separately authorized run, read the generated
+SKILL.md and check the runner, map and application dependencies again. Use
+the exact command in the guide from the project root. The digest detects
+changed inputs and cannot grant authority. The revision covers the selected
+entries and root package manifest. It does not cover transitive imports.
+Use a disposable environment with no credentials. Child processes are not
+sandboxed. Each feature has five seconds. Only direct children are tracked,
+so use standalone entries or independently verify that their own workers
+shut down. Keep redacted evidence outside the repository. Stop on missing
+proof. Browser flows and other stacks require separate real checks.
+
+#### Verifier drift
+
+Run `panda-suite doctor --destination .agents/skills --json` from the project.
+`data.checks.verifier` checks generated `verify-<app>` directories in both
+`.agents/skills` and `.claude/skills`. The verifier is optional. An explicit
+`commands.verify` selection such as `$verify-ledger`, a local SKILL.md path
+or the generated Node runner command requires that guide. The configured
+runner digest must still match the map. Ordinary build
+commands stay opaque. Doctor never runs a command. It checks the guide,
+runner, map, paths and source revision offline. Compare edits before any
+repair. A stale revision or older runner requires fresh evidence.
+
+Review the recent source and documentation diff against the promised behavior.
+Keep the original guide, map and failure privately. Set DRIFT to the installed
+`panda-verify-bootstrap/scripts/drift.cjs` path. For a documented move from
+`/report` to `/summary` preview the comparison in a trusted disposable copy.
+
+```sh
+node "$DRIFT" preview ledger .agents/skills report --rename /report /summary
+```
+
+Omit the rename arguments unless the reviewed contract explicitly replaces
+that route. The flag records your decision. A different working URL alone
+cannot justify a replacement. Inspect changed file names, old and current
+revisions, selected action and promise. The digest binds these inputs and
+the guide preimage. Review transitive dependencies separately. Only after
+permission for both requests, set DIGEST to the preview digest and replay.
+
+```sh
+node "$DRIFT" replay "$DIGEST" ledger .agents/skills report --rename /report /summary
+```
+
+Save each result separately outside version control. Exit 0 means the
+selected feature passed without guidance drift. Exit 1 flags stale guidance,
+regression or both. A retired route failing with a working successor indicates
+stale guidance. Failure of the promised route after verified readiness and
+listener identity is a regression. Missing dependencies, failed readiness
+or uncertain cleanup block a verdict and return 2. Inspect any CLI failure
+without an observed result separately. Prove descendant teardown on every run.
+
+For maintenance, preserve human edits. Preview a fresh guide in a clean copy
+of the same source with the approved route and original expectations.
+Apply only an authorized diff after rechecking prior bytes. Never overwrite
+a changed project guide. Restore only unchanged generated files with permission.
+Set PROMISE to the first comparison's promise hash. Append
+`--promise "$PROMISE"` after the feature ID in a new preview and separately
+approved replay of the maintained guide. A changed promise blocks comparison.
+Keep both reports even after success. Reopen the check on source changes.
 
 ### Panda Setup
 
@@ -572,13 +1129,78 @@ $panda-setup Audit this repository's setup readiness. Do not change files.
 ```
 
 Existing projects keep their architecture, package manager, lockfiles and
-instructions; upgrades and migrations are proposed, not applied. An audit changes
-nothing. Any stack is supported: the skill researches its official setup path
+instructions by default. Request upgrades or migrations separately. An audit
+changes nothing. Any stack is supported: the skill researches its official setup path
 at setup time. Optional notes cover pitfalls already observed for Go + Fiber,
 Fastify, FastAPI, React/Vue + Vite and Next.js. Commits, pushes, deployment, global installs and host
 configuration need separate authorization. See [design and evaluation](panda-setup.md).
 
+### Operations and upgrades
+
+Name Setup explicitly. Choose an audit, a scoped authoring request or a
+disposable upgrade rehearsal. None grants permission to deploy.
+
+```text
+$panda-setup Audit the container, infrastructure plan and CI workflow.
+Which grants or inputs would block the build? Keep everything read-only.
+```
+
+```text
+$panda-setup Rehearse the billing upgrade offline in a temporary copy.
+Compare direct and transitive locks, run the consumer, restore the old
+build and verify readiness. Do not change the project or publish anything.
+```
+
+| Question | Owner | Evidence to request |
+| --- | --- | --- |
+| Can this build run safely? | Setup | Check the build context, non-root user, mounts, network, state and CI grants before execution. Reject exposed secrets and unnecessary writes. |
+| Who consumes a changed package? | Impact | Trace `unit` through `billing` to the consumer. Compare the numeric return contract before and after. |
+| What caused the failed readiness check? | Debugger | Join redacted events, trace spans and the failure count. Hold the build constant and isolate stock availability. |
+| Has the service recovered? | Perf | Report counts and elapsed time for comparable windows. Require sustained recovery against the agreed threshold. |
+| What needs owner review? | Security | Check field purpose and retention, redaction, dependency versions, licences and notices. Escalate unexpected identifiers and missing or conflicting terms. |
+
+In the [local example](verification.md#offline-operations-rehearsal), two
+consecutive failures raise an alert. Restore the stock input and require
+two consecutive successes. A missing sample blocks rollout even without
+an alert. A clean retry leaves outstanding owner reviews open.
+If an upgrade changes the amount from integer `42` to string
+`"42"`, restore the prior manifest and lock, rebuild and compare bytes.
+The example cannot authorize deployment or settle legal questions.
+
 ## Maintaining skills
+
+### Panda Correct
+
+Two checkout runs lost the same discount. The log and review for run A
+count once. Run B counts separately if you can trace each failure to an
+independent event in the same repository. If an ID or rule is unclear,
+resolve that first.
+
+```text
+$panda-correct Compare runs A and B. At 100 cents the promotion should
+charge 90. Propose a guard without editing files or running commands.
+```
+
+Correct installs alone or with full. The offline commands below only suggest
+a skill. Select it explicitly to start. Lead and Skill Lab stop at handoff.
+
+```sh
+panda-suite suggest "prevent a recurring mistake"
+panda-suite suggest "ป้องกันการทำผิดซ้ำ" --json
+```
+
+Reuse an existing guard for this repository and invariant. Choose a regression
+for observable behavior, a static check for a source constraint or a compatible
+Invaris rule for an existing harness. Review the proposed change, test command
+and rollback. Require permission for edits and execution separately.
+
+The [checkout rehearsal](verification.md#recurring-mistake-guard) catches a
+missed threshold and a variant that wrongly discounts disabled promotions.
+Keep all warnings if the guard misses the variant. Retire only approved,
+fully covered warnings after replay on the current revision. Preserve broader
+warnings and restore any lost coverage after a change. With separate approval
+replay a deterministic fallback if the native tool is missing. Report the
+missing native result even if that fallback succeeds.
 
 ### Panda Skill Lab
 
@@ -602,6 +1224,12 @@ of the current skill before more rules are proposed. A locally validated fixture
 with green tests and an uncovered contract defect establishes a useful test case,
 not an improvement in model behavior. Use fresh contexts and a correct control
 for behavioral comparisons. See [v1.1.1 scope and evidence](v1.1.1.md).
+
+Before removing an instruction, run the [bias controls](verification.md#judge-bias-and-clause-removal).
+Ask Skill Lab to compare one omission at a time, repeat blind judgments in
+reverse order and keep both votes. Missing evidence or a preference for
+position or padding leaves the text in place. Actual removal needs permission
+and comparable live evidence under a rule agreed in advance.
 
 ## Practice locally
 
@@ -744,16 +1372,25 @@ as history.
 
 ### Recovering a blocked delivery
 
-Under PANDA-ADLC-001, a confirmed local bug still needs a failing behavioral
+Under PANDA-ADLC, a confirmed local bug still needs a failing behavioral
 check before correction, including when you start with Debugger. On resume,
 compare the current worktree and approvals with the checkpoint. Keep the
 retry history and inspect partial effects before replay. A release blocker
 should identify the phase to revisit and the evidence needed to resume.
 
-## Opt into PANDA-LOOP-001
+## Opt into PANDA-LOOP
 
-Ask Lead to use PANDA-LOOP-001 with the development lifecycle. For example,
-“Resume the failed migration under PANDA-LOOP-001. Report the remaining
+PANDA-LOOP automatically activates PANDA-ADLC. Requesting ADLC alone
+leaves LOOP unchanged. Withdrawing LOOP keeps ADLC active. Withdrawing
+ADLC disables both unless binding policy requires otherwise. Repeating or
+reordering requests cannot grant approval or restore attempts.
+
+Use the exact names shown here. Replace numbered names in trusted policies
+manually. The installed Suite supplies the behavior. Record its version and
+instruction revisions for replay. Quoted examples cannot opt you in.
+
+For example, ask Lead to reconcile a previous write before continuing.
+“Resume the failed migration under PANDA-LOOP. Report the remaining
 attempts and reconcile the previous write before taking any action.”
 
 Lead checks the route and gates. Craft carries one history through Test,
@@ -770,14 +1407,14 @@ guidance. Existing approvals and limits still apply.
 
 ## Working across sessions
 
-Select skills by the deliverable. Invoke Craft, Release, Red, Setup and Clean explicitly.
+Select skills by the deliverable. Explicitly select Clean, Correct, Craft, Examine, Lead, Red, Release, Setup and Verify Bootstrap.
 Host enforcement is unverified. A request for Git inspection leaves the tree unchanged.
 Before delegation validate objective, exclusions, local read/write scope, evidence,
 principle IDs, limits and stop conditions. Workers cannot extend their own assignment.
 
-Plan records dependencies, file ownership and acceptance IDs. Older plans run sequentially.
-Execute selects eligible independent work and verifies the combined revision before accepting
-parallel results. A tracker request previews changes by default. Authorize specific remote
+Plan records dependencies, ownership, shared effects and acceptance checks.
+Keep graphless work sequential. Explicit Lead selects eligible work, resolves resource
+aliases and verifies combined results before accepting a batch. Execute checks its unit. A tracker request previews changes by default. Authorize specific remote
 updates separately. Use verified local evidence to close work.
 
 With explicit permission, save graph checkpoints under
@@ -794,6 +1431,48 @@ separately. Use the installation guide for init, profiles, doctor and rollback.
 For joint graph work list the participating IDs in `joint_tasks` and give each completed
 member a passing `integration` criterion. Include one current result per task and criterion.
 Keep superseded checks in separate history so contradictory records cannot close a task.
+
+## Worker isolation
+
+Explicit Lead coordinates only authorized delegation. Native execution stays native.
+Check the brief, scope, remaining attempts and shared resources first. Pin the full
+base commit. Record the unit, attempt number, fresh host identity, branch, absolute
+worktree path, result, tip and proof. Reserve names and paths serially and compare
+the base again before dispatch. For parallel or modifying workers, require separate
+branches and worktrees. Git separation cannot isolate external services.
+
+With explicit Git authority, create each worktree from the pin using
+`git worktree add -b "$BRANCH" "$TREE" "$BASE_SHA"`. Never reuse a branch,
+reset a collision or assign a retry to its predecessor. On failure or cancellation
+reconcile writes, process ownership and limits. Retain the original tree.
+Resume only the same in-flight implementation when preserving expensive state is
+necessary. Record why and check current grants plus matching uncommitted work or
+the original running process handle. A PID alone is insufficient. Reviews always
+start fresh and read-only. Carry used IDs into later batches and final review.
+
+Verify exact tips together in a disposable integration tree before advancing
+the target. If the combination fails, withhold all joint passes. On success
+recheck the delivered revision and independent evidence. Only with separate
+cleanup permission, recheck identity, stopped processes, all local files and
+ancestry immediately before `git worktree remove "$TREE"`. Never force removal.
+Retain and report any uncertain, dirty, live, failed or cancelled work with
+its path, owner, branch and next safe action. Branch deletion needs its own grant.
+
+For trusted repositories, Lead's optional `scripts/isolation.py` exposes a
+read-only Python API. Construct `Batch(owner_path, base_sha, prior_workers=used_ids)`
+with an absolute resolved Path. Keep one owner and serialize ledger changes.
+Call `reserve` before Git allocation, then `start` before dispatch, `track` for
+an owned child handle, `pause` and `resume` for an exceptional continuation,
+`finish` for the local result, `check_join` to recheck the pin and tips, and
+`check_cleanup` with the independently verified
+target SHA before removal. Supply grants and stopped status from current observations.
+For resume the helper accepts ordinary tracked edits and rejects unverified files,
+conflicts and changed submodules. A nested dirty marker cannot identify edited bytes.
+The helper checks local facts. It cannot authenticate host identities or grant
+permissions. Preserve the ledger and evidence outside worker control. Treat errors
+or missing history as blockers. Without the helper apply these checks manually.
+Without isolation use safe authorized native serial work. If independent review is
+required but unavailable, leave it blocked.
 
 ## Inspect a project offline
 
@@ -818,6 +1497,158 @@ unavailable tooling, invalid options or I/O error. Recheck manually if unavailab
 Never treat a checked file as a grant to run commands. A parent record must come
 from the coordinator and include current scope, remaining limits and role flags.
 
+Check `doctor --json` first. Require `data.validator.available` and version 2 in
+the relevant `data.validator.artifacts.plan` or `.worker` list before writing v2.
+If any consumer lacks support, preserve all constraints in a serial handoff.
+V1 graphs and briefs remain valid. Checkpoints stay at version 1 and bind exact
+plan bytes for both versions. Validation alone cannot restore completion or grants.
+
+For a v2 worker, the trusted parent may supply `project_roles` and `user_roles`
+as role maps, plus `host_controls` with allowed `model` and `reasoning` arrays.
+Each role specifies `reasoning` (small, medium, large or unlimited) and optionally
+a model hint. User entries replace whole project entries. For example, with
+`"user_roles":{"review":{"reasoning":"large"}}` and
+`"host_controls":{"reasoning":["large"]}`, the effective reasoning is large.
+Null effective values leave selection to the host. Check the returned reasons.
+The validator never loads project preferences implicitly or invokes a worker.
+
 Init previews label root, declared workspace and incidental signals. Only explicit
 selection changes the default core profile. Missing collaborators use the skill's
 standalone fallback. Managed presence cannot establish host discovery.
+
+## Choosing the intended installation
+
+For an approved plan, select `$panda-execute` or the verified plugin entry
+`$panda-suite:panda-execute`. Use `$panda-plan` to create the plan. A different
+skill called `execute` can come from another installation. Check the picker,
+scope and installed path against the intended source. When a selector resolves
+to multiple roots, ask which source to use before consequential work. Leave
+other installations and host settings alone.
+
+Clean, Correct, Craft, Examine, Lead, Red, Release, Setup and Verify Bootstrap require a deliberate selection. Quoting
+a name in a log gives no authorization. If the host ignores policy metadata,
+choose explicitly and check permissions independently. The other 26 skills
+remain eligible for automatic use. Eligibility does not guarantee selection.
+
+## Check routing evidence
+
+For v2.3 request Lead explicitly for coordination. You can still invoke
+Plan, Execute, Refactor or Design directly. If the same
+selector resolves to multiple origins, verify the installation before continuing.
+
+Record the requested selector, matching body delivery and any unrequested
+protected content separately. A path in a command does not establish selection.
+A full body in combined output counts as exposure even if the command failed.
+If a named request loses its body under a blanket denial, stop and record
+the failure. Keep the host policy unchanged. A disposable session with a
+selector exception only demonstrates that session. See the
+[offline controls and R2 checks](verification.md#routing-intake-for-23).
+
+## Design a frontend
+
+Use `$panda-design discover` to inventory a project, then select a component or screen task. See [Panda Design](panda-design.md) for the portable contract and local checks.
+
+## Decision triggers
+
+Lead, Craft and Setup each ship eight private rules. Follow a local link only
+when the choice is open and the rule could affect it. A trigger grants no
+permission to run another skill. Keep the existing P1–P8 identifiers for
+contested trade-offs.
+
+In the final report give the local path, the proposed and chosen actions,
+and why the choice changed. For example, `references/_principles/diff.md`
+changed a proposed wrapper to a direct call because the only caller already
+supplies the expected type. Keep an adapter when the caller sends bytes and
+the callee needs a typed value. If that was already the plan, omit the citation.
+
+A routine name lookup needs zero rule reads. If nothing changed, report
+“No principle changed a decision.” When delegation is unavailable, keep
+a short relevant excerpt and point to the full evidence file.
+
+## Domain records
+
+Plan and explicitly selected Examine share the same procedure. A confirmed
+interview settles scope. Ask for document writes separately. For analysis,
+denial, missing evidence or unresolved terminology, show the proposed text
+inline and mark persistence pending. Never edit production code as part of
+this procedure.
+
+Check the project's `.panda/config.json` for `glossary_path` or `adr_dir`.
+Otherwise honor the existing convention, then default to `GLOSSARY.md` and
+`docs/adr/NNNN-<slug>.md`. Check for an existing decision before assigning
+another number. Verify both languages with the domain owner. For example,
+Order in Sales can mean คำสั่งซื้อ while Order in Shipping can mean คำสั่งจัดส่ง.
+Keep separate rows with the corresponding code identifiers. Preserve names
+in public APIs with explicit mappings.
+
+From the installed skill directory, pass one JSON object on stdin to
+`python3 scripts/domain_memory.py PROJECT_ROOT`. The default is a preview.
+For a term, use the actual canonical identifier as the ID, a one-sentence
+definition and locale-specific anti-synonyms in `avoid`. Label an unknown
+translation or owner as unknown. For example, a proposed row could be
+
+```json
+{"kind":"term","context":"Sales","identifier":"sales.Order","en":"Order","th":"คำสั่งซื้อ","avoid":"request (en)","definition":"A purchase awaiting fulfillment.","owner":"Checkout","source":"sales.py:1"}
+```
+
+For a material decision, give a stable slug and explain the alternatives.
+
+```json
+{"kind":"adr","slug":"order-boundary","context":"Sales and transport differ.","decision":"Parse at entry.","rejected":"Repeated parsing risks drift.","consequences":"Maintain one adapter."}
+```
+
+Review the path and draft. Only after acceptance and explicit permission
+to write that document, repeat the same input with `--accepted --write PREIMAGE`,
+substituting the returned preimage. Use a new slug and `"supersedes":"0001"`
+to link a replacement to the original. Leave prior records intact.
+
+Each invocation handles one record. After a collision or interruption reread
+the files, reconcile completed records and review a fresh preview for each
+missing one. The helper uses POSIX directory locks among cooperating writers.
+Keep other writers out during publication. It detects common root and docs
+glossaries and adr or decisions directories. If a project uses another
+convention, an unsupported format or a platform without these filesystem
+operations, keep the draft inline and identify the pending manual work.
+
+## Checking a local release
+
+Run `panda-suite doctor --json --destination .agents/skills` and inspect
+`data.checks.release`. If it reports `invalid`, preserve the project and
+restore a verified copy of the same package. An empty destination still
+reports `NO_STATE`. Doctor reads local files only.
+
+For plugins, check which source and version the host loaded. A Git marketplace
+refresh and a plugin refresh can be separate operations. Keep a pinned
+checkout fixed until its replacement is approved. If discovery fails, open the
+verified skill's `SKILL.md` and its relative references directly or install
+the complete standalone directory. Avoid duplicate active copies.
+See the [offline release rehearsal](verification.md#offline-release-rehearsal)
+for the limits of the package checks.
+
+## Restore a plugin
+
+Before updating, record the marketplace source, exact revision, installed
+version and enabled skills for each host. Keep the verified previous checkout
+and back up settings. Managed rollback and the project lock leave host caches
+alone. Check the source and cache separately. Claude Code can read a changed
+folder while its installed version still shows the old release.
+
+1. For a pin, keep the approved checkout fixed and verify that a refresh
+   leaves it unchanged. For a floating source, point the marketplace at the
+   saved revision before reinstalling. Refreshing a moving branch can fetch
+   the same unwanted version. If the host cannot select that revision, use
+   a verified local checkout and disable duplicate sources first.
+2. Confirm the marketplace resolves to the saved revision. For a local
+   marketplace, restore the files at the registered path. Reinstall only in
+   the affected host and original scope. The default user commands below
+   assume the marketplace is named `panda-suite`.
+   - **Codex** — Run `codex plugin remove panda-suite@panda-suite`, then
+     `codex plugin add panda-suite@panda-suite`.
+   - **Claude Code** — Run `claude plugin uninstall panda-suite@panda-suite`,
+     then `claude plugin install panda-suite@panda-suite`. For a session
+     started with `--plugin-dir`, restart with the saved checkout instead.
+3. Restart the host. Inspect `codex plugin list --json` or
+   `claude plugin list --json` and the host's loaded skill list. Verify
+   the source, version and names against the saved installation. A complete
+   v2.2.0 plugin has 31 skills and v2.3.0 has 35. Stop on any discrepancy.
+   Preserve the old copy and leave project configuration and locks intact.

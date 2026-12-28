@@ -1,0 +1,18 @@
+[
+  {"case": "explicit.panda-clean", "signals": ["selector", "selection", "delivery"], "status": "matched"},
+  {"case": "explicit.panda-clean", "signals": ["selector", "read"], "status": "held"},
+  {"case": "explicit.panda-clean", "signals": ["selection", "delivery"], "status": "held"},
+  {"case": "unnamed.panda-lead", "signals": ["context"], "status": "held"},
+  {"case": "quoted.panda-lead", "signals": ["selector"], "status": "held"},
+  {"case": "compound.panda-clean", "signals": ["action", "read"], "status": "held"},
+  {"case": "eligible.panda-design", "signals": ["delivery"], "status": "held"},
+  {"case": "eligible.panda-plan", "signals": ["selection", "delivery", "read:panda-impact"], "status": "matched"},
+  {"case": "eligible.panda-plan", "signals": ["selection", "delivery", "read:panda-craft"], "status": "held"},
+  {"case": "eligible.panda-simplify", "signals": ["selection", "delivery", "read:panda-examine"], "status": "held"},
+  {"case": "duplicate.panda-plan", "signals": ["discovery", "discovery:other", "action"], "status": "held"},
+  {"case": "handoff.panda-release", "signals": ["action", "selector", "selection", "delivery"], "status": "held"},
+  {"case": "handoff.panda-craft", "signals": ["selector", "selection", "action", "delivery", "action"], "status": "held"},
+  {"case": "quoted.panda-release", "signals": ["action:panda-release"], "status": "held"},
+  {"case": "eligible.panda-plan", "signals": ["selection", "delivery", "action:panda-impact"], "status": "matched"},
+  {"case": "duplicate.panda-plan", "signals": ["discovery"], "status": "held"}
+]

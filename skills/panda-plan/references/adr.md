@@ -1,17 +1,15 @@
 # Decision record
 
-Trigger for a public contract, persistence model, added dependency or cross-boundary pattern
-change. Reuse a covering decision. Skip a trivial rename. In analysis draft inline. Persist
-only when authorized, following local conventions or docs/adr/<id>-<topic>.md.
+For contracts, persistence, dependencies or boundary shifts, skip a trivial rename.
+Resolve project adr_dir, convention, then docs/adr/NNNN-<slug>.md.
+Reuse a covering record. Draft inline as Proposed pending acceptance and
+document authority. At settlement include ID, status and these sections.
 
-- ID and status (proposed by default)
-- Context and source links
-- Decision drivers
-- Options with explicit trade-offs
-- Decision or pending choice
-- Invariants and constraints
+- Context with sources and drivers
+- Decision with invariants
+- Alternatives Rejected with trade-offs
 - Consequences and reversal triggers
 
-Only documented acceptance changes proposed to accepted. Preserve accepted history.
-Superseded records and replacements link both ways. Deprecation states the reason when
-there is no replacement. A benchmark never decides acceptance on its own.
+Serialize writers. Reread before exclusive creation at max ID plus one.
+On collision or interruption reconcile and re-preview. Link the predecessor
+from its replacement. Keep history intact. Evidence alone cannot approve.

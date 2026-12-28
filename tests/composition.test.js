@@ -1,0 +1,66 @@
+'use strict';
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const { spawnSync } = require('node:child_process');
+const fixture = require('./cli-fixture');
+
+test('doctor checks package contract without Python', t => {
+  const { cwd, dest } = fixture(t);
+  for (const name of ['bin', 'skills', 'profiles.json', 'package.json'])
+    fs.cpSync(path.resolve(name), path.join(cwd, name), { recursive: true });
+  function doctor() {
+    const child = spawnSync(process.execPath, ['bin/panda-suite.js', 'doctor', '--json', '--destination', dest],
+      { cwd, env: { HOME: cwd, PATH: '', PANDA_SUITE_SKIP_UPDATE_CHECK: '1' }, encoding: 'utf8' });
+    assert.equal(child.status, 1, child.stderr);
+    return JSON.parse(child.stdout).diagnostics[0].code;
+  }
+  assert.equal(doctor(), 'NO_STATE');
+  function reject(file, edit, expected) {
+    const target = path.join(cwd, file);
+    const original = fs.readFileSync(target, 'utf8');
+    try {
+      const changed = edit(original);
+      assert.notEqual(changed, original);
+      fs.writeFileSync(target, changed);
+      assert.equal(doctor(), expected, file);
+    } finally { fs.writeFileSync(target, original); }
+  }
+  for (const value of ['[', '"true"', 'true\ntier: orchestrator', 'false', 'yes'])
+    reject('skills/panda-lead/SKILL.md', s => s.replace('invocation: true', 'invocation: ' + value), 'HEADER');
+  reject('skills/panda-lead/agents/openai.yaml', s => s.replace('false', 'true'), 'POLICY');
+  reject('profiles.json', s => s.replace('"extends": []', '"extends": ["core"]'), 'PROFILE');
+  reject('skills/panda-plan/references/planning.md', s => s + '\nInvoke panda-review', 'COMPOSITION');
+  reject('bin/skill-contract.json', s => s.replace('"invoke"', '"handoff"'), 'COMPOSITION');
+  reject('bin/public-catalog.json', s => s.replace('user-only', 'hybrid'), 'CATALOG');
+});
+
+test('standalone installation reports coverage and never grants invocation', t => {
+  const { run, dest } = fixture(t);
+  run(['install', '--skill', 'panda-plan']);
+  const report = JSON.parse(run(['explain', 'panda-plan', '--json'])).data;
+  assert.equal(report.tier, 'discipline');
+  assert.match(report.fallback, /inline/);
+  assert.match(report.authority, /Advisory/);
+  assert.equal(JSON.parse(run(['doctor', '--json'])).data.contract, 'current');
+  fs.appendFileSync(path.join(dest, 'panda-plan/SKILL.md'), '\nInvoke panda-lead');
+  assert.equal(JSON.parse(run(['doctor', '--json'], 1)).diagnostics[0].code, 'DRIFT');
+});
+
+test('doctor checks version and independent inventory even when state matches files', t => {
+  const { run, state, read, dest } = fixture(t);
+  run(['install', '--skill', 'panda-lead']);
+  const data = read();
+  const entry = data.skills['panda-lead'];
+  entry.installedVersion = '99.0.0';
+  fs.writeFileSync(state, JSON.stringify(data));
+  assert.equal(JSON.parse(run(['doctor', '--json'])).data.contract, 'unversioned');
+  const policy = 'agents/openai.yaml';
+  const bytes = 'policy:\n  allow_implicit_invocation: true\n';
+  fs.writeFileSync(path.join(dest, 'panda-lead', policy), bytes);
+  entry.files[policy] = require('node:crypto').createHash('sha256').update(bytes).digest('hex');
+  fs.writeFileSync(state, JSON.stringify(data));
+  assert.equal(JSON.parse(run(['doctor', '--json'], 1)).diagnostics[0].code, 'CONTRACT');
+  assert.match(run(['doctor'], 1), /CONTRACT/);
+});

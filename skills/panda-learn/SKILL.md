@@ -1,6 +1,8 @@
 ---
 name: panda-learn
-description: Use when learning an unfamiliar codebase, tracing existing execution paths, understanding architecture or language concepts in source, or requesting an adaptive engineering walkthrough with optional guided practice. Gate writes.
+description: Teach code through a source walkthrough or trace. Developer guides belong to panda-write. Gate writes.
+tier: discipline
+disable-model-invocation: false
 metadata:
   invocation_mode: hybrid
   profile: docs-brand

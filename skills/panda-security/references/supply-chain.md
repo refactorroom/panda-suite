@@ -1,20 +1,21 @@
 # Dependencies, CI/CD and infrastructure
 
-Establish who controls each input and which identity, secret, artifact or deployment
-it can affect. Review applicable surfaces; do not assume every project deploys a web app.
+Trace inputs to affected identities, secrets, artifacts and deployments.
 
-| Surface | Trace and verify |
-| --- | --- |
-| Dependencies | Resolved version/source, lockfile, transitive path, install/build hooks, integrity/provenance and authoritative advisory applicability. Dev tools may execute in privileged CI. |
-| CI events | PR/fork/branch trust, privileged trigger semantics, checkout/ref, attacker-controlled arguments, cache poisoning and execution before secret access. Event names alone are insufficient. |
-| Workflow authority | Effective token/cloud/OIDC privileges, claim restrictions, environment approval and reusable workflow/action sources. Assess mutable refs against the actual threat model. |
-| Build/release | Untrusted artifacts promoted to signing/deployment, provenance checks, protected inputs, credential exposure and destination access. |
-| Containers | Build context/secrets, image origin, sockets/volumes, privileged mode, runtime user/capabilities and exposed services. Root alone is not a demonstrated exploit. |
-| Infrastructure | Effective IAM/resource policy, public ingress, secret/state files, dangerous defaults, environment separation and privileged provisioning. |
+- Dependencies — resolved origin, lock, transitive path, hooks, integrity,
+  provenance and advisories. Include dev tools running in privileged CI.
+- Events — fork and branch trust, actual trigger, checkout ref, arguments,
+  caches and execution before secret access.
+- Authority — effective token, cloud and OIDC grants, claim constraints,
+  approvals, reusable actions and mutable refs in context.
+- Release — artifact trust, signing, protected inputs, provenance,
+  credentials and destination access.
+- Containers — context, secrets, image source, sockets, volumes, user,
+  capabilities and exposed services. Root alone proves no exploit.
+- Infrastructure — IAM and resource policies, ingress, secrets, state,
+  defaults, environment separation and provisioning rights.
 
-Separate vulnerabilities from hardening such as pinning and least privilege.
-Static audit authority does not authorize pipelines, image builds, provisioning,
-artifact downloads or cloud API access. A clean scanner proves no absence of risk.
-
-[OpenSSF Scorecard](https://github.com/ossf/scorecard) supplies optional repository
-practice evidence, not vulnerability verdicts or permission to query private repos.
+Distinguish hardening from vulnerabilities. Static review grants no runs,
+builds, downloads, provisioning or cloud calls. Scans and optional
+[Scorecard](https://github.com/ossf/scorecard) provide limited evidence.
+Never assume permission to query private repositories.

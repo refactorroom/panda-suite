@@ -1,6 +1,6 @@
 {
   "buddhist-method": {
-    "sha256": "3de497d618cf810ae70353cd7cd6b0b32cad022217d32aff6f7cb1bc6f6a8f25",
+    "sha256": "41a62509f1a4e90607c1ba022b7fb50f5d631a9d2f500f030a26f02f2ccf0a68",
     "metadata": {
       "invocation_mode": "hybrid",
       "profile": "full",
@@ -9,7 +9,7 @@
     }
   },
   "panda-debugger": {
-    "sha256": "75bc60293449185c4eb610fa90248b63b44de4388e848a6a5e541c0e1ea93980",
+    "sha256": "7e8efc04d82304d94c1f87290c1d21608e769ede6bd731173e06cc8002bde6a2",
     "metadata": {
       "invocation_mode": "model-allowed",
       "profile": "core",

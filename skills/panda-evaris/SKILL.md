@@ -1,6 +1,8 @@
 ---
 name: panda-evaris
-description: Design and run Evaris agent and skill evaluations, including experiments, external-result import, grading, reports, comparisons, and optional Invaris verification. Gate writes.
+description: Evaluate agents in Evaris, import results, grade experiments and compare reports. Gate writes.
+tier: discipline
+disable-model-invocation: false
 metadata:
   invocation_mode: hybrid
   profile: security
@@ -10,7 +12,7 @@ metadata:
 
 # Panda Evaris
 
-Evaluate agents and skills independently of Panda Lead. Use Invaris for standalone checks.
+Evaluate agents and skills independently of Panda Lead. Suggest Invaris for checks.
 
 1. Define question, arms, comparable conditions, cases, criteria and authorized
    actions. Inspect configuration, fixtures, outputs, installed CLI usage and

@@ -1,8 +1,8 @@
 <section class="home-wrap home-hero" aria-labelledby="home-title">
   <div>
     <h1 id="home-title">Engineering skills for your coding agent.</h1>
-    <p class="home-intro">Plan a change, investigate a bug, review a diff, or write a guide. Ask Panda Lead to choose a workflow, or go straight to the specialist you need.</p>
-    <p><a href="release-v2-2-0.html">Version 2.2.0</a> lets you inspect profiles with <code>profiles list --json</code> and review recovery state with <code>doctor --json</code>. Project validation uses an optional offline runtime.</p>
+    <p class="home-intro">Plan a change, investigate a bug, review a diff, or write a guide. Select Panda Lead explicitly to coordinate a workflow, or go straight to the specialist you need.</p>
+    <p><a href="release-v2-3-0.html">Upgrading from v2.2.0?</a> A plain unpinned update keeps your selection. Preview the full profile to add the four new skills. Core includes Lead. Check lifecycle coverage with <code>doctor --adlc</code>.</p>
     <div class="home-ctas">
       <a class="home-button primary" href="#quick-start">Get started</a>
       <a class="home-button" href="skills.html">Browse {{skill_count}} skills</a>
@@ -48,6 +48,7 @@ cd panda-suite</code></pre>
     <a href="panda-plan.html"><strong>Plan a change</strong><span>Turn an agreed scope into ordered tasks, dependencies, and checks.</span><span class="workflow-arrow" aria-hidden="true">↗</span></a>
     <a href="panda-execute.html"><strong>Implement agreed work</strong><span>Make scoped changes and verify them against the acceptance criteria.</span><span class="workflow-arrow" aria-hidden="true">↗</span></a>
     <a href="panda-debugger.html"><strong>Investigate a failure</strong><span>Trace unexpected behavior and verify the cause against the evidence.</span><span class="workflow-arrow" aria-hidden="true">↗</span></a>
+    <a href="usage.html#bounded-invariant-checks"><strong>Test a lease handoff</strong><span>Use Panda Test to find a stale write and replay it with fencing.</span><span class="workflow-arrow" aria-hidden="true">↗</span></a>
     <a href="panda-review.html"><strong>Review a diff</strong><span>Find material defects and explain their triggers and impact.</span><span class="workflow-arrow" aria-hidden="true">↗</span></a>
     <a href="panda-write.html"><strong>Write a guide</strong><span>Document setup, workflows, and errors from the implementation and tests.</span><span class="workflow-arrow" aria-hidden="true">↗</span></a>
   </div>
@@ -66,9 +67,9 @@ cd panda-suite</code></pre>
       <div id="search-results" hidden></div>
     </div>
     <div class="home-resources">
-      <div><h3>Use an existing skill</h3><p><a href="usage.html">Complete usage guide</a> · <a href="routing.html">Routing rules</a></p></div>
+      <div><h3>Use an existing skill</h3><p><a href="usage.html">Complete usage guide</a> · <a href="routing.html">Routing rules</a> · <a href="verification.html#routing-intake-for-23">Routing evidence</a> · <a href="usage.html#decision-triggers">Decision triggers</a> · <a href="usage.html#panda-examine">Panda Examine</a> · <a href="usage.html#domain-records">Domain records</a> · <a href="usage.html#product-decisions">Product decisions</a> · <a href="usage.html#service-contracts">Service contracts</a> · <a href="usage.html#lead-playbooks">Lead playbooks</a> · <a href="usage.html#runtime-proof">Runtime proof</a> · <a href="usage.html#ui-review">UI review</a> · <a href="usage.html#panda-correct">Panda Correct</a> · <a href="usage.html#review-and-feedback">Review and feedback</a> · <a href="usage.html#operations-and-upgrades">Operations and upgrades</a> · <a href="usage.html#verifier-drift">Verifier drift</a></p></div>
       <div><h3>Verify an outcome</h3><p><a href="panda-invaris.html">Invaris checks and campaigns</a> · <a href="panda-evaris.html">Evaris evaluations</a></p></div>
-      <div id="latest-release-v1-9-0"><h3>Panda Suite v{{version}}</h3><p><a href="release-v2-1-0.html">Release notes</a> · <a href="verification.html">Verification record</a></p></div>
+      <div id="latest-release-v1-9-0"><h3>Panda Suite v{{version}}</h3><p><a href="release-v2-3-0.html">Release notes</a> · <a href="verification.html">Verification record</a> · <a href="verification.html#offline-release-rehearsal">Offline package checks</a></p></div>
     </div>
   </div>
 </section>

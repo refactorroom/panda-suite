@@ -1,0 +1,53 @@
+{
+  "Investigation": [
+    "Bound read-only scope",
+    "Collect observations",
+    "Trace competing explanations",
+    "Report findings and unknowns"
+  ],
+  "Bug Fix": [
+    "Reproduce the defect",
+    "Trace the cause",
+    "Apply the minimal fix",
+    "Replay and regress",
+    "Review impact",
+    "Inspect the handoff"
+  ],
+  "Feature": [
+    "Observe the missing capability",
+    "Trace the gap",
+    "Implement the smallest flow",
+    "Replay and regress",
+    "Review impact",
+    "Inspect the handoff"
+  ],
+  "Refactoring": [
+    "Characterize the invariant",
+    "Trace the structural problem",
+    "Make one bounded change",
+    "Replay and regress",
+    "Review impact",
+    "Inspect the handoff"
+  ],
+  "Security Review": [
+    "Confirm authorized scope",
+    "Inspect trust boundaries",
+    "Validate evidence safely",
+    "Report material impact and limits"
+  ],
+  "Documentation": [
+    "Confirm audience and source",
+    "Check behavior",
+    "Update affected languages",
+    "Verify examples and links",
+    "Inspect the handoff"
+  ],
+  "Release": [
+    "Freeze revision and authority",
+    "Verify artifacts",
+    "Require explicit release handoff",
+    "Reconcile destinations",
+    "Check consumer parity",
+    "Record outcome"
+  ]
+}

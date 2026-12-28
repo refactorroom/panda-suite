@@ -27,3 +27,17 @@ class Standalone(unittest.TestCase):
     def test_S05_missing_capability_blocks_active_gate(self):
         rules = (ROOT / "skills/panda-craft/references/adlc.md").read_text()
         self.assertRegex(" ".join(rules.split()), "required capability is missing.*block its gate")
+
+    def test_explicit_owner_stops_in_installed_instructions(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            dest = Path(tmp) / "skills"
+            install(ROOT, dest, ["panda-lead", "panda-craft"])
+            def text(name, file="SKILL.md"):
+                return " ".join((dest / ("panda-" + name) / file).read_text().split())
+
+            self.assertIn("Never infer Lead", text("lead"))
+            self.assertIn("Stop for explicit selection", text("lead"))
+            self.assertIn("explicit panda-craft quality review", text("lead", "references/adlc.md"))
+            self.assertIn("No Lead relay", text("craft", "references/adlc.md"))
+            self.assertIn("Stop for explicit panda-release selection", text("craft", "references/adlc.md"))
+            self.assertIn("Never nest owners", text("craft"))

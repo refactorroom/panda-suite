@@ -1,0 +1,8 @@
+[
+  [["selection","complete"],"selected"],
+  [["reference","complete"],"direct"],
+  [["mention","complete"],"direct"],
+  [["read","complete"],"direct"],
+  [["selection","selection","complete"],"invalid"],
+  [["selection"],"invalid"]
+]

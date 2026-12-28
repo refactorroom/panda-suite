@@ -1,6 +1,8 @@
 ---
 name: panda-simplify
-description: Assess unnecessary complexity in code, architecture, documentation, or agent workflows when the user wants fewer layers, clearer responsibilities, or a simpler maintainable design. No implicit edits.
+description: Assess complexity and recommend simpler code, architecture, documentation or agent workflows. No implicit edits.
+tier: discipline
+disable-model-invocation: false
 metadata:
   invocation_mode: model-allowed
   profile: architect
@@ -15,31 +17,27 @@ are not evidence of improvement. Default to analysis; edit only when requested. 
 with measured optimization diffs belongs with the performance workflow; simpler
 structure alone does not establish lower runtime cost.
 
-## Inputs and workflow
+## Evidence and ranking
 
-Use the current artifact, its purpose, constraints, usage evidence, and relevant
-tests. If future needs are uncertain, distinguish demonstrated needs from guesses.
+For an entropy audit stay read-only. Trace implementation, tests, configuration
+and real callers. Distinguish observed costs from speculation. Look for thin wrappers,
+fragmented state, duplicate validation, over-mocking, unused extension points,
+dependencies and routing overhead. Retain adapters that enforce real contracts.
 
-1. **Establish the problem.** What user outcome does the system serve? Read the
-   implementation, callers, configuration, and tests that define its invariants.
-   Identify necessary security, validation, observability, and failure behavior.
-2. **Find the complexity cost.** Trace pass-through layers, unused extension
-   points, duplicated decisions, unnecessary dependencies, and instruction or
-   routing overhead. Cite concrete paths and examples. Separate essential domain
-   complexity from accidental structure.
-3. **Compare simpler forms.** Ask which parts are essential, which abstractions
-   have demonstrated value, what must remain extensible, and what can safely be
-   removed. Compare the existing form with a concrete smaller alternative and its
-   near-term change cost. Preserve behavior rather than merely compressing syntax.
-4. **Validate the recommendation.** Map each preserved invariant to source/tests
-   or a proposed regression check. Explain what could break, how to recover, and
-   which assumptions require confirmation. If edits are authorized, inspect the
-   current files, make the bounded change, and run relevant checks before calling
-   it verified.
+Rank findings by demonstrated impact, then leverage across callers, then lower
+change risk. Cite paths, affected behavior, a narrow proposed interface,
+invariants, regression check, reversal cost and recovery for each. Prefer fixing
+a split boundary that permits inconsistent state over removing a harmless
+one-caller wrapper. Keep permission checks, error behavior and public contracts.
+Explain unknowns. Rank alone never selects a candidate.
 
-For a single greeting service, a factory plus a pass-through adapter may add no
-value. Recommend a direct method while keeping the existing permission guard and
-public call shape. Do not replace those classes with a new plugin framework.
+With edit authority remove dead branches, unjustified one-caller wrappers,
+speculative shims and narrative comments. Preserve supported adapters and
+unrelated hunks. Encode invariants in types, assertions or tests. Verify again.
+
+Stop after reporting findings. For an explicitly selected panda-examine handoff,
+pass only the user-chosen candidate and its evidence, constraints and checks.
+Never start another skill or infer edit authority.
 
 ## Decision discipline and output
 
