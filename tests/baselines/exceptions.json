@@ -87,5 +87,142 @@
       "tokens": 1974,
       "trigger": "Any file digest or size change"
     }
+  },
+  "grants": {
+    "references": {
+      "from_revision": "25b85b687e80d7919af550d3e75520d363c29dad1da7945c521fae574ff50706",
+      "limit": 73576,
+      "old": 69963,
+      "reason": "Include on-demand Design, Examine and delivery references while keeping discovery and body below the main baseline.",
+      "review": "T27 proposal for dev 7863125 and main a059a38 using the 15 maintainer-reviewed T48 comparison limits for f80ecc98.",
+      "to_revision": "f80ecc98389c41e57724e4d77f9343068e636e38b01e345a0bab7fd4547e1a39",
+      "trigger": "Only for the 31-to-35 transition. Recheck on any base tree, inventory, limit or preserved-policy change."
+    },
+    "skills.panda-correct.body": {
+      "from_revision": "25b85b687e80d7919af550d3e75520d363c29dad1da7945c521fae574ff50706",
+      "limit": 464,
+      "old": 0,
+      "reason": "Keep the explicit corrective workflow for a repeated mistake and a replayed regression guard.",
+      "review": "T27 proposal for dev 7863125 and main a059a38 using the 15 maintainer-reviewed T48 comparison limits for f80ecc98.",
+      "to_revision": "f80ecc98389c41e57724e4d77f9343068e636e38b01e345a0bab7fd4547e1a39",
+      "trigger": "Only for the 31-to-35 transition. Recheck on any base tree, inventory, limit or preserved-policy change."
+    },
+    "skills.panda-correct.discovery": {
+      "from_revision": "25b85b687e80d7919af550d3e75520d363c29dad1da7945c521fae574ff50706",
+      "limit": 74,
+      "old": 0,
+      "reason": "Keep the explicit corrective workflow for a repeated mistake and a replayed regression guard.",
+      "review": "T27 proposal for dev 7863125 and main a059a38 using the 15 maintainer-reviewed T48 comparison limits for f80ecc98.",
+      "to_revision": "f80ecc98389c41e57724e4d77f9343068e636e38b01e345a0bab7fd4547e1a39",
+      "trigger": "Only for the 31-to-35 transition. Recheck on any base tree, inventory, limit or preserved-policy change."
+    },
+    "skills.panda-correct.worst": {
+      "from_revision": "25b85b687e80d7919af550d3e75520d363c29dad1da7945c521fae574ff50706",
+      "limit": 538,
+      "old": 0,
+      "reason": "Keep the explicit corrective workflow for a repeated mistake and a replayed regression guard.",
+      "review": "T27 proposal for dev 7863125 and main a059a38 using the 15 maintainer-reviewed T48 comparison limits for f80ecc98.",
+      "to_revision": "f80ecc98389c41e57724e4d77f9343068e636e38b01e345a0bab7fd4547e1a39",
+      "trigger": "Only for the 31-to-35 transition. Recheck on any base tree, inventory, limit or preserved-policy change."
+    },
+    "skills.panda-design.body": {
+      "from_revision": "25b85b687e80d7919af550d3e75520d363c29dad1da7945c521fae574ff50706",
+      "limit": 723,
+      "old": 0,
+      "reason": "Supply the full-only frontend design discipline, component contracts and selective UI guidance.",
+      "review": "T27 proposal for dev 7863125 and main a059a38 using the 15 maintainer-reviewed T48 comparison limits for f80ecc98.",
+      "to_revision": "f80ecc98389c41e57724e4d77f9343068e636e38b01e345a0bab7fd4547e1a39",
+      "trigger": "Only for the 31-to-35 transition. Recheck on any base tree, inventory, limit or preserved-policy change."
+    },
+    "skills.panda-design.discovery": {
+      "from_revision": "25b85b687e80d7919af550d3e75520d363c29dad1da7945c521fae574ff50706",
+      "limit": 89,
+      "old": 0,
+      "reason": "Supply the full-only frontend design discipline, component contracts and selective UI guidance.",
+      "review": "T27 proposal for dev 7863125 and main a059a38 using the 15 maintainer-reviewed T48 comparison limits for f80ecc98.",
+      "to_revision": "f80ecc98389c41e57724e4d77f9343068e636e38b01e345a0bab7fd4547e1a39",
+      "trigger": "Only for the 31-to-35 transition. Recheck on any base tree, inventory, limit or preserved-policy change."
+    },
+    "skills.panda-design.largest": {
+      "from_revision": "25b85b687e80d7919af550d3e75520d363c29dad1da7945c521fae574ff50706",
+      "limit": 927,
+      "old": 0,
+      "reason": "Supply the full-only frontend design discipline, component contracts and selective UI guidance.",
+      "review": "T27 proposal for dev 7863125 and main a059a38 using the 15 maintainer-reviewed T48 comparison limits for f80ecc98.",
+      "to_revision": "f80ecc98389c41e57724e4d77f9343068e636e38b01e345a0bab7fd4547e1a39",
+      "trigger": "Only for the 31-to-35 transition. Recheck on any base tree, inventory, limit or preserved-policy change."
+    },
+    "skills.panda-design.worst": {
+      "from_revision": "25b85b687e80d7919af550d3e75520d363c29dad1da7945c521fae574ff50706",
+      "limit": 6907,
+      "old": 0,
+      "reason": "Supply the full-only frontend design discipline, component contracts and selective UI guidance.",
+      "review": "T27 proposal for dev 7863125 and main a059a38 using the 15 maintainer-reviewed T48 comparison limits for f80ecc98.",
+      "to_revision": "f80ecc98389c41e57724e4d77f9343068e636e38b01e345a0bab7fd4547e1a39",
+      "trigger": "Only for the 31-to-35 transition. Recheck on any base tree, inventory, limit or preserved-policy change."
+    },
+    "skills.panda-examine.body": {
+      "from_revision": "25b85b687e80d7919af550d3e75520d363c29dad1da7945c521fae574ff50706",
+      "limit": 640,
+      "old": 0,
+      "reason": "Offer explicit ranked simplification before implementation with on-demand glossary and ADR checks.",
+      "review": "T27 proposal for dev 7863125 and main a059a38 using the 15 maintainer-reviewed T48 comparison limits for f80ecc98.",
+      "to_revision": "f80ecc98389c41e57724e4d77f9343068e636e38b01e345a0bab7fd4547e1a39",
+      "trigger": "Only for the 31-to-35 transition. Recheck on any base tree, inventory, limit or preserved-policy change."
+    },
+    "skills.panda-examine.discovery": {
+      "from_revision": "25b85b687e80d7919af550d3e75520d363c29dad1da7945c521fae574ff50706",
+      "limit": 75,
+      "old": 0,
+      "reason": "Offer explicit ranked simplification before implementation with on-demand glossary and ADR checks.",
+      "review": "T27 proposal for dev 7863125 and main a059a38 using the 15 maintainer-reviewed T48 comparison limits for f80ecc98.",
+      "to_revision": "f80ecc98389c41e57724e4d77f9343068e636e38b01e345a0bab7fd4547e1a39",
+      "trigger": "Only for the 31-to-35 transition. Recheck on any base tree, inventory, limit or preserved-policy change."
+    },
+    "skills.panda-examine.largest": {
+      "from_revision": "25b85b687e80d7919af550d3e75520d363c29dad1da7945c521fae574ff50706",
+      "limit": 170,
+      "old": 0,
+      "reason": "Offer explicit ranked simplification before implementation with on-demand glossary and ADR checks.",
+      "review": "T27 proposal for dev 7863125 and main a059a38 using the 15 maintainer-reviewed T48 comparison limits for f80ecc98.",
+      "to_revision": "f80ecc98389c41e57724e4d77f9343068e636e38b01e345a0bab7fd4547e1a39",
+      "trigger": "Only for the 31-to-35 transition. Recheck on any base tree, inventory, limit or preserved-policy change."
+    },
+    "skills.panda-examine.worst": {
+      "from_revision": "25b85b687e80d7919af550d3e75520d363c29dad1da7945c521fae574ff50706",
+      "limit": 1051,
+      "old": 0,
+      "reason": "Offer explicit ranked simplification before implementation with on-demand glossary and ADR checks.",
+      "review": "T27 proposal for dev 7863125 and main a059a38 using the 15 maintainer-reviewed T48 comparison limits for f80ecc98.",
+      "to_revision": "f80ecc98389c41e57724e4d77f9343068e636e38b01e345a0bab7fd4547e1a39",
+      "trigger": "Only for the 31-to-35 transition. Recheck on any base tree, inventory, limit or preserved-policy change."
+    },
+    "skills.panda-verify-bootstrap.body": {
+      "from_revision": "25b85b687e80d7919af550d3e75520d363c29dad1da7945c521fae574ff50706",
+      "limit": 433,
+      "old": 0,
+      "reason": "Keep explicit project-local verifier generation, isolation and teardown guidance.",
+      "review": "T27 proposal for dev 7863125 and main a059a38 using the 15 maintainer-reviewed T48 comparison limits for f80ecc98.",
+      "to_revision": "f80ecc98389c41e57724e4d77f9343068e636e38b01e345a0bab7fd4547e1a39",
+      "trigger": "Only for the 31-to-35 transition. Recheck on any base tree, inventory, limit or preserved-policy change."
+    },
+    "skills.panda-verify-bootstrap.discovery": {
+      "from_revision": "25b85b687e80d7919af550d3e75520d363c29dad1da7945c521fae574ff50706",
+      "limit": 89,
+      "old": 0,
+      "reason": "Keep explicit project-local verifier generation, isolation and teardown guidance.",
+      "review": "T27 proposal for dev 7863125 and main a059a38 using the 15 maintainer-reviewed T48 comparison limits for f80ecc98.",
+      "to_revision": "f80ecc98389c41e57724e4d77f9343068e636e38b01e345a0bab7fd4547e1a39",
+      "trigger": "Only for the 31-to-35 transition. Recheck on any base tree, inventory, limit or preserved-policy change."
+    },
+    "skills.panda-verify-bootstrap.worst": {
+      "from_revision": "25b85b687e80d7919af550d3e75520d363c29dad1da7945c521fae574ff50706",
+      "limit": 522,
+      "old": 0,
+      "reason": "Keep explicit project-local verifier generation, isolation and teardown guidance.",
+      "review": "T27 proposal for dev 7863125 and main a059a38 using the 15 maintainer-reviewed T48 comparison limits for f80ecc98.",
+      "to_revision": "f80ecc98389c41e57724e4d77f9343068e636e38b01e345a0bab7fd4547e1a39",
+      "trigger": "Only for the 31-to-35 transition. Recheck on any base tree, inventory, limit or preserved-policy change."
+    }
   }
 }
