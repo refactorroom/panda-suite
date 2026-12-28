@@ -1,8 +1,8 @@
 # Panda Suite
 
-Version **2.2.0** · 32 independent skills
+Version **2.2.0** · 31 independent skills
 
-For explicit approval gates and evidence-based handoffs, [opt into PANDA-ADLC](docs/usage.md#opt-into-the-development-lifecycle). Standalone skills remain available.
+For explicit approval gates and evidence-based handoffs, [opt into PANDA-ADLC-001](docs/usage.md#opt-into-the-development-lifecycle). Standalone skills remain available.
 
 ![Cyberpunk Panda Suite branding](images/branding.png)
 
@@ -49,7 +49,6 @@ a shared outcome, compact handoffs and acceptance evidence.
 | `panda-setup` | Initialize or prepare projects for agent-assisted development with current versions, agent instructions, ignore rules and verified commands |
 | `panda-clean` | Preview tool caches and clear only selected caches or explicitly requested generated files |
 | `panda-craft` | Compose explicitly selected specialists with shared acceptance and outcome verification |
-| `panda-design` | Design React components and frontend UX with shadcn/ui or MUI. See the [guide](docs/panda-design.md) |
 | `panda-logo` | Create, refine, audit, and package brand assets with verified SVG and raster exports. See the [usage guide](docs/panda-logo.md) |
 | `panda-brainstorm` | Explore a problem, constraints, assumptions, and alternatives |
 | `panda-research` | Answer technical questions and verify capabilities with traceable evidence |
@@ -212,7 +211,7 @@ node bin/panda-suite.js rollback --destination "$SKILLS_DIR" --dry-run
 
 Set SKILLS_DIR to an isolated skills directory first. Install accepts exactly one selector
 family, repeated --skill, --all or --profile. The profiles are core (8), architect (14,
-including core), security (5), docs-brand (4) and full (32). Profile install adds missing
+including core), security (5), docs-brand (4) and full (31). Profile install adds missing
 skills. Profile update also refreshes selected managed members. Bare update keeps your
 selection. None prunes unrelated skills. Keep unmanaged Python or plugin copies separate.
 
@@ -464,9 +463,9 @@ established. Stored machine-specific paths are normalized for portability.
 
 ### Bounded engineering loops
 
-PANDA-LOOP automatically activates PANDA-ADLC and adds bounded corrections, checkpoints
+Explicitly request PANDA-LOOP-001 to add bounded corrections, checkpoints
 and evidence-based acceptance to the [development lifecycle](docs/usage.md#opt-into-the-development-lifecycle).
-For example, ask Panda Lead to resume a failed slice under PANDA-LOOP
+For example, ask Panda Lead to resume a failed slice under PANDA-LOOP-001
 and reconcile effects before retrying. Standalone skills require no runner.
 
 ## Read-only checks in the 2.2.0 checkout
