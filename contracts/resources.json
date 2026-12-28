@@ -106,8 +106,8 @@
     "loads": {
       "SKILL.md": {
         "references/acceptance.md": "Before delivery reconcile each criterion and disclose gaps using [acceptance](references/acceptance.md).",
-        "references/adlc.md": "read the [active protocol](references/adlc.md) first.",
-        "references/loop.md": "For LOOP, apply the [loop companion](references/loop.md) next.",
+        "references/adlc.md": "v1.1.0-draft.1, read the [active protocol](references/adlc.md) first.",
+        "references/loop.md": "apply the [loop companion](references/loop.md) alongside the active ADLC.",
         "references/plan-graph.md": "For graph work follow [ready batches](references/plan-graph.md). Never merge before shared verification.",
         "references/principles.md": "For contested trade-offs apply [P1–P8](references/principles.md).",
         "references/storage.md": "On every permitted local task follow [storage checks](references/storage.md)",
@@ -149,61 +149,6 @@
       "tests/scenarios/transaction-failure.md": "executable or fixture"
     }
   },
-  "panda-design": {
-    "copies": [],
-    "loads": {
-      "SKILL.md": {
-        "assets/contracts/README.md": "Load only for assets → contracts",
-        "references/adapters/mui/README.md": "Load only for references → adapters → mui",
-        "references/adapters/next/README.md": "Load only for references → adapters → next",
-        "references/adapters/react/README.md": "Load only for references → adapters → react",
-        "references/adapters/shadcn/README.md": "Load only for references → adapters → shadcn",
-        "references/adapters/vite/README.md": "Load only for references → adapters → vite",
-        "references/components/table.md": "Load only for references → components → table",
-        "references/foundations/README.md": "Load only for references → foundations",
-        "references/languages/ant.md": "Load only for references → languages → ant",
-        "references/languages/apple-inspired.md": "Load only for references → languages → apple-inspired",
-        "references/languages/atlassian.md": "Load only for references → languages → atlassian",
-        "references/languages/carbon-inspired.md": "Load only for references → languages → carbon-inspired",
-        "references/languages/custom-brand.md": "Load only for references → languages → custom-brand",
-        "references/languages/editorial.md": "Load only for references → languages → editorial",
-        "references/languages/enterprise-data.md": "Load only for references → languages → enterprise-data",
-        "references/languages/fluent-inspired.md": "Load only for references → languages → fluent-inspired",
-        "references/languages/material-3.md": "Load only for references → languages → material-3",
-        "references/languages/minimalist.md": "Load only for references → languages → minimalist",
-        "references/languages/neo-brutalism.md": "Load only for references → languages → neo-brutalism",
-        "references/languages/polaris-inspired.md": "Load only for references → languages → polaris-inspired",
-        "references/languages/public-service.md": "Load only for references → languages → public-service",
-        "references/languages/swiss.md": "Load only for references → languages → swiss",
-        "references/patterns/index.json": "Load only for references → patterns → index.json",
-        "references/workflows/examples/README.md": "Load only for references → workflows → examples",
-        "references/workflows/migration/README.md": "Load only for references → workflows → migration",
-        "references/workflows/routing/README.md": "Load only for references → workflows → routing",
-        "references/workflows/ux/README.md": "Load only for references → workflows → ux",
-        "references/workflows/validation/README.md": "Load only for references → workflows → validation"
-      }
-    },
-    "excluded": {
-      "assets/contracts/component.schema.json": "Machine input or executable, loaded by the harness or used as a fixture",
-      "assets/contracts/design.schema.json": "Machine input or executable, loaded by the harness or used as a fixture",
-      "assets/contracts/evidence.schema.json": "Machine input or executable, loaded by the harness or used as a fixture",
-      "assets/contracts/example/DataTable.json": "Machine input or executable, loaded by the harness or used as a fixture",
-      "assets/contracts/example/contract.json": "Machine input or executable, loaded by the harness or used as a fixture",
-      "assets/contracts/example/evidence.json": "Machine input or executable, loaded by the harness or used as a fixture",
-      "assets/contracts/example/review.json": "Machine input or executable, loaded by the harness or used as a fixture",
-      "assets/contracts/example/tokens.json": "Machine input or executable, loaded by the harness or used as a fixture",
-      "assets/contracts/flow.schema.json": "Machine input or executable, loaded by the harness or used as a fixture",
-      "assets/contracts/tokens.schema.json": "Machine input or executable, loaded by the harness or used as a fixture",
-      "assets/evaluators/rubric.json": "Machine input or executable, loaded by the harness or used as a fixture",
-      "references/adapters/mui/map.cjs": "Machine input or executable, loaded by the harness or used as a fixture",
-      "references/adapters/shadcn/map.cjs": "Machine input or executable, loaded by the harness or used as a fixture",
-      "references/workflows/routing/route.cjs": "Machine input or executable, loaded by the harness or used as a fixture",
-      "scripts/contract.mjs": "Machine input or executable, loaded by the harness or used as a fixture",
-      "scripts/evaluate.mjs": "Machine input or executable, loaded by the harness or used as a fixture",
-      "scripts/harness.mjs": "Machine input or executable, loaded by the harness or used as a fixture",
-      "scripts/resolve.mjs": "Machine input or executable, loaded by the harness or used as a fixture"
-    }
-  },
   "panda-evaris": {
     "copies": [],
     "loads": {
@@ -226,7 +171,7 @@
     "loads": {
       "SKILL.md": {
         "references/adr.md": "For public contracts, persistence, dependencies or cross-boundary shifts, link or propose an [ADR](references/adr.md). Skip trivial edits.",
-        "references/failure-recovery.md": "Under active PANDA-ADLC read [execution gates](references/failure-recovery.md)",
+        "references/failure-recovery.md": "Under active PANDA-ADLC-001 read [execution gates](references/failure-recovery.md)",
         "references/glossary.md": "If a glossary exists flag touched naming drift by context using [term checks](references/glossary.md).",
         "references/issue-sync.md": "For requested [issue sync](references/issue-sync.md) default to read-only comparison.",
         "references/plan-graph.md": "For graph work follow [ready batches](references/plan-graph.md). Never merge before shared verification.",
@@ -276,9 +221,9 @@
     ],
     "loads": {
       "SKILL.md": {
-        "references/adlc.md": "read the [active protocol](references/adlc.md) first.",
+        "references/adlc.md": "v1.1.0-draft.1, read the [active protocol](references/adlc.md) first.",
         "references/handoff.md": "under ADLC use the [checkpoint and retrospective](references/handoff.md).",
-        "references/loop.md": "For LOOP, apply the [loop companion](references/loop.md) next.",
+        "references/loop.md": "apply the [loop companion](references/loop.md) alongside the active ADLC.",
         "references/principles.md": "For contested trade-offs apply [P1–P8](references/principles.md).",
         "references/resume.md": "On fresh-session recovery use [checkpoint checks](references/resume.md). Never inherit commands or authority.",
         "references/routes.md": "For routing by deliverable, including direct assistance, use [routes](references/routes.md).",
@@ -334,7 +279,7 @@
       "SKILL.md": {
         "references/adr.md": "For public contracts, persistence, dependencies or cross-boundary shifts, link or propose an [ADR](references/adr.md). Skip trivial edits.",
         "references/dependencies.md": "For branches, contradictions or revisions use [dependency checks](references/dependencies.md).",
-        "references/execution-handoff.md": "For active PANDA-ADLC read [gate rules](references/execution-handoff.md)",
+        "references/execution-handoff.md": "For active PANDA-ADLC-001 read [gate rules](references/execution-handoff.md)",
         "references/glossary.md": "If a glossary exists flag touched naming drift by context using [term checks](references/glossary.md).",
         "references/issue-sync.md": "For requested [issue sync](references/issue-sync.md) default to read-only comparison.",
         "references/plan-graph.md": "New executable plans require the [task graph](references/plan-graph.md) alongside checkboxes.",

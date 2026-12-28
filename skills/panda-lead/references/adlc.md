@@ -74,9 +74,4 @@ clean, branch deletion, destructive worktree removal and history rewrites.
 
 A material specification change invalidates both gates. Return to discovery.
 A material plan change alone reopens Gate 2. Preserve approvals for cosmetic
-fixes only when meaning is unchanged. Record both revision IDs and why
-they are equivalent alongside the original approval source, scope and revision.
-Even a one-digit acceptance threshold change is material. Specification
-changes take precedence over simultaneous plan edits. If impact is uncertain,
-pause affected work until evidence resolves it. Reverify corrections and
-reassess changed risks independently of approval preservation.
+fixes. Reverify corrections and reassess changed risks.

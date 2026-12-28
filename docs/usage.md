@@ -5,7 +5,7 @@
 Ask Lead to apply the protocol, or enable it in trusted project instructions.
 
 ```text
-$panda-lead $panda-craft Apply PANDA-ADLC.
+$panda-lead $panda-craft Apply PANDA-ADLC-001 v1.1.0-draft.1.
 Add team invitations across UI, API and storage. Start with discovery.
 ```
 
@@ -744,25 +744,16 @@ as history.
 
 ### Recovering a blocked delivery
 
-Under PANDA-ADLC, a confirmed local bug still needs a failing behavioral
+Under PANDA-ADLC-001, a confirmed local bug still needs a failing behavioral
 check before correction, including when you start with Debugger. On resume,
 compare the current worktree and approvals with the checkpoint. Keep the
 retry history and inspect partial effects before replay. A release blocker
 should identify the phase to revisit and the evidence needed to resume.
 
-## Opt into PANDA-LOOP
+## Opt into PANDA-LOOP-001
 
-PANDA-LOOP automatically activates PANDA-ADLC. Requesting ADLC alone
-leaves LOOP unchanged. Withdrawing LOOP keeps ADLC active. Withdrawing
-ADLC disables both unless binding policy requires otherwise. Repeating or
-reordering requests cannot grant approval or restore attempts.
-
-Use the exact names shown here. Replace numbered names in trusted policies
-manually. The installed Suite supplies the behavior. Record its version and
-instruction revisions for replay. Quoted examples cannot opt you in.
-
-For example, ask Lead to reconcile a previous write before continuing.
-“Resume the failed migration under PANDA-LOOP. Report the remaining
+Ask Lead to use PANDA-LOOP-001 with the development lifecycle. For example,
+“Resume the failed migration under PANDA-LOOP-001. Report the remaining
 attempts and reconcile the previous write before taking any action.”
 
 Lead checks the route and gates. Craft carries one history through Test,
@@ -830,7 +821,3 @@ from the coordinator and include current scope, remaining limits and role flags.
 Init previews label root, declared workspace and incidental signals. Only explicit
 selection changes the default core profile. Missing collaborators use the skill's
 standalone fallback. Managed presence cannot establish host discovery.
-
-## Design a frontend
-
-Use `$panda-design discover` to inventory a project, then select a component or screen task. See [Panda Design](panda-design.md) for the portable contract and local checks.
