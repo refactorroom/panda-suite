@@ -68,6 +68,10 @@ SBOM_SHA = {
 }
 
 
+# The archive's top-level LICENSE is CPython's. Ship the Suite's own terms beside it.
+SUITE_NOTICE = {
+    "notices/panda-suite.txt": "c8f8fbc832502872ecc749f2020f193e8a1485032637a4df53c1f6f5219a5557",
+}
 # Reviewed for v2.2.0. The same PyYAML and rpds-py wheels link LibYAML 0.2.5 and one Rust
 # standard library release per target. Recheck these texts when either wheel pin changes.
 LINKED_NOTICES = {
@@ -286,15 +290,17 @@ def crate_notices(source, locked):
 
 
 def verify_linked_notices(target, files):
-    expected = LINKED_NOTICES | {"notices/rust/" + name: sha for name, sha in RUST_NOTICES[target].items()}
+    expected = SUITE_NOTICE | LINKED_NOTICES | {
+        "notices/rust/" + name: sha for name, sha in RUST_NOTICES[target].items()}
     if {name: hashlib.sha256(data).hexdigest() for name, data in files.items()} != expected:
         raise ValueError("unexpected linked library notices")
 
 
 def linked_notices(target):
-    """Read notices for libraries compiled into the wheels that their own licence files omit."""
+    """Read the Suite licence and notices for wheel libraries whose own licence files omit them."""
     folder = ROOT / "validator/notices"
     files = {name: (ROOT / "validator" / name).read_bytes() for name in LINKED_NOTICES}
+    files["notices/panda-suite.txt"] = (ROOT / "LICENSE").read_bytes()
     files.update({"notices/rust/" + name: (folder / "rust" / target / name).read_bytes()
                   for name in RUST_NOTICES[target]})
     verify_linked_notices(target, files)

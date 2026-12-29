@@ -90,6 +90,7 @@ including the nested PyO3 runtime and Unicode terms. It reads the verified
 source archives without extracting or compiling them. It also copies the pinned
 LibYAML and Rust standard library notices from `validator/notices/` into the
 archive's `notices/` directory. The Rust report is specific to each target.
+The Suite's own MIT licence ships as `notices/panda-suite.txt`.
 Recheck these texts when the PyYAML or rpds-py wheel changes. The release tar omits
 Tcl/Tk, GUI tools, ensurepip, the CPython test directory and the `_dbm`
 extension, which links Berkeley DB on Linux. A staging
@@ -148,6 +149,7 @@ and runtime available until the replacement passes both legs and review.
 รวมเงื่อนไขของ Unicode และ PyO3 โดยไม่คอมไพล์ซอร์ส และคัดลอกประกาศลิขสิทธิ์
 ของ LibYAML และไลบรารีมาตรฐานของ Rust ที่ตรึงแฮชไว้จาก `validator/notices/`
 ไปยังโฟลเดอร์ `notices/` ในไฟล์ tar รายงานของ Rust แยกตามแพลตฟอร์ม
+ส่วนสัญญาอนุญาต MIT ของ Panda Suite อยู่ที่ `notices/panda-suite.txt`
 ให้ตรวจข้อความเหล่านี้ใหม่เมื่อเปลี่ยน wheel ของ PyYAML หรือ rpds-py
 ตัด Tcl/Tk เครื่องมือ GUI ensurepip ชุดทดสอบของ CPython และส่วนขยาย `_dbm`
 ซึ่งลิงก์กับ Berkeley DB บน Linux ออกจากไฟล์ tar สำหรับเผยแพร่

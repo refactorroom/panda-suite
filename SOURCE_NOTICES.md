@@ -16,8 +16,10 @@ files, including README, manifests, fixtures, and evaluation instructions:
 
 The inspected revision contains no LICENSE file. The copyright owner confirmed
 on 2026-11-16 that they own the rights and authorized redistribution of Panda
-Debugger as part of the public Panda Suite npm package. This authorization does
-not assign a license for other uses or further redistribution. The Suite MIT
+Debugger as part of the public Panda Suite npm package. On 2026-12-29 they also
+authorized redistribution through the Panda Suite plugins for Claude Code and
+Codex. These authorizations do not assign a license for other uses or further
+redistribution. The Suite MIT
 license excludes these files.
 
 ## Buddhist Method
