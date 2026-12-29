@@ -1,0 +1,6 @@
+interface:
+  display_name: "Panda Examine"
+  short_description: "Resolve dependent choices and confirm scope"
+  default_prompt: "Use $panda-examine to resolve the selected proposal and wait for my confirmation."
+policy:
+  allow_implicit_invocation: false

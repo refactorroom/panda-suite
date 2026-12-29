@@ -1,23 +1,18 @@
 # Branches, history and recovery
 
-Follow the repository's existing branching model. Before creating a branch,
-establish its base, upstream, naming policy and worktree occupancy; do not impose
-a new GitFlow/trunk model. Check detached/unborn state and preserve local edits
-before switching. Prefer a new explicit branch over guessing where work belongs.
+Follow local branch policy. Check upstream, detached/unborn state, base SHA
+and worktree occupancy. Preserve edits before switching. For an authorized
+parallel or modifying worker use a fresh branch and worktree from that SHA.
+Reject collisions or drift. Remove only approved, owned, finished, clean
+worktrees merged into verified history. Retain live or uncertain work.
 
-Before amend, squash, rebase, reset, cleanup or recovery, inspect status, relevant
-graph and reflog, publication state and the exact affected range. Record original
-revision IDs and preserve recoverable work with an appropriate backup ref and
-patch/untracked-file copy when the authorized operation could lose it. A branch
-backup alone does not preserve index/worktree/untracked content. Do not stash,
-reset, clean or discard edits as an automatic convenience.
-
-Use a revert for an authorized undo on shared history unless a rewrite is explicitly
-approved. An ordinary commit request does not authorize amend. Amending published
-commits, rewriting shared history, deleting refs and destructive cleanup require
-authorization for those effects; uncertain publication state stays uncertain.
-Use reflog to locate lost commits and inspect the candidate before proposing a
-recovery branch. Recover without resetting over current edits where possible.
+Before rewriting or cleanup inspect status, graph, reflog, publication and
+range. Record original revisions. If loss is possible, preserve a backup
+ref plus index, edits and untracked content. Never stash, reset, clean
+or discard automatically. Prefer revert for shared history. Require explicit
+permission for amend, published rewrites, ref deletion and destructive cleanup.
+Keep unknown publication uncertain. Use reflog to identify lost commits and
+recover separately before resetting.
 
 For an authorized push, confirm remote identity, branch, target and current state.
 Use explicit refs. Force-push requires explicit rewrite permission; prefer a lease

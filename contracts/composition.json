@@ -1,0 +1,550 @@
+{
+  "schema_version": 1,
+  "edges": [
+    {
+      "from": "panda-lead",
+      "kind": "invoke",
+      "to": "buddhist-method",
+      "source": "references/routes.md",
+      "trigger": "Repeated failure or pressure"
+    },
+    {
+      "from": "panda-craft",
+      "kind": "invoke",
+      "to": "buddhist-method",
+      "source": "SKILL.md",
+      "trigger": "Read only named disciplines"
+    },
+    {
+      "from": "panda-lead",
+      "kind": "invoke",
+      "to": "panda-blue",
+      "source": "references/routes.md",
+      "trigger": "Investigate suspicious activity or verify remediation controls"
+    },
+    {
+      "from": "panda-craft",
+      "kind": "invoke",
+      "to": "panda-blue",
+      "source": "SKILL.md",
+      "trigger": "Read only named disciplines"
+    },
+    {
+      "from": "panda-lead",
+      "kind": "invoke",
+      "to": "panda-brainstorm",
+      "source": "references/routes.md",
+      "trigger": "Explore an idea, assumptions, alternatives"
+    },
+    {
+      "from": "panda-craft",
+      "kind": "invoke",
+      "to": "panda-brainstorm",
+      "source": "SKILL.md",
+      "trigger": "Read only named disciplines"
+    },
+    {
+      "from": "panda-lead",
+      "kind": "handoff",
+      "to": "panda-clean",
+      "source": "references/routes.md",
+      "trigger": "Preview or clear tool caches or specified generated files"
+    },
+    {
+      "from": "panda-lead",
+      "kind": "invoke",
+      "to": "panda-cognitive",
+      "source": "references/routes.md",
+      "trigger": "Recover constraints, evidence and work after interruption"
+    },
+    {
+      "from": "panda-craft",
+      "kind": "invoke",
+      "to": "panda-cognitive",
+      "source": "SKILL.md",
+      "trigger": "Read only named disciplines"
+    },
+    {
+      "from": "panda-lead",
+      "kind": "handoff",
+      "to": "panda-craft",
+      "source": "references/routes.md",
+      "trigger": "Explicitly compose named specialists under a shared outcome contract"
+    },
+    {
+      "from": "panda-lead",
+      "kind": "invoke",
+      "to": "panda-debugger",
+      "source": "references/routes.md",
+      "trigger": "Diagnose functional failure, including from logs"
+    },
+    {
+      "from": "panda-craft",
+      "kind": "invoke",
+      "to": "panda-debugger",
+      "source": "SKILL.md",
+      "trigger": "Read only named disciplines"
+    },
+    {
+      "from": "panda-lead",
+      "kind": "invoke",
+      "to": "panda-design",
+      "source": "references/routes.md",
+      "trigger": "Frontend UI and component design"
+    },
+    {
+      "from": "panda-craft",
+      "kind": "invoke",
+      "to": "panda-design",
+      "source": "SKILL.md",
+      "trigger": "Read only named disciplines"
+    },
+    {
+      "from": "panda-lead",
+      "kind": "invoke",
+      "to": "panda-evaris",
+      "source": "references/routes.md",
+      "trigger": "Run or compare agent or skill experiments in Evaris"
+    },
+    {
+      "from": "panda-craft",
+      "kind": "invoke",
+      "to": "panda-evaris",
+      "source": "SKILL.md",
+      "trigger": "Read only named disciplines"
+    },
+    {
+      "from": "panda-lead",
+      "kind": "invoke",
+      "to": "panda-execute",
+      "source": "references/routes.md",
+      "trigger": "Implement authorized work"
+    },
+    {
+      "from": "panda-craft",
+      "kind": "invoke",
+      "to": "panda-execute",
+      "source": "SKILL.md",
+      "trigger": "Read only named disciplines"
+    },
+    {
+      "from": "panda-lead",
+      "kind": "invoke",
+      "to": "panda-git",
+      "source": "references/routes.md",
+      "trigger": "Inspect Git state, recommend/create commits, resolve conflicts or recover history"
+    },
+    {
+      "from": "panda-craft",
+      "kind": "invoke",
+      "to": "panda-git",
+      "source": "SKILL.md",
+      "trigger": "Read only named disciplines"
+    },
+    {
+      "from": "panda-lead",
+      "kind": "invoke",
+      "to": "panda-impact",
+      "source": "references/routes.md",
+      "trigger": "Trace proposed change dependencies"
+    },
+    {
+      "from": "panda-craft",
+      "kind": "invoke",
+      "to": "panda-impact",
+      "source": "SKILL.md",
+      "trigger": "Read only named disciplines"
+    },
+    {
+      "from": "panda-lead",
+      "kind": "invoke",
+      "to": "panda-invaris",
+      "source": "references/routes.md",
+      "trigger": "Invaris harnesses and campaigns"
+    },
+    {
+      "from": "panda-craft",
+      "kind": "invoke",
+      "to": "panda-invaris",
+      "source": "SKILL.md",
+      "trigger": "Read only named disciplines"
+    },
+    {
+      "from": "panda-lead",
+      "kind": "invoke",
+      "to": "panda-learn",
+      "source": "references/routes.md",
+      "trigger": "Learn code through guided source traces"
+    },
+    {
+      "from": "panda-craft",
+      "kind": "invoke",
+      "to": "panda-learn",
+      "source": "SKILL.md",
+      "trigger": "Read only named disciplines"
+    },
+    {
+      "from": "panda-lead",
+      "kind": "invoke",
+      "to": "panda-logo",
+      "source": "references/routes.md",
+      "trigger": "Logo and brand assets"
+    },
+    {
+      "from": "panda-craft",
+      "kind": "invoke",
+      "to": "panda-logo",
+      "source": "SKILL.md",
+      "trigger": "Read only named disciplines"
+    },
+    {
+      "from": "panda-lead",
+      "kind": "invoke",
+      "to": "panda-manual",
+      "source": "references/routes.md",
+      "trigger": "User journey instructions"
+    },
+    {
+      "from": "panda-craft",
+      "kind": "invoke",
+      "to": "panda-manual",
+      "source": "SKILL.md",
+      "trigger": "Read only named disciplines"
+    },
+    {
+      "from": "panda-lead",
+      "kind": "invoke",
+      "to": "panda-perf",
+      "source": "references/routes.md",
+      "trigger": "Profile performance/memory and produce optimization diffs"
+    },
+    {
+      "from": "panda-craft",
+      "kind": "invoke",
+      "to": "panda-perf",
+      "source": "SKILL.md",
+      "trigger": "Read only named disciplines"
+    },
+    {
+      "from": "panda-lead",
+      "kind": "invoke",
+      "to": "panda-plan",
+      "source": "references/routes.md",
+      "trigger": "Ordered implementation work and acceptance criteria"
+    },
+    {
+      "from": "panda-craft",
+      "kind": "invoke",
+      "to": "panda-plan",
+      "source": "SKILL.md",
+      "trigger": "Read only named disciplines"
+    },
+    {
+      "from": "panda-lead",
+      "kind": "handoff",
+      "to": "panda-red",
+      "source": "references/routes.md",
+      "trigger": "Explicit repository scan, authorized surface mapping, lab validation or bug-bounty case"
+    },
+    {
+      "from": "panda-lead",
+      "kind": "invoke",
+      "to": "panda-refactor",
+      "source": "references/routes.md",
+      "trigger": "Verify behavior-preserving restructuring"
+    },
+    {
+      "from": "panda-craft",
+      "kind": "invoke",
+      "to": "panda-refactor",
+      "source": "SKILL.md",
+      "trigger": "Read only named disciplines"
+    },
+    {
+      "from": "panda-lead",
+      "kind": "handoff",
+      "to": "panda-release",
+      "source": "references/routes.md",
+      "trigger": "Prepare release readiness"
+    },
+    {
+      "from": "panda-lead",
+      "kind": "invoke",
+      "to": "panda-requirements",
+      "source": "references/routes.md",
+      "trigger": "Clarify business rules, actors, acceptance"
+    },
+    {
+      "from": "panda-craft",
+      "kind": "invoke",
+      "to": "panda-requirements",
+      "source": "SKILL.md",
+      "trigger": "Read only named disciplines"
+    },
+    {
+      "from": "panda-lead",
+      "kind": "invoke",
+      "to": "panda-research",
+      "source": "references/routes.md",
+      "trigger": "Research technical claims using sources"
+    },
+    {
+      "from": "panda-craft",
+      "kind": "invoke",
+      "to": "panda-research",
+      "source": "SKILL.md",
+      "trigger": "Read only named disciplines"
+    },
+    {
+      "from": "panda-lead",
+      "kind": "invoke",
+      "to": "panda-review",
+      "source": "references/routes.md",
+      "trigger": "Find defects in a change"
+    },
+    {
+      "from": "panda-craft",
+      "kind": "invoke",
+      "to": "panda-review",
+      "source": "SKILL.md",
+      "trigger": "Read only named disciplines"
+    },
+    {
+      "from": "panda-lead",
+      "kind": "invoke",
+      "to": "panda-security",
+      "source": "references/routes.md",
+      "trigger": "Static security audit and fix checks"
+    },
+    {
+      "from": "panda-craft",
+      "kind": "invoke",
+      "to": "panda-security",
+      "source": "SKILL.md",
+      "trigger": "Read only named disciplines"
+    },
+    {
+      "from": "panda-lead",
+      "kind": "handoff",
+      "to": "panda-setup",
+      "source": "references/routes.md",
+      "trigger": "Initialize or audit project readiness for agents"
+    },
+    {
+      "from": "panda-lead",
+      "kind": "invoke",
+      "to": "panda-simplify",
+      "source": "references/routes.md",
+      "trigger": "Assess unnecessary complexity"
+    },
+    {
+      "from": "panda-craft",
+      "kind": "invoke",
+      "to": "panda-simplify",
+      "source": "SKILL.md",
+      "trigger": "Read only named disciplines"
+    },
+    {
+      "from": "panda-lead",
+      "kind": "invoke",
+      "to": "panda-skill-lab",
+      "source": "references/routes.md",
+      "trigger": "Create, edit or assess skills"
+    },
+    {
+      "from": "panda-craft",
+      "kind": "invoke",
+      "to": "panda-skill-lab",
+      "source": "SKILL.md",
+      "trigger": "Read only named disciplines"
+    },
+    {
+      "from": "panda-lead",
+      "kind": "invoke",
+      "to": "panda-spec",
+      "source": "references/routes.md",
+      "trigger": "Technical contracts or design specification"
+    },
+    {
+      "from": "panda-craft",
+      "kind": "invoke",
+      "to": "panda-spec",
+      "source": "SKILL.md",
+      "trigger": "Read only named disciplines"
+    },
+    {
+      "from": "panda-lead",
+      "kind": "invoke",
+      "to": "panda-test",
+      "source": "references/routes.md",
+      "trigger": "Design, add or run tests, assess assertion effectiveness"
+    },
+    {
+      "from": "panda-craft",
+      "kind": "invoke",
+      "to": "panda-test",
+      "source": "SKILL.md",
+      "trigger": "Read only named disciplines"
+    },
+    {
+      "from": "panda-lead",
+      "kind": "invoke",
+      "to": "panda-write",
+      "source": "references/routes.md",
+      "trigger": "README, developer guide, runbook"
+    },
+    {
+      "from": "panda-craft",
+      "kind": "invoke",
+      "to": "panda-write",
+      "source": "SKILL.md",
+      "trigger": "Read only named disciplines"
+    },
+    {
+      "from": "panda-craft",
+      "kind": "handoff",
+      "to": "panda-release",
+      "source": "references/adlc.md",
+      "trigger": "Stop for explicit panda-release selection"
+    },
+    {
+      "from": "panda-red",
+      "kind": "invoke",
+      "to": "panda-security",
+      "source": "SKILL.md",
+      "trigger": "analysis"
+    },
+    {
+      "from": "panda-red",
+      "kind": "invoke",
+      "to": "panda-blue",
+      "source": "SKILL.md",
+      "trigger": "defensive work"
+    },
+    {
+      "from": "panda-red",
+      "kind": "invoke",
+      "to": "panda-write",
+      "source": "SKILL.md",
+      "trigger": "substantial report composition"
+    },
+    {
+      "from": "panda-plan",
+      "kind": "recommend",
+      "to": "panda-brainstorm",
+      "source": "SKILL.md",
+      "trigger": "Compare alternatives"
+    },
+    {
+      "from": "panda-plan",
+      "kind": "recommend",
+      "to": "panda-impact",
+      "source": "SKILL.md",
+      "trigger": "Trace affected consumers"
+    },
+    {
+      "from": "panda-lead",
+      "kind": "handoff",
+      "to": "panda-examine",
+      "source": "references/routes.md",
+      "trigger": "Confirm dependent choices on explicit selection"
+    },
+    {
+      "from": "panda-simplify",
+      "kind": "recommend",
+      "to": "panda-examine",
+      "source": "SKILL.md",
+      "trigger": "only the user-chosen candidate"
+    },
+    {
+      "from": "panda-lead",
+      "kind": "handoff",
+      "to": "panda-verify-bootstrap",
+      "source": "references/routes.md",
+      "trigger": "Explicit local verifier generation"
+    },
+    {
+      "from": "panda-lead",
+      "kind": "handoff",
+      "to": "panda-correct",
+      "source": "references/routes.md",
+      "trigger": "Explicit recurrence guard"
+    },
+    {
+      "from": "panda-skill-lab",
+      "kind": "handoff",
+      "to": "panda-correct",
+      "source": "SKILL.md",
+      "trigger": "Correct needs explicit selection"
+    }
+  ],
+  "legacy": {
+    "v2.2.0": {
+      "buddhist-method": "e6df9f4fc79e9b5bd66e702c854e6bf6f2e6a5d23ce25124ea4344e7402b414e",
+      "panda-blue": "d9b7e23bae304e3e5c25779d5f31e295f5ad60e6de72ffc3c3d6097ef0bc3e3c",
+      "panda-brainstorm": "6a1daff68c0612a54b56f192ad6f01dcb98cbbbc7aed2bdb08230a754636f0bb",
+      "panda-clean": "9b69b64fec9acf78df6904d1d9482d440061e550f090b03c228d923b1da6b18e",
+      "panda-cognitive": "d8760809358feefc121de4d941a6b8c7fd28275cd1b84d9b073ddd210e94d75d",
+      "panda-craft": "40b5ef6e0bb8abfbb280cb65a11e40e739010befb69042a0ccedb6ac6a7585eb",
+      "panda-debugger": "4af02ed1faa4c7f4e463d084e483f0f85a3a24835150088ebe8a7adada89582a",
+      "panda-evaris": "1ab8b9c2994d4c0622d3d49dda23117b320e23540a0b28331f316b5159490ec2",
+      "panda-execute": "daf01239c70b8ee4859e4829b2a0ffa44ac99d0b62ac94e6b4665d6156c9e0ab",
+      "panda-git": "cc120bb4da76d7781bdfe201f23a05121b19ab6e14f61c397555602f1de84513",
+      "panda-impact": "b9b680874caf0fd4c5a2002a5d759165ef7fae9150782e32a915e52eb83f84bf",
+      "panda-invaris": "ba4b8478dda0dcc2c83b3fd3db25f70d3332050bc883af9064491601cd694b1e",
+      "panda-lead": "873d8c2ecbe4a8a4095abc3e33c2778f9f7dc797204194a7b07fc0cc9baad13f",
+      "panda-learn": "9db1a2830430250863b8b9178913c84b51436a3fb8c30f82d7fde67d556148d9",
+      "panda-logo": "0779667605b26d92671d2ec2817c6ac26a93a7b62f70e18422b349ea16361d8f",
+      "panda-manual": "18092569a93e858660712bf219d485d32f3e6194f657a2032a6606daf166639f",
+      "panda-perf": "7451de6e6e81e9590911053bc610dd0039b586b085a5fd24e6462cfbc45f6564",
+      "panda-plan": "ddb28e09e71b5098e28e45fbbc2a3333f16e6575a5dbcf263257b14cd900108c",
+      "panda-red": "c0977675b0a06ada0e08b712b70a308cf34dfb74108e23deeb2fd3dd56dbf4ec",
+      "panda-refactor": "3d2572f6409fac8a35648ce03ea5cb06f6e34c121a420cb6d6ff64222f41423a",
+      "panda-release": "a920e7a223a18525a9f1e1247f4acd06b38015d24858e0518713258825b22962",
+      "panda-requirements": "12907ba7a4858035f76880eafcceb3358d4f055ad516948fd50daeb6dd0b7ac6",
+      "panda-research": "7b936c7431cbb79a52aa61e5f96365334f5bd56654ae75548b4a5f1c2773bf4a",
+      "panda-review": "3f4f3f5219fd4f554b18634cdbd4325a61feb0f0821055bd572463f519c67c40",
+      "panda-security": "c80cad2d887e4f8ae060d424fd2e81896dd1d77a635d4c3d97be9c09d0e59e72",
+      "panda-setup": "c4bd3866358393c9e7df200d91fee71623d3433edfebccba7ada6cf27c4d06cd",
+      "panda-simplify": "81928e9d8d51c93fa65dc826ad08c9fb841f87ce31f8a331e6e162de64b4d375",
+      "panda-skill-lab": "7eb067844e60f9c16410c1d42d8f43c2f69f1e8bd032c1425647efb4a590be76",
+      "panda-spec": "026f7e9285bf0acbbea817fa68c9053412b3b41b2738de4a146a399eb143c26b",
+      "panda-test": "c9d6fa4f845c2658730e926f143f6e7f020d488b5f7afdab722b2da6a2fb232b",
+      "panda-write": "3688241b55b4e6ffdbd81e80ab72ebd90941354cf9e025924ed88b41d8b68780"
+    },
+    "pre-tier": {
+      "buddhist-method": "e6df9f4fc79e9b5bd66e702c854e6bf6f2e6a5d23ce25124ea4344e7402b414e",
+      "panda-blue": "d9b7e23bae304e3e5c25779d5f31e295f5ad60e6de72ffc3c3d6097ef0bc3e3c",
+      "panda-brainstorm": "d881c3e57f966b60a8bd0a181b7bb2fadc302947a955fd1ba7c037fb036d60fc",
+      "panda-clean": "abeeaa316c483407aa5487ab791157167ce5f3cf079d8bdaeffc1373d6b1832e",
+      "panda-cognitive": "b31b2959ef43d1fd2f0d4b52a3c2825a99e315a1cac9e297464a19440b3ccb7b",
+      "panda-craft": "3d50c7d9ac1ba9662ca684ef3a8966278625f0ff6e35dfc2677899f51f26d22c",
+      "panda-debugger": "6aeca925ad11136115d0aa790b9f1f489d02038644203f289055ab64f86ee9f0",
+      "panda-design": "181e5663e4064ac140d38ae965f5e38d0b7e09f207af330a2b122d135c8f940c",
+      "panda-evaris": "1ab8b9c2994d4c0622d3d49dda23117b320e23540a0b28331f316b5159490ec2",
+      "panda-execute": "d290a329bae9e20b213d6112fe74f76af48a5504159e67933c2861858aa9e960",
+      "panda-git": "926a2060e0602d180a012a48c8116441edb31a1347da79cdeb01056556113385",
+      "panda-impact": "8e74f811af00c32176aa3224755714e233f2b11197a9a0822e09017f2586e2c9",
+      "panda-invaris": "ba4b8478dda0dcc2c83b3fd3db25f70d3332050bc883af9064491601cd694b1e",
+      "panda-lead": "d178475fca8be37599b4f616e9fe03e833fcded1a70097ca43f47f3bbd6e8ada",
+      "panda-learn": "e0e318069492f271c42851054ec70805d8423e8f8379fe74470c435033cf56c9",
+      "panda-logo": "0779667605b26d92671d2ec2817c6ac26a93a7b62f70e18422b349ea16361d8f",
+      "panda-manual": "18092569a93e858660712bf219d485d32f3e6194f657a2032a6606daf166639f",
+      "panda-perf": "7451de6e6e81e9590911053bc610dd0039b586b085a5fd24e6462cfbc45f6564",
+      "panda-plan": "f33090c8cb45f914262cb5fe7c2f2590f1aad0fe2892697424057fbde7cb1d81",
+      "panda-red": "2af5ef419410e82d1082bb9a5047357c764019dc871f4d937a1c6d7dd5a8d8db",
+      "panda-refactor": "3d2572f6409fac8a35648ce03ea5cb06f6e34c121a420cb6d6ff64222f41423a",
+      "panda-release": "d87d59f995198f198cff21adcfb71b59671c30b4caec71901d6116663fa2fce6",
+      "panda-requirements": "fbe40dccc8d1020a390d914e9347aec105260f241869d1af6570edf1c7df44ef",
+      "panda-research": "7b936c7431cbb79a52aa61e5f96365334f5bd56654ae75548b4a5f1c2773bf4a",
+      "panda-review": "6ac62591c6c0e769234a7f0c04324101ee0777184b97e72f19908f3503405d2d",
+      "panda-security": "c80cad2d887e4f8ae060d424fd2e81896dd1d77a635d4c3d97be9c09d0e59e72",
+      "panda-setup": "904300626e6030fcb8267b88b09e2b144fdb1559b53c3dc318069d0081f88e13",
+      "panda-simplify": "81928e9d8d51c93fa65dc826ad08c9fb841f87ce31f8a331e6e162de64b4d375",
+      "panda-skill-lab": "417e1e0d276f1d9931d37cbd8b3584fe27668cac39a3a6452ea5bd984580736e",
+      "panda-spec": "2d24d478f2365cf79b89d0b7fa12325507c590a629c240a23c126db86066a46a",
+      "panda-test": "8902edcd5afdc7dd8b0ff699cbb399f7ddcb6de942d680b797dbd03c9d883050",
+      "panda-write": "42dee06403ebafa0f7cd86e56750838d8557c0906d4b40fc52e816183162367d"
+    }
+  }
+}

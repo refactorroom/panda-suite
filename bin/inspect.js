@@ -12,9 +12,13 @@ const {
 const { previous } = require('./recovery');
 const { failure } = require('./diagnostics');
 const { resolveProfile } = require('./profiles');
-const registry = require('../profiles.json');
-const available = Object.keys(require('./skill-inventory.json')).sort();
-function inspect({ command, destination, name, fixedDestination }) {
+const { checkPackage, generation } = require('./contract-checks');
+function inspect({ command, destination, name, fixedDestination, goal, adlc }) {
+  const contract = checkPackage();
+  if (typeof contract === 'string')
+    return failure('invalid', contract, 'Cannot verify the packaged skill contract.');
+  const available = Object.keys(contract.skills).sort();
+  const registry = require('../profiles.json');
   const profiles = Object.keys(registry.profiles)
     .sort()
     .map((key) => ({
@@ -28,7 +32,7 @@ function inspect({ command, destination, name, fixedDestination }) {
     const catalog = require('./public-catalog.json');
     if (!Object.hasOwn(catalog, name)) return failure('invalid', 'UNKNOWN_SKILL', 'Unknown skill.');
     let managed = null;
-    const installation = fixedDestination ? health(destination) : null;
+    const installation = fixedDestination ? health(destination, contract, available).result : null;
     if (installation) managed = installation.data.managed;
     const entry = catalog[name];
     return {
@@ -41,6 +45,7 @@ function inspect({ command, destination, name, fixedDestination }) {
         ...entry,
         profiles: profiles.filter((p) => p.members.includes(name)).map((p) => p.name),
         managed: managed?.includes(name) ?? null,
+        installedContract: installation?.data.generations?.[name] ?? 'unknown',
         hostDiscovery: 'unknown',
         collaboration: entry.collaborators.map((skill) => ({
           skill,
@@ -53,12 +58,71 @@ function inspect({ command, destination, name, fixedDestination }) {
       },
     };
   }
-  return health(destination);
+  const { result, state } = health(destination, contract, available);
+  if (command === 'suggest')
+    return require('./discovery').suggest(goal, contract, result, destination);
+  const config = require('./project-config');
+  const project = config.inspectProject(destination, result.data.managed);
+  const { info } = project;
+  result.data.checks = { frontmatter: 'ok', composition: 'ok', profiles: 'ok', config: info };
+  if (['invalid', 'mismatch'].includes(info.status)) {
+    result.diagnostics.push({
+      code: 'PROJECT_CONFIG',
+      severity: 'error',
+      message: config.summary(info),
+    });
+    if (result.status === 'ok') {
+      result.status = 'invalid';
+      result.data.next = 'Review the project config and preview init before applying changes.';
+    }
+  }
+  const release = require('./release');
+  result.data.checks.release = release.health();
+  if (result.data.checks.release.status !== 'ok') {
+    result.diagnostics.push({ code: 'RELEASE', severity: 'error', message: release.message });
+    if (result.status === 'ok') {
+      result.status = 'invalid';
+      result.data.next = release.message;
+    }
+  }
+  const pins = require('./selection-lock');
+  const lock = pins.health(destination, state, result.data.drift);
+  result.data.checks.lock = lock;
+  if (pins.blocked(lock)) {
+    result.diagnostics.push({
+      code: 'PROJECT_LOCK',
+      severity: 'error',
+      message: pins.summary(lock),
+    });
+    if (result.status !== 'error') {
+      result.status = lock.status === 'unavailable' ? 'unavailable' : 'invalid';
+      result.data.next = pins.summary(lock);
+    }
+  }
+  const verifier = require('./verify-health');
+  const check = verifier.health(project);
+  result.data.checks.verifier = check;
+  if (verifier.blocked(check)) {
+    result.diagnostics.push({
+      code: 'VERIFIER_' + check.status.toUpperCase(),
+      severity: 'error',
+      message: verifier.summary(check),
+    });
+    if (result.status === 'ok') {
+      result.status = 'invalid';
+      result.data.next =
+        'Review the project verifier and original promise before an authorized replay.';
+    }
+  }
+  return adlc ? require('./discovery').lifecycle(result, destination) : result;
 }
-function health(dest) {
+function health(dest, contract, available) {
+  let state;
   const diagnostics = [];
   const data = {
     available,
+    contract: 'unknown',
+    generations: {},
     managed: null,
     drift: null,
     locked: null,
@@ -87,7 +151,7 @@ function health(dest) {
     const raw = readRaw(path.join(dest, stateName));
     if (raw === null) flag('NO_STATE', 'No managed installation.');
     else {
-      const state = parseState(raw);
+      state = parseState(raw);
       data.schemaVersion = state.schemaVersion;
       data.packageVersion = state.packageVersion;
       data.managed = Object.keys(state.skills).sort();
@@ -101,6 +165,15 @@ function health(dest) {
         }
       });
       if (data.drift.length) flag('DRIFT', 'Compare managed files with a backup.');
+      for (const name of data.managed) {
+        data.generations[name] = data.drift.includes(name)
+          ? 'drift'
+          : generation(contract, name, state.skills[name]);
+      }
+      const labels = new Set(Object.values(data.generations));
+      if (labels.has('unknown')) flag('CONTRACT', 'Unrecognized managed skill bytes.');
+      if (!data.drift.length && !labels.has('unknown') && labels.size)
+        data.contract = labels.size === 1 ? [...labels][0] : 'mixed';
       data.archive = 'none';
       if (state.previous) {
         try {
@@ -116,9 +189,9 @@ function health(dest) {
   } catch (err) {
     const io = ['EACCES', 'EIO', 'EPERM'].includes(err.code);
     flag(io ? 'IO_ERROR' : 'INVALID_STATE', 'Cannot verify managed state.');
-    return { status: io ? 'error' : 'invalid', data, diagnostics };
+    return { state, result: { status: io ? 'error' : 'invalid', data, diagnostics } };
   }
   if (!diagnostics.length) data.next = 'No recovery required.';
-  return { status: diagnostics.length ? 'invalid' : 'ok', data, diagnostics };
+  return { state, result: { status: diagnostics.length ? 'invalid' : 'ok', data, diagnostics } };
 }
 module.exports = { inspect };

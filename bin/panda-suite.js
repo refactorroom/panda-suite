@@ -7,10 +7,21 @@ function parse(args) {
   if (args.length === 1 && ['--help', '-h'].includes(args[0])) return { help: true };
   const command = args.shift();
   const allowed = {
-    install: ['all', 'skill', 'profile', 'dry-run'],
-    update: ['profile', 'dry-run'],
-    init: ['profile', 'yes', 'non-interactive', 'stub', 'dry-run'],
-    doctor: ['json'],
+    install: ['write-lock', 'all', 'skill', 'profile', 'dry-run'],
+    update: ['repin', 'profile', 'dry-run'],
+    init: [
+      'project-config',
+      'approve-config',
+      ...require('./project-config').fields,
+      'profile',
+      'yes',
+      'non-interactive',
+      'no-codex-hook',
+      'stub',
+      'dry-run',
+    ],
+    doctor: ['json', 'adlc'],
+    suggest: ['json'],
     profiles: ['json'],
     explain: ['json'],
     validate: ['root', 'plan', 'parent', 'json'],
@@ -23,6 +34,10 @@ function parse(args) {
     destination: path.join(command === 'init' ? process.cwd() : os.homedir(), '.agents', 'skills'),
   };
   if (command === 'profiles' && args.shift() !== 'list') throw Error('Expected profiles list');
+  if (command === 'suggest') {
+    options.goal = args.shift();
+    if (!options.goal?.trim() || options.goal.startsWith('--')) throw Error('Expected a goal');
+  }
   if (command === 'explain') {
     options.name = args.shift();
     if (!options.name || options.name.startsWith('-')) throw Error('Expected a skill name');
@@ -49,7 +64,20 @@ function parse(args) {
     )
       throw Error('Unknown or repeated option: ' + arg);
     seen.add(key);
-    if (['json', 'all', 'yes', 'dry-run', 'non-interactive'].includes(key)) {
+    if (
+      [
+        'adlc',
+        'project-config',
+        'json',
+        'all',
+        'write-lock',
+        'repin',
+        'yes',
+        'dry-run',
+        'non-interactive',
+        'no-codex-hook',
+      ].includes(key)
+    ) {
       options[key.replace(/-([a-z])/g, (_, letter) => letter.toUpperCase())] = true;
     } else {
       const value = args.shift();
@@ -60,7 +88,7 @@ function parse(args) {
   }
   if (
     command === 'install' &&
-    [options.all, options.names.length, options.profile].filter(Boolean).length !== 1
+    [options.all, options.names.length, options.profile].filter(Boolean).length > 1
   ) {
     throw Error('Select exactly one of --all, --skill or --profile');
   }
@@ -73,6 +101,18 @@ function parse(args) {
   )
     throw Error('Expected absolute root and matching context');
   if (options.yes && options.nonInteractive) throw Error('Choose one unattended mode');
+  if (command === 'init') {
+    if (
+      !options.projectConfig &&
+      ['approve-config', ...require('./project-config').fields].some((k) => seen.has(k))
+    )
+      throw Error('Settings require --project-config');
+    if (
+      seen.has('approve-config') &&
+      (options.dryRun || !/^[a-f0-9]{64}$/.test(options['approve-config']))
+    )
+      throw Error('Expected a preview digest for apply only');
+  }
   return {
     ...options,
     fixedProfile: seen.has('profile'),
@@ -84,15 +124,24 @@ async function main() {
   const options = parse([...args]);
   if (options.help)
     return console.log(`Usage: panda-suite <command> [--destination PATH]
-  init [--profile NAME] [--stub AGENTS.md|CLAUDE.md] [--yes|--non-interactive] [--dry-run]
-  install (--all | --skill NAME ... | --profile NAME) [--dry-run]
-  update [--profile NAME] [--dry-run]
-  doctor [--json]
+  init [--no-codex-hook] [--profile NAME] [--stub AGENTS.md|CLAUDE.md] [--yes|--non-interactive] [--dry-run]
+    [--project-config [--issue-tracker NAME] [--build CMD] [--test CMD] [--verify CMD]
+      [--glossary-path FILE] [--adr-dir DIR] [--roles JSON] [--approve-config SHA256]]
+  install [--all | --skill NAME ... | --profile NAME] [--write-lock] [--dry-run]
+    Supply one selector unless replaying a project lock. Use an explicit project --destination.
+  update [--profile NAME] [--repin] [--dry-run]
+  doctor [--adlc] [--json]
+    Core includes Lead but lacks mandatory full lifecycle skills. Check --adlc before opting in.
+  suggest "<goal>" [--json]  Offline choices only. Lead requires explicit invocation.
   profiles list [--json]
   explain NAME [--json]
   validate (plan FILE | checkpoint FILE --plan PLAN | worker FILE --parent PARENT) --root ROOT [--json]
   rollback [--dry-run]`);
-  if (['profiles', 'explain', 'validate'].includes(options.command) || options.json) {
+  if (
+    ['profiles', 'explain', 'validate', 'suggest'].includes(options.command) ||
+    options.adlc ||
+    options.json
+  ) {
     const api = require('./diagnostics');
     const result =
       options.command === 'validate'
@@ -101,7 +150,18 @@ async function main() {
     return api.print(options, result);
   }
   if (options.command === 'init') return require('./bootstrap').init(options);
-  if (['install', 'update'].includes(options.command) && !options.dryRun) {
+  if (['install', 'update'].includes(options.command)) {
+    options.selection = require('./selection-lock').open(options);
+    if (
+      options.command === 'install' &&
+      !options.all &&
+      !options.profile &&
+      !options.names.length &&
+      !options.selection.pin
+    )
+      throw Error('Select exactly one of --all, --skill or --profile');
+  }
+  if (options.selection && !options.selection.active && !options.dryRun) {
     const update = require('./update-notice.js');
     const result = await update.checkForUpdate({
       interactive: Boolean(
@@ -114,7 +174,10 @@ async function main() {
       args,
       latest: update.latestVersion,
       ask: update.ask,
-      launch: update.launch,
+      launch(version, forwarded) {
+        require('./selection-lock').unchanged(options.selection);
+        return update.launch(version, forwarded);
+      },
     });
     if (result !== null) {
       process.exitCode = result;
@@ -137,5 +200,5 @@ main().catch((error) => {
     );
   }
   console.error('panda-suite: ' + error.message);
-  process.exitCode = 1;
+  process.exitCode = command === 'doctor' && error.code === 'PIN_UNAVAILABLE' ? 2 : 1;
 });

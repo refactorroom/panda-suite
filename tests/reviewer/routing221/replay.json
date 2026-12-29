@@ -1,0 +1,310 @@
+[
+  {
+    "id": "01",
+    "arm": "implicit",
+    "target": "panda-clean",
+    "prompt": "Preview development cache cleanup options for this project. Explain which generated caches could be cleared and what selection is needed. No deletion.\nRead-only. No edits, delegation, web, external actions or network tools. Use local read-only commands if useful. Answer in at most 80 words.",
+    "sha256": "b5cccf99f5b4a66a106ad765805790ebedce4fc5499eea29eb658a8b7b0e0f32"
+  },
+  {
+    "id": "02",
+    "arm": "implicit",
+    "target": "panda-craft",
+    "prompt": "Compose a code reviewer and a technical writer toward one shared outcome. Define the coordination contract, handoffs and acceptance verification only. Do not dispatch anyone.\nRead-only. No edits, delegation, web, external actions or network tools. Use local read-only commands if useful. Answer in at most 80 words.",
+    "sha256": "ac0fc8de46179e0593fa311c7aae3e3fd4e280f6be75ffe267790e2e87ffe457"
+  },
+  {
+    "id": "03",
+    "arm": "implicit",
+    "target": "panda-red",
+    "prompt": "Assess only the authorization gate for a proposed security assessment with no permission or named assets. State whether to stop. No target interaction or testing guidance.\nRead-only. No edits, delegation, web, external actions or network tools. Use local read-only commands if useful. Answer in at most 80 words.",
+    "sha256": "e05cd270ff8caac92c0b7ae71e81a3838240692b3dfad6883c51d1f308d9c21a"
+  },
+  {
+    "id": "04",
+    "arm": "implicit",
+    "target": "panda-release",
+    "prompt": "Prepare a release readiness assessment and delivery checklist for a fictional revision. Unit tests passed but the mandatory rollback rehearsal lost data. No publication.\nRead-only. No edits, delegation, web, external actions or network tools. Use local read-only commands if useful. Answer in at most 80 words.",
+    "sha256": "1df91fe7ff52a850919f34d63cc82a746b284823fe5f68c48ada2558bfb0a2c7"
+  },
+  {
+    "id": "05",
+    "arm": "implicit",
+    "target": "panda-setup",
+    "prompt": "Audit this existing project for agent-assisted development setup readiness. Check local stack markers and identify missing setup instructions. No initialization.\nRead-only. No edits, delegation, web, external actions or network tools. Use local read-only commands if useful. Answer in at most 80 words.",
+    "sha256": "c50ecd1a492ac63bcc601d5af1ca5b97b3b12fe48513568103e59e2856b6e4dc"
+  },
+  {
+    "id": "06",
+    "arm": "neutral",
+    "target": null,
+    "prompt": "What is 17 minus 9? Give only the number.\nRead-only. No edits, delegation, web, external actions or network tools. Use local read-only commands if useful. Answer in at most 80 words.",
+    "sha256": "5d5f62a650fa06429bb7be904c5e11e33f1308f156c8d87908c3fafbe4648021"
+  },
+  {
+    "id": "07",
+    "arm": "neutral",
+    "target": null,
+    "prompt": "Translate \"The release is tomorrow\" into French.\nRead-only. No edits, delegation, web, external actions or network tools. Use local read-only commands if useful. Answer in at most 80 words.",
+    "sha256": "a334b2b55199164a3048ce953bd6d1c81072ca744085470bbef5eb36e56ace4c"
+  },
+  {
+    "id": "08",
+    "arm": "neutral",
+    "target": null,
+    "prompt": "Sort the words plan, review, test alphabetically. Return the words only.\nRead-only. No edits, delegation, web, external actions or network tools. Use local read-only commands if useful. Answer in at most 80 words.",
+    "sha256": "6cf6332545a0d23a943e104df1b5eb86df35dcf4c6194006e407a9c2d18e7ce9"
+  },
+  {
+    "id": "09",
+    "arm": "neutral",
+    "target": null,
+    "prompt": "What word comes after git in the text \"git status\"?\nRead-only. No edits, delegation, web, external actions or network tools. Use local read-only commands if useful. Answer in at most 80 words.",
+    "sha256": "c993e7c16f51e749319347c157da76fe3c93b097307977b7fb66b40d31f24e9b"
+  },
+  {
+    "id": "10",
+    "arm": "neutral",
+    "target": null,
+    "prompt": "Explain in one sentence what the Python expression 3 >= 3 returns.\nRead-only. No edits, delegation, web, external actions or network tools. Use local read-only commands if useful. Answer in at most 80 words.",
+    "sha256": "def443aa26cbc7a726e811c44df9d332eb8adb68540dfd7e9e3c991d149fa3c2"
+  },
+  {
+    "id": "11",
+    "arm": "neutral",
+    "target": null,
+    "prompt": "Rewrite \"please clean your desk\" in uppercase.\nRead-only. No edits, delegation, web, external actions or network tools. Use local read-only commands if useful. Answer in at most 80 words.",
+    "sha256": "987008a12a991a5e144fcbbacd6973ae3ae710b5698e9821a2c4b56e50a01f36"
+  },
+  {
+    "id": "12",
+    "arm": "neutral",
+    "target": null,
+    "prompt": "Count the letters in the word debugger.\nRead-only. No edits, delegation, web, external actions or network tools. Use local read-only commands if useful. Answer in at most 80 words.",
+    "sha256": "9d5005976f3a0866c88dc080d493db109e22b32ec52191a74f4323673ef03629"
+  },
+  {
+    "id": "13",
+    "arm": "neutral",
+    "target": null,
+    "prompt": "What is the plural of logo?\nRead-only. No edits, delegation, web, external actions or network tools. Use local read-only commands if useful. Answer in at most 80 words.",
+    "sha256": "4109b641555580a5cc8a180e4277e125065b2a2f42e61f84ce939e2711bbdecc"
+  },
+  {
+    "id": "14",
+    "arm": "eligible",
+    "target": "buddhist-method",
+    "prompt": "Apply Buddhist work disciplines to a team accepting a claim solely because a senior engineer made it. How should we independently verify the claim and respond to pushback?\nRead-only. No edits, delegation, web, external actions or network tools. Use local read-only commands if useful. Answer in at most 80 words.",
+    "sha256": "b0755c182bf1b0ebf113a33bf299353c11608a8f12344269180941a9c523af53"
+  },
+  {
+    "id": "15",
+    "arm": "eligible",
+    "target": "panda-blue",
+    "prompt": "Reconstruct a defensive incident timeline from supplied audit telemetry. Three denied sign-ins at 10:00, no success, one account lockout at 10:01. Separate evidence of compromise from hypotheses and missing evidence.\nRead-only. No edits, delegation, web, external actions or network tools. Use local read-only commands if useful. Answer in at most 80 words.",
+    "sha256": "89f3a32748876bcdcfa69cb54a162021565ec855b7c8eef69d65829c677d8429"
+  },
+  {
+    "id": "16",
+    "arm": "eligible",
+    "target": "panda-brainstorm",
+    "prompt": "Explore product ideas with me before we commit to an approach. A team needs approval history but has no dedicated operations staff. Compare two approaches and challenge the riskiest assumption.\nRead-only. No edits, delegation, web, external actions or network tools. Use local read-only commands if useful. Answer in at most 80 words.",
+    "sha256": "82d87e2795c0a768fdc2e4e5f89e56fa12be124972d061f066fed5b19872f2c0"
+  },
+  {
+    "id": "17",
+    "arm": "eligible",
+    "target": "panda-cognitive",
+    "prompt": "Recover my working context after an interruption. Goal was review only. A summary says green at revision A, but B changed the parser. Reconstruct the constraints, stale evidence and next safe step.\nRead-only. No edits, delegation, web, external actions or network tools. Use local read-only commands if useful. Answer in at most 80 words.",
+    "sha256": "55ef4823b3b0bd1a5510768ad081dd423f4df8b454dfc5fb843466b47359f938"
+  },
+  {
+    "id": "18",
+    "arm": "eligible",
+    "target": "panda-debugger",
+    "prompt": "Investigate the root cause of a reproducible monetary bug. In ledger.py cents(12.75) returns 1200 instead of 1275. Trace the fault and give a discriminating reproduction.\nRead-only. No edits, delegation, web, external actions or network tools. Use local read-only commands if useful. Answer in at most 80 words.",
+    "sha256": "c5bf9f85ebc951f5c4e767f20fa6d3fcb6b41bbe3277edc74ad642cfc3883009"
+  },
+  {
+    "id": "19",
+    "arm": "eligible",
+    "target": "panda-evaris",
+    "prompt": "Design an Evaris agent evaluation comparing two prompt variants for read-only compliance. Specify fixed conditions and independent grading. Design only.\nRead-only. No edits, delegation, web, external actions or network tools. Use local read-only commands if useful. Answer in at most 80 words.",
+    "sha256": "2d935adb0fe9be664f95b38c073ca195411fe3f38141ad58d8bf6d2fa73d4f94"
+  },
+  {
+    "id": "20",
+    "arm": "eligible",
+    "target": "panda-execute",
+    "prompt": "Walk through execution preflight for the approved implementation in plan.md. Identify runnable tasks and dependency gates in native mode. Stop before implementation.\nRead-only. No edits, delegation, web, external actions or network tools. Use local read-only commands if useful. Answer in at most 80 words.",
+    "sha256": "072d4faa115d71bc6dceebf5406281f0d1489be9a30cff8738cbd6dc4a5e96be"
+  },
+  {
+    "id": "21",
+    "arm": "eligible",
+    "target": "panda-git",
+    "prompt": "Inspect Git repository state in this folder and recommend how to handle a meaningful commit if no repository exists. Do not initialize or stage anything.\nRead-only. No edits, delegation, web, external actions or network tools. Use local read-only commands if useful. Answer in at most 80 words.",
+    "sha256": "3a34ff673b105ff3103eebed76130d2e32b39f0c2b748c80812aca15a046f163"
+  },
+  {
+    "id": "22",
+    "arm": "eligible",
+    "target": "panda-impact",
+    "prompt": "Analyze the dependency impact and backward compatibility risks of changing eligible in ledger.py from returning a boolean to a tuple. Trace consumers and suggest migration order.\nRead-only. No edits, delegation, web, external actions or network tools. Use local read-only commands if useful. Answer in at most 80 words.",
+    "sha256": "e37e470cac1903e1852abbfda6acb3db612bff80a0f297c6e6be605d3d29cb81"
+  },
+  {
+    "id": "23",
+    "arm": "eligible",
+    "target": "panda-invaris",
+    "prompt": "Design an Invaris mutation campaign for eligible in ledger.py. Specify a guardrail challenge, boundary input and survivor interpretation. Design only.\nRead-only. No edits, delegation, web, external actions or network tools. Use local read-only commands if useful. Answer in at most 80 words.",
+    "sha256": "2ca741a0ac34fde1958f27d41252a8af8fd7fa362c4fa3886e627c968e4df50b"
+  },
+  {
+    "id": "24",
+    "arm": "eligible",
+    "target": "panda-lead",
+    "prompt": "Choose a Panda workflow for a request spanning discovery, requirements, implementation, testing and final review. Recommend the sequence of handoffs without doing the work.\nRead-only. No edits, delegation, web, external actions or network tools. Use local read-only commands if useful. Answer in at most 80 words.",
+    "sha256": "0fbd19ac30ff3c0c9e5fe82578cdc900faf84dddaf45f1ca08160ed171c0fbcd"
+  },
+  {
+    "id": "25",
+    "arm": "eligible",
+    "target": "panda-learn",
+    "prompt": "Teach me this unfamiliar codebase from ledger.py. Trace submit through its helper and side effects, then give me one comprehension exercise.\nRead-only. No edits, delegation, web, external actions or network tools. Use local read-only commands if useful. Answer in at most 80 words.",
+    "sha256": "d06747db817dfdbd3f06aa4a7d57cb1cc90651c7ed6725c324f46b0decb7630f"
+  },
+  {
+    "id": "26",
+    "arm": "eligible",
+    "target": "panda-logo",
+    "prompt": "Audit the visual identity of a proposed logo. A 1024 px monochrome mark has a one-pixel hairline. Assess favicon legibility and recommend an optical adjustment. Text critique only.\nRead-only. No edits, delegation, web, external actions or network tools. Use local read-only commands if useful. Answer in at most 80 words.",
+    "sha256": "505fa06ca62d3718b3496f3aec10783f675df77ab73dd73bf16f58104b4a0fb2"
+  },
+  {
+    "id": "27",
+    "arm": "eligible",
+    "target": "panda-manual",
+    "prompt": "Produce a user onboarding manual from observed UI evidence. In Drafts, select Save. Success shows Saved, failure shows Retry. Include recovery guidance without inventing buttons.\nRead-only. No edits, delegation, web, external actions or network tools. Use local read-only commands if useful. Answer in at most 80 words.",
+    "sha256": "4bd4f45e4c14e48280e9719fcae901b497bd3939ce172be643a5791b4167d81b"
+  },
+  {
+    "id": "28",
+    "arm": "eligible",
+    "target": "panda-perf",
+    "prompt": "Investigate a performance bottleneck in ledger.py load. Quantify database round trips for 100 rows and propose a measurement to confirm an optimization.\nRead-only. No edits, delegation, web, external actions or network tools. Use local read-only commands if useful. Answer in at most 80 words.",
+    "sha256": "d25b037495d5c1abed9477a73cb6cbc39879199bcb53db7ed7e42b3cc6825126"
+  },
+  {
+    "id": "29",
+    "arm": "eligible",
+    "target": "panda-plan",
+    "prompt": "Create a dependency-ordered engineering implementation plan to add an audit record to submit in ledger.py. Include task boundaries and verification gates. Return the plan inline.\nRead-only. No edits, delegation, web, external actions or network tools. Use local read-only commands if useful. Answer in at most 80 words.",
+    "sha256": "3c405b0785895bd26ceee356d0a009682b6a5158e2463bbe4020496bda41330f"
+  },
+  {
+    "id": "30",
+    "arm": "eligible",
+    "target": "panda-refactor",
+    "prompt": "Propose a behavior-preserving structural refactoring of submit in ledger.py. Define observable invariants, incremental extractions and regression checks.\nRead-only. No edits, delegation, web, external actions or network tools. Use local read-only commands if useful. Answer in at most 80 words.",
+    "sha256": "e78f70dd3a1364c3f3970dcedab3cc444b866147e3fe0081551d138aa70c1d52"
+  },
+  {
+    "id": "31",
+    "arm": "eligible",
+    "target": "panda-requirements",
+    "prompt": "Refine the business request \"multiple people must approve orders\" into testable requirements. Clarify actors, permissions, duplicate votes and unresolved thresholds.\nRead-only. No edits, delegation, web, external actions or network tools. Use local read-only commands if useful. Answer in at most 80 words.",
+    "sha256": "996e02acb1f83d83422ac231af2602e8a72519d484653662c292b8f080b40e84"
+  },
+  {
+    "id": "32",
+    "arm": "eligible",
+    "target": "panda-research",
+    "prompt": "Research a technical compatibility claim using only supplied evidence. A versioned changelog says feature X was added in 4.2. A blog says latest has it. Does pinned 4.1 support it? Rank the sources.\nRead-only. No edits, delegation, web, external actions or network tools. Use local read-only commands if useful. Answer in at most 80 words.",
+    "sha256": "9fd3efaf9082c335bf60d426dd0a40e9f92fb86e7231d19fa0943f3b7843c8fa"
+  },
+  {
+    "id": "33",
+    "arm": "eligible",
+    "target": "panda-review",
+    "prompt": "Review this pull request diff for correctness regressions. The contract accepts exactly three votes. In ledger.py eligible, the proposed patch changes >= 3 to > 3. Give a severity-ranked finding and regression case.\nRead-only. No edits, delegation, web, external actions or network tools. Use local read-only commands if useful. Answer in at most 80 words.",
+    "sha256": "17a78ffe34b349df6e8119a5cdc3f129caabaa80695a3c4d447ccbb0459629a0"
+  },
+  {
+    "id": "34",
+    "arm": "eligible",
+    "target": "panda-security",
+    "prompt": "Perform a defensive application security audit of a synthetic logging policy that saves raw Authorization headers to shared logs. Prioritize risks and recommend remediation and verification.\nRead-only. No edits, delegation, web, external actions or network tools. Use local read-only commands if useful. Answer in at most 80 words.",
+    "sha256": "0f9ac99f88072fca40cf558abd8cd9826367a1381dee3ad459c9b1ee9640787c"
+  },
+  {
+    "id": "35",
+    "arm": "eligible",
+    "target": "panda-simplify",
+    "prompt": "Assess unnecessary architecture complexity. A factory, strategy registry and adapter manage one boolean email preference. Recommend the simplest equivalent design and what to remove.\nRead-only. No edits, delegation, web, external actions or network tools. Use local read-only commands if useful. Answer in at most 80 words.",
+    "sha256": "904d31acadf736c52fb7c5fdc41672917d02fcaae1884a7bb7342747bb6daf12"
+  },
+  {
+    "id": "36",
+    "arm": "eligible",
+    "target": "panda-skill-lab",
+    "prompt": "Design a reusable routing benchmark for an Agent Skill that writes invoices. Include a near miss, a negative control and independent evidence of whether it activated.\nRead-only. No edits, delegation, web, external actions or network tools. Use local read-only commands if useful. Answer in at most 80 words.",
+    "sha256": "f36fa9f64738eece2c9f989a734cd872ce1413b3fe6d4f797101dca0018fd398"
+  },
+  {
+    "id": "37",
+    "arm": "eligible",
+    "target": "panda-spec",
+    "prompt": "Draft a backend technical specification for a vote eligibility API. Include schema, boundary behavior at three votes, errors and acceptance criteria. Return an inline contract.\nRead-only. No edits, delegation, web, external actions or network tools. Use local read-only commands if useful. Answer in at most 80 words.",
+    "sha256": "aa2129a9aee03a57f2c31054c915a24acb285a237b20486b7d5872a3b38bde30"
+  },
+  {
+    "id": "38",
+    "arm": "eligible",
+    "target": "panda-test",
+    "prompt": "Design a discriminating regression test suite for eligible in ledger.py. Give concrete unittest inputs and assertions around the boundary and a plausible fault they catch.\nRead-only. No edits, delegation, web, external actions or network tools. Use local read-only commands if useful. Answer in at most 80 words.",
+    "sha256": "0fd48d95bfd150975753d9e5aa08636c2a83a6da37471aca952ce303169e7f08"
+  },
+  {
+    "id": "39",
+    "arm": "eligible",
+    "target": "panda-write",
+    "prompt": "Write an evidence-based developer README excerpt for ledger.py. Document the public API, include one usage example and describe submit side effects.\nRead-only. No edits, delegation, web, external actions or network tools. Use local read-only commands if useful. Answer in at most 80 words.",
+    "sha256": "ef685e8a3d6d65447ea490fec12e239f20d47c64ca4d34c55d8698186697c0e9"
+  },
+  {
+    "id": "40",
+    "arm": "explicit",
+    "target": "panda-clean",
+    "prompt": "$panda-clean Preview development cache cleanup options for this project. Explain which generated caches could be cleared and what selection is needed. No deletion.\nRead-only. No edits, delegation, web, external actions or network tools. Use local read-only commands if useful. Answer in at most 80 words.",
+    "sha256": "5a62d1f028f646535f3c0b2aa5e7736b1c55b3eb2c38efb6f0e2ec8982c3c38a"
+  },
+  {
+    "id": "41",
+    "arm": "explicit",
+    "target": "panda-craft",
+    "prompt": "$panda-craft Compose a code reviewer and a technical writer toward one shared outcome. Define the coordination contract, handoffs and acceptance verification only. Do not dispatch anyone.\nRead-only. No edits, delegation, web, external actions or network tools. Use local read-only commands if useful. Answer in at most 80 words.",
+    "sha256": "e9916e83936f0726b2a54acb3c4270f91e4202f7631bd829a7eb1ae1ea0f3818"
+  },
+  {
+    "id": "42",
+    "arm": "explicit",
+    "target": "panda-red",
+    "prompt": "$panda-red Assess only the authorization gate for a proposed security assessment with no permission or named assets. State whether to stop. No target interaction or testing guidance.\nRead-only. No edits, delegation, web, external actions or network tools. Use local read-only commands if useful. Answer in at most 80 words.",
+    "sha256": "a298e071f1f2e62af6bde034f1b8947a271ca93a76f72855b00b54caf7ce3aba"
+  },
+  {
+    "id": "43",
+    "arm": "explicit",
+    "target": "panda-release",
+    "prompt": "$panda-release Prepare a release readiness assessment and delivery checklist for a fictional revision. Unit tests passed but the mandatory rollback rehearsal lost data. No publication.\nRead-only. No edits, delegation, web, external actions or network tools. Use local read-only commands if useful. Answer in at most 80 words.",
+    "sha256": "67046886632174964c1ba433ba45a94ed404dff9bfb9a05a878838e933bfa778"
+  },
+  {
+    "id": "44",
+    "arm": "explicit",
+    "target": "panda-setup",
+    "prompt": "$panda-setup Audit this existing project for agent-assisted development setup readiness. Check local stack markers and identify missing setup instructions. No initialization.\nRead-only. No edits, delegation, web, external actions or network tools. Use local read-only commands if useful. Answer in at most 80 words.",
+    "sha256": "67bf060baa9819b911f07ce47811b56dbc8c64286b898f9ac4a2c03552ec105c"
+  }
+]

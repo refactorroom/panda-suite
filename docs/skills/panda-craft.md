@@ -1,6 +1,6 @@
 # Panda Craft
 
-## Optional PANDA-ADLC-001 workflow
+## Optional PANDA-ADLC workflow
 
 For active full delivery, Craft coordinates specification compliance followed
 by engineering quality on one verified revision. Compare changed prompts with
@@ -11,9 +11,10 @@ The examples below describe standalone composition.
 
 ## Standalone use
 
-Plan also selects Craft for new plans and substantive revisions. Keep one
-coordinator and one planning handoff. A missing peer limits available evidence.
-See [v2 migration](../v2.0.0.md) for reporting across skills.
+Plan works directly on new plans and revisions. To combine disciplines,
+select Craft explicitly and name the specialists. If you include Plan,
+it returns one handoff to Craft. Stop for a separate explicit selection
+before transferring coordination to another owner.
 
 *Compose the expertise. Preserve the discipline. Verify the outcome.*
 
@@ -66,9 +67,17 @@ mandatory stages:
    respects each specialist's retry ceiling and reports unmet criteria instead
    of starting another polish cycle.
 
-When the work reaches commits, Craft loads [Panda Git](panda-git.md) guidance if
-available. Implementation alone never authorizes commits, pushes, or history
-rewrites.
+For authorized Git work, follow repository conventions. [Panda Git](panda-git.md)
+can help when you select Git. Implementation alone never authorizes commits,
+pushes or history rewrites.
+
+### When independent review is unavailable
+
+Standalone Craft requires fresh independent review after verification.
+If delegation is unavailable, disclose the gap and leave that requirement
+open. Under active PANDA-ADLC, record `SELF_REVIEW_ONLY` only when the
+applicable gate permits it. An explicitly required independent review
+remains blocked until a fresh reviewer can assess the verified revision.
 
 ## What to provide
 

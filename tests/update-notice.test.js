@@ -106,3 +106,33 @@ test('launch exits nonzero when the newer run is killed by a signal or fails, an
     }
   } finally { process.env.PATH = savedPath; fs.rmSync(bin, { recursive: true, force: true }); }
 });
+
+
+test('project locks bypass an interactive registry check and leave global installs independent', (t) => {
+  const fs = require('node:fs');
+  const path = require('node:path');
+  const { spawnSync } = require('node:child_process');
+  const fixture = require('./cli-fixture');
+  const { cwd, run } = fixture(t, fixture.pinned(t));
+  const hook = path.join(cwd, 'notice.cjs');
+  fs.writeFileSync(hook, [
+    "Object.defineProperty(process.stdin, 'isTTY', {value:true});",
+    "Object.defineProperty(process.stderr, 'isTTY', {value:true});",
+    "require('node:https').get=()=>process.exit(88);",
+    "require('node:child_process').spawnSync=()=>process.exit(89);",
+  ].join('\n'));
+  const env = { HOME: path.join(cwd,'home'), CI:'', PANDA_SUITE_SKIP_UPDATE_CHECK:'',
+    NODE_OPTIONS:'--require='+hook };
+  const install = ['install','--profile','core'];
+  run([...install,'--write-lock'],0,env);
+  run(install,0,env);
+  run(['update'],0,env);
+  run(['update','--repin'],0,env);
+  fs.writeFileSync(path.join(cwd,'.panda/skills-lock.json'),'{}');
+  run(['update'],1,env);
+  const global = args => spawnSync(process.execPath,[require.resolve('../bin/panda-suite.js'),...args],
+    {cwd,env:{...process.env,...env}});
+  assert.equal(global(install).status,88);
+  assert.equal(global([...install,'--write-lock']).status,1);
+  assert.ok(!fs.existsSync(env.HOME));
+});

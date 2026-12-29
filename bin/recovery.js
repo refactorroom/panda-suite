@@ -32,6 +32,17 @@ function snapshot(dest, id, state, raw) {
   return { id, createdAt: new Date().toISOString(), path: filename, digest: hash(archive) };
 }
 
+function sameDestination(dest, recorded) {
+  const name = path.basename(dest);
+  if (recorded === name) return true;
+  if (typeof recorded !== 'string' || recorded.toLowerCase() !== name.toLowerCase()) return false;
+  // A case-insensitive filesystem can expose the same folder under both spellings.
+  // A case-folded string alone must never authorize a restore into a different one.
+  const actual = fs.lstatSync(dest);
+  const prior = fs.lstatSync(path.join(path.dirname(dest), recorded), { throwIfNoEntry: false });
+  return prior?.isDirectory() && actual.dev === prior.dev && actual.ino === prior.ino;
+}
+
 function previous(dest, state) {
   const meta = state.previous;
   if (!meta) throw Error('No previous managed generation');
@@ -43,7 +54,7 @@ function previous(dest, state) {
     !archive ||
     Object.keys(archive).sort().join(',') !== 'destination,files,id,raw' ||
     archive.id !== meta.id ||
-    archive.destination !== path.basename(dest) ||
+    !sameDestination(dest, archive.destination) ||
     !(archive.raw === null || typeof archive.raw === 'string') ||
     !archive.files ||
     typeof archive.files !== 'object' ||
@@ -74,6 +85,12 @@ function previous(dest, state) {
 }
 
 function doctor(dest) {
+  const { checkPackage, generation } = require('./contract-checks');
+  const contract = checkPackage();
+  if (typeof contract === 'string')
+    throw Error(contract + ': Cannot verify packaged skill contract.');
+  const config = require('./project-config');
+  const verifier = require('./verify-health');
   const journal = path.join(dest, journalName);
   const locked = exists(path.join(dest, lockName));
   if (exists(journal)) {
@@ -84,7 +101,8 @@ function doctor(dest) {
       if ((raw === null ? null : hash(raw)) === intent.after) {
         verifyInstalled(dest, parseState(raw));
         throw Error(
-          'Committed with cleanup pending. Preserve journal and compare installed files: ' + journal,
+          'Committed with cleanup pending. Preserve journal and compare installed files: ' +
+            journal,
         );
       }
     }
@@ -95,10 +113,36 @@ function doctor(dest) {
   }
   if (locked) throw Error('Destination locked. Check owner before manual recovery: ' + dest);
   const raw = readRaw(path.join(dest, stateName));
-  if (!raw) throw Error('No managed state: ' + dest);
-  const state = parseState(raw);
-  verifyInstalled(dest, state);
+  const state = raw ? parseState(raw) : null;
+  const project = config.inspectProject(dest, state ? Object.keys(state.skills) : []);
+  const { info } = project;
+  console.log(config.summary(info));
+  const check = verifier.health(project);
+  console.log(verifier.summary(check));
+  const release = require('./release');
+  const local = release.health();
+  console.log('Local release: ' + local.status);
+  if (local.status !== 'ok') throw Error(release.message);
+  const pins = require('./selection-lock');
+  if (state) verifyInstalled(dest, state);
+  const lock = pins.health(dest, state);
+  console.log(pins.summary(lock));
+  if (lock.status === 'unavailable') {
+    const message = state ? pins.summary(lock) : 'No managed state: ' + dest;
+    throw Object.assign(Error(message), { code: 'PIN_UNAVAILABLE' });
+  }
+  if (!state) throw Error('No managed state: ' + dest);
   if (state.previous) previous(dest, state);
-  console.log('Clean managed state v' + state.schemaVersion);
+  const labels = new Set(
+    Object.entries(state.skills).map(([name, record]) => generation(contract, name, record)),
+  );
+  if (labels.has('unknown')) throw Error('CONTRACT: Unrecognized managed skill bytes.');
+  if (pins.blocked(lock)) throw Error(pins.summary(lock));
+  if (['invalid', 'mismatch'].includes(info.status))
+    throw Error('Review project settings before applying changes.');
+  if (verifier.blocked(check)) throw Error('Review the project verifier before replay.');
+  console.log(
+    'Clean managed state v' + state.schemaVersion + ' · ' + ([...labels].join(', ') || 'unknown'),
+  );
 }
 module.exports = { doctor, snapshot, previous };

@@ -1,0 +1,102 @@
+{
+  "schema_version": 2,
+  "plan_id": "orders",
+  "integration_cmd": "check all",
+  "tasks": [
+    {
+      "id": "A",
+      "title": "Submit a valid order and verify the returned receipt ID",
+      "depends_on": [],
+      "owns_paths": [
+        "src/a"
+      ],
+      "read_paths": [],
+      "acceptance": [
+        "A1"
+      ],
+      "verify_cmd": "check a",
+      "size": "S",
+      "risk": "low",
+      "scope": "Submit a valid order and verify the returned receipt ID.",
+      "shared_mutable_state": [],
+      "acceptance_check": {
+        "kind": "command",
+        "command": "check a"
+      }
+    },
+    {
+      "id": "B",
+      "title": "Read the receipt and verify its total in the billing view",
+      "depends_on": [
+        "A"
+      ],
+      "owns_paths": [
+        "src/b"
+      ],
+      "read_paths": [],
+      "acceptance": [
+        "A2"
+      ],
+      "verify_cmd": "check b",
+      "size": "S",
+      "risk": "low",
+      "scope": "Read the receipt and verify its total in the billing view.",
+      "shared_mutable_state": [
+        "db:billing"
+      ],
+      "acceptance_check": {
+        "kind": "command",
+        "command": "check b"
+      }
+    },
+    {
+      "id": "C",
+      "title": "Read the receipt and verify delivery status in the shipping view",
+      "depends_on": [
+        "A"
+      ],
+      "owns_paths": [
+        "src/c"
+      ],
+      "read_paths": [],
+      "acceptance": [
+        "A3"
+      ],
+      "verify_cmd": "check c",
+      "size": "S",
+      "risk": "low",
+      "scope": "Read the receipt and verify delivery status in the shipping view.",
+      "shared_mutable_state": [
+        "db:shipping"
+      ],
+      "acceptance_check": {
+        "kind": "command",
+        "command": "check c"
+      }
+    },
+    {
+      "id": "D",
+      "title": "Open both views and verify that their receipt IDs match",
+      "depends_on": [
+        "B",
+        "C"
+      ],
+      "owns_paths": [
+        "src/d"
+      ],
+      "read_paths": [],
+      "acceptance": [
+        "A4"
+      ],
+      "verify_cmd": "check d",
+      "size": "S",
+      "risk": "low",
+      "scope": "Open both views and verify that their receipt IDs match.",
+      "shared_mutable_state": [],
+      "acceptance_check": {
+        "kind": "command",
+        "command": "check d"
+      }
+    }
+  ]
+}

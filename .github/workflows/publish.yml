@@ -1,0 +1,57 @@
+name: Protected publication
+on:
+  workflow_dispatch:
+permissions: {}
+
+jobs:
+  admit:
+    if: >-
+      vars.PANDA_PUBLISH_ENABLED == 'true' &&
+      github.repository == 'refactorroom/panda-suite' &&
+      github.ref_type == 'tag' && github.ref_protected &&
+      github.ref_name == vars.PANDA_RELEASE_TAG && github.sha == vars.PANDA_RELEASE_COMMIT
+    runs-on:
+      group: panda-release-readers
+    timeout-minutes: 5
+    outputs:
+      checksum: ${{ steps.admitted.outputs.checksum }}
+    steps:
+      - name: Verify the independent approval, protected source and retained bundle
+        id: admitted
+        shell: bash
+        env:
+          RECORD: ${{ vars.PANDA_RELEASE_SHA256 }}
+        run: |
+          set -euo pipefail
+          [[ "$GITHUB_REPOSITORY" == refactorroom/panda-suite && "$GITHUB_REF" == "refs/tags/$GITHUB_REF_NAME" ]]
+          [[ "$GITHUB_SHA" =~ ^[a-f0-9]{40}$ && "$RECORD" =~ ^[a-f0-9]{64}$ ]]
+          git clone --quiet --depth=1 --no-tags --branch main https://github.com/refactorroom/panda-suite.git .
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          python3 -I scripts/publish_release.py check --inputs /mnt/panda-releases \
+            --tag "$GITHUB_REF_NAME" --commit "$GITHUB_SHA" --checksum "$RECORD"
+          echo "checksum=$RECORD" >> "$GITHUB_OUTPUT"
+
+  publish:
+    needs: admit
+    environment: panda-release-production
+    runs-on:
+      group: panda-release-writers
+    concurrency:
+      group: panda-suite-stable
+      cancel-in-progress: false
+    timeout-minutes: 15
+    steps:
+      - name: Recheck admission and reconcile through the exclusive writer
+        shell: bash
+        env:
+          PANDA_ADMITTED_SHA256: ${{ needs.admit.outputs.checksum }}
+          PANDA_PUBLISH_ENABLED: ${{ vars.PANDA_PUBLISH_ENABLED }}
+          PANDA_RELEASE_TAG: ${{ vars.PANDA_RELEASE_TAG }}
+          PANDA_RELEASE_COMMIT: ${{ vars.PANDA_RELEASE_COMMIT }}
+          PANDA_RELEASE_SHA256: ${{ vars.PANDA_RELEASE_SHA256 }}
+        run: |
+          set -euo pipefail
+          [[ "$PANDA_ADMITTED_SHA256" =~ ^[a-f0-9]{64}$ && "$PANDA_ADMITTED_SHA256" == "$PANDA_RELEASE_SHA256" ]]
+          git clone --quiet --depth=1 --no-tags --branch main https://github.com/refactorroom/panda-suite.git .
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          python3 -I scripts/publish_remote.py

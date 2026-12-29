@@ -1,0 +1,60 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "id": {"type": "string", "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$"},
+    "text": {"type": "string", "pattern": "\\S"},
+    "command": {"anyOf": [{"$ref": "#/$defs/text"}, {"type": "null"}]},
+    "strings": {"type": "array", "uniqueItems": true, "items": {"$ref": "#/$defs/text"}},
+    "ids": {"type": "array", "uniqueItems": true, "items": {"$ref": "#/$defs/id"}},
+    "commandCheck": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "command"],
+      "properties": {"kind": {"const": "command"}, "command": {"$ref": "#/$defs/text"}}
+    },
+    "manualCheck": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "action", "expected"],
+      "properties": {
+        "kind": {"const": "manual"},
+        "action": {"$ref": "#/$defs/text"},
+        "expected": {"$ref": "#/$defs/text"}
+      }
+    },
+    "task": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id", "title", "depends_on", "owns_paths", "read_paths", "acceptance", "verify_cmd",
+        "size", "risk", "scope", "shared_mutable_state", "acceptance_check"
+      ],
+      "properties": {
+        "id": {"$ref": "#/$defs/id"},
+        "title": {"$ref": "#/$defs/text"},
+        "depends_on": {"$ref": "#/$defs/ids"},
+        "owns_paths": {"$ref": "#/$defs/strings"},
+        "read_paths": {"$ref": "#/$defs/strings"},
+        "acceptance": {"$ref": "#/$defs/ids", "minItems": 1, "not": {"contains": {"const": "integration"}}},
+        "acceptance_check": {"type": "object"},
+        "verify_cmd": {"$ref": "#/$defs/command"},
+        "size": {"enum": ["S", "M", "L"]},
+        "risk": {"enum": ["low", "medium", "high"]},
+        "scope": {"$ref": "#/$defs/text"},
+        "shared_mutable_state": {"$ref": "#/$defs/strings"}
+      },
+      "if": {"properties": {"verify_cmd": {"type": "null"}}},
+      "then": {"properties": {"acceptance_check": {"$ref": "#/$defs/manualCheck"}}},
+      "else": {"properties": {"acceptance_check": {"$ref": "#/$defs/commandCheck"}}}
+    }
+  },
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "plan_id", "integration_cmd", "tasks"],
+  "properties": {
+    "schema_version": {"type": "integer", "const": 2},
+    "plan_id": {"$ref": "#/$defs/id"},
+    "integration_cmd": {"$ref": "#/$defs/command"},
+    "tasks": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"$ref": "#/$defs/task"}}
+  }
+}

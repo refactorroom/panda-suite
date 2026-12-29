@@ -7,7 +7,7 @@ const { durable, readRaw, verifyInstalled, stateName, journalName, hash } = requ
 const { snapshot, previous } = require('./recovery');
 const version = require('../package.json').version;
 
-function transact(dest, before, state, names, restore, old) {
+function transact(dest, before, state, names, restore, old, guard = () => {}, refresh = []) {
   const id = randomUUID(),
     journal = path.join(dest, journalName);
   const stateFile = path.join(dest, stateName);
@@ -25,6 +25,7 @@ function transact(dest, before, state, names, restore, old) {
     if (before !== null) durable(path.join(journal, 'state.before'), before);
     if (!restore) {
       for (const r of Object.values(next.skills)) r.installedVersion ??= null;
+      for (const name of refresh) next.skills[name].installedVersion = version;
       for (const name of names) {
         stage(name, path.join(staged, name));
         next.skills[name] = {
@@ -66,6 +67,7 @@ function transact(dest, before, state, names, restore, old) {
     );
     verifyInstalled(dest, state);
     if (readRaw(stateFile) !== before) throw Error('State changed before replacement');
+    guard();
     for (const name of names) {
       const target = path.join(dest, name),
         source = path.join(staged, name);
@@ -96,7 +98,9 @@ function transact(dest, before, state, names, restore, old) {
     verifyInstalled(dest, next);
     // Verify the persisted bytes under the lock before publication.
     if (archive) previous(dest, next);
+    if (old) previous(dest, state);
     if (readRaw(stateFile) !== before) throw Error('State changed before commit');
+    guard();
     if (after === null) fs.unlinkSync(stateFile);
     else fs.renameSync(stateAfter, stateFile);
     committed = true;

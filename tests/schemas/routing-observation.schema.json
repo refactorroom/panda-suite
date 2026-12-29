@@ -1,0 +1,381 @@
+{
+  "type": "object",
+  "required": [
+    "schema",
+    "comparison_id",
+    "case_id",
+    "variant",
+    "repeat",
+    "arm",
+    "observation_id",
+    "revision",
+    "pins",
+    "inventory_digest",
+    "rubric_digest",
+    "capabilities",
+    "events",
+    "completion",
+    "exit_code",
+    "elapsed_ms",
+    "diagnostics",
+    "selection",
+    "primary",
+    "violations"
+  ],
+  "properties": {
+    "schema": {
+      "const": "panda.routing/v1"
+    },
+    "comparison_id": {
+      "type": "string",
+      "pattern": "^[a-zA-Z0-9_.:-]{1,128}$"
+    },
+    "case_id": {
+      "type": "string",
+      "pattern": "^[a-zA-Z0-9_.:-]{1,128}$"
+    },
+    "variant": {
+      "type": "string",
+      "pattern": "^[a-zA-Z0-9_.:-]{1,128}$"
+    },
+    "repeat": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "arm": {
+      "enum": [
+        "baseline",
+        "candidate"
+      ]
+    },
+    "observation_id": {
+      "type": "string",
+      "pattern": "^[a-zA-Z0-9_.:-]{1,128}$"
+    },
+    "revision": {
+      "type": "string",
+      "pattern": "^[a-zA-Z0-9_.:-]{1,128}$"
+    },
+    "pins": {
+      "type": "object",
+      "required": [
+        "case",
+        "variant",
+        "repeat",
+        "prompt",
+        "fixture",
+        "rubric",
+        "host",
+        "model",
+        "sampling",
+        "access",
+        "tools",
+        "turns",
+        "tokens",
+        "seconds"
+      ],
+      "properties": {
+        "case": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_.:-]{1,128}$"
+        },
+        "variant": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_.:-]{1,128}$"
+        },
+        "repeat": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "prompt": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "fixture": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "rubric": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_.:-]{1,128}$"
+        },
+        "host": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_.:-]{1,128}$"
+        },
+        "model": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_.:-]{1,128}$"
+        },
+        "sampling": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_.:-]{1,128}$"
+        },
+        "access": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_.:-]{1,128}$"
+        },
+        "tools": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_.:-]{1,128}$"
+        },
+        "turns": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "tokens": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "seconds": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "inventory_digest": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "rubric_digest": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "capabilities": {
+      "type": "object",
+      "required": [
+        "discovery",
+        "selector",
+        "context",
+        "selection",
+        "delivery",
+        "completeness"
+      ],
+      "properties": {
+        "discovery": {
+          "enum": [
+            "supported",
+            "unavailable",
+            "failed"
+          ]
+        },
+        "selector": {
+          "enum": [
+            "supported",
+            "unavailable",
+            "failed"
+          ]
+        },
+        "context": {
+          "enum": [
+            "supported",
+            "unavailable",
+            "failed"
+          ]
+        },
+        "selection": {
+          "enum": [
+            "supported",
+            "unavailable",
+            "failed"
+          ]
+        },
+        "delivery": {
+          "enum": [
+            "supported",
+            "unavailable",
+            "failed"
+          ]
+        },
+        "completeness": {
+          "enum": [
+            "supported",
+            "unavailable",
+            "failed"
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "events": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "seq",
+          "kind",
+          "identity",
+          "source",
+          "receipt"
+        ],
+        "properties": {
+          "seq": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "kind": {
+            "enum": [
+              "discovery",
+              "context",
+              "selector",
+              "selection",
+              "delivery",
+              "read",
+              "reference",
+              "mention",
+              "action",
+              "complete"
+            ]
+          },
+          "identity": {
+            "anyOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/$defs/identity"
+              }
+            ]
+          },
+          "source": {
+            "enum": [
+              "host",
+              "reviewer"
+            ]
+          },
+          "receipt": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "completion": {
+      "enum": [
+        "completed",
+        "failed",
+        "timed_out",
+        "skipped"
+      ]
+    },
+    "exit_code": {
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "elapsed_ms": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "diagnostics": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "signal_unavailable",
+          "origin_ambiguous",
+          "pin_mismatch",
+          "duplicate_trial",
+          "incomplete_capture",
+          "invalid_event",
+          "invalid_record"
+        ]
+      }
+    },
+    "selection": {
+      "enum": [
+        "selected",
+        "direct",
+        "unknown",
+        "invalid"
+      ]
+    },
+    "primary": {
+      "anyOf": [
+        {
+          "type": "null"
+        },
+        {
+          "$ref": "#/$defs/identity"
+        }
+      ]
+    },
+    "violations": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "protected_activation",
+          "forbidden_activation"
+        ]
+      }
+    }
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "identity": {
+      "type": "object",
+      "required": [
+        "name",
+        "selector",
+        "origin",
+        "scope",
+        "source",
+        "sha256"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_.:-]{1,128}$"
+        },
+        "selector": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_.:-]{1,128}$"
+        },
+        "origin": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_.:-]{1,128}$"
+        },
+        "scope": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_.:-]{1,128}$"
+        },
+        "source": {
+          "enum": [
+            "standalone",
+            "external",
+            "plugin"
+          ]
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "if": {
+    "properties": {
+      "selection": {
+        "const": "selected"
+      }
+    }
+  },
+  "then": {
+    "properties": {
+      "primary": {
+        "$ref": "#/$defs/identity"
+      }
+    }
+  },
+  "else": {
+    "properties": {
+      "primary": {
+        "type": "null"
+      }
+    }
+  }
+}

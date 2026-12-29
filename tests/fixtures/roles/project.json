@@ -1,0 +1,10 @@
+{
+  "roles": {
+    "investigation": {"reasoning": "large"},
+    "bug_fix": {"reasoning": "medium"},
+    "feature": {"reasoning": "large"},
+    "refactor": {"reasoning": "medium"},
+    "review": {"reasoning": "small", "model": "project-hint"},
+    "mechanical_sweep": {"reasoning": "small"}
+  }
+}

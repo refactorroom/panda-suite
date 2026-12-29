@@ -1,6 +1,8 @@
 ---
 name: panda-blue
-description: Investigate supplied security evidence defensively through threat hunting, incident reconstruction and remediation verification, or retrieve dated public threat intelligence (CVE, CISA KEV, EPSS, OSV, OWASP, ATT&CK) and correlate it with project components. Never contacts assessment targets; scanning, reconnaissance, lab validation and bounty work belong to panda-red. Gate writes.
+description: Investigate supplied incident evidence, hunt threats, verify fixes or correlate dated public intelligence (CVE, CISA KEV, EPSS, OSV, OWASP, ATT&CK) with dependencies. Never contact assessment targets. Scans and bounty cases belong to panda-red. Gate writes.
+tier: discipline
+disable-model-invocation: false
 metadata:
   version: "0.4.0"
   invocation_mode: hybrid
@@ -48,8 +50,8 @@ claim an action ran because a mode or executable exists.
 ## Investigation loop
 
 1. **Work from supplied evidence.** panda-blue never contacts assessment targets,
-   probes hosts or runs active tests. When a hypothesis needs an active check, hand
-   it to panda-red with the case ID; panda-red applies its engagement rules.
+   probes hosts or runs active tests. When a hypothesis needs an active check, stop.
+   Suggest explicit panda-red with case ID and engagement limits.
    Do not connect to SIEM/EDR, cloud APIs or live machines unless the request
    authorizes that collection.
 2. **Preserve provenance.** Use [evidence and case handling](references/evidence.md).
@@ -94,7 +96,7 @@ global settings, publication and external sharing need authorization covering
 those actions. Recommend them with rationale, risks and verification; do not
 perform them automatically.
 
-For substantial report composition prefer available `panda-write` with the
+For substantial report composition recommend `panda-write` with the
 structured facts and explicit output paths; use the local template/helper fallback
 when unavailable. Planning, debugging and approved fixes can use available peers
 only when needed; see [handoffs](references/integrations.md). No mandatory chain

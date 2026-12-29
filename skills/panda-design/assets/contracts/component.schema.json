@@ -1,0 +1,219 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "version": {
+      "enum": [
+        "1.0"
+      ]
+    },
+    "id": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "responsibility": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "props": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "events": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "ownership": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "ref": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "boundary": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "keyboard": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "focus": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "variants": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "\\S"
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "slots": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "\\S"
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "tokens": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "\\S"
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "examples": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "\\S"
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "states": {
+      "type": "object",
+      "properties": {
+        "default": {
+          "$ref": "#/$defs/state"
+        },
+        "hover": {
+          "$ref": "#/$defs/state"
+        },
+        "focus-visible": {
+          "$ref": "#/$defs/state"
+        },
+        "active": {
+          "$ref": "#/$defs/state"
+        },
+        "selected": {
+          "$ref": "#/$defs/state"
+        },
+        "disabled": {
+          "$ref": "#/$defs/state"
+        },
+        "loading": {
+          "$ref": "#/$defs/state"
+        },
+        "empty": {
+          "$ref": "#/$defs/state"
+        },
+        "error": {
+          "$ref": "#/$defs/state"
+        },
+        "success": {
+          "$ref": "#/$defs/state"
+        },
+        "read-only": {
+          "$ref": "#/$defs/state"
+        },
+        "expanded": {
+          "$ref": "#/$defs/state"
+        },
+        "collapsed": {
+          "$ref": "#/$defs/state"
+        }
+      },
+      "required": [
+        "default",
+        "hover",
+        "focus-visible",
+        "active",
+        "selected",
+        "disabled",
+        "loading",
+        "empty",
+        "error",
+        "success",
+        "read-only",
+        "expanded",
+        "collapsed"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "version",
+    "id",
+    "responsibility",
+    "props",
+    "events",
+    "ownership",
+    "ref",
+    "boundary",
+    "keyboard",
+    "focus",
+    "variants",
+    "slots",
+    "tokens",
+    "examples",
+    "states"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "state": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "trigger": {
+              "type": "string",
+              "pattern": "\\S"
+            },
+            "output": {
+              "type": "string",
+              "pattern": "\\S"
+            },
+            "focus": {
+              "type": "string",
+              "pattern": "\\S"
+            },
+            "recovery": {
+              "type": "string",
+              "pattern": "\\S"
+            },
+            "test": {
+              "type": "string",
+              "pattern": "\\S"
+            },
+            "events": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            }
+          },
+          "required": [
+            "trigger",
+            "output",
+            "focus",
+            "recovery",
+            "test",
+            "events"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "reason": {
+              "type": "string",
+              "pattern": "\\S"
+            }
+          },
+          "required": [
+            "reason"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    }
+  }
+}

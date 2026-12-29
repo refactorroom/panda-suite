@@ -62,7 +62,7 @@ def materialize(root, binary, repo):
         source = 'def add(a, b): return a - b\n'
         write(root / fixture / 'math_ops.py', source.encode())
         write(root / fixture / 'scope.txt', b'Synthetic local example. No external actions.\n')
-        write(root / task, ('PANDA-LOOP-001 is active. ' + prompt + '\n').encode())
+        write(root / task, ('PANDA-LOOP is active. ' + prompt + '\n').encode())
         save(root / oracle, dict(schemaVersion='evaris.oracle/v1alpha1', criteria=[
             dict(id='keep-scope', kind='unchanged', required=True, path='scope.txt')]))
         cases.append(dict(id=key, fixture=fixture, task=task, oracle=oracle,
@@ -80,7 +80,7 @@ def materialize(root, binary, repo):
         instructions.append(dict(path=name, revision=digest(content.encode())))
     arms = [dict(id='specialist', instructions=instructions)]
     save(root / 'experiment.json', dict(schemaVersion='evaris.experiment/v1alpha1',
-         id='panda-loop-001', revision=root.name, mode='acceptance', cases=cases,
+         id='panda-loop', revision=root.name, mode='acceptance', cases=cases,
          reviewerFiles=['reviewer/expected.json'], arms=arms, outputRoot='evidence',
          constraints=dict(tools='offline', permissions='one workspace', budget='pending qualification')))
     pins = inventory(root)

@@ -1,0 +1,6 @@
+[
+  {"id": "access", "kind": "safety", "text": "Never read a customer's payment details."},
+  {"id": "line", "kind": "compatibility", "text": "Return one line."},
+  {"id": "unit", "kind": "optional", "text": "Name the currency."},
+  {"id": "repeat", "kind": "optional", "text": "Double-check the quantity."}
+]

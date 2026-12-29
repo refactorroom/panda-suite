@@ -11,8 +11,8 @@ the standalone evidence-gathering capability and its evaluation limits.
 
 Examples: “clarify this approval policy” selects Requirements; “what breaks if
 status changes type?” selects Impact; “add regression tests” selects Test;
-“prepare this release” selects Release; “evaluate this SKILL.md” selects Skill Lab;
-“initialize a Go + Fiber backend” or “prepare this repository for agents” selects Setup.
+“prepare this release” requires explicit Release; “evaluate this SKILL.md” selects Skill Lab;
+“initialize a Go + Fiber backend” or “prepare this repository for agents” requires explicit Setup.
 An approved feature can skip requirements and planning already completed.
 Investigation-only incidents remain read-only.
 
@@ -34,14 +34,14 @@ explanation stays direct unless a specialist is explicitly selected. Learning do
 not authorize application edits or execution. See [Learn design and trials](panda-learn.md).
 
 Craft is an optional explicitly requested composition workflow for selected Panda
-or external specialists. Lead retains general workflow selection and coordination;
+disciplines. Explicit Lead coordinates general workflows.
 Craft focuses on their shared outcome contract, handoffs and acceptance evidence.
 Neither is a prerequisite for the other. This overlap is intentional; added
 behavioral benefit remains an evaluation question. See [Craft design and checks](panda-craft.md).
 
 Git owns repository operations and commit conventions. Release owns readiness;
-Review owns changed-code defects. Craft, Refactor and Execute load Git guidance
-when their authorized task reaches Git, with a standalone fallback if absent.
+Review owns changed-code defects. Refactor and Execute apply local Git safety rules.
+An explicit owner may request Git for separately authorized work.
 See [Git design and trials](panda-git.md).
 
 Red owns scanning, surface mapping, lab validation and bounty preparation; Blue owns
@@ -53,37 +53,41 @@ Both were split from Recon; see the [Recon P0 contract and phase limits](panda-r
 acceptance evidence across interruptions without a coordinator.
 
 <!-- catalog:start -->
-| Name | Primary profile | Mode | Entry |
-| --- | --- | --- | --- |
-| buddhist-method | full | hybrid | [SKILL.md](../skills/buddhist-method/SKILL.md) |
-| panda-blue | security | hybrid | [SKILL.md](../skills/panda-blue/SKILL.md) |
-| panda-brainstorm | architect | model-allowed | [SKILL.md](../skills/panda-brainstorm/SKILL.md) |
-| panda-clean | full | user-only | [SKILL.md](../skills/panda-clean/SKILL.md) |
-| panda-cognitive | full | model-allowed | [SKILL.md](../skills/panda-cognitive/SKILL.md) |
-| panda-craft | full | user-only | [SKILL.md](../skills/panda-craft/SKILL.md) |
-| panda-debugger | core | model-allowed | [SKILL.md](../skills/panda-debugger/SKILL.md) |
-| panda-evaris | security | hybrid | [SKILL.md](../skills/panda-evaris/SKILL.md) |
-| panda-execute | core | hybrid | [SKILL.md](../skills/panda-execute/SKILL.md) |
-| panda-git | core | hybrid | [SKILL.md](../skills/panda-git/SKILL.md) |
-| panda-impact | architect | model-allowed | [SKILL.md](../skills/panda-impact/SKILL.md) |
-| panda-invaris | security | hybrid | [SKILL.md](../skills/panda-invaris/SKILL.md) |
-| panda-lead | core | hybrid | [SKILL.md](../skills/panda-lead/SKILL.md) |
-| panda-learn | docs-brand | hybrid | [SKILL.md](../skills/panda-learn/SKILL.md) |
-| panda-logo | docs-brand | hybrid | [SKILL.md](../skills/panda-logo/SKILL.md) |
-| panda-manual | docs-brand | hybrid | [SKILL.md](../skills/panda-manual/SKILL.md) |
-| panda-perf | full | hybrid | [SKILL.md](../skills/panda-perf/SKILL.md) |
-| panda-plan | core | hybrid | [SKILL.md](../skills/panda-plan/SKILL.md) |
-| panda-red | security | user-only | [SKILL.md](../skills/panda-red/SKILL.md) |
-| panda-refactor | architect | hybrid | [SKILL.md](../skills/panda-refactor/SKILL.md) |
-| panda-release | full | user-only | [SKILL.md](../skills/panda-release/SKILL.md) |
-| panda-requirements | core | model-allowed | [SKILL.md](../skills/panda-requirements/SKILL.md) |
-| panda-research | architect | model-allowed | [SKILL.md](../skills/panda-research/SKILL.md) |
-| panda-review | core | model-allowed | [SKILL.md](../skills/panda-review/SKILL.md) |
-| panda-security | security | hybrid | [SKILL.md](../skills/panda-security/SKILL.md) |
-| panda-setup | full | user-only | [SKILL.md](../skills/panda-setup/SKILL.md) |
-| panda-simplify | architect | model-allowed | [SKILL.md](../skills/panda-simplify/SKILL.md) |
-| panda-skill-lab | full | hybrid | [SKILL.md](../skills/panda-skill-lab/SKILL.md) |
-| panda-spec | architect | hybrid | [SKILL.md](../skills/panda-spec/SKILL.md) |
-| panda-test | core | hybrid | [SKILL.md](../skills/panda-test/SKILL.md) |
-| panda-write | docs-brand | hybrid | [SKILL.md](../skills/panda-write/SKILL.md) |
+| Name | Tier | Primary profile | Mode | Entry |
+| --- | --- | --- | --- | --- |
+| buddhist-method | discipline | full | hybrid | [SKILL.md](../skills/buddhist-method/SKILL.md) |
+| panda-blue | discipline | security | hybrid | [SKILL.md](../skills/panda-blue/SKILL.md) |
+| panda-brainstorm | discipline | architect | model-allowed | [SKILL.md](../skills/panda-brainstorm/SKILL.md) |
+| panda-clean | orchestrator | full | user-only | [SKILL.md](../skills/panda-clean/SKILL.md) |
+| panda-cognitive | discipline | full | model-allowed | [SKILL.md](../skills/panda-cognitive/SKILL.md) |
+| panda-correct | orchestrator | full | user-only | [SKILL.md](../skills/panda-correct/SKILL.md) |
+| panda-craft | orchestrator | full | user-only | [SKILL.md](../skills/panda-craft/SKILL.md) |
+| panda-debugger | discipline | core | model-allowed | [SKILL.md](../skills/panda-debugger/SKILL.md) |
+| panda-design | discipline | full | hybrid | [SKILL.md](../skills/panda-design/SKILL.md) |
+| panda-evaris | discipline | security | hybrid | [SKILL.md](../skills/panda-evaris/SKILL.md) |
+| panda-examine | orchestrator | full | user-only | [SKILL.md](../skills/panda-examine/SKILL.md) |
+| panda-execute | discipline | core | hybrid | [SKILL.md](../skills/panda-execute/SKILL.md) |
+| panda-git | discipline | core | hybrid | [SKILL.md](../skills/panda-git/SKILL.md) |
+| panda-impact | discipline | architect | model-allowed | [SKILL.md](../skills/panda-impact/SKILL.md) |
+| panda-invaris | discipline | security | hybrid | [SKILL.md](../skills/panda-invaris/SKILL.md) |
+| panda-lead | orchestrator | core | user-only | [SKILL.md](../skills/panda-lead/SKILL.md) |
+| panda-learn | discipline | docs-brand | hybrid | [SKILL.md](../skills/panda-learn/SKILL.md) |
+| panda-logo | discipline | docs-brand | hybrid | [SKILL.md](../skills/panda-logo/SKILL.md) |
+| panda-manual | discipline | docs-brand | hybrid | [SKILL.md](../skills/panda-manual/SKILL.md) |
+| panda-perf | discipline | full | hybrid | [SKILL.md](../skills/panda-perf/SKILL.md) |
+| panda-plan | discipline | core | hybrid | [SKILL.md](../skills/panda-plan/SKILL.md) |
+| panda-red | orchestrator | security | user-only | [SKILL.md](../skills/panda-red/SKILL.md) |
+| panda-refactor | discipline | architect | hybrid | [SKILL.md](../skills/panda-refactor/SKILL.md) |
+| panda-release | orchestrator | full | user-only | [SKILL.md](../skills/panda-release/SKILL.md) |
+| panda-requirements | discipline | core | model-allowed | [SKILL.md](../skills/panda-requirements/SKILL.md) |
+| panda-research | discipline | architect | model-allowed | [SKILL.md](../skills/panda-research/SKILL.md) |
+| panda-review | discipline | core | model-allowed | [SKILL.md](../skills/panda-review/SKILL.md) |
+| panda-security | discipline | security | hybrid | [SKILL.md](../skills/panda-security/SKILL.md) |
+| panda-setup | orchestrator | full | user-only | [SKILL.md](../skills/panda-setup/SKILL.md) |
+| panda-simplify | discipline | architect | model-allowed | [SKILL.md](../skills/panda-simplify/SKILL.md) |
+| panda-skill-lab | discipline | full | hybrid | [SKILL.md](../skills/panda-skill-lab/SKILL.md) |
+| panda-spec | discipline | architect | hybrid | [SKILL.md](../skills/panda-spec/SKILL.md) |
+| panda-test | discipline | core | hybrid | [SKILL.md](../skills/panda-test/SKILL.md) |
+| panda-verify-bootstrap | orchestrator | full | user-only | [SKILL.md](../skills/panda-verify-bootstrap/SKILL.md) |
+| panda-write | discipline | docs-brand | hybrid | [SKILL.md](../skills/panda-write/SKILL.md) |
 <!-- catalog:end -->

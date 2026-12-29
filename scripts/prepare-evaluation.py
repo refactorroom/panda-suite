@@ -2,6 +2,7 @@
 """Prepare one blind task workspace; never sends grading answers to the agent."""
 
 import argparse
+import hashlib
 import json
 from pathlib import Path
 import shutil
@@ -74,40 +75,103 @@ def prepare(root, destination, case_id, arm):
     return destination
 
 
-def prepare_pair(case, pins, roots):
-    """Prepare neutral tasks only. A trusted host separately supplies treatment context."""
-    import hashlib
-    import re
-    if __name__ == '__main__':
-        from evaluation_manifest import PINS
-    else:
-        from scripts.evaluation_manifest import PINS
-    root = Path(__file__).resolve().parents[1]
-    if 'specialist' not in allowed_arms(case) or 'baseline' not in allowed_arms(case):
+def _files(source, *, staged=False):
+    """Pin the exact tree we copy, including empty directories and executable bits."""
+    from scripts.evaluation_manifest import digest, neutral
+
+    files, content = [], {}
+    for path in sorted(source.rglob("*")):
+        name = path.relative_to(source).as_posix()
+        if staged and name == "TASK.txt":
+            continue
+        neutral(name)
+        if path.is_symlink() or not (path.is_dir() or path.is_file()):
+            raise ValueError("unsupported fixture entry")
+        if path.is_dir():
+            data, mode = None, 0o700
+        else:
+            data = path.read_bytes()
+            neutral(data.decode("utf-8"))
+            mode = 0o700 if path.stat().st_mode & 0o111 else 0o600
+        files.append([name, digest([mode, None if data is None else hashlib.sha256(data).hexdigest()])])
+        content[name] = data, mode
+    return files, content
+
+
+def workspace_inputs(folder, context):
+    """Private host receipt. The caller also verifies isolation and the actual context."""
+    files, _ = _files(folder, staged=True)
+    task = folder / "TASK.txt"
+    if task.is_symlink() or not task.is_file():
+        raise ValueError("missing task")
+    return dict(root=str(folder.resolve()), context=context, files=files,
+                prompt=task.read_bytes().decode("utf-8"))
+
+
+def _trial(case, pins, coverage, context):
+    from scripts.evaluation_manifest import check_holdout, digest, neutral, validate_trial
+
+    if coverage is None or case["id"] != pins.get("case") or case["skill"] != pins.get("skill"):
+        raise ValueError("missing private coverage or case mismatch")
+    if not {"baseline", "specialist"} <= set(allowed_arms(case)):
         raise ValueError("requires comparable quality arms")
-    if set(roots) != {'baseline','treatment'} or case["id"] != pins.get("case"):
-        raise ValueError("invalid pair")
-    source = fixture_source(root, case['fixture'])
-    if re.search(r'(?i)\b(?:panda-[a-z]+|buddhist-method)\b',case["prompt"]):
-        raise ValueError('quality prompt must be neutral')
-    if any(Path(folder).is_symlink() for folder in roots.values()):
-        raise ValueError('symlink destination')
-    targets = [Path(folder).resolve() for folder in roots.values()]
-    if any(p.exists() or p.is_relative_to(root) or p.is_relative_to(q)
-           for p,q in [targets,targets[::-1]]):
-        raise ValueError('overlapping or existing roots')
-    prompt=(case['prompt']+'\n').encode()
-    h=hashlib.sha256()
-    for file in sorted(source.rglob('*')):
-        if file.is_file() and '__pycache__' not in file.parts and file.suffix!='.pyc':
-            h.update(file.relative_to(source).as_posix().encode()+b'\0'+hashlib.sha256(file.read_bytes()).digest())
-    result=dict(pins,prompt=hashlib.sha256(prompt).hexdigest(),fixture=h.hexdigest())
-    if not PINS<=result.keys() or any(result.get(k)!=v for k,v in pins.items()):
-        raise ValueError('missing or changed comparison pins')
-    for folder in targets:
-        shutil.copytree(source,folder,ignore=shutil.ignore_patterns('__pycache__','*.pyc'))
-        (folder/'TASK.txt').write_bytes(prompt)
-    return result
+    for text in (case["id"], case["fixture"], case["prompt"], context):
+        neutral(text)
+    check_holdout(coverage, case["id"], case["skill"], case["prompt"])
+    source = fixture_source(Path(__file__).resolve().parents[1], case["fixture"])
+    files, content = _files(source)
+    prompt = (case["prompt"] + "\n").encode()
+    actual = dict(pins, prompt=hashlib.sha256(prompt).hexdigest(), fixture=digest(files),
+                  context=digest(context), coverage=digest(coverage))
+    if not files or any(actual[k] != v for k, v in pins.items()):
+        raise ValueError("empty fixture or changed inputs")
+    validate_trial(actual, coverage)
+    return actual, prompt, content
+
+
+def plan_pair(case, pins, *, coverage, context=""):
+    """Freeze private conditions before allocating any workspaces."""
+    return _trial(case, pins, coverage, context)[0]
+
+
+def prepare_pair(case, pins, roots, *, coverage=None, context=""):
+    """Stage only the frozen organic task. The host controls fresh sessions and exposure."""
+    from scripts.evaluation_manifest import neutral, visible_inputs
+
+    if coverage is None or set(roots) != {"baseline", "treatment"}:
+        raise ValueError("requires sealed coverage and both roots")
+    actual, prompt, content = _trial(case, pins, coverage, context)
+    if actual != pins:
+        raise ValueError("freeze the plan before preparing either arm")
+    root = Path(__file__).resolve().parents[1]
+    targets = []
+    for folder in map(Path, roots.values()):
+        neutral(str(folder.absolute()))
+        path = folder.resolve()
+        neutral(str(path))
+        if (folder.is_symlink() or path.exists() or not path.parent.is_dir()
+                or path.is_relative_to(root) or path in targets):
+            raise ValueError("need fresh external roots")
+        targets.append(path)
+    created = []
+    try:
+        for path in targets:
+            path.mkdir(mode=0o700)
+            created.append(path)
+            for name, (data, mode) in content.items():
+                dest = path / name
+                if data is None:
+                    dest.mkdir(mode=mode)
+                else:
+                    dest.write_bytes(data)
+                    dest.chmod(mode)
+            (path / "TASK.txt").write_bytes(prompt)
+            visible_inputs(workspace_inputs(path, context), pins, coverage)
+    except Exception:
+        for path in created:
+            shutil.rmtree(path)
+        raise
+    return actual
 
 
 def main():

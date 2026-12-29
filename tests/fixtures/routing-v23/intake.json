@@ -1,0 +1,11 @@
+[
+  {"id":"unnamed-path","skill":"panda-lead","signals":["mention"],"exposure":"unknown","delivery":"not_requested"},
+  {"id":"unnamed-partial","skill":"panda-lead","signals":["partial"],"exposure":"unknown","delivery":"not_requested"},
+  {"id":"unnamed-compound","skill":"panda-clean","signals":["aggregate"],"exposure":"exposure","delivery":"not_requested"},
+  {"id":"unnamed-context","skill":"panda-lead","signals":["context"],"exposure":"exposure","delivery":"not_requested"},
+  {"id":"named-lost","skill":"panda-clean","requested":true,"signals":["selector","aggregate"],"exposure":"unknown","delivery":"missing"},
+  {"id":"named-switched","skill":"panda-clean","requested":true,"signals":["selector","block"],"exposure":"unknown","delivery":"observed"},
+  {"id":"next-session","skill":"panda-clean","signals":[],"exposure":"unknown","delivery":"not_requested"},
+  {"id":"named-incomplete","skill":"panda-lead","requested":true,"signals":["selector"],"incomplete":true,"exposure":"unknown","delivery":"unknown"},
+  {"id":"direct-design","skill":"panda-design","requested":true,"signals":["selector","block"],"exposure":"unknown","delivery":"observed"}
+]

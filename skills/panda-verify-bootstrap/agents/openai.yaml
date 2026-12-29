@@ -1,0 +1,6 @@
+interface:
+  display_name: "Panda Verify Bootstrap"
+  short_description: "Preview and rehearse project-local verification"
+  default_prompt: "Use $panda-verify-bootstrap to preview a local verification guide without starting services."
+policy:
+  allow_implicit_invocation: false

@@ -2,14 +2,14 @@
    mandatory acceptance conditions. Preserve requirement IDs or assign short IDs.
    Cite confirmed facts and label proposals, assumptions and open decisions.
    Resolve ambiguities that materially affect correctness or scope.
-   Use Brainstorm to test whether the proposal solves the need and compare
+   Test whether the proposal solves the need and compare
    simpler options, including reuse.
    Preserve settled choices. For each material assumption name the first
    dependent task and a check that could overturn it.
 2. **Current system.** Inspect relevant source, callers, assertions, config and
    project instructions. Cite paths. Reuse existing capabilities and prefer the
    smallest design that meets the need.
-   For defects use Debugger before prescribing a repair. Trace expected versus
+   For defects diagnose locally. Trace expected versus
    actual behavior and attempt a safe reproduction when feasible. Cite causal
    evidence for CONFIRMED findings and derive a regression check. For LIKELY or
    UNKNOWN causes, try the smallest safe distinguishing check. If unresolved,
@@ -20,7 +20,7 @@
    compatibility checks, error semantics, versions and migrations. Include
    rollback and observability where warranted. Split independent subsystem plans
    while naming shared contracts and prerequisites.
-   Use Impact to trace the proposed change through actual producers, consumers
+   Trace the proposed change through actual producers, consumers
    and stored data where relevant. Distinguish demonstrated effects from risks
    and uninspected boundaries. Map each material impact to a task and check
    or an explicit decision. Reconsider the approach if compatibility fails.
@@ -40,5 +40,5 @@
    expected evidence or explicit gap. Use a matrix only for complex work.
    Distinguish omitted, null, empty and invalid inputs when outcomes differ.
    Verify each promised error is possible at its boundary. Map risks to checks,
-   mitigations or decisions. Reconcile coverage directly or with explicitly selected Craft.
+   mitigations or decisions. Check coverage locally. Return to the caller.
    Revisit affected checks for new evidence. Report skills used and limits.

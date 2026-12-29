@@ -1,6 +1,8 @@
 ---
 name: panda-setup
-description: Explicit invocation only. Initialize a new project or prepare an existing repository for agent-assisted development, including stack and version selection from current official sources, minimal working structure, agent instructions, Git ignore rules, and verified commands; or audit setup readiness without changes.
+description: Explicit invocation only. Initialize projects or prepare repositories for agents. Verify stack versions, structure, instructions, Git ignores and commands. Support read-only setup audits.
+tier: orchestrator
+disable-model-invocation: true
 metadata:
   invocation_mode: user-only
   profile: full
@@ -10,24 +12,22 @@ metadata:
 
 # Panda Setup
 
-Deliver a usable development starting point: a minimal application or adapted
-repository whose documented commands actually work, plus concise agent
-instructions and correct ignore rules. Folders, templates, or documentation
-alone are not a setup. Ordinary feature work on an already configured project
-is outside this skill; implement it directly or with an execution workflow.
+Verify working commands, agent instructions and ignores. Leave ordinary features
+to implementation. For optional project settings, preview `init --project-config
+--dry-run`. Apply only the approved diff. Managed rollback preserves settings.
 
 ## Infer the request
 
-- **New project:** empty or absent destination. Create a minimal working app.
-- **Existing project:** preserve its architecture, dependencies, package
-  manager, lockfiles, and user-owned configuration. Add or reconcile missing
-  setup. Never silently migrate frameworks, switch package managers, or upgrade
-  major versions; propose those separately.
-- **Readiness audit:** the user asks to inspect, audit, recommend, preview, or
-  "do not change". Inspect and report gaps with proposed edits; change nothing.
+Infer the mode from the request and destination.
 
-Infer the mode from the request and the destination. Do not ask the user to pick
-a mode or learn command syntax.
+- **New project** — Create a minimal app in an empty or absent destination.
+- **Existing project** — Fill gaps. Preserve architecture, dependencies,
+  package manager, locks and user settings. Propose migrations, manager
+  changes and major upgrades separately.
+- **Readiness audit** — For inspection, advice, previews or “do not change”,
+  report gaps and propose edits without changes.
+
+Only for container, infrastructure or CI authoring or requested upgrades read [operations](references/operations.md).
 
 ## Authorization
 
@@ -42,67 +42,36 @@ and continue independent work meanwhile.
 
 ## Workflow
 
-1. **Inspect before asking.** Read existing instructions (AGENTS.md and files it
-   references, host-specific files), manifests, lockfiles, version pins, source
-   layout, scripts, CI, `.gitignore`, and Git status. Record missing referenced
-   files accurately. Use [discovery and versions](references/discovery-and-versions.md).
-2. **Resolve material requirements.** Ask only questions whose answers change
-   the setup: what is built, backend/frontend/both, required frameworks,
-   destination, project or module name, persistence/auth/integrations needed
-   now, deployment constraints, agent hosts, team conventions. Offer two or three
-   plain-language choices with a recommendation; state defaults for low-impact
-   decisions and proceed.
-3. **Select stack and versions from current evidence.** Any stack is supported:
-   follow [stack discovery](references/stack-discovery.md) to find its official
-   setup path, and load a stack note below only if one matches. Verify runtime support, release status, compatibility,
-   and official scaffolding commands from official documentation or package
-   metadata at setup time. Prefer the latest compatible stable release; never a
-   prerelease unless requested; never an upgrade of an existing app unless asked.
-   Explain conflicts between docs, pins, and installed runtimes before choosing.
-4. **Create or adapt the smallest working structure.** Follow framework
-   conventions; add folders only with useful files; add databases, auth,
-   containers, queues, or deployment config only when required. Use official
-   generators only in an empty destination or after confirming their overwrite
-   behavior. Explicit user architecture preferences win over defaults.
-5. **Configure the agent harness.** Create or reconcile AGENTS.md and any
-   selected host file per [agent harness](references/agent-harness.md).
-   Preserve existing rules; describe only commands, paths, and capabilities that
-   exist. Distinguish app dependencies, agent skills/plugins, and external
-   services; never simulate an installation.
-6. **Configure ignore rules** per [gitignore and artifacts](references/gitignore-and-artifacts.md):
-   preserve existing content, avoid duplicates, keep examples trackable, verify
-   with Git, and report already-tracked sensitive or temporary files without
-   changing the index.
-7. **Verify and report** per [readiness](references/readiness.md). Run the
-   actual install, build/check, type check, lint, tests, and a smoke request or
-   page load. Only a project that passes every applicable check is "ready".
+1. Inspect instructions and referenced files, manifests, pins, locks, source,
+   scripts, CI, ignores and Git status. Report missing inputs.
+   Follow [discovery and versions](references/discovery-and-versions.md).
+2. Resolve app scope, stack, destination, module name, persistence, identity,
+   integrations, deployment limits, agent hosts and team conventions.
+   Offer two or three choices with a recommendation. State low-impact defaults and proceed.
+3. Follow [stack discovery](references/stack-discovery.md) and matching
+   [stack notes](references/stack-notes.md) per application. Verify runtime
+   support, compatibility, release status and scaffolding against current
+   official docs or package metadata. Explain pin conflicts. Prefer compatible
+   stable releases. No prerelease or existing app upgrade unless requested.
+4. Build the smallest working structure. Honor user architecture, then framework
+   conventions. Add useful files and required services only. Run official generators
+   only in empty destinations or after verifying overwrite behavior.
+5. Reconcile AGENTS.md and selected host files per [agent harness](references/agent-harness.md).
+   Preserve rules. Document real paths and commands. Distinguish installed
+   dependencies, plugins and services from proposals.
+6. Follow [Git ignores](references/gitignore-and-artifacts.md). Preserve rules
+   and trackable examples. Check with Git. Report tracked sensitive or temporary
+   files without touching the index.
+7. Verify [readiness](references/readiness.md) through actual install, build,
+   types, lint, tests and smoke request or page load. Require all applicable
+   checks for readiness.
 
-For a matching stack or several applications in one repository, consult [stack notes](references/stack-notes.md) alongside current official sources.
-
-## Repeatability and failure
-
-Running setup again must preserve customizations and add no duplicate rules,
-instruction sections, dependencies, scripts, or files. Inspect each file before
-writing; edit in place rather than overwriting. When a step fails (missing tool,
-unreachable registry, documentation unavailable, failing check), stop the
-dependent steps, keep completed work, and report completed changes, the failed
-step with its actual error, remaining work, and how to resume. Never install a
-missing toolchain globally unasked; give the exact command instead. A remembered
-version or command is not current evidence; label it unverified.
-
-## Report
-
-Finish with: created or updated files; selected stack, versions, and why;
-how to start development; each check as passed, failed, not run, or blocked
-with the command used; remaining user actions; and source links for
-version-sensitive decisions. This skill needs no Panda Lead or other specialist;
-other Panda skills are optional follow-ups for later work.
-
-## Success discipline
-
-Sacca: Call the project ready only when its documented commands were run and behaved as stated.
-
-For terminology work offer the [glossary](references/glossary.md) without automatic creation.
+Inspect before editing. Reruns must preserve customizations without duplicates.
+On failure stop dependent work, preserve results and give the error and resume
+steps. Give commands for missing tools. Label unverified versions.
+Report changed files, stack choices with current sources, startup commands,
+each check with command and status, gaps and user actions. No peer required.
+Offer the [glossary](references/glossary.md) for terminology without creating it.
 
 For Suite bootstrap from a confirmed root, preview `panda-suite init --dry-run`.
 Default to project .agents/skills, core and no stub. Inspect Go, Node/Bun/TS, Python,
@@ -110,3 +79,18 @@ Default to project .agents/skills, core and no stub. Inspect Go, Node/Bun/TS, Py
 Show conflicting markers and resolved destination. --yes accepts safe defaults.
 --non-interactive never prompts. Optional --stub AGENTS.md or CLAUDE.md follows a
 successful install, preserving existing files. Rollback covers managed skills only.
+
+## Decision triggers
+
+Open a rule only when its trigger could change a choice. Skip routine reads.
+In the final report cite only rules that changed a decision, with local path,
+before → after and reason. Otherwise say “No principle changed a decision.”
+
+- [Wider diff or wrapper](references/_principles/diff.md)
+- [Extra layer](references/_principles/subtract.md)
+- [Invalid states](references/_principles/domain.md)
+- [External input](references/_principles/edge.md)
+- [Brittle test](references/_principles/behavior.md)
+- [Proxy evidence](references/_principles/artifact.md)
+- [Interrupted write](references/_principles/crash.md)
+- [Bulk evidence](references/_principles/context.md)

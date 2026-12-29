@@ -1,0 +1,112 @@
+{
+  "version": "1.0",
+  "id": "ContactForm",
+  "responsibility": "Send a contact name once",
+  "props": "copy, send",
+  "events": "send() returns a completion promise",
+  "ownership": "Local input and submission state",
+  "ref": "Name input",
+  "boundary": "Interactive client",
+  "keyboard": "Tab to name then submit, Enter to send",
+  "focus": "Return to name on error or success",
+  "variants": [
+    "localized"
+  ],
+  "slots": [
+    "name",
+    "error",
+    "status"
+  ],
+  "tokens": [
+    "form.focus"
+  ],
+  "examples": [
+    "<ContactForm copy={copy} send={send} />"
+  ],
+  "states": {
+    "default": {
+      "trigger": "Open form",
+      "output": "Named input and submit button",
+      "focus": "No autofocus",
+      "recovery": "Tab into field",
+      "test": "form.focus",
+      "events": 0
+    },
+    "hover": {
+      "trigger": "Hover submit",
+      "output": "Readable label",
+      "focus": "Unchanged",
+      "recovery": "Move away",
+      "test": "form.hover",
+      "events": 0
+    },
+    "focus-visible": {
+      "trigger": "Tab",
+      "output": "Unclipped focus ring",
+      "focus": "Field then submit",
+      "recovery": "Shift+Tab",
+      "test": "form.focus",
+      "events": 0
+    },
+    "active": {
+      "trigger": "Submit a name",
+      "output": "Start one send",
+      "focus": "Disabled while pending",
+      "recovery": "Await result",
+      "test": "form.submit",
+      "events": 1
+    },
+    "selected": {
+      "reason": "No selection controls"
+    },
+    "disabled": {
+      "trigger": "Repeat submit while busy",
+      "output": "No duplicate send",
+      "focus": "Disabled controls skipped",
+      "recovery": "Complete request",
+      "test": "form.loading",
+      "events": 0
+    },
+    "loading": {
+      "trigger": "Request pending",
+      "output": "Busy form and live status",
+      "focus": "Controls unavailable",
+      "recovery": "Complete request",
+      "test": "form.loading",
+      "events": 0
+    },
+    "empty": {
+      "trigger": "Leave field blank",
+      "output": "Empty input",
+      "focus": "Name field",
+      "recovery": "Enter a name",
+      "test": "form.focus",
+      "events": 0
+    },
+    "error": {
+      "trigger": "Submit blank",
+      "output": "Alert describes invalid name",
+      "focus": "Invalid field",
+      "recovery": "Correct and submit",
+      "test": "form.error",
+      "events": 0
+    },
+    "success": {
+      "trigger": "Request completes",
+      "output": "Saved status and enabled controls",
+      "focus": "Name field",
+      "recovery": "Edit again",
+      "test": "form.success",
+      "events": 0
+    },
+    "read-only": {
+      "reason": "No read-only presentation"
+    },
+    "expanded": {
+      "reason": "No disclosure controls"
+    },
+    "collapsed": {
+      "reason": "No disclosure controls"
+    }
+  }
+}

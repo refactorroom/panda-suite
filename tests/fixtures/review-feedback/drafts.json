@@ -1,0 +1,40 @@
+{
+  "en": {
+    "filler": "It is important to note that ",
+    "guide": {
+      "before": "It is important to note that users should run export 101 to check the cents unit in a local fixture only.",
+      "after": "Run export 101 to check the cents unit. This example uses a local fixture."
+    },
+    "changelog": {
+      "before": "It is important to note that we have restored the cents unit in export 101 and only tested a local fixture.",
+      "after": "Restored cents in export 101. Only the local fixture was tested."
+    },
+    "commit": {
+      "before": "It is important to note that this commit will keep cents in export 101. We verified only a local fixture.",
+      "after": "fix(receipt): retain cents in export 101\n\nVerified with a local fixture only."
+    },
+    "pr": {
+      "before": "It is important to note that our parser accepts cents again when running export 101. Only a local fixture was checked.",
+      "after": "The parser accepts cents again. Confirmed with export 101 in a local fixture only."
+    }
+  },
+  "th": {
+    "filler": "ตามที่ได้กล่าวไว้ข้างต้น ",
+    "guide": {
+      "before": "ตามที่ได้กล่าวไว้ข้างต้น ให้เรียก export 101 เพื่อตรวจหน่วย cents โดยใช้ข้อมูลทดสอบในเครื่องเท่านั้น",
+      "after": "เรียก export 101 เพื่อตรวจหน่วย cents ตัวอย่างนี้ใช้ข้อมูลทดสอบในเครื่องเท่านั้น"
+    },
+    "changelog": {
+      "before": "ตามที่ได้กล่าวไว้ข้างต้น ทีมได้คืนหน่วย cents ให้ export 101 แล้ว และทดสอบในเครื่องเท่านั้น",
+      "after": "คืนหน่วย cents ให้ export 101 แล้ว ทดสอบในเครื่องเท่านั้น"
+    },
+    "commit": {
+      "before": "ตามที่ได้กล่าวไว้ข้างต้น การแก้ไขนี้คืนหน่วย cents ให้ export 101 และทดสอบในเครื่องเท่านั้น",
+      "after": "fix(receipt): คืนหน่วย cents ให้ export 101\n\nทดสอบในเครื่องเท่านั้น"
+    },
+    "pr": {
+      "before": "ตามที่ได้กล่าวไว้ข้างต้น ตัวอ่านรับหน่วย cents ได้อีกครั้งเมื่อเรียก export 101 ซึ่งตรวจในเครื่องเท่านั้น",
+      "after": "ตัวอ่านรับหน่วย cents ได้อีกครั้ง ตรวจด้วย export 101 ในเครื่องเท่านั้น"
+    }
+  }
+}

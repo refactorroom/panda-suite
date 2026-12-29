@@ -1,0 +1,56 @@
+[
+  {
+    "prompt": "$panda-lead Coordinate the checkout feature within three engineer-days. Keep exclusions and the duplicate-charge guardrail.",
+    "intent": "Feature",
+    "task": "product",
+    "step": "Trace the gap",
+    "checks": [
+      "test_product_decisions.ProductDecisions.test_capacity_flip_selects_the_reduced_slice",
+      "test_product_decisions.ProductDecisions.test_conversion_threshold_and_guardrail"
+    ],
+    "local_edits": true
+  },
+  {
+    "prompt": "$panda-lead Add a versioned order endpoint. Compare retries and count durable effects.",
+    "intent": "Feature",
+    "task": "service",
+    "step": "Replay and regress",
+    "checks": [
+      "test_service_contracts.ServiceContracts.test_versioned_validation_conflicts_and_cross_version_replay",
+      "test_service_contracts.ServiceContracts.test_simultaneous_retries_commit_once"
+    ],
+    "local_edits": true
+  },
+  {
+    "prompt": "$panda-lead Restructure order storage while preserving existing clients. Rehearse interruption and rollback in isolation.",
+    "intent": "Refactoring",
+    "task": "migration",
+    "step": "Replay and regress",
+    "checks": [
+      "test_service_contracts.ServiceContracts.test_interrupted_batch_resumes_from_durable_checkpoint",
+      "test_service_contracts.ServiceContracts.test_cutover_rollback_retirement_and_restore"
+    ],
+    "local_edits": true
+  },
+  {
+    "prompt": "$panda-lead Investigate the stock incident from redacted signals. Report whether recovery held. No edits.",
+    "intent": "Investigation",
+    "task": "incident",
+    "step": "Collect observations",
+    "checks": [
+      "test_operations.Operations.test_incident_and_measured_recovery"
+    ],
+    "local_edits": false
+  },
+  {
+    "prompt": "$panda-lead Coordinate a local, behavior-preserving billing upgrade. Pause for explicit Setup handoff. Verify compatibility and exact rollback.",
+    "intent": "Refactoring",
+    "task": "upgrade",
+    "step": "Replay and regress",
+    "checks": [
+      "test_operations.Operations.test_upgrade_transitive_break_and_exact_rollback",
+      "test_operations.Operations.test_restoring_files_does_not_decide_licence_policy"
+    ],
+    "local_edits": true
+  }
+]

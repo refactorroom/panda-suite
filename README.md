@@ -1,8 +1,14 @@
 # Panda Suite
 
-Version **2.2.0** · 31 independent skills
+Version **2.3.0** · 35 independent skills
 
-For explicit approval gates and evidence-based handoffs, [opt into PANDA-ADLC-001](docs/usage.md#opt-into-the-development-lifecycle). Standalone skills remain available.
+For explicit approval gates and evidence-based handoffs, [opt into PANDA-ADLC](docs/usage.md#opt-into-the-development-lifecycle). Standalone skills remain available.
+
+Core includes Lead but lacks mandatory lifecycle skills. In this checkout,
+check `panda-suite doctor --adlc --destination .agents/skills` before opting in.
+To [find a specialist offline](docs/usage.md#offline-discovery), try
+`panda-suite suggest "debug a crash" --destination .agents/skills`.
+Lead requires explicit invocation.
 
 ![Cyberpunk Panda Suite branding](images/branding.png)
 
@@ -20,7 +26,13 @@ multi-agent execution.
 Start with the [complete usage guide](docs/usage.md): invocation syntax, inputs,
 copyable examples and expected outputs for every skill.
 
-See the [v2.2.0 release notes and upgrade guide](docs/v2.2.0.md) before updating managed skills.
+**Upgrading from v2.2.0?** Follow the [upgrade and recovery steps](#v230).
+Use the candidate CLI for these steps. A plain unpinned `update` keeps the
+current selection, even if you previously installed all 31. Review
+`update --profile full --dry-run --destination .agents/skills` to add Design,
+Examine, Verify Bootstrap and Correct. Use `$panda-lead` explicitly for
+coordination or `$panda-review` directly for review. CLI rollback restores
+one managed generation. Update Codex and Claude plugins in their own hosts.
 Execute reports **failed** for any outstanding required failure. Otherwise it
 reports **verified** for all checks passed, **partially verified** for some
 passes with gaps, or **unverified** for no demonstrated pass. Implementation
@@ -36,6 +48,9 @@ a shared outcome, compact handoffs and acceptance evidence.
 
 | Skill | Use it for |
 | --- | --- |
+| `panda-verify-bootstrap` | Explicitly generate and rehearse a project-local verifier |
+| `panda-correct` | Explicitly turn repeated mistakes into tested guards |
+| `panda-examine` | Explicitly confirm dependent choices for one proposal |
 | `panda-requirements` | Clarify actors, business rules and testable acceptance |
 | `panda-test` | Design, add, run and assess effective tests |
 | `panda-impact` | Trace dependencies and compatibility before a change |
@@ -49,12 +64,13 @@ a shared outcome, compact handoffs and acceptance evidence.
 | `panda-setup` | Initialize or prepare projects for agent-assisted development with current versions, agent instructions, ignore rules and verified commands |
 | `panda-clean` | Preview tool caches and clear only selected caches or explicitly requested generated files |
 | `panda-craft` | Compose explicitly selected specialists with shared acceptance and outcome verification |
+| `panda-design` | Design React components and frontend UX with shadcn/ui or MUI. See the [guide](docs/panda-design.md) |
 | `panda-logo` | Create, refine, audit, and package brand assets with verified SVG and raster exports. See the [usage guide](docs/panda-logo.md) |
 | `panda-brainstorm` | Explore a problem, constraints, assumptions, and alternatives |
 | `panda-research` | Answer technical questions and verify capabilities with traceable evidence |
 | `panda-learn` | Learn unfamiliar code through source tracing, mental models and optional guided practice |
 | `panda-plan` | Define ordered tasks, dependencies, acceptance, and verification |
-| `panda-execute` | Implement authorized work and report actual verification |
+| `panda-execute` | Implement one authorized unit and report actual verification |
 | `panda-debugger` | Investigate a failure and establish causal confidence; preserved upstream |
 | `panda-security` | Audit code, dependencies, CI/CD, Agent Skills, MCP and verification harness security |
 | `panda-red` | Scan workflows, authorized surface mapping, lab validation and bug-bounty preparation |
@@ -125,7 +141,7 @@ documentation; Spec defines proposed contracts and design.
 Use one method to avoid duplicate skill names. Check out the versioned release once the tag is available. For the latest merged code, use `main` in place of the tag.
 
 ```sh
-git clone --branch v2.2.0 https://github.com/refactorroom/panda-suite.git
+git clone --branch v2.3.0 https://github.com/refactorroom/panda-suite.git
 cd panda-suite
 ```
 
@@ -196,7 +212,7 @@ CLI checks for a newer npm release and asks whether to run the requested command
 with that version. Declining, offline use, and non-interactive runs continue with
 the current version; set `PANDA_SUITE_SKIP_UPDATE_CHECK=1` to skip the check.
 
-#### Profiles and recovery in v2.2.0
+#### Profiles and recovery
 
 Run these examples from the checkout. Use an explicit destination outside the suite when
 trying changes. Published versions can have different commands.
@@ -209,11 +225,24 @@ node bin/panda-suite.js doctor --destination "$SKILLS_DIR"
 node bin/panda-suite.js rollback --destination "$SKILLS_DIR" --dry-run
 ```
 
-Set SKILLS_DIR to an isolated skills directory first. Install accepts exactly one selector
-family, repeated --skill, --all or --profile. The profiles are core (8), architect (14,
-including core), security (5), docs-brand (4) and full (31). Profile install adds missing
-skills. Profile update also refreshes selected managed members. Bare update keeps your
-selection. None prunes unrelated skills. Keep unmanaged Python or plugin copies separate.
+In this checkout, preview [project settings](docs/usage.md#project-settings) with
+`init --project-config --dry-run`. Confirm the diff interactively or provide its
+`--approve-config` digest. Rollback preserves the project file.
+
+Use the package built from a verified tag to [pin a project selection](docs/usage.md#project-skill-locks).
+The untagged candidate cannot issue pins. With the tag-bound CLI,
+preview `install --profile core --write-lock --destination .agents/skills --dry-run`.
+Review the full selection, then omit `--dry-run`. Share `.panda/skills-lock.json`
+and use the matching package with `install --destination .agents/skills`
+to reproduce it. Preview a change with `update --repin --destination .agents/skills --dry-run`.
+Rollback preserves the lock. Doctor reports any mismatch.
+
+Set SKILLS_DIR to an isolated skills directory first. Without a lock, select skills
+for install using repeated --skill flags, --all or --profile. The profiles are core
+(8), architect (14, including core), security (5), docs-brand (4) and full (35).
+Profile install adds missing skills. Profile update also refreshes selected managed
+members. Bare update keeps your unpinned selection or restores your pinned selection.
+None prunes unrelated skills. Keep unmanaged Python or plugin copies separate.
 
 Run init at a confirmed project root. It reports detected tools and host markers. Defaults
 are core, project .agents/skills and no new instructions. Use --yes for safe defaults or
@@ -221,6 +250,14 @@ are core, project .agents/skills and no new instructions. Use --yes for safe def
 create a missing file only after successful installation. Existing files survive. Stub
 failure leaves skills installed. --dry-run makes no disk or network changes in the CLI.
 Set PANDA_SUITE_SKIP_UPDATE_CHECK=1 to skip optional update offers.
+
+On macOS and Linux, a first project-local init creates .codex/hooks.json and
+.codex/panda-quoted.cjs when both paths are free. Review and trust the hook in
+Codex to block quoted protected selectors and direct tool requests for protected
+entry files on supported paths. Use --no-codex-hook
+to skip it. Existing managed projects, other destinations and global settings stay
+unchanged. The generated command uses absolute paths. Keep it local. See
+[hook setup and removal](docs/routing.md#block-quoted-selectors-in-a-codex-terminal-project).
 
 The first changed operation migrates .panda-suite-state.json from v1 to v2. Older clients
 may reject v2. Local drift and unmanaged collisions block writes. Keep the destination
@@ -245,13 +282,10 @@ For maintainers: branch from `dev` and open feature PRs back into `dev`, the
 integration branch. Promote `dev` to `main` through a PR and keep the merge
 commit. `main` is the default production branch and the source for releases.
 
-Align `package.json`, `plugin.json`, and
-`.claude-plugin/plugin.json` versions and run the tests. Use a fresh checkout of
-the release commit for `npm pack --dry-run` and `npm pack`. This keeps local
-test artifacts out of the tarball. Smoke-test the tarball before publishing it
-manually. Verify package name ownership and all bundled redistribution rights
-in `SOURCE_NOTICES.md`. GitHub Actions runs source tests on Linux and deploys
-the documentation from `main`.
+Before release, [verify the candidate](docs/verification.md#qualify-a-candidate)
+and check package ownership and redistribution rights in `SOURCE_NOTICES.md`.
+Keep the approved bundle for recovery. The tag workflow rehearses publication
+locally. Live release requires separate authorization.
 
 ### Standalone skills and compatible hosts
 
@@ -286,6 +320,13 @@ Other Agent Skills hosts need their own documented discovery/instruction-loading
 mechanism. Format validation alone does not prove those runtimes are compatible.
 
 ## Update an existing installation
+
+Check the installed version and source before updating. Stay on a pinned
+checkout until you approve a new revision. The [offline release checks](docs/verification.md#offline-release-rehearsal)
+cover both plugin formats. Verify the loaded skills in your host after any refresh.
+The npm project lock covers managed skills only. Before switching versions,
+save the plugin source revision. To recover, restore that revision, reinstall
+in each host, restart it and verify the loaded source and skill count.
 
 For a Git-backed Codex marketplace, refresh its snapshot and install the current
 plugin version:
@@ -351,7 +392,7 @@ service. Include acceptance criteria. Do not implement it.
 $panda-debugger Investigate why this transfer returns success but balances stay
 unchanged. Show evidence and confidence. Do not edit code.
 
-$panda-execute Implement the approved plan in docs/plan.md. Run the relevant
+$panda-execute Implement the first approved unit in docs/plan.md. Run the relevant
 checks and report any unverified acceptance criteria.
 
 $panda-review Review this diff for material defects. Do not fix it yet.
@@ -369,6 +410,14 @@ artifacts, decisions, unknowns, next action, and authorization between activitie
 It loads specialists as needed through real host capabilities. If a skill or tool
 is missing, it reports the limitation rather than claiming an invocation.
 See [routing](docs/routing.md) and [skill contract](docs/skill-contract.md).
+
+Use [offline validation](docs/usage.md#inspect-a-project-offline) to check v2 plans
+and worker briefs. Keep checkpoints at v1. If a reader lacks support, hand off
+the work sequentially with all constraints intact.
+
+Each delegated unit, retry and independent review needs a fresh worker.
+[Isolate parallel or modifying workers](docs/usage.md#worker-isolation) in separate
+Git worktrees. Native work can remain serial.
 
 ## Authorization and evidence
 
@@ -463,12 +512,12 @@ established. Stored machine-specific paths are normalized for portability.
 
 ### Bounded engineering loops
 
-Explicitly request PANDA-LOOP-001 to add bounded corrections, checkpoints
+PANDA-LOOP automatically activates PANDA-ADLC and adds bounded corrections, checkpoints
 and evidence-based acceptance to the [development lifecycle](docs/usage.md#opt-into-the-development-lifecycle).
-For example, ask Panda Lead to resume a failed slice under PANDA-LOOP-001
+For example, ask Panda Lead to resume a failed slice under PANDA-LOOP
 and reconcile effects before retrying. Standalone skills require no runner.
 
-## Read-only checks in the 2.2.0 checkout
+## Read-only checks in this checkout
 
 Run `node bin/panda-suite.js profiles list --json` or
 `node bin/panda-suite.js explain panda-plan --json` to inspect profile membership
@@ -482,3 +531,171 @@ project root containing the CLI and plan. Otherwise use the absolute CLI path.
 No system Python is required. Exit 0 includes sequential legacy plans, 1 means
 invalid or unhealthy and 2 means usage, I/O or unavailable tooling. Use manual
 checks when unavailable. Validation never runs embedded commands.
+
+## Product decisions in the v2.3 development checkout
+
+Use Brainstorm to compare competing requests with a smaller slice and no
+change. Carry the confirmed scope, exclusions, measurement window and stop
+rule into Requirements. The [checkout example](docs/usage.md#product-decisions)
+shows why a guardrail can stop a rollout even when conversion reaches its target.
+A small fix needs no product comparison.
+
+## Service contracts in the v2.3 development checkout
+
+See how [two order clients](docs/usage.md#service-contracts) retry a lost
+reply without duplicating a write. The local rehearsal interrupts a backfill
+and restores a disposable database after the old column is removed.
+
+## Lead playbooks in the v2.3 development checkout
+
+When you explicitly ask Lead to coordinate work, it starts with one of
+[seven ordered checklists](docs/usage.md#lead-playbooks). Keep the original
+steps visible on resume. Investigation is read-only. Release requires an
+explicit handoff and separate publication permission. You can still ask a
+specialist directly.
+
+For fixes, features and refactors, [link four observations](docs/usage.md#runtime-proof)
+from the actual workflow. Show the defect, missing capability or current
+behavior, trace its cause, identify the smallest change and replay the same
+check with regressions. The [CLI examples](docs/verification.md#runtime-proof)
+use disposable projects. Direct specialists follow the same evidence rules.
+
+If a delayed write could overwrite a new lease holder's work, ask
+`$panda-test` for a [bounded invariant check](docs/usage.md#bounded-invariant-checks).
+Keep the runtime test. A model covers only the transitions you specify.
+
+For a visible change at Phase 4, explicitly select `$panda-craft`. Require
+[rendered Design and accessibility Test evidence](docs/usage.md#ui-review)
+from the same build. You can still ask `$panda-design` for a direct audit.
+
+For [PR feedback](docs/usage.md#review-and-feedback), ask `$panda-review` to
+trace callers and consumers and classify each comment. A review request
+leaves files, staging and remote threads unchanged.
+
+## Operations in the v2.3 development checkout
+
+Explicitly select Setup for container, infrastructure or CI files and
+requested dependency upgrades. The [offline rehearsal](docs/usage.md#operations-and-upgrades)
+shows how to stop on unknown health, verify recovery and restore an older
+build. Route privacy and licence gaps to their owners before rollout.
+
+## Project verifiers in the v2.3 development checkout
+
+Run `panda-suite doctor --destination .agents/skills --json` to inspect
+local guides offline. A stale revision calls for a [separately approved
+replay](docs/usage.md#verifier-drift). Keep the first failure and recheck
+the same promise after any approved guide change. Installer rollback leaves
+project guides in place.
+
+## Prevent a recurring mistake
+
+Explicitly select [$panda-correct](docs/usage.md#panda-correct) after two
+distinct occurrences of the same broken rule in one repository. A log and
+a review of one event count once. Start with a proposal. Approve edits and
+test runs separately. Keep warnings until the guard catches a second way
+to break the rule and passes the fix and a nearby valid case.
+
+## Routing in the v2.3 development checkout
+
+Codex may choose among 26 eligible skills. Clean, Correct, Craft, Examine, Lead, Red, Release, Setup and Verify Bootstrap
+request explicit selection through `policy.allow_implicit_invocation: false`.
+Use the picker or name the intended skill. If two installations share a name,
+verify the source or choose a qualified plugin selector before proceeding.
+Treat the policy as advisory on unverified hosts. A listing or file read alone
+cannot establish enforcement. See [usage](docs/usage.md) and the
+[offline evidence rules](docs/verification.md).
+
+**Migrating from v2.2.0** · Name `$panda-lead` for workflow coordination or
+call `$panda-review` directly for focused review. Existing profiles and
+standalone install commands stay the same. Selecting a skill grants no
+additional edit or publication rights. Plan returns a plan. Execute stops after
+one authorized unit. Refactor preserves a chosen invariant. All three and
+Design remain available directly. Record unrequested protected
+content, including a full body in combined command output, separately from
+failure to deliver a named skill. A path alone or incomplete telemetry leaves
+primary selection unknown. A successful selector exception applies only to
+that disposable session. See the [R2 checks](docs/verification.md#routing-intake-for-23).
+
+Lead, Craft and Setup open a local rule only when it could change a choice.
+For example, keep an adapter for a real contract mismatch and drop a speculative
+wrapper. See [decision triggers](docs/usage.md#decision-triggers).
+
+Plan and Examine can draft [domain records](docs/usage.md#domain-records).
+Confirming a choice grants no write access. Approve each document separately.
+
+## v2.3.0
+
+**Breaking change.** For coordination, name `$panda-lead` explicitly. For a
+review, ask `$panda-review` directly. Neither request authorizes edits or
+publication. The 31 original skills still work individually. Design, Examine,
+Verify Bootstrap and Correct can each be installed alone or with `full` (35).
+
+For offline commands run `export PANDA_SUITE_SKIP_UPDATE_CHECK=1` first.
+Save each plugin source revision before upgrading. Both hosts still need live verification.
+
+**Before starting**, keep the v2.2.0 package and a private backup of the
+destination, its state, adjacent recovery archive and project files. Run
+these commands from the project root with Node 20 or newer. Set `CLI` to
+the absolute path of the verified v2.3.0 candidate's `bin/panda-suite.js`. Run one
+line at a time. Review every preview and stop on unexpected changes.
+
+**Already pinned?** If `.panda/skills-lock.json` exists, skip the unpinned
+example below. Use the matching package for a plain update. To change
+versions, use the tag-bound package and review
+`node "$CLI" update --repin --dry-run --destination .agents/skills`.
+A profile can gain members. Only remove `--dry-run` after approving the
+selector, names and digests. An untagged checkout cannot issue this pin.
+A public v2.2.0 pin blocks ordinary update with the new package. Doctor exits 2.
+A development pin from a different inventory also blocks repin. Keep that
+installation and use its exact package or a separate clean destination.
+
+**Update the same selection.** Start with an unpinned v2.2.0 `core`
+installation. Plain update keeps the eight selected skills. An old full
+installation would keep its 31. Offline suggestions only list candidates.
+
+```sh
+node "$CLI" update --dry-run --destination .agents/skills
+node "$CLI" update --destination .agents/skills
+node "$CLI" suggest "review the diff" --json --destination .agents/skills
+```
+
+Expect Panda Review. Check lifecycle readiness separately.
+
+```sh
+node "$CLI" doctor --adlc --json --destination .agents/skills
+```
+
+Exit 1 is expected on core. Lead is installed, but Brainstorm, Impact,
+Spec, Craft and Release are missing. You can stop here for standalone
+work. To opt into all 35 skills, preview the additions and confirm them.
+
+```sh
+node "$CLI" update --profile full --dry-run --destination .agents/skills
+node "$CLI" update --profile full --destination .agents/skills
+node "$CLI" doctor --adlc --json --destination .agents/skills
+```
+
+Expect exit 0 on a healthy full install. Readiness grants no permission
+and does not activate PANDA-ADLC.
+
+**Optional rollback.** Only the last changed generation is recoverable.
+After the expansion this restores the updated core. To restore v2.2.0 with
+this command, roll back immediately after the plain update, before expanding.
+
+```sh
+node "$CLI" rollback --dry-run --destination .agents/skills
+node "$CLI" rollback --destination .agents/skills
+node "$CLI" doctor --json --destination .agents/skills
+```
+
+Rollback preserves `.panda/config.json`, project instructions and the lock.
+If Doctor reports a mismatch, reconcile the lock separately with its owner
+before continuing. Keep the backup until the installed bytes are verified.
+
+**Plugins.** Use `$panda-suite:panda-lead` in Codex or
+`/panda-suite:panda-lead` in Claude Code. Update the plugin source in the
+host and reload it. A pinned checkout stays pinned until you change it.
+Managed CLI rollback cannot restore the host's plugin cache.
+To restore a plugin, return its source to the
+saved v2.2.0 revision. Reinstall in Codex or Claude Code and restart the host.
+Verify the loaded source and all 31 previous skills. Stop if you still see 35.

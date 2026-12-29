@@ -1,35 +1,145 @@
 """Compile local load edges separately from navigation and asset links."""
 
 import argparse
-import json
 import re
 from graphlib import CycleError, TopologicalSorter
 from pathlib import Path
+from tempfile import NamedTemporaryFile
 from urllib.parse import unquote
+
+if __package__:
+    from .catalog import read_json
+else:
+    from catalog import read_json
 
 ROOT = Path(__file__).resolve().parents[1]
 
 
-def check(root=ROOT, write=False):
-    rules = json.loads((root / "contracts/resources.json").read_text())
+OWNERS = {"panda-lead", "panda-craft", "panda-setup"}
+TRIGGERS = {
+    "_principles/diff.md": "Wider diff or wrapper",
+    "_principles/subtract.md": "Extra layer",
+    "_principles/domain.md": "Invalid states",
+    "_principles/edge.md": "External input",
+    "_principles/behavior.md": "Brittle test",
+    "_principles/artifact.md": "Proxy evidence",
+    "_principles/crash.md": "Interrupted write",
+    "_principles/context.md": "Bulk evidence",
+}
+
+
+def contained(path):
+    # Paths are assembled only from canonical names beneath a resolved root.
+    if path.resolve() != path or path.is_symlink():
+        raise ValueError(f"unsafe copy path: {path}")
+    return path
+
+
+def principle_errors(root, rules):
     errors = []
+    contracts = contained(root / "contracts")
+    directory = contained(contracts / "_principles")
+    if {p.name for p in directory.iterdir()} != {Path(k).name for k in TRIGGERS}:
+        errors.append("principle inventory drift")
+    bodies = set()
+    for key in TRIGGERS:
+        text = contained(contracts / key).read_text()
+        lines = text.count("\n") + 1
+        if lines >= 60:
+            errors.append(f"{key}: {lines} lines, maximum 59")
+        header = "---\ntier: principle\n---\n\n"
+        if not text.startswith(header):
+            errors.append(f"{key}: invalid principle header")
+        body = text.removeprefix(header).strip()
+        if (not re.fullmatch(r"[^.!?;\n]+\.", body) or "_principles" in body
+                or " ".join(body.split()) in bodies):
+            errors.append(f"{key}: expected one distinct purpose")
+        if body:
+            bodies.add(" ".join(body.split()))
+
+    profile = root / "profiles.json"
+    if profile.exists():
+        profiles = read_json(profile)["profiles"]
+        if any("_principles" in key for key in profiles):
+            errors.append("private rules in public profiles")
+        for row in profiles.values():
+            if any(member not in rules or "_principles" in member for member in row["members"]):
+                errors.append("public profile contains a non-skill")
+    if not OWNERS <= rules.keys():
+        errors.append("missing principle owner")
+    for name, record in rules.items():
+        folder = contained(root / "skills" / name)
+        entry = contained(folder / "SKILL.md").read_text()
+        expected = TRIGGERS if name in OWNERS else {}
+        copies = [src for src in record["copies"] if src.startswith("_principles/")]
+        if sorted(copies) != sorted(expected):
+            errors.append(f"{name}: wrong principle copies")
+        loads = record["loads"]
+        for source, children in loads.items():
+            for child, trigger in children.items():
+                if "_principles" in child and (
+                    source != "SKILL.md" or not child.startswith("references/")
+                    or expected.get(child.removeprefix("references/")) != trigger
+                ):
+                    errors.append(f"{name}: untriggered read {child}")
+        lines = entry.splitlines()
+        if expected and not all(s in entry for s in (
+            "Open a rule only when its trigger could change a choice. Skip routine reads.",
+            "cite only rules that changed a decision, with local path,",
+            "before → after and reason. Otherwise say “No principle changed a decision.”",
+        )):
+            errors.append(f"{name}: missing decision trigger policy")
+        if unquote(entry).count("_principles/") != len(expected):
+            errors.append(f"{name}: unexpected principle trigger")
+        for key, trigger in expected.items():
+            path = "references/" + key
+            if (lines.count(f"- [{trigger}]({path})") != 1
+                    or loads["SKILL.md"].get(path) != trigger):
+                errors.append(f"{name}: missing trigger {key}")
+        flat = " ".join(entry.split())
+        if any(" ".join(body.split()) in flat for body in bodies):
+            errors.append(f"{name}: duplicated principle body")
+    return errors
+
+
+def copy_resource(source, dest):
+    data = contained(source).read_bytes()
+    contained(dest)
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    if dest.is_file() and dest.read_bytes() == data:
+        return
+    # Replace rather than truncate an existing file with other hard links.
+    temp = NamedTemporaryFile(dir=dest.parent, delete=False)
+    path = Path(temp.name)
+    try:
+        with temp:
+            temp.write(data)
+        path.chmod(0o644)
+        path.replace(dest)
+    finally:
+        path.unlink(missing_ok=True)
+
+
+def check(root=ROOT, write=False):
+    root = root.resolve()
+    rules = read_json(contained(root / "contracts/resources.json"))
+    for name in rules:
+        if not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", name):
+            raise ValueError(name)
+    errors = principle_errors(root, rules)
     for name, record in rules.items():
         folder = root / "skills" / name
-        if folder.is_symlink() or folder.parent != root / "skills" or name in (".", ".."):
-            raise ValueError(name)
         for src in record["copies"]:
-            if name in ("buddhist-method", "panda-debugger") or not re.fullmatch(
-                r"[a-z-]+\.md", src
+            helper = src == "domain_memory.py" and name in {"panda-plan", "panda-examine"}
+            if name in ("buddhist-method", "panda-debugger") or not (
+                helper or re.fullmatch(r"[a-z-]+\.md", src) or (name in OWNERS and src in TRIGGERS)
             ):
                 raise ValueError(f"Invalid copy: {name}/{src}")
-            data = (root / "contracts" / src).read_bytes()
-            dest = folder / "references" / src
-            if dest.is_symlink() or dest.parent.is_symlink():
-                raise ValueError(dest)
-            if write:
-                dest.parent.mkdir(exist_ok=True)
-                dest.write_bytes(data)
-            if not dest.is_file() or dest.read_bytes() != data:
+            source = contained(root / "contracts" / src)
+            dest = contained(folder / ("scripts" if helper else "references") / src)
+            if write and not errors:
+                copy_resource(source, dest)
+            if not dest.is_file() or dest.read_bytes() != source.read_bytes():
                 errors.append(f"{name}: stale {src}")
         graph = record["loads"]
         if any(
@@ -63,6 +173,10 @@ def check(root=ROOT, write=False):
                 todo.append(child)
             if file.suffix == ".md":
                 content = re.sub(r"```.*?```", "", file.read_text(), flags=re.S)
+                if ((path != "SKILL.md" and "_principles/" in unquote(content))
+                        or re.search(r"\b(?:open|read|load) (?:all |every )(?:eight )?(?:principles?|rules?)\b",
+                                     " ".join(content.split()), re.I)):
+                    errors.append(f"{name}: untriggered read in {path}")
                 for link in re.findall(
                     r"\]\(([^\s)]+)\)|`((?:references|templates|examples)/[^` ]+)`", content
                 ):

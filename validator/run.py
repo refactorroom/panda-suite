@@ -8,10 +8,11 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 if __name__ == "__main__":
     sys.path[:0] = [str(HERE / "deps"), str(HERE)]
-from scripts.catalog import read_json
+from scripts.catalog import read_json, unique
 from scripts.checkpoint import validate_checkpoint
 from scripts.validate_plan_dag import safe, parse_plan, trusted_root, PlanIssue
 from scripts.validate_worker import validate_worker_input
+from scripts.worker_roles import resolve_worker
 
 
 def validate(kind, project, file, context):
@@ -47,9 +48,21 @@ def validate(kind, project, file, context):
     elif kind == "worker":
         with warnings.catch_warnings(record=True) as notices:
             warnings.simplefilter("always")
-            errors = validate_worker_input(item.read_bytes().decode(), read_json(other), root=root)
-        if not errors and notices:
-            return "ok", {"budget_warning": True}
+            rendered = item.read_bytes().decode()
+            parent = read_json(other)
+            brief = json.loads(rendered, object_pairs_hook=unique)
+            if isinstance(brief, dict) and brief.get("schema_version") == 2 and isinstance(parent, dict):
+                data = resolve_worker(
+                    rendered, parent, root=root, project=parent.get("project_roles"),
+                    user=parent.get("user_roles"), host=parent.get("host_controls"),
+                )
+            else:
+                if validate_worker_input(rendered, parent, root=root):
+                    raise ValueError("invalid worker")
+                data = {}
+        if notices:
+            data["budget_warning"] = True
+        return "ok", data
     else:
         raise ValueError("unsupported validation")
     if errors:

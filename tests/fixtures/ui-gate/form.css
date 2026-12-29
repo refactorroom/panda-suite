@@ -1,0 +1,11 @@
+body { margin: 0; background: white; color: #182337; font: 18px/1.5 system-ui; }
+main { max-width: 32rem; margin: 2rem auto; padding: 1.5rem; }
+form { display: grid; gap: 1rem; grid-template-columns: minmax(0, 1fr); }
+label, button, div { overflow-wrap: anywhere; }
+input, button { font: inherit; padding: .5rem; border: 2px solid #34425e; min-width: 0; }
+input { color: inherit; background: white; }
+button { color: white; background: #153d85; }
+button:disabled { background: #484f59; }
+:focus-visible { outline: 3px solid #0745bb; outline-offset: 3px; }
+[role=alert] { color: #92181f; }
+[role=status] { margin-block-start: 1rem; }

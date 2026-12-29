@@ -1,6 +1,8 @@
 ---
 name: panda-write
-description: Create, review, or update evidence-based engineering documentation such as READMEs, developer guides, API guides, runbooks, architecture explanations, and technical handovers in English or Thai. Gate writes.
+description: Write developer docs, examples and runbooks in English or Thai. User guides belong to panda-manual. Gate writes.
+tier: discipline
+disable-model-invocation: false
 metadata:
   invocation_mode: hybrid
   profile: docs-brand
@@ -64,12 +66,11 @@ sections, examples, features, recommendations, or background beyond them.
    authoritative contract; local callers alone cannot establish it. Run safe
    examples where feasible; record what ran and mark unverified examples honestly. Missing runtime access
    does not justify invented test results or setup steps.
-5. **Refine.** Remove filler, duplication, unsupported claims, and conversational
-   text from the finished artifact. Delete sections and sentences the sources or
-   request do not require, including "limits of this document", "not covered",
-   or "the code does not define X" notes; put those in the delivery message.
-   Explain responsibilities, conditions, data
-   movement, and boundaries directly rather than narrating the investigation.
+5. **Refine.** Review the final diff for docs, changelogs, commit messages and
+   PR drafts in English and Thai. Cut formulaic openings, repetition, filler
+   and investigation notes. Preserve facts, identifiers, evidence, caveats
+   and language-specific meaning. Keep only requested or necessary content.
+   Explain responsibilities, conditions and boundaries directly.
    Check diagrams against the traced paths; label logical views so they cannot
    imply physical deployment. For a requested DOCX diagram, verify the Mermaid
    source, rendered image, and embedded image agree. Link useful source locations

@@ -1,6 +1,6 @@
 # Panda Lead
 
-## Optional PANDA-ADLC-001 workflow
+## Optional PANDA-ADLC workflow
 
 With explicit activation, Lead owns risk classification and the current
 task, scope, approvals and evidence. Full delivery stops for specification
@@ -16,8 +16,9 @@ For a route-only request, give the smallest ordered route and why, then stop.
 For delivery, preserve [Execute's verification result](../v2.0.0.md) separately
 from implementation and the final review verdict.
 
-Panda Lead selects the smallest workflow that delivers your requested outcome.
-It coordinates; each specialist keeps its own method. Use it when a request spans
+Select Lead explicitly to coordinate a workflow. You can also use a
+specialist directly. Lead chooses the smallest workflow that covers the
+requested outcome. Each specialist keeps its own method. Use Lead when a request spans
 several activities (discovery, planning, implementation, review, documentation)
 or when you are not sure which skill fits.
 
@@ -38,12 +39,11 @@ or when you are not sure which skill fits.
    inspects current artifacts before asking you for information. It matches the
    deliverable to your intent: an idea request gets exploration or a
    recommendation, not a finished artifact.
-2. **Respects a named specialist.** If you name a skill, Lead uses it. Otherwise
-   it routes by the artifact you want, not by a keyword in your prompt.
-3. **Loads only what it needs.** Lead reads the selected skill through the host's
-   discovery mechanism. Reading instructions is not a separate program running.
-   If a skill is absent, Lead says so and explains what ordinary help it can
-   still give.
+2. **Respects direct requests.** Lead honors the requested discipline.
+   For another protected owner it prepares a handoff and stops. Only a
+   fresh user selection can start that owner's work.
+3. **Loads eligible disciplines.** Lead checks each specialist's origin,
+   reports missing skills and pauses work that requires an unavailable skill.
 4. **Orders dependent work.** A feature build may need plan, then execute. An
    approved plan needs only execute. Review and documentation are added when you
    ask for them or the project's acceptance criteria require them. Lead carries a
@@ -54,9 +54,25 @@ or when you are not sure which skill fits.
 
 ## Routing table
 
-| You want | Lead selects |
+**Stop for explicit selection** before any of the following handoffs.
+Lead passes the objective, evidence, constraints and remaining permissions.
+The receiving owner takes over once. There is no automatic return to Lead.
+
+| You want | Select separately |
 | --- | --- |
-| Compose named specialists under one shared outcome | [Craft](panda-craft.md) |
+| Compose named specialists | [Craft](panda-craft.md) · `$panda-craft` |
+| Preview or clear specified caches | [Clean](panda-clean.md) · `$panda-clean` |
+| Guard against a repeated mistake | `$panda-correct` |
+| Confirm dependent choices | `$panda-examine` |
+| Scope an authorized security assessment | [Red](../panda-red/README.md) · `$panda-red` |
+| Assess release readiness | [Release](panda-release.md) · `$panda-release` |
+| Prepare a project | [Setup](panda-setup.md) · `$panda-setup` |
+| Generate a project verifier | `$panda-verify-bootstrap` |
+
+Lead can use the following disciplines directly within the authorized scope.
+
+| You want | Discipline |
+| --- | --- |
 | Explore an idea, assumptions, alternatives | [Brainstorm](panda-brainstorm.md) |
 | Investigate a technical question or verify a claim | [Research](panda-research.md) |
 | Learn an unfamiliar codebase | [Learn](panda-learn.md) |
@@ -64,17 +80,13 @@ or when you are not sure which skill fits.
 | Business rules, actors, acceptance | [Requirements](panda-requirements.md) |
 | Tests: design, add, run, assess | [Test](panda-test.md) |
 | What a proposed change could break | [Impact](panda-impact.md) |
-| Release readiness | [Release](panda-release.md) |
 | Commits, conflicts, history | [Git](panda-git.md) |
 | Create or evaluate Agent Skills | [Skill Lab](panda-skill-lab.md) |
-| Initialize or prepare a project | [Setup](panda-setup.md) |
-| Preview or clear tool caches or specified generated files | [Clean](panda-clean.md) |
 | Ordered implementation tasks | [Plan](panda-plan.md) |
 | Implement authorized work | [Execute](panda-execute.md) |
 | Diagnose unexpected behavior | [Debugger](panda-debugger.md) |
 | Performance and memory | [Perf](panda-perf.md) |
 | Dedicated security audit | [Security](panda-security.md) |
-| Scanning, surface mapping, lab validation, bounty | [Red](../panda-red/README.md) |
 | Telemetry, incidents, fix verification, threat intelligence | [Blue](../panda-blue/README.md) |
 | Defects in a change | [Review](panda-review.md) |
 | Unnecessary complexity | [Simplify](panda-simplify.md) |
@@ -109,8 +121,18 @@ change, add meaningful tests, and prepare release notes. Local code and docs may
 change. Do not deploy, publish, push tags, or change production data.
 ```
 
-Expect execute, review, test, and release-preparation evidence in that order,
-with no deployment. Planning is skipped because the plan already exists.
+Expect implementation, tests, review and draft release notes. The approved
+plan supplies the scope. Release readiness needs its own handoff.
+
+### Release readiness with Lead alone
+
+```text
+$panda-lead Assess whether this revision is ready to ship. Do not publish.
+```
+
+The Lead-only request stops before Release. Check the handoff, then select
+`$panda-release` separately for the readiness assessment. Publication still
+requires separate authorization.
 
 ### Read-only explanation
 

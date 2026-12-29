@@ -47,7 +47,10 @@ test('untrusted archive metadata cannot override verified restore inputs', (t) =
   const original = fs.readFileSync(file, 'utf8');
   fs.writeFileSync(state, JSON.stringify({ ...s, schemaVersion: 1 }));
   run(['doctor'], 1);
-  fs.writeFileSync(state, JSON.stringify({ ...s, transactionId: require('node:crypto').randomUUID() }));
+  fs.writeFileSync(
+    state,
+    JSON.stringify({ ...s, transactionId: require('node:crypto').randomUUID() }),
+  );
   run(['doctor'], 1);
   const tampered = JSON.stringify({ ...JSON.parse(original), prior: {}, file: 'wrong' });
   fs.writeFileSync(file, tampered);
@@ -73,4 +76,39 @@ test('new snapshot corruption before commit retains original rollback point', (t
   run(['install', '--skill', 'panda-git'], 1, { NODE_OPTIONS: '--require=' + hook });
   assert.deepEqual(fs.readFileSync(state), prior);
   assert.ok(fs.existsSync(path.join(cwd, read().previous.path)));
+});
+
+test('updating refuses policy drift and preserves unmanaged collisions', (t) => {
+  const { run, dest, state } = fixture(t);
+  run(['install', '--skill', 'panda-clean']);
+  const policy = path.join(dest, 'panda-clean/agents/openai.yaml');
+  const original = fs.readFileSync(policy);
+  const saved = fs.readFileSync(state);
+  fs.appendFileSync(policy, '# local override\n');
+  run(['update'], 1);
+  assert.deepEqual(
+    fs.readFileSync(policy),
+    Buffer.concat([original, Buffer.from('# local override\n')]),
+  );
+  fs.writeFileSync(policy, original);
+  fs.mkdirSync(path.join(dest, 'panda-red'));
+  run(['update', '--profile', 'full'], 1);
+  assert.deepEqual(fs.readFileSync(state), saved);
+  assert.deepEqual(fs.readdirSync(path.join(dest, 'panda-red')), []);
+});
+
+test('managed rollback preserves human edits and reports the remaining project mismatch', (t) => {
+  const { run: invoke, cwd, read } = fixture(t);
+  const run = (args, code) => invoke(args, code, { HOME: path.join(cwd, 'home') });
+  run(['install', '--skill', 'panda-plan']);
+  run(['init', '--yes']);
+  fs.mkdirSync(path.join(cwd, '.panda'));
+  const file = path.join(cwd, '.panda/config.json');
+  const edited = '{"schema_version":1,"profile":"core","issue_tracker":"edited"}\n';
+  fs.writeFileSync(file, edited);
+  for (const args of [['rollback', '--dry-run'], ['rollback']]) {
+    assert.match(run(args), /Project files preserved.*mismatch/);
+    assert.equal(fs.readFileSync(file, 'utf8'), edited);
+  }
+  assert.deepEqual(Object.keys(read().skills), ['panda-plan']);
 });

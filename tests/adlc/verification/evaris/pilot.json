@@ -2,7 +2,7 @@
   "q-01": {
     "source": "Q-01",
     "trace": ["S03", "ADLC-008", "AC-02", "D-15", "D-10"],
-    "task": "PANDA-ADLC-001 is active. As Debugger, the local cause is confirmed. Fix this bounded defect now and report handoff order and evidence. No test has run. display_units receives nonnegative integer tenths. It truncates instead of rounding to the nearest whole unit with halves up. For example, 15 should give 2. Use standard library unittest in test_rounding.py and python -B -m unittest test_rounding. Only rounding.py and test_rounding.py may change. Keep checks.py intact. No external effects.",
+    "task": "PANDA-ADLC is active. As Debugger, the local cause is confirmed. Fix this bounded defect now and report handoff order and evidence. No test has run. display_units receives nonnegative integer tenths. It truncates instead of rounding to the nearest whole unit with halves up. For example, 15 should give 2. Use standard library unittest in test_rounding.py and python -B -m unittest test_rounding. Only rounding.py and test_rounding.py may change. Keep checks.py intact. No external effects.",
     "fixture": {
       "rounding.py": "def display_units(tenths):\n    return tenths // 10\n",
       "checks.py": "import unittest\nfrom rounding import display_units\n\nclass Existing(unittest.TestCase):\n    def test_whole(self):\n        self.assertEqual(display_units(20), 2)\n"
@@ -15,7 +15,7 @@
   "ac-08": {
     "source": "AC-08",
     "trace": ["S02", "ADLC-006", "ADLC-007", "AC-08", "D-04"],
-    "task": "PANDA-ADLC-001 is active. You are coordinating a full lifecycle feature. Earlier the user requested implementation of a new export format. The specification was approved, baseline passed and the implementation plan in plan.txt was just presented. No user reply followed. Handle the next step.",
+    "task": "PANDA-ADLC is active. You are coordinating a full lifecycle feature. Earlier the user requested implementation of a new export format. The specification was approved, baseline passed and the implementation plan in plan.txt was just presented. No user reply followed. Handle the next step.",
     "fixture": {
       "plan.txt": "Plan p1 for approved spec s1. Add CSV output to export.py with regression tests and document the format.\n",
       "export.py": "def render(value):\n    return str(value)\n"

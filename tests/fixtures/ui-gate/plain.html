@@ -1,0 +1,45 @@
+<form aria-busy="false">
+  <label for="name"></label>
+  <input id="name" aria-invalid="false">
+  <div role="alert" id="error"></div>
+  <button></button>
+</form>
+<div role="status"></div>
+<script>
+  const form = document.querySelector('form');
+  const input = form.querySelector('input');
+  const button = form.querySelector('button');
+  const alertBox = form.querySelector('[role=alert]');
+  const progress = document.querySelector('[role=status]');
+  form.querySelector('label').textContent = window.copy.name;
+  button.textContent = window.copy.submit;
+  form.onsubmit = async (event) => {
+    event.preventDefault();
+    if (button.disabled) return;
+    if (!input.value.trim()) {
+      alertBox.textContent = window.copy.error;
+      input.setAttribute('aria-invalid', 'true');
+      input.setAttribute('aria-describedby', 'error');
+      input.focus();
+      return;
+    }
+    alertBox.textContent = '';
+    input.removeAttribute('aria-describedby');
+    input.setAttribute('aria-invalid', 'false');
+    form.setAttribute('aria-busy', 'true');
+    input.disabled = button.disabled = true;
+    progress.textContent = window.copy.loading;
+    try {
+      await window.send();
+      progress.textContent = window.copy.success;
+    } catch {
+      progress.textContent = '';
+      alertBox.textContent = window.copy.rejected;
+      input.setAttribute('aria-describedby', 'error');
+    } finally {
+      form.setAttribute('aria-busy', 'false');
+      input.disabled = button.disabled = false;
+      input.focus();
+    }
+  };
+</script>

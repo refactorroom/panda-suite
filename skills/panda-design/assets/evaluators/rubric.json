@@ -1,0 +1,62 @@
+{
+  "version": "1.0",
+  "critical": [
+    "inaccessible",
+    "broken-action",
+    "data-loss",
+    "viewport",
+    "runtime",
+    "unauthorized",
+    "feedback"
+  ],
+  "categories": {
+    "ux": {
+      "weight": 20,
+      "kind": "manual",
+      "mandatory": true,
+      "expected": "Primary action completes once and recovery preserves data"
+    },
+    "consistency": {
+      "weight": 15,
+      "kind": "visual",
+      "mandatory": false,
+      "expected": "All scenarios match the approved design or reviewed token mapping"
+    },
+    "accessibility": {
+      "weight": 20,
+      "kind": "manual",
+      "mandatory": true,
+      "expected": "Keyboard, focus, contrast and announcements verified"
+    },
+    "engineering": {
+      "weight": 15,
+      "kind": "auto",
+      "mandatory": true,
+      "expected": "Public contract, authorization and runtime checks pass"
+    },
+    "responsive": {
+      "weight": 10,
+      "kind": "manual",
+      "mandatory": true,
+      "expected": "Every supported viewport and zoom level remains usable"
+    },
+    "interaction": {
+      "weight": 10,
+      "kind": "auto",
+      "mandatory": true,
+      "expected": "State transitions and feedback match the declared matrix"
+    },
+    "performance": {
+      "weight": 5,
+      "kind": "auto",
+      "mandatory": false,
+      "expected": "Measured performance fits the agreed budget"
+    },
+    "maintainability": {
+      "weight": 5,
+      "kind": "manual",
+      "mandatory": false,
+      "expected": "Local ownership, reuse and extension boundaries reviewed"
+    }
+  }
+}

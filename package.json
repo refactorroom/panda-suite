@@ -1,6 +1,6 @@
 {
   "name": "panda-suite",
-  "version": "2.2.0",
+  "version": "2.3.0",
   "description": "Standalone Panda Suite skills installer",
   "license": "SEE LICENSE IN SOURCE_NOTICES.md",
   "repository": {
@@ -18,6 +18,10 @@
     "skills",
     "LICENSE",
     "SOURCE_NOTICES.md",
-    "profiles.json"
+    "profiles.json",
+    "plugin.json",
+    ".agents/plugins/marketplace.json",
+    ".claude-plugin/plugin.json",
+    ".claude-plugin/marketplace.json"
   ]
 }

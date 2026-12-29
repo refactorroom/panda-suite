@@ -1,0 +1,22 @@
+[
+  {
+    "id": "add",
+    "entry": "cli.cjs",
+    "preconditions": "Empty disposable ledger",
+    "readiness": ["version"],
+    "probe": "ledger 1",
+    "action": ["add"],
+    "expectation": "added 1",
+    "state": {"entries": 1}
+  },
+  {
+    "id": "report",
+    "entry": "server.cjs",
+    "preconditions": "Private loopback server with disposable report state",
+    "readiness": "/ready",
+    "probe": "ready",
+    "action": "/report",
+    "expectation": "report 1",
+    "state": {"reads": 1}
+  }
+]

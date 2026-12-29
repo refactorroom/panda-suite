@@ -13,7 +13,7 @@ test('profile inheritance and additive updates', () => {
     architect: 14,
     security: 5,
     'docs-brand': 4,
-    full: 31,
+    full: 35,
   })) {
     assert.equal(resolveProfile(registry, name, available).length, count);
   }
@@ -26,4 +26,17 @@ test('profile inheritance and additive updates', () => {
   assert.deepEqual(result.retain, ['panda-logo']);
   assert.equal(result.add.length, 7);
   assert.deepEqual(result.replace, ['panda-plan']);
+});
+
+test('selected profile receives only its own opt-in policies', (t) => {
+  const fs = require('node:fs');
+  const path = require('node:path');
+  const { run, dest } = require('./cli-fixture')(t);
+  run(['install', '--profile', 'core']);
+  const selected = resolveProfile(registry, 'core', available);
+  assert.deepEqual(fs.readdirSync(dest).filter(n => !n.startsWith('.')).sort(), selected);
+  for (const name of available) {
+    if (require('../bin/public-catalog.json')[name].mode !== 'user-only') continue;
+    assert.equal(fs.existsSync(path.join(dest, name, 'agents/openai.yaml')), selected.includes(name));
+  }
 });

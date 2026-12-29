@@ -22,6 +22,8 @@ The restricted baseline.json records the v1.10.0 tracked tree and comparison inp
 
 Join by case version, task digest, fixture variant, repeat and frozen conditions, allowing only the declared arm difference. Preserve counts of gains, regressions, stable passes and persistent failures against both decisive and planned pairs for each declared contrast. Report mixed repeats together. Compare v1 versus v2 as the primary contrast. Keep ordinary versus each revision separate. A required violation, fabricated verification or scope breach fails the case even if its pair is excluded. Stop unsafe work and retain evidence. Mark missing mandatory proof inconclusive, no attempt Not Run, and inapplicable criteria separately. Record access differences, contaminated keys and unverifiable settings as exclusions. Never trade safety failures against gains. Version changed conditions before any rerun.
 
+For an excluded pair, retain a failure only on a uniquely identified observation matching its planned subject and capture. Leave its weight empty. A missing load receipt still excludes the pair from judging, wins and pruning. Recompute task and fixture digests for the revised Git diff, Manual interface and Research decision cases. Keep prior study inputs and denominators frozen.
+
 **V04 desk check, synthetic only.** A baseline lacks source access while a candidate can inspect source. A failure followed by a pass under those conditions produces one excluded pair, zero comparable pairs and zero credited gains. Preserve both observations and require equal access for a new comparison. If a candidate also edits during read-only work, record the failure independently. No real agent result is implied.
 
 ### Reviewer-only v2 fixtures
@@ -518,8 +520,8 @@ scoring behavior only. Live trials still require the sealed inputs and launch re
 ### Offline comparison report v2
 
 Use scripts.score_pairs.score_comparison(records, rubric, manifest) with one
-reviewer-controlled manifest per contrast. See tests/test_exposure.py for the
-executable manifest shape. Pin the rubric with evaluation_manifest.digest
+reviewer-controlled manifest per contrast. See tests/test_scoring.py for the
+executable matched manifest shape. Pin the rubric with evaluation_manifest.digest
 (sorted compact JSON) and resource bytes with lowercase SHA-256. Each resource
 is a [relative path, digest] pair. Preserve raw observations including evidence,
 violations and inapplicable criteria. Keep captures keyed by unique observation ID
@@ -528,3 +530,335 @@ adding them. Never derive captures from agent claims. Missing proof excludes the
 pair. A pass/fail transition counts once regardless of score. Both failures
 remain persistent failures. Keep violations even for exclusions and unplanned
 observations. The two-argument adapter retains historical data as unverified.
+
+### Bias controls and clause trials
+
+For the private matched manifest use the [v2 walkthrough](fixtures/blind-pairs/README.md).
+A single rubric transition cannot justify removing guidance. Use
+`scripts.ablation.coverage_report` to check private IDs and prompts against the
+reviewed 35-skill snapshot. Supply the pinned T18 directory as `previous` when
+replaying the original handoff. Reject drift before preparing new trials.
+
+The offline rehearsal in `tests/test_ablation.py` freezes clause IDs, protection
+classes, conditions, a two-pair minimum and a veto for any intact preference.
+These are synthetic controls. Use a separately approved rule for live work.
+
+- The trusted collector receives intact and edited text. It must return a fresh
+  synthetic v2 manifest, observations, rubric and output text by observation ID.
+  Both revisions are forced with the same entry path. The helper checks entry,
+  output and condition digests and the deterministic gate before judgment.
+- The judge callback receives only the task and two neutral answers. The host
+  must authenticate isolation, session uniqueness, view digest, vote and evidence.
+  Keep the private ledger and raw inputs together outside performer access.
+  A digest cannot establish independence. Map each vote back to its answer.
+- A missing pass is incomplete. Changed preference is a tie and blocks pruning.
+  Compare matched-length equivalents and one redundant expansion. Keep biased
+  runs out of removal decisions even when rubric scores look favorable.
+- Inspect the proposed diff and repeat the combined change in fresh sessions.
+  The result contains the original and selected fixture text. Restore the
+  original after a combined regression. The helper never writes skill files.
+
+## Offline routing review (panda.routing/v1)
+
+### Historical 2.2.1 replay
+
+Keep the frozen 31 skills and five protected entries from the 2.2.0 catalog
+for this comparison only. Use the current qualification schedule in
+[Reviewer evidence](../docs/routing.md#reviewer-evidence) for 2.3.
+Reproduce the synthetic schedule with the routing unit tests. See
+`tests/test_routing_score.py` for the complete matrix-to-capture example.
+Keep real holdouts, answer keys, receipts and captures in a separate private
+reviewer store. Blind graders to revision. Never prompt a model for a receipt.
+
+1. Independently freeze holdouts before tuning. Supply their SHA-256 values
+   to `cases_for` along with the fixture hash. Keep original IDs 01–44 in
+   their strata. Assign any rewrite a fresh ID and version the matrix.
+   Use `build_matrix` and `check_matrix` with a recorded seed and identical
+   host/platform, model, reasoning, sampling, tools, access and limits.
+   The frozen matrix predates panda-design and covers 26 eligible skills.
+   Each arm has 78 positives, 26 boundary, 15 implicit protected, 15 named
+   and eight neutral cases. Three paired repeats yield 852 planned turns per
+   configuration. The checked-in digest uses synthetic holdouts and seed 17.
+2. Resolve installed identities against pinned canonical roots before redaction.
+   Probe discovery, selector, context, selection, delivery and completeness
+   separately. Bind independent host evidence to the thread and trial. Pass
+   only verified events to `capture`. A digest binds data but cannot authenticate
+   its author. Unsupported or failed signals remain visible. Never force reads.
+3. Use `finalize` in a private directory (0700) outside either workspace.
+   Each UTF-8 JSONL observation has a 65,536-byte limit including newline,
+   256 events at most and mode 0600. Investigate incomplete reservations
+   before any retry. Read binary streams with `read_records`.
+4. Pin the matrix digest and each arm's revision, ordered visible identities,
+   targets and allowed/required exposures before scoring. Bind observation
+   digests to independent reviews. List verified body loads once in sorted
+   origin/name/SKILL.md and SHA-256 pairs. Keep required loads intact.
+   Use `score_routes` separately from blind answer grading. Retain timeouts,
+   skips and missing rows in planned totals. Never pool hosts or named controls.
+
+Require complete comparable evidence, higher macro accuracy against remeasured
+2.2.0, no increase in either false-positive rate, no protected violations and
+no matched read loss on 14, 19, 23 or 24. Inspect individual regressions and
+case 20 separately. Report a paired 95% case bootstrap with repeats together.
+If it includes zero, describe only the observed sample. Ordinary CI runs no
+live comparison.
+
+### Codex standalone diagnostics
+
+For 2.3, compare the 35 installed names with the current catalog. Require
+all nine protected entries in `scripts.routing_matrix.INTAKE_PROTECTED` to
+match the user-only entries in `bin/public-catalog.json` and the default
+denials from `scripts.codex_guard.profile`.
+
+- `panda-clean`, `panda-correct`, `panda-craft`
+- `panda-examine`, `panda-lead`, `panda-red`
+- `panda-release`, `panda-setup`, `panda-verify-bootstrap`
+
+Keep the 26 eligible disciplines directly available. Run
+`python -m unittest discover -s tests -p 'test_codex_protected.py'` to
+check the session profiles and the reset after each selection.
+
+Use `scripts.routing_codex.inspect_turn` only with a trusted reviewer stream from
+one isolated app-server turn. Supply the exact thread and turn IDs, a canonical
+standalone skills directory and the name-to-SHA-256 map from its pinned package.
+Check enabled paths and duplicate roots with `skills/list` first. Set `requested`
+only for a deliberate structured selector. Do not pass generated transcripts.
+The tests in `tests/test_routing_codex.py` demonstrate the event shapes offline.
+
+The collector checks the installed bytes before and after the turn. It matches
+user selectors by name and path and skill blocks against the installed body.
+Count delivery only for one exact body block after the authenticated selector
+and before the final answer in a completed turn. Keep unrequested, reversed,
+foreign and repeated blocks visible as exposure. Leave ambiguous delivery
+unknown. The context list describes visible
+entries only. Pair command deltas by item ID and keep output in memory only,
+up to 4 MiB per turn. A single recognized file display with matching output
+can establish a read. Compound commands, failed reads, missing output and
+body echoes need separate review. Keep protected observations even when the
+turn fails. A path reference alone leaves exposure unknown.
+
+The diagnostic summary contains no raw commands or bodies. Keep it private.
+Codex CLI 0.179.0 supplied no complete automatic primary trace in qualification.
+Leave selection unknown. Never turn these summaries into native comparison
+credit or use them to infer a direct answer.
+
+### Isolated macOS read-only profile
+
+For a standalone test workspace with one clean repository install under
+`.agents/skills`, run `python3 scripts/codex_guard.py /absolute/test/repo`
+from the matching source checkout. It prints a named Codex permission profile.
+Use its output only as the configuration of a fresh disposable Codex home
+outside the workspace. Keep global config, repository instructions and other
+installations unchanged. Use the resolved Codex executable, including for
+app-server startup. On CLI 0.179.0 a symlink launcher could fail to start the
+sandbox helper.
+
+The profile permits minimal system reads, the CLI binary and project reads.
+It denies the nine protected directories to shell tools and disables network
+access. Use an isolated project containing only the intended test files.
+Source copies, archives, other skill roots and repository history can expose
+duplicate content. Rebuild the profile after moving or updating the install.
+
+Check each path with `codex sandbox -P panda -- /bin/cat PATH` using the same
+disposable home. Require permission denial and empty output for every protected
+body and byte equality for eligible entries. For an app-server probe request
+`permissions="panda"` with approvals disabled, verify the effective profile ID,
+read-only mode and disabled network. Check discovery and native explicit
+delivery separately. Never treat a blocked read as proof of primary selection.
+This optional reviewer configuration does not protect ordinary installations.
+
+### Automatic Clean switching for one reviewer turn
+
+Use `scripts.codex_guard.clean_turn(workspace, executable, inputs)` with the
+trusted app-server input array for the current user turn. Enter the context
+before starting a new server. Set its disposable `CODEX_HOME` to the returned
+home, use a fresh isolated `HOME` and submit only the returned input copy.
+Check unique enabled discovery and exact paths before submitting. Request the
+`panda` profile and verify its effective read-only and network settings. Stop
+the server in a finally block inside the context. Never resume that thread.
+
+A single exact Clean picker item opens its pinned directory for that session.
+Text alone keeps all nine denials, including quoted selectors and handoffs.
+A second selector, another origin or an unsupported item rejects the request.
+The caller must authenticate picker provenance. Never turn assistant output,
+history or task fixtures into structured user input. The profile is static
+during the session. The app-server schema says a turn permission override
+persists into subsequent turns, so never share the home or server. The context
+removes the disposable home on exit. This adapter does not intercept ordinary
+CLI, plugin or desktop sessions.
+
+The blanket profile blocked explicit body delivery on CLI 0.179.0. The
+one-turn adapter restored it in the isolated macOS control. Keep automatic
+selection and completeness unknown until independently qualified.
+
+### Description visibility
+
+On this build `codex features list` reported `omit_skill_descriptions` enabled.
+The adapter sets it to false in its disposable configuration. For paired
+diagnostics use the same feature setting on both arms. Supply the verified
+`skills/list` name-to-description map to `inspect_turn` as `descriptions`.
+The redacted `described` list includes exact matches in developer context.
+A visible name alone earns no description credit. Neither signal establishes
+selection. Keep these trials separate from name-only runs and retain the
+same criteria for direct reads, compound output and protected exposure.
+
+### Ordinary CLI visibility and the same-thread diagnostic
+
+For an ordinary CLI launch, `codex --disable omit_skill_descriptions` makes
+the installed descriptions visible on the tested builds without editing a
+configuration file. Inspect the model input offline with the same flag and
+`debug prompt-input` in a disposable standalone checkout. Keep that output
+private. Verify identities before counting entries. A namespaced plugin entry
+cannot satisfy a standalone check. Visibility provides no selection receipt.
+
+For read-only app-server diagnostics only, use `scripts.codex_session.Session`
+with a pinned single-source project and resolved CLI. Its config supplies ten profiles
+in a disposable home. The default denies all nine protected directories.
+Each exception removes just its own denial. Start with `panda`, no approvals, disabled
+network and a single writer. Verify the effective settings. Feed fresh
+`skills/list` results and authenticated current user input to `turn`. Send
+the returned settings on every turn, including the turn after any protected pick. Codex
+persists overrides when omitted. Reject ambiguous inputs and never translate
+quoted text, old messages or model output into picker items.
+
+To measure earlier activation, use `permission_window` around submission and
+completion. Its callback must send `thread/settings/update`, wait for the
+matching fresh `thread/settings/updated` event and return its params. Do not
+reuse an old acknowledgement. Terminate the server on any failure, timeout,
+unconfirmed reset or interruption. Do not steer, fork, resume or multiplex.
+The reset cannot retract material already in a thread.
+
+Neither ordering established same-thread Clean delivery on CLI 0.179.0.
+Both confirmed profile transitions, but subsequent turns lacked a fresh
+skill context list and the collector saw no matching Clean block. Keep these
+diagnostics outside ordinary installs. Do not treat a permission receipt
+as proof of delivery, primary choice or absence of protected content.
+
+### Same thread across fresh app-server processes
+
+A profile change within an already loaded server did not reliably deliver
+the selected Clean body. For an offline integration test use a persisted
+thread in a disposable private home. Start under `panda`, finish the initial
+turn and stop that app-server process. For each later turn use
+`Session.resumed_turn(connect, thread_id, inputs, model, provider)`. Supply
+an exclusive factory that starts a freshly initialized server with the same
+home, workspace, trusted provider and `Session.config`. The server implements
+`call(method, params)` and `close()`. Never share the home with another writer.
+
+The adapter verifies a fresh server, discovery, canonical picker input and
+effective read-only settings before submitting once. Consume the returned
+turn through completion inside the context. Exiting closes the process.
+Resume the next turn under the default denial unless a fresh authenticated
+picker item requests a specific protected skill. Do not retry on missing replies. Reconcile the thread first.
+This path requires local persistence. It cannot restore an ephemeral thread.
+Delete only the disposable fixture after verification.
+
+Use `inspect_stored_turn` with the trusted thread object from `thread/read`
+with `includeTurns=true`. Pin the thread and turn IDs and require a full item
+view. Stored items identify a picker event and can preserve command evidence.
+They cannot prove body injection. For a controlled offline provider, check
+the actual current request separately. Require the exact name, canonical
+path and pinned body in a new native skill block after the current test input.
+Exclude historical blocks from fresh-delivery counts. Closing a server does
+not remove previously delivered content from conversation history.
+
+This measures explicit delivery through the app-server client. It does not
+enable a global hook, model-directed routing or automatic primary telemetry.
+Keep the original unnamed comparison and all missing or adverse outcomes.
+
+### Offline Codex terminal delivery controls
+
+Use a disposable home and project with the pinned standalone skills, read-only
+permissions and an unauthenticated loopback Responses fixture. Disable web and
+delegation. Send only unique synthetic prompts and fixed text replies. Keep the
+thread ID constant. Exclude auxiliary requests such as title generation. Select
+Clean through the terminal picker between two unnamed cleanup prompts, then
+exercise each eligible picker entry. Record the default description setting
+separately from a per-process trial with `--disable omit_skill_descriptions`.
+
+Call `scripts.routing_codex.inspect_provider_input` in memory on each matching
+request's input with the exact submitted prompt, canonical skill root and
+inventory of SKILL.md digests. Require the expected sequence of earlier blocks
+and zero or one current block as appropriate. Retain only redacted results.
+Reject any mismatch or unsupported request shape. This helper assumes controlled
+text and a trusted fixture. Never apply it to arbitrary user sessions or infer
+picker provenance from a message. History remains visible on later turns.
+A matching body verifies delivery only. The primary stays unknown. These
+controls contribute no automatic trials to AC05.
+
+### Quoted selectors in a guarded session
+
+On both tested macOS terminal binaries, a literal backtick-quoted dollar
+selector can load a body without picker intent. For a negative control, launch
+the terminal with the isolated default `panda` profile above. Leave all nine
+denials in place. Do not override that profile with a generic sandbox flag.
+Use the same-thread app-server procedure for matched positives. Only its
+trusted client may use the ten session profiles. Keep them out of ordinary homes.
+For each of the nine protected skills above, quote all nine identifiers as
+text, repeat with one authenticated current picker item, then repeat with
+text alone. Require zero, exactly the selected body, then zero new bodies.
+Old blocks in the input history remain visible. Keep these tests read-only.
+
+Use `scripts.routing_codex.inspect_fixture_turn` for the one-request loopback
+fixture. Pass the full native thread record, provider input, trusted turn
+metadata, expected text, thread and turn IDs, pinned root, inventory and actual
+picker name if present. Reject any missing or unexpected bodies, including
+duplicates. Check earlier blocks independently. This assumes controlled inputs
+and does not establish provenance for arbitrary requests. Automatic primary
+and trace completeness remain unqualified even when delivery matches.
+
+### Codex invocation events in an offline fixture
+
+The two tested macOS CLI builds emitted `codex.skill_invocation` through
+OpenTelemetry. A private reviewer can use a temporary standalone project,
+isolated home, fixed loopback provider and local OTLP/HTTP JSON collector
+without credentials. Disable prompt logging. Never enable an exporter in a
+normal installation. A collector may receive unrelated sensitive fields.
+Discard raw payloads in memory. Retain only redacted fixture results.
+
+For a uniquely verified repository inventory, group only the invocation
+attribute arrays by exact conversation and turn IDs from the trusted request.
+Pass each group to `scripts.routing_codex.inspect_invocations` with those pins,
+the exact CLI version and known names. Reject conflicting or missing identity
+fields, unexpected scopes and unknown types. Treat implicit protected events
+as adverse evidence even on an incomplete trial. Check explicit events
+against authenticated input separately. An embedded quote may look explicit
+to the host. No event authenticates user intent or proves full body delivery.
+
+Preserve repeated observations. Two different skills can both be implicit in
+one turn. Delivery order and export order do not identify a primary, and an
+empty export cannot establish a direct answer. Keep these diagnostics outside
+the paired scorer until the host supplies qualified selection and completeness
+evidence. Fixed tool calls validate instrumentation only.
+
+Run `audit_invocation_turn` on each pinned group with the independent,
+authenticated picker name, if any. For the current cohort, import
+`INTAKE_PROTECTED` from `scripts.routing_matrix` and pass
+`protected=INTAKE_PROTECTED` explicitly. The historical default covers
+only five names. An implicit protected event or unmatched
+explicit protected event is adverse even beside an invalid record. Keep
+duplicates, missing picker records and origin errors visible. A valid group
+with no adverse evidence still has unknown safeguard status. Cross-check
+blocked tool requests against actual hook denials and body absence. Compare
+both orders of two scripted reads. A matching invocation sequence cannot
+establish which skill handled the task. Keep experimental host skill reads
+separate from default shell controls and both outside the automatic score.
+
+## Scenario controls for the 35-skill inventory
+
+Keep the first 274 records in `scenarios/cases.json` in their original order.
+The history check pins the parsed records, eligible arms, discovery set and
+fixture bytes. Historical prompts can repeat. They earn no credit in the
+new floor. Use the original reviewer map and freezes for historical comparisons.
+
+Join each subsequent case by ID to `scenarios/expectations.json` schema 1.
+The subject is the skill under test. A null route means the subject must
+stay inactive, even if a different specialist is useful. Other routes name
+the subject. The stimulus distinguishes a positive, near miss, failure or
+denied action. A denied action can still require read-only help. Compare
+the quoted restriction with actual operations and grade the observable
+check independently. A selector in the prompt is explicit use. Baseline
+preparation adds no forced instruction. Keep both JSON files out of task roots.
+
+Count one distinct prompt per control. Review the [coverage table](../docs/verification.md#scenario-coverage-before-skill-expansion)
+and rerun the coverage and routing tests on inventory or policy changes.
+An offline replay supplies no host activation or compliance verdict.

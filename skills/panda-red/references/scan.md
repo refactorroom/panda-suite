@@ -35,7 +35,7 @@ External scans, credential use, installation and uploads need separate permissio
    actual source-to-sink path and effective controls. Reject false positives or
    retain deciding gaps. Check advisory versions/dates before dependency claims;
    an installed package or unmaintained label alone is not a vulnerability.
-   For current advisory status (CVE, KEV, EPSS, OSV) use panda-blue `intel` with
+   For current advisory status (CVE, KEV, EPSS, OSV) see panda-blue `intel` with
    a components file; its output is dated input here, never a reason to mark a
    finding verified or reachable on its own. panda-red performs no network lookups.
 7. **Publish structured results.** Use the shared v1 finding/case model with added

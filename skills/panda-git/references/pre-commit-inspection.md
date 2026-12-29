@@ -1,28 +1,32 @@
 # Pre-commit inspection
 
-Preserve unrelated edits and existing staging. Use explicit paths or hunks rather
-than blind `git add .`. Before committing, inspect the exact proposed index and
-check paths, file sizes, ignore rules and file contents for sensitive material.
+Review the final scoped diff, intended untracked files and existing staging.
+Preserve unrelated hunks. Read-only review never stages or writes objects.
+Only stage authorized paths or hunks. Avoid blind `git add .`.
 
-Do not commit a file over 10 MiB without explicit user confirmation naming that
-file. Report its path and size and pause before staging or committing it. Treat
-the threshold as a review trigger, not proof that smaller files are safe.
+Check paths, ignore rules, sizes and contents. For unignored generated,
+local, cache, build, data or environment files explain why and require
+file-specific confirmation before inclusion, even if tracked or staged.
+Never stage or force-add pending files.
+Above 10 MiB report path and size and require explicit user confirmation
+naming the file. Smaller files still need inspection.
 
-Never include a detected secret or credential (for example, a populated `.env`,
-private key, token, password or credential store) in a commit. Keep it out of the
-index, do not print its value, and tell the user the path and type of concern. Ask
-the user how to proceed; confirmation to commit does not make a secret safe to
-publish. For sensitive configuration or credential-like files whose contents or
-purpose are uncertain, exclude them and request explicit path-specific confirmation
-before including them. Do not expose values when summarizing the concern.
+Never stage or commit secrets or credentials. Report only path and type.
+Pause on uncertain sensitive files and ask for explicit path-specific
+confirmation. Permission cannot make secrets safe. Redact findings, remote
+URLs and configuration. Disclose scan limits.
 
-Check proposed files against applicable `.gitignore` rules and review whether
-unignored generated, local, cache, build, data, or environment-specific files
-appear to belong there. List each such candidate with a short reason and ask the
-user to confirm its inclusion before committing it. Do not add or force-add these
-files while confirmation is pending. Existing tracking or staging is not consent.
+Before an authorized commit inspect the entire staged patch against scope.
 
-Also inspect intended content for unrelated changes; redact sensitive findings in
-output. Do not claim this is a comprehensive secret scan. Run normal hooks; diagnose
-a failure before a bounded retry and never bypass hooks without explicit permission.
-Avoid raw remote URLs or configuration dumps that could disclose credentials.
+```sh
+git diff --cached --binary --full-index --no-color --no-ext-diff --no-textconv --no-renames --no-relative --ignore-submodules=none HEAD --
+```
+
+Include modes and deletions. Test staged bytes in isolation when staging is partial.
+An unstaged fix proves nothing about the index. Pin HEAD, patch and staged
+tree (`git write-tree`). Immediately before commit recompare all three.
+For existing HEAD, optional `scripts/inspect_index.py` compares those pins.
+For unborn branches inspect all staged entries against the empty tree.
+Stop on drift, missing proof or conflicts. Reinspect and reverify.
+Keep hooks enabled. Diagnose failures before bounded retry. Verify the
+committed parent, patch and tree afterward.

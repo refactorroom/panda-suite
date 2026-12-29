@@ -1,0 +1,135 @@
+{
+  "dashboard": {
+    "goal": "spot change",
+    "layout": "exceptions then trend chart",
+    "interaction": "open metric detail",
+    "narrow": "summary first",
+    "avoid": "hidden units"
+  },
+  "erp": {
+    "goal": "process orders",
+    "layout": "queue then line editor",
+    "interaction": "save draft",
+    "narrow": "pin totals",
+    "avoid": "lost edits"
+  },
+  "school": {
+    "goal": "mark attendance",
+    "layout": "class then roster",
+    "interaction": "confirm absences",
+    "narrow": "one student per row",
+    "avoid": "exposed student data"
+  },
+  "finance": {
+    "goal": "reconcile totals",
+    "layout": "balance then ledger",
+    "interaction": "match entries",
+    "narrow": "keep currency visible",
+    "avoid": "rounded totals"
+  },
+  "admin": {
+    "goal": "assign roles",
+    "layout": "identity then grants",
+    "interaction": "preview permission delta",
+    "narrow": "group scopes",
+    "avoid": "implicit grants"
+  },
+  "tables": {
+    "goal": "compare rows",
+    "layout": "caption then sortable headers",
+    "interaction": "retain selection",
+    "narrow": "pin identifier",
+    "avoid": "index keys"
+  },
+  "search": {
+    "goal": "find records",
+    "layout": "query then filters and count",
+    "interaction": "clear one filter",
+    "narrow": "filter drawer",
+    "avoid": "reset query"
+  },
+  "forms": {
+    "goal": "submit steps",
+    "layout": "progress then field groups",
+    "interaction": "save and resume",
+    "narrow": "single column",
+    "avoid": "lost back state"
+  },
+  "authentication": {
+    "goal": "sign in",
+    "layout": "method then labelled fields",
+    "interaction": "allow paste and recovery",
+    "narrow": "keyboard-safe submit",
+    "avoid": "account leakage"
+  },
+  "onboarding": {
+    "goal": "reach first success",
+    "layout": "next step then checklist",
+    "interaction": "defer optional work",
+    "narrow": "linear steps",
+    "avoid": "forced tour"
+  },
+  "approvals": {
+    "goal": "approve once",
+    "layout": "queue then evidence and confirm",
+    "interaction": "reconcile receipt",
+    "narrow": "details route",
+    "avoid": "blind retry"
+  },
+  "settings": {
+    "goal": "change preference",
+    "layout": "sections then fields",
+    "interaction": "show pending changes",
+    "narrow": "inline save",
+    "avoid": "silent discard"
+  },
+  "notifications": {
+    "goal": "triage updates",
+    "layout": "unread group then history",
+    "interaction": "mark and undo",
+    "narrow": "wrap previews",
+    "avoid": "color-only unread"
+  },
+  "audit": {
+    "goal": "trace change",
+    "layout": "time actor action then detail",
+    "interaction": "filter range",
+    "narrow": "stack metadata",
+    "avoid": "raw secrets"
+  },
+  "documents": {
+    "goal": "review version",
+    "layout": "version then preview",
+    "interaction": "compare and restore",
+    "narrow": "download alternative",
+    "avoid": "overwriting history"
+  },
+  "commerce": {
+    "goal": "buy item",
+    "layout": "availability then price and cart",
+    "interaction": "confirm quantity",
+    "narrow": "sticky total",
+    "avoid": "late costs"
+  },
+  "landing": {
+    "goal": "assess offer",
+    "layout": "value then proof and action",
+    "interaction": "open details",
+    "narrow": "short reading order",
+    "avoid": "repeated heroes"
+  },
+  "developer": {
+    "goal": "debug build",
+    "layout": "failure then logs",
+    "interaction": "copy redacted excerpt",
+    "narrow": "scroll code locally",
+    "avoid": "clipped errors"
+  },
+  "mobile": {
+    "goal": "finish on move",
+    "layout": "primary action then details",
+    "interaction": "resume interrupted action",
+    "narrow": "avoid keyboard overlap",
+    "avoid": "gesture only"
+  }
+}

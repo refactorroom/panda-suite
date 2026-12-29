@@ -1,0 +1,188 @@
+{
+  "contract": "c63e170e9a1c2e25e86032b013c8fb05bd4898292ab10fd52daa700e1993824e",
+  "terms": {
+    "buddhist-method": [
+      "mindful work",
+      "ทำงานอย่างมีสติ"
+    ],
+    "panda-blue": [
+      "incident response",
+      "ตรวจสอบเหตุการณ์"
+    ],
+    "panda-brainstorm": [
+      "brainstorm",
+      "explore ideas",
+      "ระดมความคิด"
+    ],
+    "panda-clean": [
+      "clear cache",
+      "clear caches",
+      "ล้างแคช"
+    ],
+    "panda-cognitive": [
+      "recover context",
+      "กู้คืนบริบท"
+    ],
+    "panda-correct": [
+      "recurring mistake",
+      "repeated mistake",
+      "prevent recurrence",
+      "ป้องกันข้อผิดพลาดซ้ำ",
+      "ป้องกันการทำผิดซ้ำ"
+    ],
+    "panda-craft": [
+      "quality gate",
+      "ตรวจคุณภาพงาน"
+    ],
+    "panda-debugger": [
+      "debug",
+      "debugging",
+      "bug",
+      "bugs",
+      "crash",
+      "crashes",
+      "crashing",
+      "failing",
+      "fails",
+      "broken",
+      "root cause",
+      "บั๊ก",
+      "บัค",
+      "ดีบัก",
+      "หาสาเหตุ",
+      "แครช",
+      "ข้อผิดพลาด",
+      "ล่ม"
+    ],
+    "panda-design": [
+      "ui design",
+      "design a page",
+      "ออกแบบหน้าจอ"
+    ],
+    "panda-evaris": [
+      "evaluate agent behavior",
+      "ประเมินพฤติกรรมเอเจนต์"
+    ],
+    "panda-examine": [
+      "clarify a proposal",
+      "ทบทวนข้อเสนอ"
+    ],
+    "panda-execute": [
+      "implement the plan",
+      "ทำตามแผน"
+    ],
+    "panda-git": [
+      "git",
+      "commit",
+      "คอมมิต"
+    ],
+    "panda-impact": [
+      "impact analysis",
+      "blast radius",
+      "วิเคราะห์ผลกระทบ"
+    ],
+    "panda-invaris": [
+      "invaris harness",
+      "ทดสอบอินวาริส"
+    ],
+    "panda-lead": [
+      "coordinate",
+      "coordination",
+      "orchestrate",
+      "manage the workflow",
+      "adlc",
+      "ประสานงาน",
+      "ประสานทีม",
+      "จัดลำดับงาน"
+    ],
+    "panda-learn": [
+      "explain this code",
+      "อธิบายโค้ด"
+    ],
+    "panda-logo": [
+      "logo",
+      "โลโก้"
+    ],
+    "panda-manual": [
+      "user guide",
+      "คู่มือผู้ใช้"
+    ],
+    "panda-perf": [
+      "performance",
+      "latency",
+      "ประสิทธิภาพ"
+    ],
+    "panda-plan": [
+      "implementation plan",
+      "แผนพัฒนา"
+    ],
+    "panda-red": [
+      "authorized assessment",
+      "ทดสอบเจาะระบบ"
+    ],
+    "panda-refactor": [
+      "refactor",
+      "ปรับโครงสร้างโค้ด"
+    ],
+    "panda-release": [
+      "release readiness",
+      "พร้อมออกเวอร์ชัน"
+    ],
+    "panda-requirements": [
+      "requirements",
+      "เก็บความต้องการ"
+    ],
+    "panda-research": [
+      "research",
+      "ค้นคว้า"
+    ],
+    "panda-review": [
+      "review",
+      "reviewing",
+      "inspect the diff",
+      "check my pr",
+      "รีวิว",
+      "ตรวจโค้ด",
+      "ตรวจสอบโค้ด",
+      "ตรวจโค๊ด",
+      "ตรวจ pr"
+    ],
+    "panda-security": [
+      "security",
+      "ความปลอดภัย"
+    ],
+    "panda-setup": [
+      "project setup",
+      "initialize project",
+      "ตั้งค่าโครงการ"
+    ],
+    "panda-simplify": [
+      "simplify code",
+      "ลดความซับซ้อน"
+    ],
+    "panda-skill-lab": [
+      "evaluate a skill",
+      "ประเมินทักษะ"
+    ],
+    "panda-spec": [
+      "specification",
+      "เขียนสเปก"
+    ],
+    "panda-test": [
+      "write tests",
+      "unit tests",
+      "เขียนเทสต์",
+      "เขียนชุดทดสอบ"
+    ],
+    "panda-verify-bootstrap": [
+      "generate a verifier",
+      "project verifier",
+      "local verifier",
+      "สร้างตัวตรวจสอบโครงการ"
+    ],
+    "panda-write": [
+      "write documentation",
+      "เขียนเอกสาร"
+    ]
+  }
+}
