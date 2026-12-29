@@ -68,6 +68,25 @@ SBOM_SHA = {
 }
 
 
+# Reviewed for v2.2.0. The same PyYAML and rpds-py wheels link LibYAML 0.2.5 and one Rust
+# standard library release per target. Recheck these texts when either wheel pin changes.
+LINKED_NOTICES = {
+    "notices/libyaml.txt": "c40112449f254b9753045925248313e9270efa36d226b22d82d4cc6c43c57f29",
+    "notices/rust/LICENSE-APACHE": "62c7a1e35f56406896d7aa7ca52d0cc0d272ac022b5d2796e7d6905db8a3636a",
+    "notices/rust/LICENSE-MIT": "b71bd43a069ca0641a9ecfe585ca7b3c53b5cc1608f8b68321168698e28b5ea1",
+}
+RUST_NOTICES = {
+    "darwin-arm64": {
+        "COPYRIGHT-library.html": "68129500b616d5838629e68f55ff3aed5e096dacf60ce9eb41bbe599a563afa6",
+        "git-commit-hash": "f6e78d0b4f41af96b54fa00ce28cf91a22aa427bcc75010ef6da6170860acdbd",
+    },
+    "linux-x64": {
+        "COPYRIGHT-library.html": "5647be074c8edf7339fd863055923a8fc80bc5610a8d4661ec3b767b9d392c27",
+        "git-commit-hash": "b3b0b363f55d5de9e262946a19b6b4d2613a3c42a75e134baf0ef2b8e54177d6",
+    },
+}
+
+
 def dependency_pins():
     for line in (ROOT / "validator/runtime.txt").read_text().splitlines():
         name, pin = line.split("==")
@@ -266,10 +285,28 @@ def crate_notices(source, locked):
     return "\n\n".join(sections)
 
 
+def verify_linked_notices(target, files):
+    expected = LINKED_NOTICES | {"notices/rust/" + name: sha for name, sha in RUST_NOTICES[target].items()}
+    if {name: hashlib.sha256(data).hexdigest() for name, data in files.items()} != expected:
+        raise ValueError("unexpected linked library notices")
+
+
+def linked_notices(target):
+    """Read notices for libraries compiled into the wheels that their own licence files omit."""
+    folder = ROOT / "validator/notices"
+    files = {name: (ROOT / "validator" / name).read_bytes() for name in LINKED_NOTICES}
+    files.update({"notices/rust/" + name: (folder / "rust" / target / name).read_bytes()
+                  for name in RUST_NOTICES[target]})
+    verify_linked_notices(target, files)
+    return files
+
+
 def excluded(name):
     # The release CLI never installs wheels or runs Tcl/Tk or CPython's test suite.
+    # The Linux _dbm extension links Berkeley DB, whose terms cover source availability.
     return name.startswith(("lib/itcl", "lib/thread", "lib/tcl", "lib/tk", "lib/libtcl",
                             "lib/python3.12/lib-dynload/_tkinter", "lib/python3.12/tkinter/",
+                            "lib/python3.12/lib-dynload/_dbm",
                             "lib/python3.12/idlelib/", "lib/python3.12/turtle", "lib/python3.12/test/",
                             "lib/python3.12/ensurepip/"))
 
@@ -363,6 +400,9 @@ def package(target, source, output):
             raise ValueError("unrecognized staging location")
         with (folder / "NOTICES.txt").open("a", encoding="utf-8") as out:
             out.write("\n\n" + native)
+        for name, data in linked_notices(target).items():
+            (folder / name).parent.mkdir(parents=True, exist_ok=True)
+            (folder / name).write_bytes(data)
         # pip records an absolute build-path-dependent launcher that the CLI never ships.
         deps = folder / "deps"
         record, = deps.glob("jsonschema-*.dist-info/RECORD")
@@ -407,6 +447,8 @@ def evidence(target, folder, source):
             raise ValueError("unexpected runtime manifest")
         if any(excluded(name) for name in tar.getnames()):
             raise ValueError("unexpected optional runtime contents")
+        verify_linked_notices(target, {m.name: tar.extractfile(m).read()
+                                       for m in tar if m.name.startswith("notices/")})
         verify_dependencies(target, {m.name[5:]: tar.extractfile(m).read()
                                      for m in tar if m.name.startswith("deps/")})
         locked = inputs(target) | crate_inputs(target, read("deps/" + SBOM))

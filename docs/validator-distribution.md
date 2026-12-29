@@ -87,8 +87,12 @@ Exercise rechecks the inputs, installs the wheels without an index or cache
 and invokes the staging command above using the isolated interpreter. Only
 the release packaging step adds the 31 Rust licence texts to NOTICES.txt,
 including the nested PyO3 runtime and Unicode terms. It reads the verified
-source archives without extracting or compiling them. The release tar omits
-Tcl/Tk, GUI tools, ensurepip and the CPython test directory. A staging
+source archives without extracting or compiling them. It also copies the pinned
+LibYAML and Rust standard library notices from `validator/notices/` into the
+archive's `notices/` directory. The Rust report is specific to each target.
+Recheck these texts when the PyYAML or rpds-py wheel changes. The release tar omits
+Tcl/Tk, GUI tools, ensurepip, the CPython test directory and the `_dbm`
+extension, which links Berkeley DB on Linux. A staging
 directory alone is insufficient for release. The exercise command
 removes the build prefix before extracting the tar in a fresh private location.
 The packed CLI sees an empty executable search path. A required run without
@@ -126,7 +130,7 @@ The receipt pins both CPython notices. The standalone distribution's root
 LICENSE lists PSF copyright through 2022 and lib/python3.12/LICENSE.txt
 through 2023. Review both texts, NOTICES.txt and each wheel's licence.
 Independently check the native code for further obligations, including HACL*,
-LibYAML and the Rust standard library. The manifest covers only the declared
+and confirm the bundled LibYAML and Rust standard library notices. The manifest covers only the declared
 crates. Record reviewer, date, approved provenance, source
 commit, target, tar digest, licence digests and redistribution decision outside
 the candidate. Automated receipts always leave redistribution pending.
@@ -141,8 +145,12 @@ and runtime available until the replacement passes both legs and review.
 รวมถึงตรวจรายการ CycloneDX ใน rpds-py และซอร์ส Rust ที่จำเป็น 15 ชุด
 เก็บไฟล์นำเข้าทั้ง 23 ไฟล์ต่อแพลตฟอร์มไว้สำหรับสร้างแบบออฟไลน์
 ขั้นตอน exercise เพิ่มข้อความสัญญาอนุญาต Rust 31 รายการใน NOTICES.txt
-รวมเงื่อนไขของ Unicode และ PyO3 โดยไม่คอมไพล์ซอร์ส ตัด Tcl/Tk เครื่องมือ GUI
-ensurepip และชุดทดสอบของ CPython ออกจากไฟล์ tar สำหรับเผยแพร่
+รวมเงื่อนไขของ Unicode และ PyO3 โดยไม่คอมไพล์ซอร์ส และคัดลอกประกาศลิขสิทธิ์
+ของ LibYAML และไลบรารีมาตรฐานของ Rust ที่ตรึงแฮชไว้จาก `validator/notices/`
+ไปยังโฟลเดอร์ `notices/` ในไฟล์ tar รายงานของ Rust แยกตามแพลตฟอร์ม
+ให้ตรวจข้อความเหล่านี้ใหม่เมื่อเปลี่ยน wheel ของ PyYAML หรือ rpds-py
+ตัด Tcl/Tk เครื่องมือ GUI ensurepip ชุดทดสอบของ CPython และส่วนขยาย `_dbm`
+ซึ่งลิงก์กับ Berkeley DB บน Linux ออกจากไฟล์ tar สำหรับเผยแพร่
 จากนั้นลบพื้นที่สร้าง แล้วแตกไฟล์ในที่ใหม่
 ทดสอบ CLI จากแพ็กเกจโดยไม่ใช้ Python ของระบบ หากกำหนดให้ต้องมี
 ตัวตรวจสอบแต่หาไม่พบ การทดสอบต้องล้มเหลว การติดตั้งด้วย Node อย่างเดียว
@@ -167,7 +175,7 @@ ensurepip และชุดทดสอบของ CPython ออกจาก�
 ของใบรับรองผลและบันทึกการทดสอบครบชุดทั้งสองครั้ง
 ก่อนครบ 30 วัน ให้ผู้ตรวจอิสระตรวจที่มา LICENSE และ NOTICES.txt รวมถึง
 ไฟล์ lib/python3.12/LICENSE.txt ที่ระบุปีลิขสิทธิ์ถึง 2023 ต่างจากปี 2022 ใน LICENSE
-ตรวจเงื่อนไขของ HACL*, LibYAML และไลบรารีมาตรฐานของ Rust แยกต่างหาก
+ตรวจเงื่อนไขของ HACL* แยกต่างหาก และยืนยันประกาศของ LibYAML กับไลบรารีมาตรฐานของ Rust ที่แนบมา
 บันทึกชื่อผู้ตรวจ วันที่ แพลตฟอร์ม คอมมิต
 ค่า SHA-256 และคำอนุมัติการแจกจ่ายแยกจากไฟล์ที่จะเผยแพร่
 หากผลไม่ครบหรือไฟล์เปลี่ยน ให้ระงับทั้งสองชุดและทดสอบใหม่

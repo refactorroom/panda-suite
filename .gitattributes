@@ -3,3 +3,5 @@
 tests/results/v1.1.0/**/ANSWER.md whitespace=-blank-at-eol
 # Learn trial answers retain original trailing blank lines for hash verification.
 tests/results/learn/trials/**/result.md whitespace=-blank-at-eof
+# Third-party notices are pinned by SHA-256 and must keep their original bytes.
+validator/notices/** -text -whitespace linguist-vendored
