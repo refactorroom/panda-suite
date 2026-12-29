@@ -1,6 +1,8 @@
 ---
 name: panda-skill-lab
-description: Create, review, evaluate, or improve Agent Skills. Use for skill routing, reusable benchmarks, regression comparisons, host compatibility, and evidence about workflow quality or overhead. Gate writes.
+description: Improve Agent Skills, evaluate routing and compare reusable benchmarks, host compatibility and overhead. Gate writes.
+tier: discipline
+disable-model-invocation: false
 metadata:
   invocation_mode: hybrid
   profile: full
@@ -10,10 +12,10 @@ metadata:
 
 # Panda Skill Lab
 
-Determine whether skill instructions solve a distinct problem and improve actual
-work. An ordinary application feature, function explanation, or one-off debugging
-request does not require skill development. Prefer an existing skill or reference
-when a separate discovery trigger has no demonstrated value.
+Assess whether instructions solve a distinct problem and improve work.
+Ordinary features, code explanations and one-off debugging rarely need skill
+development. Prefer an existing skill or reference unless a separate trigger
+adds demonstrated value.
 
 ## Inputs and workflow
 
@@ -23,7 +25,7 @@ before designing changes. Missing access or model settings must remain visible.
 
 For benchmark design or comparison, use the [benchmark guide](references/benchmark.md)
 and reuse the target skill's cases and grading rules. For a focused review or
-edit, check the affected behavior without requiring a full benchmark. Use
+edit, check the affected behavior without requiring a benchmark. Suggest
 `panda-evaris` for requested Evaris experiments and `panda-invaris` for requested
 project harness checks. Neither is required for a manual comparison.
 
@@ -52,23 +54,24 @@ project harness checks. Neither is required for a manual comparison.
    For contract-verification failures, include a green-suite fixture with an
    uncovered requirement violation and a correct control. Validate the fixture's
    distinguishing behavior locally; that validates the case, not model behavior.
-5. **Establish baseline and skill runs.** Use fresh contexts per case and arm;
-   hold model/settings, tools, inputs, access, and budget comparable. Save actual
-   answers, loaded paths, actions, results, and authorized artifacts. Use native
-   evaluation/delegation only when available and authorized. If no model runner
-   exists, deliver runnable scenarios and mark behavioral comparison **Not Run**;
-   do not simulate another model's answer yourself as an independent result.
-6. **Compare and diagnose.** Pair matching cases and report regressions separately
-   from gains. Check correctness, routing, evidence, scope, autonomy, recovery
-   and completion where relevant. Measure context/time only when
-   exposed reliably. Separate instruction defects from missing evidence, host
-   limits, and model variance. Shared contexts or changed inputs limit comparison;
-   metadata estimates and word counts do not establish token savings.
-7. **Improve and regress.** Modify only demonstrated weaknesses within authorized
-   scope, then repeat relevant checks including non-activation and safety cases.
-   Retain original failures and label changed conditions. Reconsider, simplify,
-   merge, or remove a skill that adds no observed value; do not assert improvement
-   from a small or uncontrolled sample.
+5. **Run matched trials.** Freeze neutral prompts, cases, fixtures, rubric,
+   access, tools, host, model, sampling and ceilings. Use isolated fresh
+   contexts. Only treatment receives the skill against an ordinary baseline.
+   Separate discovery, forced loading and routing. Keep keys and controls
+   private. Record real answers, loads, actions, results and permitted artifacts.
+   Run or delegate only with access and permission. Without a runner give
+   runnable cases, mark comparisons **Not Run** and never fabricate results.
+6. **Compare.** Check completion, routing, evidence, scope, autonomy and
+   recovery. Require tests and applicable Invaris checks before judging.
+   Judge X/Y and Y/X independently. Map votes back to identities. Test
+   order and verbosity bias. Use the benchmark guide for clause trials.
+   Separate instruction defects, host limits, missing proof and model variance.
+   Measure cost and time only with reliable instrumentation.
+7. **Improve and regress.** Change only demonstrated weaknesses within scope.
+   Compare one eligible omission at a time. Protect safety and compatibility.
+   Bias or insufficient evidence blocks pruning. Require live evidence before
+   real removal. Retest combined edits, safety and nonactivation. Restore
+   regressions and preserve failures and changed conditions.
 
 ## Output and completion
 
@@ -85,16 +88,13 @@ repeated-failure decision, without adding it to every evaluation stage.
 
 Anatta: When evaluation challenges a favored revision, retain the evidence and reconsider it.
 
-For active PANDA-LOOP-001, deduplicate reports of the same occurrence.
-Link distinct recurring failures to a prevention proposal with owner, risk,
-regression case, matched comparison and withdrawal criteria. Prefer a tested
-mechanical guard for repeatable faults. Stop at the proposal until separately
-authorized. After approval challenge the guard, compare regressions and
-reassess. Withdraw unsupported claims and retain unsuccessful trials.
+Under active PANDA-LOOP count distinct occurrences per repository and
+invariant. Propose a guard with owner, risk, regression case, matched comparison
+and withdrawal criteria. Stop at proposal. Correct needs explicit selection
+and separate grants. After approval challenge the guard and check regressions.
+Withdraw unsupported claims and retain unsuccessful trials.
 
-For quality pairs freeze identical neutral prompts, tasks, fixtures, host/model, access,
-rubric, sampling and ceilings in isolated fresh sessions. Only treatment receives the skill.
-Keep keys and controls inaccessible. Separate discovery, forced load and routing studies.
-Report comparable n, wins/losses/ties, exclusions with reasons and hard violations even
-on wins. For defects use one-to-one consequence and location matches, TP/FP/FN, precision,
-recall, severity accuracy and clean false positives. Report undefined ratios as unavailable.
+Report comparable counts, wins, losses, ties, exclusions with reasons and all hard
+violations. For defects match consequences and locations one-to-one. Report TP/FP/FN,
+precision, recall, severity accuracy and clean false positives. Undefined ratios are
+unavailable. Word counts cannot establish token savings.

@@ -1,33 +1,17 @@
 # Specification structure
 
-Use the sections that change an implementer's decisions. This is a menu, not a
-requirement to fill unknown sections with plausible details.
+Choose relevant sections. For an ADR keep context, status, decision, evidence,
+alternatives and consequences.
 
-1. **Context and scope:** audience, problem, requirements, non-goals, constraints.
-2. **Current behavior:** component responsibilities and source anchors. Describe
-   observed runtime evidence separately from static code analysis.
-3. **Proposed design:** changed responsibilities and interfaces; rationale and
-   rejected alternatives when the trade-off matters.
-4. **Contracts:** input/output fields, types, validation, errors, permissions,
-   compatibility, and versioning. State whether a contract exists or is proposed.
-5. **Data and consistency:** keys/constraints, transactions, concurrency,
-   idempotency, asynchronous ordering, and external failure recovery, if relevant.
-6. **Operations:** supported capacity/reliability requirements, configuration,
-   observability, rollout, migrations, recovery or rollback. Unmeasured values
-   stay requirements or open decisions, not invented benchmarks.
-7. **Verification:** acceptance criteria and tests, separating planned checks from
-   checks already run and their results.
-8. **Open decisions:** question, impact, evidence/owner needed, and whether it blocks
-   implementation. Do not assign a person without supplied ownership evidence.
+1. Audience, problem, goals, exclusions and constraints.
+2. Current components, flow and source anchors. Separate runtime observations.
+3. Proposed responsibilities, interfaces, rationale and rejected alternatives.
+4. API fields, types, validation, errors, permissions, versions and compatibility.
+5. Keys, constraints, transactions, concurrency, retries and async ordering.
+6. Rollout, recovery, monitoring and capacity needs. Label unmeasured targets.
+7. Acceptance checks, planned versus run.
+8. Open rules, impact, evidence needed and known owners.
 
-Example distinction for a pure in-memory approval function:
-
-| Topic | Current / ปัจจุบัน | Proposed / ข้อเสนอ | Open / รอข้อสรุป |
-| --- | --- | --- | --- |
-| Decision | Manager approves pending request | Add manager rejection with non-empty reason | Self-approval policy absent |
-| Storage | Returns a new mapping; no persistence code | No storage change required by this scope | Persistence design requires separate requirements |
-| Interface | Python function call | Preserve current caller shape | HTTP route is not established |
-
-For an ADR, compress to context, decision/status, evidence, alternatives, and
-consequences. For an API spec, emphasize actual/proposed contracts and error
-semantics. Keep speculative implementation choices out of the current-state text.
+Approval example · Current / ปัจจุบัน — manager approves in memory.
+Proposed / ข้อเสนอ — reject with a reason. Open / รอข้อสรุป — self-approval.
+No HTTP route is established.

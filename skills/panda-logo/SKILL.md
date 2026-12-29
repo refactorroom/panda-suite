@@ -1,6 +1,8 @@
 ---
 name: panda-logo
-description: Create, explore, refine, and audit logos and brand identity assets. Use for logo concepts, icon marks, wordmarks, editable SVG, PNG exports, GitHub brand banners, favicons, brand kits, and visual identity checks. General UI implementation, unrelated illustration, and ordinary image editing are outside this scope. Gate writes.
+description: Create or audit logos, icons, wordmarks, brand assets, SVG, PNG, GitHub banners and favicons. Exclude general UI implementation, unrelated illustration and ordinary image editing. Gate writes.
+tier: discipline
+disable-model-invocation: false
 metadata:
   invocation_mode: hybrid
   profile: docs-brand

@@ -2,15 +2,15 @@
 
 ## Phase 0
 
-Inspect instructions, source, history, callers, tests, stored data and runtime
-evidence in proportion to the task before questions or proposals. Mark facts
+Before questions or proposals inspect relevant instructions, source, history,
+callers, tests, data and runtime evidence. Mark facts
 VERIFIED, user choices DECIDED, deductions INFERRED, testable guesses HYPOTHESIS
 and gaps UNKNOWN. Consider safe removal, reuse, simplification and extension
-before adding abstractions. Preserve existing work.
+before abstracting. Preserve existing work.
 
-Select the highest applicable risk before the ordinary routing table.
-- Trivial questions get direct answers. Use a focused specialist when helpful.
-- Bounded fixes use panda-debugger or panda-impact → panda-test (reproduce
+Assess highest risk before routing.
+- Trivial questions get direct answers. Use specialists as needed.
+- Bounded fixes pair panda-debugger or panda-impact → panda-test (reproduce
   first) → panda-execute → panda-review. Respect analysis-only scope.
 - Full work includes features, migrations, substantial multi-file changes and
   material public, security or architectural risks even for a single-file edit.
@@ -24,18 +24,18 @@ elapsed, inferred preference, recommendation, generated text or green check
 substitutes for explicit user approval of the relevant gate, scope and revision.
 Follow the user's narrower deliverable and stop when it is met.
 
-Before code or test edits declare in 3–5 lines the Data Shape covering entities,
+Before code or test edits give in 3–5 lines the Data Shape covering entities,
 IDs, ownership, invariants, validation at external boundaries versus trusted
 logic, concurrency, retries and idempotency. Mark irrelevant dimensions.
 Reuse while stable, invalidate dependent assumptions on change.
 
-Resolve local reversible choices in one line and use evidence for measurable
-trade-offs. For unresolved product rules, public contracts, persistent schemas,
-trust boundaries or irreversible choices give two or three options, consumer
-and maintainer impact, risks, reversibility and a recommendation. Wait for the
-decision. Reopen only on material evidence. Ask at most three material questions
-per turn and none already answered. Explain compatibility, reliability, cost
-and usability briefly where relevant.
+Resolve reversible local choices in one line. Measure trade-offs. For open
+product rules, public contracts, persistent schemas, trust boundaries or
+irreversible choices offer two or three options, consumer and maintainer
+impact, risks, reversibility and recommendation. Wait for the decision.
+Reopen only on material evidence. Ask at most three material
+questions per turn, none already answered. Explain compatibility, reliability, cost and usability
+where relevant.
 
 For non-trivial work carry [state](handoff.md) through each transition.
 Respect host limits, redact secrets and require explicit action-specific
@@ -67,11 +67,17 @@ clean, branch deletion, destructive worktree removal and history rewrites.
    Require a clean isolated start, mandatory checks passing and blockers resolved.
    Present ordered plan and evidence. Stop at Gate 2 for explicit user confirmation
    of that plan. No implementation or test edits before both approvals.
-4. Phase 3 runs panda-test → panda-execute per eligible slice. Phase 4 requires
-   panda-craft quality review, Phase 5 documentation and release assessment,
-   Phase 6 Git handoff and retrospective. Pass the active protocol and applicable
-   constraints to each specialist. Block on missing mandatory checks.
+4. Phase 3 runs panda-test → panda-execute per eligible slice. Pass protocol and
+   limits onward. Phase 4 requires explicit panda-craft quality review and all
+   triggered checks. Block unknown impact. UI needs rendered panda-design and
+   accessibility panda-test proof on this build. Justify exclusions. Phase 5
+   covers docs and release, Phase 6 Git handoff and retrospective.
 
 A material specification change invalidates both gates. Return to discovery.
 A material plan change alone reopens Gate 2. Preserve approvals for cosmetic
-fixes. Reverify corrections and reassess changed risks.
+fixes only when meaning is unchanged. Record both revision IDs and why
+they are equivalent alongside the original approval source, scope and revision.
+Even a one-digit acceptance threshold change is material. Specification
+changes take precedence over simultaneous plan edits. If impact is uncertain,
+pause affected work until evidence resolves it. Reverify corrections and
+reassess changed risks independently of approval preservation.

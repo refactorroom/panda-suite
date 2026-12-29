@@ -17,9 +17,10 @@ explicitly superseded plans.
 
 ## How it works
 
-Plan coordinates new plans and substantive revisions directly. Brainstorm tests
-assumptions and Impact traces downstream effects. Invoke Craft explicitly for composition.
-For a defect, Plan also uses Debugger.
+Plan checks assumptions, compares options and traces downstream effects
+without loading or dispatching peers. For a defect, it reproduces the symptom
+and traces the cause when possible. If you explicitly selected Craft to
+coordinate the work, Plan returns the plan to Craft once.
 
 If the cause remains uncertain, the plan identifies the investigation that can
 resolve it and blocks repairs that depend on the answer. Independent work can
@@ -111,6 +112,9 @@ Include ordered tasks, dependencies, file locations, acceptance criteria and
 verification per task. Preserve existing callers. Save docs/approval-plan.md;
 do not implement the feature.
 ```
+
+Plan writes the requested plan and stops. This request leaves Craft
+inactive and gives no permission to implement the feature.
 
 ### Small change, one task
 

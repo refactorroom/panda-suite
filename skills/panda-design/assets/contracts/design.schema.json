@@ -1,0 +1,409 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "version": {
+      "enum": [
+        "1.0"
+      ]
+    },
+    "product": {
+      "type": "object",
+      "properties": {
+        "category": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "users": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "density": {
+          "enum": [
+            "compact",
+            "comfortable",
+            "spacious"
+          ]
+        }
+      },
+      "required": [
+        "category",
+        "users",
+        "density"
+      ],
+      "additionalProperties": false
+    },
+    "design": {
+      "type": "object",
+      "properties": {
+        "language": {
+          "enum": [
+            "swiss",
+            "material-3",
+            "apple-inspired",
+            "fluent-inspired",
+            "carbon-inspired",
+            "ant",
+            "atlassian",
+            "polaris-inspired",
+            "editorial",
+            "neo-brutalism",
+            "minimalist",
+            "enterprise-data",
+            "public-service",
+            "custom-brand"
+          ]
+        },
+        "theme": {
+          "enum": [
+            "system",
+            "light",
+            "dark",
+            "high-contrast"
+          ]
+        }
+      },
+      "required": [
+        "language",
+        "theme"
+      ],
+      "additionalProperties": false
+    },
+    "implementation": {
+      "type": "object",
+      "properties": {
+        "framework": {
+          "enum": [
+            "react",
+            "next",
+            "vite"
+          ]
+        },
+        "component_library": {
+          "enum": [
+            "mui",
+            "shadcn",
+            "custom"
+          ]
+        },
+        "styling": {
+          "type": "string",
+          "pattern": "\\S"
+        }
+      },
+      "required": [
+        "framework",
+        "component_library",
+        "styling"
+      ],
+      "additionalProperties": false
+    },
+    "foundations": {
+      "type": "object",
+      "properties": {
+        "typography": {
+          "type": "object",
+          "properties": {
+            "family": {
+              "type": "string",
+              "pattern": "\\S"
+            },
+            "scale": {
+              "type": "string",
+              "pattern": "\\S"
+            }
+          },
+          "required": [
+            "family",
+            "scale"
+          ],
+          "additionalProperties": false
+        },
+        "colors": {
+          "type": "object",
+          "properties": {
+            "strategy": {
+              "type": "string",
+              "pattern": "\\S"
+            },
+            "accent": {
+              "type": "string",
+              "pattern": "\\S"
+            }
+          },
+          "required": [
+            "strategy",
+            "accent"
+          ],
+          "additionalProperties": false
+        },
+        "shape": {
+          "type": "object",
+          "properties": {
+            "radius": {
+              "type": "string",
+              "pattern": "\\S"
+            }
+          },
+          "required": [
+            "radius"
+          ],
+          "additionalProperties": false
+        },
+        "elevation": {
+          "type": "object",
+          "properties": {
+            "strategy": {
+              "type": "string",
+              "pattern": "\\S"
+            }
+          },
+          "required": [
+            "strategy"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "typography",
+        "colors",
+        "shape",
+        "elevation"
+      ],
+      "additionalProperties": false
+    },
+    "tokens": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "layout": {
+      "type": "object",
+      "properties": {
+        "navigation": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "viewports": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 1000000
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "navigation",
+        "viewports"
+      ],
+      "additionalProperties": false
+    },
+    "components": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "\\S"
+      },
+      "minItems": 0,
+      "uniqueItems": true
+    },
+    "ux": {
+      "type": "object",
+      "properties": {
+        "navigation": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "feedback": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "forms": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "responsive": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "flows": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "minItems": 0,
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "navigation",
+        "feedback",
+        "forms",
+        "responsive",
+        "flows"
+      ],
+      "additionalProperties": false
+    },
+    "accessibility": {
+      "type": "object",
+      "properties": {
+        "target": {
+          "enum": [
+            "WCAG-2.2-AA"
+          ]
+        },
+        "keyboard": {
+          "enum": [
+            "required"
+          ]
+        },
+        "reduced_motion": {
+          "enum": [
+            "required"
+          ]
+        }
+      },
+      "required": [
+        "target",
+        "keyboard",
+        "reduced_motion"
+      ],
+      "additionalProperties": false
+    },
+    "quality": {
+      "type": "object",
+      "properties": {
+        "minimum_score": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "block_critical_failures": {
+          "enum": [
+            true
+          ]
+        },
+        "visual_regression": {
+          "enum": [
+            "enabled",
+            "disabled"
+          ]
+        },
+        "rationale": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "max_repair_iterations": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 3
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "verification": {
+      "type": "object",
+      "properties": {
+        "revision": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "environment": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "visual": {
+          "type": "object",
+          "properties": {
+            "baseline": {
+              "type": "string",
+              "pattern": "\\S"
+            },
+            "tolerance": {
+              "type": "string",
+              "pattern": "\\S"
+            },
+            "masks": {
+              "type": "string",
+              "pattern": "\\S"
+            }
+          },
+          "required": [
+            "baseline",
+            "tolerance",
+            "masks"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "revision",
+        "environment"
+      ],
+      "additionalProperties": false
+    },
+    "exceptions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "rule": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "scope": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "reason": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "approval": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "expires": {
+            "type": "string",
+            "pattern": "\\S"
+          }
+        },
+        "required": [
+          "rule",
+          "scope",
+          "reason",
+          "approval",
+          "expires"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 0,
+      "uniqueItems": true
+    },
+    "extensions": {
+      "type": "object"
+    }
+  },
+  "required": [
+    "version",
+    "product",
+    "design",
+    "implementation",
+    "foundations",
+    "tokens",
+    "layout",
+    "components",
+    "ux",
+    "accessibility"
+  ],
+  "additionalProperties": false
+}

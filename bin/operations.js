@@ -2,9 +2,17 @@
 const path = require('node:path');
 const fs = require('node:fs');
 const { directory, exists, validName, sourceRoot, equal } = require('./inventory');
-const { readRaw, parseState, verifyInstalled, stateName, lockName, journalName } = require('./state');
+const {
+  readRaw,
+  parseState,
+  verifyInstalled,
+  stateName,
+  lockName,
+  journalName,
+} = require('./state');
 const { previous, doctor } = require('./recovery');
 const { transact } = require('./transactions');
+const pins = require('./selection-lock');
 const { select } = require('./profiles');
 
 function run(options) {
@@ -27,52 +35,107 @@ function run(options) {
   if ((rollback || options.command === 'update') && !exists(dest))
     throw Error('No managed state: ' + dest);
   if (exists(locked) || exists(journal)) throw Error('Locked or interrupted. Run doctor: ' + dest);
-  if (!options.dryRun) {
+  const stateFile = path.join(dest, stateName);
+  const raw = readRaw(stateFile);
+  if (raw === null && (rollback || options.command === 'update'))
+    throw Error('No managed state: ' + dest);
+  const state = parseState(raw);
+  verifyInstalled(dest, state);
+  const prior = state.previous ? previous(dest, state) : null;
+  const session = rollback ? null : (options.selection ?? pins.open(options));
+  const guard = () => {
+    if (session) pins.unchanged(session);
+  };
+  let plan, names;
+  const refresh = [];
+  if (rollback) {
+    if (!prior) throw Error('No previous managed generation');
+    names = Object.keys(state.skills);
+    if (Object.keys(prior.prior.skills).some((n) => !names.includes(n)))
+      throw Error('Invalid prior selection');
+    console.log('Restore previous selection:', Object.keys(prior.prior.skills).join(', '));
+  } else {
+    plan = session.active ? pins.plan(session, options, state, refresh) : floating(options, state, refresh);
+    if (refresh.length) plan.refresh = refresh;
+    for (const name of plan.add) if (exists(path.join(dest, name))) plan.conflicts.push(name);
+    if (!options.quiet && (options.dryRun || options.writeLock || options.repin))
+      console.log(JSON.stringify({ destination: dest, ...plan }));
+    if (plan.conflicts.length) throw Error('Skill already exists: ' + plan.conflicts.join(', '));
+    if (options.approvedPlan && JSON.stringify(plan) !== options.approvedPlan)
+      throw Error('Managed selection changed. Preview again.');
+    names = [...plan.add, ...plan.replace];
+  }
+  guard();
+  if (
+    !options.dryRun &&
+    (rollback || names.length || refresh.length || (plan.lock && plan.lock.action !== 'retain'))
+  ) {
     fs.mkdirSync(dest, { recursive: true });
     fs.mkdirSync(locked);
+    try {
+      if (exists(journal)) throw Error('Interrupted transaction: ' + journal);
+      if (readRaw(stateFile) !== raw) throw Error('Managed state changed. Preview again.');
+      verifyInstalled(dest, state);
+      if (prior) previous(dest, state);
+      guard();
+      if (names.length || refresh.length || rollback)
+        transact(dest, raw, state, names, rollback ? prior : null, prior, guard, refresh);
+      if (plan?.lock) {
+        try {
+          const committed = readRaw(stateFile);
+          pins.publish(session, plan.lock, () => {
+            if (readRaw(stateFile) !== committed) throw Error('Managed state changed.');
+            const installed = parseState(committed);
+            verifyInstalled(dest, installed);
+            if (installed.previous) previous(dest, installed);
+            return installed;
+          });
+        } catch (error) {
+          throw Error(
+            'Managed installation complete. Project lock incomplete. Preserve edits and preview again. ' +
+              error.message,
+          );
+        }
+      }
+    } finally {
+      fs.rmdirSync(locked);
+    }
   }
-  try {
-    if (exists(journal)) throw Error('Interrupted transaction: ' + journal);
-    const raw = readRaw(path.join(dest, stateName));
-    if (raw === null && (rollback || options.command === 'update'))
-      throw Error('No managed state: ' + dest);
-    const state = parseState(raw);
-    verifyInstalled(dest, state);
-    const prior = state.previous ? previous(dest, state) : null;
-    if (rollback) {
-      if (!prior) throw Error('No previous managed generation');
-      const names = Object.keys(state.skills);
-      if (Object.keys(prior.prior.skills).some((n) => !names.includes(n)))
-        throw Error('Invalid prior selection');
-      console.log('Restore previous selection:', Object.keys(prior.prior.skills).join(', '));
-      if (!options.dryRun) transact(dest, raw, state, names, prior, prior);
-      return;
-    }
-    const available = fs
-      .readdirSync(sourceRoot)
-      .filter((n) => validName(n) && exists(path.join(sourceRoot, n, 'SKILL.md')))
-      .sort();
-    const plan = select(options, available, state);
-    const expected = require('./skill-inventory.json');
-    for (const name of plan.add) if (exists(path.join(dest, name))) plan.conflicts.push(name);
-    plan.replace = plan.replace.filter((name) => {
-      if (!expected[name]) throw Error('No inventory: ' + name);
-      if (!equal(expected[name], state.skills[name].files)) return true;
-      plan.retain.push(name);
-      return false;
-    });
-    for (const name of plan.retain) {
-      if (!available.includes(name)) console.log('Skipped ' + name + ': absent from package; retained');
-    }
-    if (options.dryRun) console.log(JSON.stringify({ destination: dest, ...plan }));
-    if (plan.conflicts.length) throw Error('Skill already exists: ' + plan.conflicts.join(', '));
-    const names = [...plan.add, ...plan.replace];
-    if (options.dryRun || !names.length) return;
-    transact(dest, raw, state, names, null, prior);
+  if (rollback) {
+    const config = require('./project-config');
+    const info = config.health(dest, Object.keys(prior.prior.skills));
+    if (!['absent', 'not-applicable'].includes(info.status))
+      console.log('Project files preserved.', config.summary(info));
+    const lock = pins.health(dest, prior.prior);
+    if (!['absent', 'not-applicable'].includes(lock.status))
+      console.log('Project files preserved.', pins.summary(lock));
+  } else if (!options.dryRun) {
     for (const n of names) console.log((plan.add.includes(n) ? 'Installed ' : 'Updated ') + n);
-    console.log('Panda Suite ' + require('../package.json').version);
-  } finally {
-    if (!options.dryRun) fs.rmdirSync(locked);
+    for (const name of refresh) console.log('Refreshed version ' + name);
+    if (names.length || refresh.length) console.log('Panda Suite ' + require('../package.json').version);
+    if (plan.lock) console.log('Project lock:', plan.lock.action);
   }
+  return plan;
+}
+
+function floating(options, state, refresh) {
+  const available = fs
+    .readdirSync(sourceRoot)
+    .filter((n) => validName(n) && exists(path.join(sourceRoot, n, 'SKILL.md')))
+    .sort();
+  const plan = select(options, available, state);
+  const expected = require('./skill-inventory.json');
+  plan.replace = plan.replace.filter((name) => {
+    if (!expected[name]) throw Error('No inventory: ' + name);
+    if (!equal(expected[name], state.skills[name].files)) return true;
+    if (state.skills[name].installedVersion !== require('../package.json').version) refresh.push(name);
+    plan.retain.push(name);
+    return false;
+  });
+  for (const name of plan.retain) {
+    if (!available.includes(name))
+      console.log('Skipped ' + name + ': absent from package; retained');
+  }
+  return plan;
 }
 module.exports = { run };

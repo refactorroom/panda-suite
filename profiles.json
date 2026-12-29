@@ -56,11 +56,15 @@
         "buddhist-method",
         "panda-clean",
         "panda-cognitive",
+        "panda-correct",
         "panda-craft",
+        "panda-design",
+        "panda-examine",
         "panda-perf",
         "panda-release",
         "panda-setup",
-        "panda-skill-lab"
+        "panda-skill-lab",
+        "panda-verify-bootstrap"
       ]
     }
   }

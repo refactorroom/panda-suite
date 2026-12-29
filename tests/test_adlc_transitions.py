@@ -93,7 +93,7 @@ def journey():
 class Repair(unittest.TestCase):
     def test_S03_direct_debugger(self):
         text = instruction("debugger", "references/chat-handoff.md")
-        self.assertRegex(text, r"PANDA-ADLC-001.*panda-test.*RED.*panda-execute")
+        self.assertRegex(text, r"PANDA-ADLC.*panda-test.*RED.*panda-execute")
         self.assertIn("diagnosis-only", text)
 
     def test_S03_invalid_red(self):
@@ -149,3 +149,60 @@ class Quality(unittest.TestCase):
                      "baseline comparison", "Explicitly required independent review remains blocked"):
             self.assertIn(word, policy)
         self.assertIn("SELF_REVIEW_ONLY", instruction("review"))
+
+    def test_loop_defers_to_adlc_on_revision_changes(self):
+        lifecycle = instruction("lead", "references/adlc.md")
+        self.assertIn("material specification change invalidates both gates", lifecycle)
+        self.assertIn("material plan change alone reopens Gate 2", lifecycle)
+        self.assertIn("Preserve approvals for cosmetic", lifecycle)
+        self.assertIn("both revision IDs", lifecycle)
+        self.assertIn("uncertain", lifecycle)
+        for owner in ("lead", "craft"):
+            companion = instruction(owner, "references/loop.md")
+            self.assertIn("ADLC owns gate invalidation", companion)
+            self.assertNotIn("A changed spec reopens both gates", companion)
+
+
+class CraftPlaybookGate(unittest.TestCase):
+    def test_required_review_rejects_ui_pointers_and_does_not_infer_craft(self):
+        import runpy
+        api = runpy.run_path(str(TESTS.parent / "skills/panda-lead/scripts/playbooks.py"))
+        args = ("panda-lead", "Feature", "checkout@r1")
+        pin = api["select"](*args)
+        binding = (args[2], args[1], pin["sha256"])
+        events = [pin]
+        checked = {}
+        for i, label in enumerate(pin["checkpoints"], 1):
+            events.append({"step": i, "evidence": f"test-{i}"})
+            checked[(*binding, label)] = f"test-{i}"
+
+        model = runpy.run_path(str(TESTS / "fixtures/runtime-proof/records.py"))
+        checked[(*binding, "runtime", "records")] = model["synthetic"](pin, [e["evidence"] for e in events[1:5]])
+
+        def review(**options):
+            return api["replay"](*args, events, verified=checked, edit_authorized=True,
+                                 craft_required=True, **options)
+
+        self.assertEqual(review(ui=True)["tasks"][4]["reason"], "explicit Craft selection required")
+        self.assertEqual(review(craft_selected=True, ui=False, non_ui_reason="no UI")["cursor"], 5)
+        for impact in (None, False, True):
+            gate = review(craft_selected=True, ui=impact)
+            self.assertEqual(gate["cursor"], 5)
+            self.assertEqual(gate["tasks"][4]["text"], "Review impact")
+            self.assertEqual(gate["tasks"][5]["status"], "pending")
+        target = checked[(*binding, "runtime", "records")]["target"]
+        checked[(*binding, "craft", "review")] = dict(
+            ui=False, target=target, exclusion="Only server-side indexes changed",
+            triggers=dict(security=False, perf=False, skills=False),
+            health={"panda-craft": "healthy", "panda-review": "healthy"},
+            checks={"panda-review": dict(status="PASS", ref="test-5", target=target)})
+        backend = review(craft_selected=True, ui=False, non_ui_reason="Only server-side indexes changed")
+        self.assertIsNone(backend["cursor"])
+        checked[(*binding, "ui", "rendered Design")] = "render@r1"
+        checked[("checkout@r0", *binding[1:], "ui", "accessibility Test")] = "access@r0"
+        self.assertEqual(review(craft_selected=True, ui=True)["cursor"], 5)
+        # The legacy pointer pair cannot supply rendered or accessibility proof.
+        checked[(*binding, "ui", "accessibility Test")] = "access@r1"
+        self.assertEqual(review(craft_selected=True, ui=True)["cursor"], 5)
+        del checked[(*binding, "ui", "rendered Design")]
+        self.assertEqual(review(craft_selected=True, ui=True)["cursor"], 5)

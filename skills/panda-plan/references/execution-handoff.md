@@ -11,28 +11,11 @@ pending release checks from implementation blockers.
 - For review only, chat-only plans or a request to omit execution discussion, respect
   the boundary. Give the requested assessment or plan without a mode menu.
   Honor explicit pauses and changes to scope.
-- If execution is already authorized, follow the agreed sequence and mode
-  without seeking approval again. Pass only eligible work to execution.
-  Never substitute a different mode silently or restart a completed stage.
-- For a saved plan awaiting approval with eligible work, end the user-facing
-  reply with a review request and the next step. Include it even if the plan
-  already contains a handoff. “Do not implement” bars edits. It still allows
-  a review request and future mode options unless the user rules those out.
-  Keep a chosen mode without another menu. Otherwise explain available modes
-  and their costs, then recommend one based on task dependencies and risk.
+- Preserve authorization and the requested mode as handoff data. Give the next
+  eligible unit and acceptance check. Return to the caller without dispatch.
+  A saved plan grants no permission. Never edit source or tests here.
 
-**Native** uses the current session to implement and a fresh whole-change
-reviewer when available and permitted. **Subagent-driven** requires permitted
-delegation, fresh implementers and task reviewers, then a separate final
-reviewer. This adds context and review overhead per task. Offer it only when supported and allowed.
-
-For this saved-plan handoff, give a usable request naming the plan, eligible scope and recommended mode.
-For example, “Use panda-execute in native mode for T4 in the linked plan.”
-Do not estimate duration without evidence. Saving a plan or choosing a mode
-alone never authorizes implementation. Plan itself makes no source or test
-edits and works without Lead.
-
-## Active PANDA-ADLC-001 full lifecycle
+## Active PANDA-ADLC full lifecycle
 
 These constraints take precedence over ordinary saving and execution defaults.
 Before Gate 1 do not plan or write files, except for a separately approved
@@ -58,11 +41,11 @@ Protect prior records, ignore rules and sensitive data. Never auto-commit.
 After Gate 2 only, record progress and decisions. Preserve skipped wording
 with a separate reason. Skips cannot satisfy mandatory conditions.
 
-Require panda-git isolation, passing mandatory baseline and resolved blockers.
+Require evidence of Git isolation, passing mandatory baseline and resolved blockers.
 Present the ordered plan and evidence. Stop for explicit user confirmation of
 Gate 2 even with prior implementation intent. No source or test edits until then.
 
-For active PANDA-LOOP-001 select only slices with satisfied hard dependencies.
-Advance an independent eligible slice or state the blocker. Preserve expand,
+For active PANDA-LOOP select only slices with satisfied hard dependencies.
+Identify an independent eligible slice or state the blocker. Preserve expand,
 migrate and contract stages, proving consumer migration and rollback before
 removal. Retain inapplicable steps verbatim with the reason and evidence.

@@ -1,0 +1,41 @@
+{
+  "schema_version": 2,
+  "non_goals": [
+    "Implementation",
+    "Publication"
+  ],
+  "access": "read-only",
+  "read_paths": [
+    "src/orders"
+  ],
+  "owns_paths": [],
+  "principles": [
+    "P1",
+    "P3",
+    "P5",
+    "P7"
+  ],
+  "evidence": [
+    "commands-and-exits",
+    "file-lines",
+    "unknowns"
+  ],
+  "max_tokens": 4000,
+  "max_turns": 8,
+  "escalation": "Return the blocker to the coordinator without expanding scope",
+  "role": "review",
+  "goal": "Check T1 on the supplied revision",
+  "constraints": [
+    "Use the supplied revision only"
+  ],
+  "file_pointers": [
+    "src/orders/index.py"
+  ],
+  "done_check": "Return findings with lines and exits",
+  "stop_conditions": [
+    "budget",
+    "scope-change",
+    "missing-input",
+    "denial"
+  ]
+}

@@ -1,6 +1,8 @@
 ---
 name: panda-perf
-description: Investigate performance and memory bottlenecks, algorithmic complexity, redundant queries or N+1 patterns, and query plans; produce evidence-backed optimization diffs and validate behavior and resource trade-offs. Gate writes.
+description: Diagnose CPU, memory, query plans and N+1 bottlenecks. Verify optimization diffs against behavior and resource costs. Gate writes.
+tier: discipline
+disable-model-invocation: false
 metadata:
   invocation_mode: hybrid
   profile: full
@@ -77,14 +79,15 @@ language, database, peer skill, or custom runtime is required.
 
 ## Output and completion
 
-Deliver scope/workload, ranked bottlenecks with file/line and causal cost evidence,
-confidence (Measured, Code-supported, or Hypothesis), baseline limits, concrete
-optimization diffs, preserved behavior and resource trade-offs, actual tests and
-before/after results, and remaining checks. Report units and samples honestly;
-estimated planner costs are not elapsed milliseconds. Include memory/query impact
-when material and rollback implications for applied changes.
+Report workload, ranked costs with file/line evidence, confidence (Measured,
+Code-supported or Hypothesis), limits, diffs, invariants, resource trade-offs,
+checks, before/after samples with units and rollback. Include relevant memory
+and query effects. Planner costs are not milliseconds.
 
-An analysis is complete when the bottleneck and patch can be assessed against
-evidence and invariants. An applied optimization is complete when the scoped
-change is verified or its unresolved limits are explicit. Handoffs carry workload,
-measurements, assumptions, patch status, unrun checks, and authorization.
+For incident recovery compare equivalent windows against the agreed
+threshold. Report counts, elapsed time and sustained recovery. Missing
+health evidence blocks rollout.
+
+Complete analysis needs enough evidence to assess the bottleneck and
+patch. Verify applied changes or state unresolved limits. Hand off workload,
+measurements, assumptions, patch status, unrun checks and authorization.

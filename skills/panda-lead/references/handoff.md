@@ -1,63 +1,57 @@
 # Context handoff
 
-Use this only when moving between activities. Pass a concise summary and paths,
-not the full conversation or every loaded skill.
+Pass goal, owner, criteria, stable task IDs, sourced facts vs inference,
+artifacts, revisions, logs, checks, decisions, constraints, exclusions,
+progress, gaps, blockers, next action, completion and remaining limits.
+Mark unknowns. Separate read, edit and external grants. Recheck sources and instructions. Replace stale evidence and update
+dependents. Pause material scope or risk decisions. Continue independent work.
 
-- **Objective and owner:** requested outcome, acceptance criteria and the activity accountable for delivery.
-- **Facts:** verified observations and their source locations; separate inference.
-- **Artifacts:** current revision or diff, plan and stable task IDs, logs and test results.
-- **Decisions:** agreed contracts and constraints, including non-goals.
-- **Unknowns:** missing evidence or unresolved decisions that affect next work.
-- **Next action:** first eligible task, its completion condition and remaining time, tool or retry budget when specified. State unknown budgets rather than inventing limits.
-- **Authorization:** exact allowed changes and explicit restrictions. Preserve
-  investigation-only requests and distinguish local edits from external actions.
+## Authorized delegation
 
-For a simple in-session transition, a short paragraph is enough. When findings
-invalidate a prior artifact, mark it superseded and update the dependent work;
-do not continue from a stale plan. Pause only affected work when a material
-scope/requirement/risk decision needs the user. Continue independent useful work.
+Honor native mode. Record unit, attempt, fresh worker ID, base SHA, branch,
+worktree, result and proof. Never recycle identities across units, retries or
+reviews. Resume only expensive in-flight work for recorded necessity with matching
+owned edits or a live process handle. Never resume reviews.
 
-Carry completed/remaining work, actual verification, and blockers. Distinguish read-only analysis, task-authorized workspace edits, and explicitly authorized consequential operations. The receiver verifies critical current state before acting; current source, tool results, and user instructions override a stale summary. No persistent state service is required.
+Serialize allocation. Give each parallel or modifying worker a unique branch
+and worktree from the pinned base. Reject collisions and drift. Reconcile
+effects before retry. Test combined tips in isolation before accepting.
+Keep dirty, live, cancelled, conflicting or uncertain trees. Report paths,
+owners and blockers. Only remove owned, stopped, clean, verified integrated
+worktrees with permission. Never force. Without isolation or host support
+use safe native serial work. Block unavailable independent review.
+
+Optional Git guard: scripts/isolation.py.
 
 ## Active ADLC state
 
-Keep this logical record in context or existing artifacts. Use task_id,
-classification (trivial, bounded, full), phase (0–6), status (PENDING,
-IN_PROGRESS, AWAITING_APPROVAL, BLOCKED, PARTIALLY_VERIFIED, VERIFIED,
-HANDOFF_READY), nullable spec_revision, plan_revision and revision.
-Carry approvals with source and scope, acceptance_criteria, evidence,
-blockers with resume conditions, authorization, evidence_classification,
-decision_forks, domain_terms, slices, audit_paths and final_verification.
-Record review_spec and review_quality separately. Use null for an absent
-data_shape, active_slice, checkpoint or retrospective. Never expand permissions.
+Keep task_id, classification (trivial, bounded, full), phase (0–6), status
+(PENDING, IN_PROGRESS, AWAITING_APPROVAL, BLOCKED, PARTIALLY_VERIFIED,
+VERIFIED, HANDOFF_READY), nullable spec_revision, plan_revision and revision.
+Carry sourced scoped approvals, acceptance_criteria, evidence, blockers with
+resume conditions, authorization, evidence_classification, decision_forks,
+domain_terms, slices, audit_paths and final_verification. Separate review_spec
+and review_quality. Use null for absent data_shape, active_slice, checkpoint
+or retrospective. Never expand permissions.
 
-## Continuity and closure under ADLC
+Before interruption or context exhaustion checkpoint objective, spec and plan
+paths and revisions, phase, approvals, completed and active slices, blocker,
+last check, next safe command if known, branch and limits. On resume reconcile drift, verify approvals and refresh evidence. Checkpoints grant nothing. Optional recovery aid — panda-cognitive.
 
-Before interruption or context exhaustion emit a checkpoint with objective,
-specification and plan paths and revisions, phase, approvals, completed and
-active slices, blocker, last relevant check, next safe command if known,
-worktree or branch and authorization limits. On resume inspect the workspace,
-reconcile drift, verify approvals and refresh evidence before continuing the
-first eligible activity. A checkpoint grants no authority. Use panda-cognitive
-for recovery when helpful.
+At Phase 6 coordinate panda-git for current evidence and an unpublished PR draft with
+scope, spec, impact, checks, compatibility, migration, limits and rollback.
+Offer retention, PR, local merge or specific discard. Preserve pending approval.
+For non-trivial work record a retrospective with risk, cause, prevention, evidence and follow-up.
+Consider tests, terms, ADRs, guidance, evaluations or simplification. Explain
+inaction and separate unrelated ideas.
 
-At Phase 6 coordinate panda-git for current repository evidence, an unpublished
-PR draft with scope, specification, impact, verification, compatibility, migration,
-limitations and rollback, and options to retain work, create a PR, merge locally
-or discard specific work. Keep the branch unchanged pending authorization.
+Under PANDA-LOOP serialize dependent writes. Recheck predecessor before append.
+Reject stale writers and retain both records. Observe before acceptance or
+correction. Recheck eligibility after correction. Stop on exhaustion. Reconcile
+blocks, escalations and interruptions. Link reassessments to invalidated verdicts.
+Trace requirements and decisions to plan hash, task, criterion, revision,
+evidence and findings. Keep gaps and pending approvals visible.
 
-For non-trivial bugs and features record a retrospective covering observed
-risk or failure, cause, prevention opportunity, evidence and follow-up. Consider
-permanent regression coverage, glossary or ADR, repository guidance, skill
-evaluation or simplification. Explain when no further prevention is needed.
-Record unrelated improvements without implementing them.
-
-For active PANDA-LOOP-001 serialize dependent writes. Check the predecessor
-immediately before appending. Reject a stale writer and preserve both records.
-Only eligible authorized work runs. Observe before accepting or correcting.
-Require fresh eligibility after correction. Exhaustion stops redispatch.
-Blocked, escalated or interrupted work must reconcile before eligibility.
-Material invalidation opens a new assessment linked to the old verdict.
-
-For review, link requirement and decision locations to plan hash, task, criterion,
-revision, evidence and findings. Preserve missing links and pending approvals.
+At withdrawal and reactivation retain obstacle, consumed and remaining attempts,
+last observation, predecessor and pending effects. Revalidate task, protocols
+and grants. Never infer new budget. Reconcile unknown effects before replay.

@@ -61,12 +61,15 @@
     ],
     "loads": {
       "SKILL.md": {
+        "references/product-choices.md": "Only for product prioritization read [product choices](references/product-choices.md).",
         "references/adr.md": "For public contracts, persistence, dependencies or cross-boundary shifts, link or propose an [ADR](references/adr.md). Skip trivial edits.",
         "references/principles.md": "For contested trade-offs apply [P1–P8](references/principles.md).",
         "references/spike.md": "For uncertain competing designs propose a [bounded spike](references/spike.md). Execution needs authorization."
       }
     },
-    "excluded": {}
+    "excluded": {
+      "scripts/priority.py": "optional read-only calculation for the product example"
+    }
   },
   "panda-clean": {
     "copies": [],
@@ -101,20 +104,38 @@
     "copies": [
       "plan-graph.md",
       "principles.md",
-      "worker-contract.md"
+      "worker-contract.md",
+      "_principles/diff.md",
+      "_principles/subtract.md",
+      "_principles/domain.md",
+      "_principles/edge.md",
+      "_principles/behavior.md",
+      "_principles/artifact.md",
+      "_principles/crash.md",
+      "_principles/context.md"
     ],
     "loads": {
       "SKILL.md": {
-        "references/acceptance.md": "Before delivery reconcile each criterion and disclose gaps using [acceptance](references/acceptance.md).",
-        "references/adlc.md": "v1.1.0-draft.1, read the [active protocol](references/adlc.md) first.",
-        "references/loop.md": "apply the [loop companion](references/loop.md) alongside the active ADLC.",
-        "references/plan-graph.md": "For graph work follow [ready batches](references/plan-graph.md). Never merge before shared verification.",
+        "references/acceptance.md": "Reconcile [acceptance](references/acceptance.md). Stop on success or exhausted",
+        "references/adlc.md": "read the [active protocol](references/adlc.md) first.",
+        "references/loop.md": "For LOOP, apply the [loop companion](references/loop.md) next.",
+        "references/plan-graph.md": "For graph work follow [ready batches](references/plan-graph.md). Verify before merge.",
         "references/principles.md": "For contested trade-offs apply [P1–P8](references/principles.md).",
-        "references/storage.md": "On every permitted local task follow [storage checks](references/storage.md)",
-        "references/worker-contract.md": "Before permitted delegation validate the [worker brief](references/worker-contract.md). Never expand authority or delegate recursively."
+        "references/storage.md": "On every permitted local task apply [storage checks](references/storage.md)",
+        "references/worker-contract.md": "Validate the [worker brief](references/worker-contract.md) before permitted",
+        "references/_principles/diff.md": "Wider diff or wrapper",
+        "references/_principles/subtract.md": "Extra layer",
+        "references/_principles/domain.md": "Invalid states",
+        "references/_principles/edge.md": "External input",
+        "references/_principles/behavior.md": "Brittle test",
+        "references/_principles/artifact.md": "Proxy evidence",
+        "references/_principles/crash.md": "Interrupted write",
+        "references/_principles/context.md": "Bulk evidence"
       }
     },
-    "excluded": {}
+    "excluded": {
+      "agents/openai.yaml": "distribution metadata or provenance"
+    }
   },
   "panda-debugger": {
     "copies": [],
@@ -122,7 +143,7 @@
       "SKILL.md": {
         "references/backend-evidence.md": "For a frontend issue with an accessible application, read [the browser investigation guide](references/frontend-browser.md) and use the available browser tools to observe the real page. For a backend issue that crosses storage, queues, or services, read [the backend evidence guide](references/backend-evidence.md). If access is unavailable, state which checks could not be performed instead of claiming a full runtime investigation.",
         "references/causal-evidence.md": "failed repair, read [causal evidence](references/causal-evidence.md). Even in",
-        "references/chat-handoff.md": "[chat handoff](references/chat-handoff.md). For a confirmed cause, route an",
+        "references/chat-handoff.md": "For a confirmed cause return the [chat handoff](references/chat-handoff.md).",
         "references/frontend-browser.md": "For a frontend issue with an accessible application, read [the browser investigation guide](references/frontend-browser.md) and use the available browser tools to observe the real page. For a backend issue that crosses storage, queues, or services, read [the backend evidence guide](references/backend-evidence.md). If access is unavailable, state which checks could not be performed instead of claiming a full runtime investigation.",
         "references/investigation-guide.md": "Read [the investigation guide](references/investigation-guide.md) when the defect involves multiple layers, transactions, asynchronous work, or conflicting evidence. It contains phase gates and examples of how to separate observations from inferences.",
         "references/report-template.md": "Use [the report template](references/report-template.md) for a substantial investigation. Keep each section concise and mark unavailable evidence explicitly. For a small bug, compress the presentation while preserving the causal trace, confidence level, verification status, and remaining risk."
@@ -149,6 +170,63 @@
       "tests/scenarios/transaction-failure.md": "executable or fixture"
     }
   },
+  "panda-design": {
+    "copies": [],
+    "loads": {
+      "SKILL.md": {
+        "assets/contracts/README.md": "Load only for assets → contracts",
+        "references/adapters/mui/README.md": "Load only for references → adapters → mui",
+        "references/adapters/next/README.md": "Load only for references → adapters → next",
+        "references/adapters/react/README.md": "Load only for references → adapters → react",
+        "references/adapters/shadcn/README.md": "Load only for references → adapters → shadcn",
+        "references/adapters/vite/README.md": "Load only for references → adapters → vite",
+        "references/components/form.md": "Load only for references → components → form",
+        "references/components/table.md": "Load only for references → components → table",
+        "references/foundations/README.md": "Load only for references → foundations",
+        "references/languages/ant.md": "Load only for references → languages → ant",
+        "references/languages/apple-inspired.md": "Load only for references → languages → apple-inspired",
+        "references/languages/atlassian.md": "Load only for references → languages → atlassian",
+        "references/languages/carbon-inspired.md": "Load only for references → languages → carbon-inspired",
+        "references/languages/custom-brand.md": "Load only for references → languages → custom-brand",
+        "references/languages/editorial.md": "Load only for references → languages → editorial",
+        "references/languages/enterprise-data.md": "Load only for references → languages → enterprise-data",
+        "references/languages/fluent-inspired.md": "Load only for references → languages → fluent-inspired",
+        "references/languages/material-3.md": "Load only for references → languages → material-3",
+        "references/languages/minimalist.md": "Load only for references → languages → minimalist",
+        "references/languages/neo-brutalism.md": "Load only for references → languages → neo-brutalism",
+        "references/languages/polaris-inspired.md": "Load only for references → languages → polaris-inspired",
+        "references/languages/public-service.md": "Load only for references → languages → public-service",
+        "references/languages/swiss.md": "Load only for references → languages → swiss",
+        "references/patterns/index.json": "Load only for references → patterns → index.json",
+        "references/workflows/examples/README.md": "Load only for references → workflows → examples",
+        "references/workflows/migration/README.md": "Load only for references → workflows → migration",
+        "references/workflows/routing/README.md": "Load only for references → workflows → routing",
+        "references/workflows/ux/README.md": "Load only for references → workflows → ux",
+        "references/workflows/validation/README.md": "Load only for references → workflows → validation"
+      }
+    },
+    "excluded": {
+      "assets/contracts/component.schema.json": "Machine input or executable, loaded by the harness or used as a fixture",
+      "assets/contracts/design.schema.json": "Machine input or executable, loaded by the harness or used as a fixture",
+      "assets/contracts/evidence.schema.json": "Machine input or executable, loaded by the harness or used as a fixture",
+      "assets/contracts/example/ContactForm.json": "Machine input or executable, loaded by the harness or used as a fixture",
+      "assets/contracts/example/DataTable.json": "Machine input or executable, loaded by the harness or used as a fixture",
+      "assets/contracts/example/contract.json": "Machine input or executable, loaded by the harness or used as a fixture",
+      "assets/contracts/example/evidence.json": "Machine input or executable, loaded by the harness or used as a fixture",
+      "assets/contracts/example/review.json": "Machine input or executable, loaded by the harness or used as a fixture",
+      "assets/contracts/example/tokens.json": "Machine input or executable, loaded by the harness or used as a fixture",
+      "assets/contracts/flow.schema.json": "Machine input or executable, loaded by the harness or used as a fixture",
+      "assets/contracts/tokens.schema.json": "Machine input or executable, loaded by the harness or used as a fixture",
+      "assets/evaluators/rubric.json": "Machine input or executable, loaded by the harness or used as a fixture",
+      "references/adapters/mui/map.cjs": "Machine input or executable, loaded by the harness or used as a fixture",
+      "references/adapters/shadcn/map.cjs": "Machine input or executable, loaded by the harness or used as a fixture",
+      "references/workflows/routing/route.cjs": "Machine input or executable, loaded by the harness or used as a fixture",
+      "scripts/contract.mjs": "Machine input or executable, loaded by the harness or used as a fixture",
+      "scripts/evaluate.mjs": "Machine input or executable, loaded by the harness or used as a fixture",
+      "scripts/harness.mjs": "Machine input or executable, loaded by the harness or used as a fixture",
+      "scripts/resolve.mjs": "Machine input or executable, loaded by the harness or used as a fixture"
+    }
+  },
   "panda-evaris": {
     "copies": [],
     "loads": {
@@ -157,6 +235,24 @@
       }
     },
     "excluded": {}
+  },
+  "panda-examine": {
+    "copies": [
+      "adr.md",
+      "glossary.md",
+      "domain_memory.py"
+    ],
+    "loads": {
+      "SKILL.md": {
+        "references/glossary.md": "For terms follow [context checks](references/glossary.md).",
+        "references/adr.md": "For settled trade-offs follow [ADR checks](references/adr.md)."
+      }
+    },
+    "excluded": {
+      "agents/openai.yaml": "distribution metadata or provenance",
+      "scripts/decisions.py": "optional offline replay executable",
+      "scripts/domain_memory.py": "optional domain record executable"
+    }
   },
   "panda-execute": {
     "copies": [
@@ -171,15 +267,15 @@
     "loads": {
       "SKILL.md": {
         "references/adr.md": "For public contracts, persistence, dependencies or cross-boundary shifts, link or propose an [ADR](references/adr.md). Skip trivial edits.",
-        "references/failure-recovery.md": "Under active PANDA-ADLC-001 read [execution gates](references/failure-recovery.md)",
+        "references/failure-recovery.md": "Under active PANDA-ADLC read [execution gates](references/failure-recovery.md)",
         "references/glossary.md": "If a glossary exists flag touched naming drift by context using [term checks](references/glossary.md).",
         "references/issue-sync.md": "For requested [issue sync](references/issue-sync.md) default to read-only comparison.",
-        "references/plan-graph.md": "For graph work follow [ready batches](references/plan-graph.md). Never merge before shared verification.",
+        "references/plan-graph.md": "For eligibility consult [ready batches](references/plan-graph.md). Return the result without advancing.",
         "references/principles.md": "For contested trade-offs apply [P1–P8](references/principles.md).",
         "references/resume.md": "On fresh-session recovery use [checkpoint checks](references/resume.md). Never inherit commands or authority.",
-        "references/subagent-execution.md": "[subagent execution](references/subagent-execution.md). Otherwise disclose the",
-        "references/verification.md": "For each task follow the verification loop and failure rules in [verification](references/verification.md).",
-        "references/worker-contract.md": "Before permitted delegation validate the [worker brief](references/worker-contract.md). Never expand authority or delegate recursively."
+        "references/subagent-execution.md": "For a delegated unit see [worker limits](references/subagent-execution.md).",
+        "references/verification.md": "Verify the assigned unit against its acceptance criteria.",
+        "references/worker-contract.md": "Check a supplied worker brief without dispatch."
       }
     },
     "excluded": {}
@@ -196,6 +292,7 @@
       }
     },
     "excluded": {
+      "scripts/inspect_index.py": "optional read-only comparison of a reviewed patch and index",
       "README.md": "distribution metadata or provenance"
     }
   },
@@ -217,21 +314,42 @@
     "copies": [
       "principles.md",
       "resume.md",
-      "worker-contract.md"
+      "worker-contract.md",
+      "_principles/diff.md",
+      "_principles/subtract.md",
+      "_principles/domain.md",
+      "_principles/edge.md",
+      "_principles/behavior.md",
+      "_principles/artifact.md",
+      "_principles/crash.md",
+      "_principles/context.md"
     ],
     "loads": {
       "SKILL.md": {
-        "references/adlc.md": "v1.1.0-draft.1, read the [active protocol](references/adlc.md) first.",
-        "references/handoff.md": "under ADLC use the [checkpoint and retrospective](references/handoff.md).",
-        "references/loop.md": "apply the [loop companion](references/loop.md) alongside the active ADLC.",
+        "references/adlc.md": "read the [active protocol](references/adlc.md) first.",
+        "references/handoff.md": "Pass a compact [handoff](references/handoff.md) at transitions.",
+        "references/loop.md": "For LOOP, apply the [loop companion](references/loop.md) next.",
+        "references/playbooks.md": "For coordinated work lock the [playbook](references/playbooks.md) first.",
         "references/principles.md": "For contested trade-offs apply [P1–P8](references/principles.md).",
-        "references/resume.md": "On fresh-session recovery use [checkpoint checks](references/resume.md). Never inherit commands or authority.",
-        "references/routes.md": "For routing by deliverable, including direct assistance, use [routes](references/routes.md).",
-        "references/routing.md": "the requested deliverable. If routes overlap, consult [routing decisions](references/routing.md)",
-        "references/worker-contract.md": "Before permitted delegation validate the [worker brief](references/worker-contract.md). Never expand authority or delegate recursively."
+        "references/resume.md": "On recovery use [checkpoint checks](references/resume.md). Never inherit authority.",
+        "references/routes.md": "Choose required disciplines from [routes](references/routes.md). Verify origin.",
+        "references/routing.md": "Resolve overlap via [routing](references/routing.md).",
+        "references/worker-contract.md": "Default to native. Validate the [worker brief](references/worker-contract.md)",
+        "references/_principles/diff.md": "Wider diff or wrapper",
+        "references/_principles/subtract.md": "Extra layer",
+        "references/_principles/domain.md": "Invalid states",
+        "references/_principles/edge.md": "External input",
+        "references/_principles/behavior.md": "Brittle test",
+        "references/_principles/artifact.md": "Proxy evidence",
+        "references/_principles/crash.md": "Interrupted write",
+        "references/_principles/context.md": "Bulk evidence"
       }
     },
-    "excluded": {}
+    "excluded": {
+      "agents/openai.yaml": "distribution metadata or provenance",
+      "scripts/isolation.py": "optional read-only Git executable",
+      "scripts/playbooks.py": "optional read-only checklist renderer and replay checker"
+    }
   },
   "panda-learn": {
     "copies": [],
@@ -273,14 +391,15 @@
       "glossary.md",
       "issue-sync.md",
       "plan-graph.md",
-      "principles.md"
+      "principles.md",
+      "domain_memory.py"
     ],
     "loads": {
       "SKILL.md": {
-        "references/adr.md": "For public contracts, persistence, dependencies or cross-boundary shifts, link or propose an [ADR](references/adr.md). Skip trivial edits.",
+        "references/adr.md": "For settled trade-offs follow [ADR checks](references/adr.md).",
         "references/dependencies.md": "For branches, contradictions or revisions use [dependency checks](references/dependencies.md).",
-        "references/execution-handoff.md": "For active PANDA-ADLC-001 read [gate rules](references/execution-handoff.md)",
-        "references/glossary.md": "If a glossary exists flag touched naming drift by context using [term checks](references/glossary.md).",
+        "references/execution-handoff.md": "For active PANDA-ADLC read [gate rules](references/execution-handoff.md)",
+        "references/glossary.md": "For terms follow [context checks](references/glossary.md).",
         "references/issue-sync.md": "For requested [issue sync](references/issue-sync.md) default to read-only comparison.",
         "references/plan-graph.md": "New executable plans require the [task graph](references/plan-graph.md) alongside checkboxes.",
         "references/planning.md": "For new or revised plans apply all six evidence, dependency and verification steps in [planning](references/planning.md).",
@@ -290,7 +409,9 @@
         "references/saving-plans.md": "When saving under `.panda-suite` in Git, follow [saving plans](references/saving-plans.md) to verify ignore coverage and preserve tracked files and the index."
       }
     },
-    "excluded": {}
+    "excluded": {
+      "scripts/domain_memory.py": "optional domain record executable"
+    }
   },
   "panda-red": {
     "copies": [],
@@ -325,7 +446,8 @@
       "scripts/case_core.py": "executable or fixture",
       "scripts/commands.py": "executable or fixture",
       "scripts/red.py": "executable or fixture",
-      "scripts/scan.py": "executable or fixture"
+      "scripts/scan.py": "executable or fixture",
+      "agents/openai.yaml": "distribution metadata or provenance"
     }
   },
   "panda-refactor": {
@@ -338,7 +460,7 @@
         "references/modes.md": "For the editing limits of a requested mode see [modes](references/modes.md).",
         "references/principles.md": "For contested trade-offs apply [P1–P8](references/principles.md).",
         "references/saved-plan.md": "When saving a refactor plan, follow [saved plan rules](references/saved-plan.md).",
-        "references/specialist-routing.md": "When choosing or loading optional specialist guidance, use [specialist routing](references/specialist-routing.md). Refactor can run independently."
+        "references/specialist-routing.md": "For advisory alternatives see [specialist routing](references/specialist-routing.md). Refactor can run independently."
       }
     },
     "excluded": {}
@@ -348,7 +470,9 @@
     "loads": {
       "SKILL.md": {}
     },
-    "excluded": {}
+    "excluded": {
+      "agents/openai.yaml": "distribution metadata or provenance"
+    }
   },
   "panda-requirements": {
     "copies": [
@@ -357,11 +481,14 @@
     ],
     "loads": {
       "SKILL.md": {
+        "references/product-acceptance.md": "Only for product outcome decisions read [product acceptance](references/product-acceptance.md).",
         "references/glossary.md": "For terminology work offer the [glossary](references/glossary.md) without automatic creation.",
         "references/principles.md": "For contested trade-offs apply [P1–P8](references/principles.md)."
       }
     },
-    "excluded": {}
+    "excluded": {
+      "scripts/conversion.py": "optional read-only calculation for the product example"
+    }
   },
   "panda-research": {
     "copies": [
@@ -385,7 +512,9 @@
         "references/principles.md": "For contested trade-offs apply [P1–P8](references/principles.md)."
       }
     },
-    "excluded": {}
+    "excluded": {
+      "scripts/feedback.py": "optional offline check of host-verified review records"
+    }
   },
   "panda-security": {
     "copies": [],
@@ -395,6 +524,7 @@
         "assets/findings.schema.json": "When the associated findings.schema procedure needs detail",
         "references/agent-security.md": "[agent/skill/MCP security](references/agent-security.md),",
         "references/audit-guide.md": "certification. Read [audit guidance](references/audit-guide.md) for category",
+        "references/compliance.md": "For privacy or licence checks read [evidence and escalation](references/compliance.md).",
         "references/harness-security.md": "[verification harnesses and Panda integrations](references/harness-security.md),",
         "references/reporting.md": "use the [reporting contract](references/reporting.md) and versioned schema. An audit",
         "references/supply-chain.md": "[supply chain and CI/CD](references/supply-chain.md), and",
@@ -405,28 +535,46 @@
   },
   "panda-setup": {
     "copies": [
-      "glossary.md"
+      "glossary.md",
+      "_principles/diff.md",
+      "_principles/subtract.md",
+      "_principles/domain.md",
+      "_principles/edge.md",
+      "_principles/behavior.md",
+      "_principles/artifact.md",
+      "_principles/crash.md",
+      "_principles/context.md"
     ],
     "loads": {
       "SKILL.md": {
-        "references/agent-harness.md": "selected host file per [agent harness](references/agent-harness.md).",
+        "references/agent-harness.md": "5. Reconcile AGENTS.md and selected host files per [agent harness](references/agent-harness.md).",
         "references/combined-projects.md": "When the associated combined projects procedure needs detail",
-        "references/discovery-and-versions.md": "files accurately. Use [discovery and versions](references/discovery-and-versions.md).",
-        "references/gitignore-and-artifacts.md": "6. **Configure ignore rules** per [gitignore and artifacts](references/gitignore-and-artifacts.md):",
-        "references/glossary.md": "For terminology work offer the [glossary](references/glossary.md) without automatic creation.",
-        "references/readiness.md": "7. **Verify and report** per [readiness](references/readiness.md). Run the",
-        "references/stack-discovery.md": "follow [stack discovery](references/stack-discovery.md) to find its official",
-        "references/stack-notes.md": "For a matching stack or several applications in one repository, consult [stack notes](references/stack-notes.md) alongside current official sources.",
+        "references/discovery-and-versions.md": "Follow [discovery and versions](references/discovery-and-versions.md).",
+        "references/gitignore-and-artifacts.md": "6. Follow [Git ignores](references/gitignore-and-artifacts.md). Preserve rules",
+        "references/glossary.md": "Offer the [glossary](references/glossary.md) for terminology without creating it.",
+        "references/operations.md": "Only for container, infrastructure or CI authoring or requested upgrades read [operations](references/operations.md).",
+        "references/readiness.md": "7. Verify [readiness](references/readiness.md) through actual install, build,",
+        "references/stack-discovery.md": "3. Follow [stack discovery](references/stack-discovery.md) and matching",
+        "references/stack-notes.md": "[stack notes](references/stack-notes.md) per application. Verify runtime",
         "references/stacks/go-fiber.md": "When the associated go fiber procedure needs detail",
         "references/stacks/nextjs.md": "When the associated nextjs procedure needs detail",
         "references/stacks/node-fastify.md": "When the associated node fastify procedure needs detail",
         "references/stacks/python-fastapi.md": "When the associated python fastapi procedure needs detail",
         "references/stacks/react-vite.md": "When the associated react vite procedure needs detail",
-        "references/stacks/vue-vite.md": "When the associated vue vite procedure needs detail"
+        "references/stacks/vue-vite.md": "When the associated vue vite procedure needs detail",
+        "references/_principles/diff.md": "Wider diff or wrapper",
+        "references/_principles/subtract.md": "Extra layer",
+        "references/_principles/domain.md": "Invalid states",
+        "references/_principles/edge.md": "External input",
+        "references/_principles/behavior.md": "Brittle test",
+        "references/_principles/artifact.md": "Proxy evidence",
+        "references/_principles/crash.md": "Interrupted write",
+        "references/_principles/context.md": "Bulk evidence"
       }
     },
     "excluded": {
-      "README.md": "distribution metadata or provenance"
+      "README.md": "distribution metadata or provenance",
+      "agents/openai.yaml": "distribution metadata or provenance"
     }
   },
   "panda-simplify": {
@@ -462,7 +610,8 @@
       "SKILL.md": {
         "references/adr.md": "For public contracts, persistence, dependencies or cross-boundary shifts, link or propose an [ADR](references/adr.md). Skip trivial edits.",
         "references/glossary.md": "For terminology work offer the [glossary](references/glossary.md) without automatic creation.",
-        "references/specification.md": "[specification structure](references/specification.md) when producing a substantial"
+        "references/service-contracts.md": "Only for API or schema decisions read [service contracts](references/service-contracts.md).",
+        "references/specification.md": "[specification structure](references/specification.md). Omit irrelevant sections."
       }
     },
     "excluded": {}
@@ -471,7 +620,8 @@
     "copies": [],
     "loads": {
       "SKILL.md": {
-        "references/focused-mutation.md": "For a specific fault-detection question, consult [focused mutation](references/focused-mutation.md)."
+        "references/focused-mutation.md": "For a specific fault-detection question, consult [focused mutation](references/focused-mutation.md).",
+        "references/formal.md": "For high-risk concurrency, leases or state transitions, optionally use [bounded invariant checks](references/formal.md)."
       }
     },
     "excluded": {}
@@ -487,5 +637,27 @@
       }
     },
     "excluded": {}
+  },
+  "panda-verify-bootstrap": {
+    "copies": [],
+    "loads": {
+      "SKILL.md": {}
+    },
+    "excluded": {
+      "agents/openai.yaml": "distribution metadata or provenance",
+      "scripts/bootstrap.cjs": "optional offline generator",
+      "scripts/drift.cjs": "approved drift replay",
+      "scripts/run.cjs": "trusted local replay executable"
+    }
+  },
+  "panda-correct": {
+    "copies": [],
+    "loads": {
+      "SKILL.md": {}
+    },
+    "excluded": {
+      "agents/openai.yaml": "distribution metadata or provenance",
+      "scripts/guard.py": "optional trusted regression replay"
+    }
   }
 }

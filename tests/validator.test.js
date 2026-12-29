@@ -39,6 +39,7 @@ test('offline packed CLI validates without a system Python', (t) => {
     { cwd: tmp, env },
   );
   if (!process.env.PANDA_VALIDATOR_BUILD) {
+    assert.notEqual(process.env.PANDA_VALIDATOR_REQUIRED, '1', 'PANDA_VALIDATOR_BUILD is required');
     t.diagnostic('No packaged runtime supplied. Only absent-component and Node-only checks ran.');
     return;
   }
@@ -50,6 +51,15 @@ test('offline packed CLI validates without a system Python', (t) => {
     process.platform + '-' + process.arch,
   );
   fs.cpSync(process.env.PANDA_VALIDATOR_BUILD, bundle, { recursive: true });
+  const doctor = () =>
+    JSON.parse(
+      execFileSync(
+        process.execPath,
+        [cli, 'doctor', '--destination', path.join(tmp, 'installed'), '--json'],
+        { cwd: tmp, env, encoding: 'utf8' },
+      ),
+    ).data.validator;
+  assert.deepEqual(doctor().artifacts, { plan: [1, 2], worker: [1, 2], checkpoint: [1] });
   const write = (name, data) =>
     fs.writeFileSync(path.join(tmp, name), typeof data === 'string' ? data : JSON.stringify(data));
   write('scripts.py', 'raise Exception("must not load")');
@@ -107,7 +117,201 @@ test('offline packed CLI validates without a system Python', (t) => {
   assert.equal(run(worker, 1), 'invalid');
   write('brief.json', { ...brief, access: 'write', owns_paths: brief.read_paths });
   assert.equal(run(worker, 1), 'invalid');
+  // Run the checkout reader with the fixture's isolated interpreter and dependencies.
+  // The consumer still sees only the packed CLI and an empty executable search path.
+  function parity(args, expected) {
+    const source = JSON.parse(
+      execFileSync(
+        path.join(bundle, 'bin/python3.12'),
+        [
+          '-I',
+          '-S',
+          '-B',
+          '-c',
+          'import sys,runpy; sys.path[:0]=sys.argv[1:3]; sys.argv=sys.argv[3:]; runpy.run_path(sys.argv[0],run_name="__main__")',
+          path.join(bundle, 'deps'),
+          process.cwd(),
+          path.resolve('validator/run.py'),
+          args[0],
+          tmp,
+          args[1],
+          args[3] ?? '',
+        ],
+        { cwd: bundle, env, encoding: 'utf8' },
+      ),
+    );
+    assert.equal(source.status, expected);
+    assert.equal(run(args, expected === 'ok' ? 0 : 1), source.status);
+    assert.deepEqual(report.data, source.data);
+  }
+  const duplicate = (obj) => '{"schema_version":1,' + JSON.stringify(obj).slice(1);
+  const hash = (value) => require('node:crypto').createHash('sha256').update(value).digest('hex');
+  const v2 = require('./fixtures/plans/diamond-v2.json');
+  const review = require('./fixtures/workers/review.json');
+  for (const [g, b] of [
+    [graph, brief],
+    [v2, review],
+  ]) {
+    const text =
+      g.tasks
+        .map((task) => '- [ ] ' + task.id + ' — ' + task.title + '\n  ' + task.acceptance.join(' '))
+        .join('\n') +
+      '\n## Task graph\n```json\n' +
+      JSON.stringify(g) +
+      '\n```';
+    write('plan.md', text.replace(JSON.stringify(g), duplicate(g)));
+    parity(plan, 'invalid');
+    write('plan.md', text);
+    parity(plan, 'ok');
+    if (g === v2) {
+      const manual = structuredClone(g);
+      manual.tasks[0].verify_cmd = null;
+      manual.tasks[0].acceptance_check = {
+        kind: 'manual',
+        action: 'Read the receipt',
+        expected: 'ID matches',
+      };
+      const manualText = text
+        .replace(JSON.stringify(g), JSON.stringify(manual))
+        .replace(
+          '  A1\n',
+          '  A1\n  Manual action: Read the receipt\n  Manual expected: ID matches\n',
+        );
+      write('plan.md', manualText);
+      parity(plan, 'ok');
+      write('plan.md', manualText.replace('Manual expected: ID matches', 'Manual expected: Paid'));
+      parity(plan, 'invalid');
+      write('plan.md', text);
+    }
+    const parent = {
+      access: 'read-only',
+      read_paths: ['src'],
+      owns_paths: [],
+      max_tokens: 4000,
+      max_turns: 8,
+      step_worker: false,
+      final_reviewer: true,
+    };
+    if (g === v2) {
+      Object.assign(parent, {
+        project_roles: require('./fixtures/roles/project.json').roles,
+        user_roles: require('./fixtures/roles/user.json').roles,
+        host_controls: { reasoning: ['unlimited'] },
+      });
+    }
+    write('parent.json', parent);
+    const first = g.tasks[0];
+    const taskBrief =
+      g === v2
+        ? {
+            ...b,
+            goal: first.title,
+            done_check: first.acceptance[0] + ' passes',
+            read_paths: first.owns_paths,
+            file_pointers: ['src/a/receipt.json'],
+          }
+        : b;
+    write('brief.json', duplicate(taskBrief));
+    parity(worker, 'invalid');
+    write('brief.json', { ...taskBrief, max_tokens: 4001 });
+    parity(worker, 'invalid');
+    write('brief.json', { ...taskBrief, access: 'write', owns_paths: first.owns_paths });
+    parity(worker, 'invalid');
+    write('brief.json', JSON.stringify(taskBrief).padEnd(2001));
+    parity(worker, 'invalid');
+    write('brief.json', JSON.stringify(taskBrief).padEnd(1401));
+    parity(worker, 'ok');
+    assert.equal(report.diagnostics[0].code, 'BRIEF_BUDGET');
+    write('brief.json', taskBrief);
+    parity(worker, 'ok');
+    if (g === v2) {
+      assert.equal(report.data.role, 'review');
+      assert.equal(report.data.source, 'user');
+      assert.deepEqual(report.data.effective, { reasoning: 'unlimited', model: null });
+      assert.match(report.data.reasons.model, /host default/);
+      assert.equal(report.data.max_tokens, parent.max_tokens);
+      write('parent.json', { ...parent, user_roles: { review: { reasoning: 'invalid' } } });
+      parity(worker, 'invalid');
+    }
+
+    // The test owner supplies the observation. Never run commands from a plan.
+    const file = 'src/a/receipt.json';
+    fs.rmSync(path.join(tmp, file), { force: true });
+    fs.mkdirSync(path.join(tmp, 'src/a'), { recursive: true });
+    const receipt = JSON.stringify({ id: 'order-42' });
+    write(file, receipt);
+    assert.equal(JSON.parse(fs.readFileSync(path.join(tmp, file))).id, 'order-42');
+    const state = {
+      ...snapshot,
+      plan_hash: hash(text),
+      completed: [first.id],
+      modified_files: [{ path: file, kind: 'added', before: null, after: hash(receipt) }],
+      evidence: [{ ...snapshot.evidence[0], task: first.id, location: file }],
+    };
+    write('state.json', duplicate(state));
+    parity(checkpoint, 'invalid');
+    write('state.json', state);
+    parity(checkpoint, 'ok');
+    write(file, '{}');
+    parity(checkpoint, 'invalid');
+    write(file, receipt);
+    write('plan.md', text + '\n');
+    parity(checkpoint, 'invalid');
+    write('plan.md', text);
+    parity(checkpoint, 'ok');
+    if (g === v2) {
+      const resumed = execFileSync(
+        path.join(bundle, 'bin/python3.12'),
+        [
+          '-I',
+          '-S',
+          '-B',
+          '-c',
+          `
+import sys, json
+from pathlib import Path
+sys.path[:0] = ["deps", "."]
+from scripts.checkpoint import reconcile
+from scripts.validate_plan_dag import parse_plan, frontier
+root = Path(sys.argv[1])
+graph = parse_plan((root / "plan.md").read_text(), root=root)
+record = json.loads((root / "state.json").read_text())
+current = dict(graph=graph, project_verified=True, scope_verified=True, passes=["A"],
+               base_revision=None, decisions=[], plan_hash=sys.argv[2],
+               modified_files=json.loads(sys.argv[3]))
+pending, reopened, blocked = reconcile(record, current)
+done = set(record["completed"]) - set(reopened)
+print(json.dumps([frontier(graph, done, [], blocked, 2),
+                  reconcile(record, dict(current, passes=[]))[1]]))
+`,
+          tmp,
+          hash(text),
+          JSON.stringify(state.modified_files),
+        ],
+        { cwd: bundle, env, encoding: 'utf8' },
+      );
+      assert.deepEqual(JSON.parse(resumed), [['B', 'C'], ['A']]);
+    }
+  }
+  const metadata = JSON.parse(fs.readFileSync(path.join(bundle, 'runtime.json')));
+  for (const change of [{ platform: 'wrong' }, { version: '0.0.0' }, { readers: null }, { dependencies: {} }]) {
+    fs.writeFileSync(path.join(bundle, 'runtime.json'), JSON.stringify({ ...metadata, ...change }));
+    assert.equal(run(plan, 2), 'unavailable');
+  }
+  fs.writeFileSync(path.join(bundle, 'runtime.json'), JSON.stringify(metadata));
+  for (const name of ['scripts/worker_roles.py', 'tests/schemas/plan-v2.schema.json']) {
+    const file = path.join(bundle, name);
+    const contents = fs.readFileSync(file);
+    fs.unlinkSync(file);
+    assert.equal(run(plan, 2), 'unavailable');
+    assert.equal(doctor().available, false);
+    fs.writeFileSync(file, '# stale');
+    assert.equal(run(plan, 2), 'unavailable');
+    fs.writeFileSync(file, contents);
+    assert.equal(run(plan, 0), 'ok');
+  }
   assert(!fs.existsSync(path.join(tmp, 'untrusted')));
   fs.writeFileSync(path.join(bundle, 'runtime.json'), '{}');
   assert.equal(run(plan, 2), 'unavailable');
+  t.diagnostic('PANDA_VALIDATOR_EXERCISED ' + process.platform + '-' + process.arch);
 });

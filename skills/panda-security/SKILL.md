@@ -1,6 +1,8 @@
 ---
 name: panda-security
-description: Audit application code, dependencies, CI/CD, Agent Skills, MCP integrations, and verification harnesses for security weaknesses; verify remediation with evidence-ranked findings and explicit coverage limits. Gate writes.
+description: Audit code, dependencies, CI/CD, Agent Skills, MCP and harnesses for security risks. Verify fixes and report coverage limits. Gate writes.
+tier: discipline
+disable-model-invocation: false
 metadata:
   invocation_mode: hybrid
   profile: security
@@ -11,9 +13,9 @@ metadata:
 # Panda Security
 
 Audit authorized source, configuration, dependencies, agent tooling or harnesses.
-Use Review for general correctness and Blue for defensive telemetry and public
+Suggest Review for correctness and Blue for telemetry and public
 threat intelligence. Keep audits separate from repairs and active testing.
-Use Skill Lab for skill effectiveness. No companion or scanner is required.
+Suggest Skill Lab for skill checks. No companion or scanner is required.
 
 ## Scope and modes
 
@@ -30,11 +32,12 @@ honor a requested comprehensive audit as `deep`.
 
 ## Inputs and workflow
 
-Use the requested diff/base or codebase scope, repository guidance, intended
-security boundaries, deployment context, lockfiles, agent/harness configuration
-and supplied audit reports. Discover languages and runtimes; do not assume a web app.
-Inspect available context before asking. State scope and unavailable evidence;
-an audit of selected files does not establish whole-system security.
+Inspect diff or codebase, project rules, trust boundaries, deployment,
+locks, agent and harness configuration and supplied reports before asking. Discover
+languages and runtimes. Report scope and gaps. Avoid whole-system claims
+from selected files.
+
+For privacy or licence checks read [evidence and escalation](references/compliance.md).
 
 1. **Map exposure.** Identify entry points, attacker-controlled input, identities,
    privilege checks, sensitive assets, and trust boundaries. For diffs, trace

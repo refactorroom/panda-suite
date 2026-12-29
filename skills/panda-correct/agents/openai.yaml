@@ -1,0 +1,6 @@
+interface:
+  display_name: "Panda Correct"
+  short_description: "Turn recurring mistakes into tested guards"
+  default_prompt: "Use $panda-correct to compare incidents and propose a guard without edits or execution."
+policy:
+  allow_implicit_invocation: false

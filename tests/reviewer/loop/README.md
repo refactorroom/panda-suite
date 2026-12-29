@@ -1,4 +1,4 @@
-# PANDA-LOOP-001 offline controls
+# PANDA-LOOP offline controls
 
 Use Python 3.12 with the repository test dependencies. From a trusted checkout
 run `python -m unittest discover -s tests -p 'test_loop*.py'`. These normalized

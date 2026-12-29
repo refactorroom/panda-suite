@@ -1,0 +1,7 @@
+# Task-first screen design
+
+Record observed users, goals, context, friction, business constraints and completion proof. Mark assumptions. Use the pattern index by task. Apply this common state contract to each selected row and specialize it in the flow record. Show why a result is empty and the next action. Announce loading without moving focus, retain prior content on failure and expose safe retry. Give every control a name, keyboard path, visible focus and non-color status. Use headings in task order, linked validation errors and text equivalents for charts.
+
+For approvals, see review.json. Record the service authorization result independently. A hidden control proves nothing. Filter, inspect evidence, confirm once and reconcile the receipt with the service before retrying any timeout. Preserve filters, restore focus to the triggering row or next result and announce success. Trap modal focus only while open. Keep drafts on cancellation or offline failure, identify partial results by ID and sanitize untrusted content. Never include sensitive values in errors or captures.
+
+Test 360 CSS px with touch and a details route, 768 with collapsible filters, 1440 with pointer and split detail. Adapt to content, container and zoom. Keep identity, status and primary action visible. Repeat with keyboard only, long translations, text scaling, reduced motion and both schemes. Verify target sizes, contrast, authentication alternatives and announcements manually. Automated axe results are one input.

@@ -1,0 +1,7 @@
+{
+  "permissions": {"contents": "read"},
+  "environment": {},
+  "container": {"user": 1001, "privileged": false, "mounts": []},
+  "infrastructure": {"action": "validate", "network": "none"},
+  "attempts": 3
+}

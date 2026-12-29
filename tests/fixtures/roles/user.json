@@ -1,0 +1,5 @@
+{
+  "roles": {
+    "review": {"reasoning": "unlimited", "model": "user-hint"}
+  }
+}

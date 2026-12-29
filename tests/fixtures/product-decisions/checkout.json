@@ -1,0 +1,56 @@
+{
+  "id": "checkout-01",
+  "source": "Synthetic planning exercise, not a forecast or approval",
+  "comparison": {
+    "capacity_days": 8,
+    "ready": ["address validation", "delivery quotes"],
+    "options": {
+      "no-change": {
+        "source": "Current flow, no incremental completions",
+        "value": 0, "delay": 0, "risk": "low", "confidence": "high",
+        "effort_days": [0, 0], "dependencies": []
+      },
+      "address-book": {
+        "source": "Synthetic returning shopper study",
+        "value": 80, "delay": 16, "risk": "medium", "confidence": "medium",
+        "effort_days": [5, 8], "dependencies": ["address validation"]
+      },
+      "address-hint": {
+        "source": "Synthetic study limited to inline address hints",
+        "value": 54, "delay": 10, "risk": "low", "confidence": "high",
+        "effort_days": [2, 3], "dependencies": ["address validation"]
+      },
+      "delivery-date": {
+        "source": "Synthetic shipping interviews",
+        "value": 42, "delay": 9, "risk": "low", "confidence": "medium",
+        "effort_days": [2, 3], "dependencies": ["delivery quotes"]
+      }
+    }
+  },
+  "capacity_after_leave": 3,
+  "handoff": {
+    "id": "REQ-17",
+    "choice": "address-hint",
+    "source": "checkout-01, capacity after leave, synthetic owner decision",
+    "scope": "Show a suggested correction to a guest who enters an invalid address. Keep the entered address until the guest accepts.",
+    "exclusions": ["address-book", "delivery-date", "saving guest addresses"],
+    "plan": {
+      "owner": "Checkout product lead",
+      "source": "Synthetic checkout events joined to the charge ledger",
+      "cohort": "Distinct guest checkout IDs shown an address hint",
+      "window": "First seven UTC days after rollout, measured at window close",
+      "numerator": "Eligible IDs with a paid order by window close",
+      "denominator": "All eligible IDs in the window",
+      "baseline_bps": 4000,
+      "target_bps": 4500,
+      "max_duplicate_charges": 0
+    },
+    "rule": "Ship only with complete telemetry, conversion at or above target and no duplicate charges. Stop on either breach. Hold unknowns for the owner."
+  },
+  "observation": {
+    "source": "Synthetic checkout events joined to the charge ledger",
+    "cohort": "Distinct guest checkout IDs shown an address hint",
+    "window": "First seven UTC days after rollout, measured at window close",
+    "complete": true, "eligible": 200, "converted": 90, "duplicate_charges": 0
+  }
+}

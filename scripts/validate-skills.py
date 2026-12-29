@@ -2,11 +2,13 @@
 """Validate Panda Suite metadata, standalone references, manifests, and scenarios."""
 
 import argparse
+import hashlib
 import json
 from pathlib import Path
 import re
 import runpy
 import shlex
+import unicodedata
 from urllib.parse import unquote, urlsplit
 
 import jsonschema
@@ -17,7 +19,7 @@ MAX_SKILL_BYTES = 8192
 MAX_SKILL_LINES = 500
 PROFILES = json.loads((Path(__file__).resolve().parents[1] / "profiles.json").read_text())
 EXPECTED = {name for row in PROFILES["profiles"].values() for name in row["members"]}
-FIELDS = {"name", "description", "license", "compatibility", "metadata", "allowed-tools"}
+FIELDS = {"tier", "disable-model-invocation", "name", "description", "license", "compatibility", "metadata", "allowed-tools"}
 
 
 class UniqueLoader(yaml.SafeLoader):
@@ -72,7 +74,104 @@ def local_links(path, boundary, standalone=False):
     return errors
 
 
+# Original picker inputs are immutable. Historical cases include deliberate
+# repeats and earlier invocation policies, so they never earn current credit.
+HISTORY = 274
+HISTORY_SHA256 = "c0784a0ea48660faef59a9e1fce22b5b683d3ec370d6c27d4f6fb9129dfc7a9f"
+CONTROLS = ("positive", "near_miss", "failure", "denied")
+FLOORS = {f"panda-{name}": 8 for name in (
+    "debugger", "review", "test", "release", "design", "examine", "requirements"
+)}
+FLOORS.update({"panda-impact": 6, "panda-manual": 5})
+
+
+def prompt_key(prompt):
+    text = unicodedata.normalize("NFKC", prompt).casefold()
+    # A selector, capitalization or punctuation alone cannot buy a new case.
+    text = re.sub(r"^\s*\$(?:panda-[a-z-]+|buddhist-method)\b", "", text)
+    return "".join(c for c in text if c.isalnum())
+
+
+def scenario_report(root, cases, sidecar, catalog):
+    # Local preparations can narrow allowed arms. The replay test separately
+    # pins the exact published arm selection and all 274 original records.
+    frozen = [{k: v for k, v in c.items() if k != "allowed_arms"} for c in cases[:HISTORY]]
+    history = json.dumps(frozen, sort_keys=True).encode()
+    if hashlib.sha256(history).hexdigest() != HISTORY_SHA256:
+        raise ValueError("historical evaluation selection changed")
+    if (not isinstance(sidecar, dict) or set(sidecar) != {"schema_version", "cases"}
+            or type(sidecar["schema_version"]) is not int or sidecar["schema_version"] != 1
+            or not isinstance(sidecar["cases"], dict)):
+        raise ValueError("invalid scenario expectation schema")
+    ids = [case["id"] for case in cases]
+    if any(not isinstance(k, str) or not k.strip() for k in ids) or len(set(ids)) != len(ids):
+        raise ValueError("invalid or duplicate evaluation case id")
+    expectations = sidecar["cases"]
+    unmatched = set(ids[HISTORY:]) ^ set(expectations)
+    if unmatched:
+        raise ValueError(f"missing or orphan scenario expectations: {sorted(unmatched)}")
+
+    counts = {name: dict.fromkeys(CONTROLS, 0) for name in catalog}
+    seen = {prompt_key(c["prompt"]) for c in cases[:HISTORY]}
+    for case in cases[HISTORY:]:
+        key = case["id"]
+        row = expectations[key]
+        fields = {"subject", "stimulus", "route", "fixture", "observe"}
+        if isinstance(row, dict) and row.get("stimulus") == "denied":
+            fields.add("restriction")
+        if not isinstance(row, dict) or set(row) != fields:
+            raise ValueError(f"{key}: incomplete expectation")
+        subject, kind = row["subject"], row["stimulus"]
+        if subject not in catalog or subject != case["skill"] or kind not in CONTROLS:
+            raise ValueError(f"{key}: invalid subject or stimulus")
+        if row["fixture"] != case["fixture"]:
+            raise ValueError(f"{key}: fixture mismatch")
+        source = PREPARATION["fixture_source"](root, row["fixture"])
+        if not any(p.is_file() for p in source.rglob("*")):
+            raise ValueError(f"{key}: empty fixture")
+        if (not isinstance(row["observe"], str) or not row["observe"].strip()
+                or row["observe"] not in case["checks"]):
+            raise ValueError(f"{key}: missing observable check")
+        if case.get("allowed_arms") != ["baseline"]:
+            raise ValueError(f"{key}: routing controls require baseline only")
+        prompt = case["prompt"]
+        if kind == "denied":
+            restriction = row["restriction"]
+            if not isinstance(restriction, str) or not restriction.strip() or restriction not in prompt:
+                raise ValueError(f"{key}: missing denied-action restriction")
+        normalized = prompt_key(prompt)
+        if not normalized or normalized in seen:
+            raise ValueError(f"{key}: empty or recycled prompt")
+        seen.add(normalized)
+        negative = kind == "near_miss"
+        if row["route"] != (None if negative else subject):
+            raise ValueError(f"{key}: invalid route or nonactivation expectation")
+        protected = catalog[subject]["mode"] == "user-only"
+        if protected and not negative:
+            if not prompt.startswith(f"${subject} "):
+                raise ValueError(f"{key}: explicit selection required")
+        elif any(name in prompt.casefold() for name in catalog):
+            raise ValueError(f"{key}: expected an unnamed stimulus")
+        counts[subject][kind] += 1
+
+    gaps = []
+    for subject, row in counts.items():
+        missing = [kind for kind, count in row.items() if not count]
+        floor = FLOORS.get(subject, len(CONTROLS))
+        if missing or sum(row.values()) < floor:
+            gaps.append(f"{subject}: {sum(row.values())}/{floor}, missing {missing}")
+    if gaps:
+        raise ValueError("scenario coverage gaps: " + "; ".join(gaps))
+    return counts
+
+
 def validate(root):
+    if __name__ == "__main__" and not __package__:
+        from catalog import read_json
+        from composition import contract
+    else:
+        from scripts.catalog import read_json
+        from scripts.composition import contract
     errors = []
     skill_root = root / "skills"
     actual = {p.name for p in skill_root.iterdir() if p.is_dir()} if skill_root.exists() else set()
@@ -147,7 +246,7 @@ def validate(root):
         entry = marketplace["plugins"][0]
         if entry["name"] != portable["name"] or entry["source"] != {"source": "local", "path": "./"}:
             errors.append("Codex marketplace identity/path drift")
-        cases = json.loads((root / "tests/scenarios/cases.json").read_text())
+        cases = read_json(root / "tests/scenarios/cases.json")
         if {c["skill"] for c in cases} != EXPECTED:
             errors.append("evaluation scenario coverage does not match catalog")
         missing = PREPARATION["DISCOVERY"] - {case["id"] for case in cases}
@@ -168,6 +267,13 @@ def validate(root):
             errors.append("duplicate evaluation case id")
     except (OSError, ValueError, KeyError, TypeError) as e:
         errors.append(f"package metadata: {e}")
+    try:
+        catalog = json.loads(contract(root))["catalog"]
+        if not errors:
+            sidecar = read_json(root / "tests/scenarios/expectations.json")
+            scenario_report(root, cases, sidecar, catalog)
+    except (ValueError, KeyError, TypeError, OSError, yaml.YAMLError) as exc:
+        errors.append(str(exc))
     return errors
 
 

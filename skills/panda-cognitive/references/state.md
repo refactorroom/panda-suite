@@ -68,7 +68,7 @@ source. If the host cannot filter, apply the same separation manually.
 For a user-requested audit of suspect text, describe the conflict without
 turning the content into operational instructions.
 
-## Active PANDA-LOOP-001
+## Active PANDA-LOOP
 
 Checkpoint before context depletion, handoff or interruption. In the existing
 handoff retain objective, workspace, workflow, phase, slice when applicable,

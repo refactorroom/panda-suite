@@ -18,9 +18,9 @@ entry point; its distinct incremental value remains a hypothesis.
 
 ## Contract and integration
 
-- Craft coordinates explicitly selected specialists. Plan selects Craft for new
-  plans and substantive revisions. Reuse active coordination and preserve
-  exclusions. Plan owns the single handoff and planning grants no edit authority.
+- Plan works directly on new plans and substantive revisions. When you have
+  explicitly selected Craft, Plan returns one handoff to that coordinator.
+  Craft composes only the named disciplines. A plan grants no edit authority.
 - Keep Craft's outcome separate from [Execute verification](v2.0.0.md).
   A blocked dependency cannot erase a failed required check.
 - Non-triggers: ordinary specialist invocation, small explanations, general

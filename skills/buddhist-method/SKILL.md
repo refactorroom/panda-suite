@@ -1,6 +1,8 @@
 ---
 name: buddhist-method
-description: Apply Buddhist work disciplines to verify claims, diagnose stubborn failures, recheck state, reconsider drafts, choose fixes over workarounds, and maintain discipline through long tasks or pushback.
+description: Apply Buddhist work disciplines to check claims, diagnose failures, reconsider decisions and maintain focus under pressure.
+tier: discipline
+disable-model-invocation: false
 license: MIT
 ---
 

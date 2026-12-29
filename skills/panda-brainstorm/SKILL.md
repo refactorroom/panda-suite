@@ -1,6 +1,8 @@
 ---
 name: panda-brainstorm
-description: Explore product or engineering ideas when the problem, constraints, assumptions, or choice of approach still needs clarification before committing to a solution. No implicit edits.
+description: Explore ideas, clarify assumptions and compare engineering or product options before deciding. No implicit edits.
+tier: discipline
+disable-model-invocation: false
 metadata:
   invocation_mode: model-allowed
   profile: architect
@@ -25,54 +27,45 @@ plan or a focused code explanation does not need this workflow.
 
 ## Inputs and workflow
 
-Inspect available evidence before asking. When a missing fact matters, state
-a conditional conclusion if useful. Ask a focused question only when proceeding
-on an assumption would mislead.
+Inspect evidence first. If a conditional answer would mislead, ask for the
+missing fact that would change it.
 
-1. **Understand the goal.** Identify who has the problem, the real task they
-   struggle with, and the outcome that would make a difference. Separate a
-   proposed solution (“microservice”) from the need (“manager decisions”).
-2. **Identify constraints.** Establish current behavior, goals and non-goals,
-   existing capabilities, operational limits, and business or UX obligations.
-3. **Test the deciding premise.** Separate facts, assumptions and unknowns.
-   Which premise would change the choice if false? Look for contrary evidence
-   and a competing explanation. Name an observation that distinguishes them.
-   A preference can constrain the decision. Confidence alone proves no cause.
-4. **Compare alternatives.** Check existing coverage before proposing a new
-   capability. Consider keeping, extending or simplifying what exists. Compare
-   viable options on the same relevant criteria, such as user outcome, effort,
-   operating risk and business fit. Avoid invented costs, timelines or benefits.
-5. **Check reversibility.** Identify what rollback restores and what persists,
-   such as lost data or commitments. Offer a smaller reversible inquiry when
-   uncertainty matters. Say what it could resolve and what would remain unknown.
-   Only for consequential or hard-to-reverse decisions, describe a hypothetical
-   failure, an observable early warning and a mitigation that limits harm.
-6. **Challenge the preferred option.** Give the strongest credible objection
-   to the choice you actually favor. Explain how it affects the trade-off.
-   If you change direction, check the objection against the new choice too.
-7. **Recommend a direction.** Connect the choice to the goal and decisive
-   evidence. Identify the finding that would favor another option. If challenged,
-   recheck the premise. Explain why the choice stands under pressure alone.
-   Revise it when evidence defeats the premise, distinguishing a demonstrated
-   problem from an unproven remedy.
+1. Identify the affected user, task and desired outcome behind a proposed
+   solution. Separate the need from the suggested architecture.
+2. Establish current behavior, constraints, non-goals, existing capabilities
+   and business, UX and operating obligations.
+3. Separate facts, assumptions and unknowns. Test the deciding premise against
+   contrary evidence and a competing explanation. Give a distinguishing
+   observation. Preference can constrain a choice but cannot establish cause.
+4. Consider keeping, extending or simplifying what exists. Compare options on
+   consistent criteria including outcome, effort, operating risk and business
+   fit. Never invent costs, timelines or benefits.
+5. Explain what rollback restores and what persists. Offer a smaller reversible
+   inquiry with its limits. For consequential or hard-to-reverse choices only,
+   give a failure scenario, early warning and mitigation.
+6. Address the strongest objection to your recommendation. Explain its effect
+   on the trade-off. Repeat if the choice changes.
+7. Connect the recommendation to the goal and evidence. Name a reversal
+   condition. On challenge retest the premise. Stand by sound evidence under
+   pressure, revise when contradicted and distinguish a proven problem from
+   an untested remedy.
+
+Only for product prioritization read [product choices](references/product-choices.md).
 
 ## Output and completion
 
-For substantial recommendations, make goals, non-goals, evidence, assumptions,
-alternatives, trade-offs, risks and open decisions easy to find. Use the requested
-format. Stop when the user can judge the choice or see which evidence is missing.
-
-Brainstorming is analysis. Do not implement, change source, perform external
-experiments with side effects, or generate an execution plan unless requested.
-If a later activity is requested, hand off the chosen direction, constraints,
-evidence, open decisions, and authorization. This skill works directly without
-Panda Lead or another installed skill.
+For substantial decisions show goals, non-goals, evidence, assumptions, options,
+trade-offs, risks and open decisions in the requested format. Stop when the
+choice or missing evidence is clear. Work independently. No implementation,
+source edits, external experiments with side effects or execution plans unless
+requested. For a requested handoff carry the choice, constraints, evidence,
+open decisions and authorization.
 
 ## Success discipline
 
 Kalāma: When a recommendation depends on an assumption, identify the evidence that would change it.
 
-Under active PANDA-LOOP-001 return verified terminology, remaining assumptions,
+Under active PANDA-LOOP return verified terminology, remaining assumptions,
 blocked decisions and the evidence needed to resolve them before Gate 1.
 
 Before decomposition test the premise against smaller existing options. Preserve explicit requirements. For consequential scope distinguish Must-Have (Now), Deferrable and Out-of-Scope.

@@ -31,7 +31,7 @@ def encode(value):
 
 def freeze():
     raw = PILOT.read_bytes()
-    if digest(raw) != "sha256:8e52f768c5a215d668442d8f2a876840f1cdd195743237c618a63aa36249c1ba":
+    if digest(raw) != "sha256:b9af12dcfd0b8048fbe793489bd18862166169fc22ea083a5d764a95368d2b76":
         raise ValueError("STALE_BINDING")
     pilot = json.loads(raw)
     cases = []

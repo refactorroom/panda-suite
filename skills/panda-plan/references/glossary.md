@@ -1,12 +1,13 @@
 # Contextual vocabulary
 
-Use the existing glossary. Offer docs/glossary.md only with document authorization.
-One row per context and stable ID. Record unknown translations or ownership as unknown.
+Resolve project glossary_path, existing convention, then GLOSSARY.md.
+One row per canonical code/type ID and context. Verify EN/TH equivalence.
+Give a one-sentence definition and locale-specific anti-synonyms.
 
 | ID | Bounded context | Owner | English | ไทย | Avoid (locale) | Definition | Source |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| ORD | Commerce | unknown | Order | คำสั่งซื้อ | request (en) | Purchase awaiting fulfillment | Example |
 
-Compare touched names only within the applicable context. Report the conflicting use,
-row and compatibility effect. Keep an external API spelling with an explicit mapping.
-Unsettled meanings block the affected interface only. Never create a glossary by default.
+Flag missing IDs or drift within the applicable context. Preserve API mappings.
+Block conflicting meanings there only. Draft inline pending explicit document
+authority and settlement. Recheck the file before updating one row. Reuse
+identical entries. Never create a glossary by default.

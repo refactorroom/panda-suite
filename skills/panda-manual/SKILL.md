@@ -1,6 +1,8 @@
 ---
 name: panda-manual
-description: Create user or administrator manuals, onboarding guides, and feature walkthroughs from observed application journeys or supplied UI evidence, using browser capture when available. Gate writes.
+description: Write user and administrator manuals, onboarding and walkthroughs from observed journeys or supplied UI evidence. Gate writes.
+tier: discipline
+disable-model-invocation: false
 metadata:
   invocation_mode: hybrid
   profile: docs-brand

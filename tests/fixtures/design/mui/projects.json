@@ -1,0 +1,40 @@
+[
+  {
+    "version": "7.x fixture",
+    "slots": true,
+    "providers": [
+      "root",
+      "local"
+    ],
+    "root": {
+      "color": "inherit",
+      "&:disabled": {
+        "opacity": 0.5
+      }
+    },
+    "language": "swiss",
+    "events": [
+      "onSelectionChange",
+      "onSort"
+    ]
+  },
+  {
+    "version": "5.x fixture",
+    "slots": false,
+    "providers": [
+      "root",
+      "local"
+    ],
+    "root": {
+      "color": "inherit",
+      "&:disabled": {
+        "opacity": 0.5
+      }
+    },
+    "language": "swiss",
+    "events": [
+      "onSelectionChange",
+      "onSort"
+    ]
+  }
+]

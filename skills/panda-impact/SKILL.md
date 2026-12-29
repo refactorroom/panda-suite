@@ -1,6 +1,8 @@
 ---
 name: panda-impact
-description: Analyze dependencies and compatibility risks of proposed code, API, database, or architecture changes when a developer needs to know affected components, business behavior, rollout risks, and required verification. No implicit edits.
+description: Trace consumers, dependencies, compatibility and rollout risks before implementation. Report verification needs. No implicit edits.
+tier: discipline
+disable-model-invocation: false
 metadata:
   invocation_mode: model-allowed
   profile: architect
@@ -10,30 +12,29 @@ metadata:
 
 # Panda Impact
 
-Assess a proposed change before implementation. A defect investigation belongs
-with causal debugging; a migration execution plan or ordinary diff review is a
-different deliverable. This assessment is read-only by default.
+Assess proposals read-only by default. Keep causal debugging, migration
+execution plans and ordinary diff reviews separate.
 
 ## Inputs and workflow
 
-Use the current and proposed behavior, affected interface or field, motivation,
-constraints, and available repository/contracts. If the proposal is ambiguous,
-state the alternatives and ask only for the decision that changes the assessment.
-Missing consumer or production access limits confidence; it does not establish
-that no consumer or stored record exists.
+Compare current and proposed behavior, affected fields, motivation and
+constraints against available contracts. State ambiguous alternatives and
+ask only deciding questions. Missing access leaves consumers and data unknown.
+For upgrades trace each changed lock entry through transitive importers
+to direct callers. Identify compatibility probes and rollback constraints.
 
 1. **Bound the change.** Identify the old/new contract, affected versions and
    environments, expected benefits, and scope. Cite evidence for current behavior;
    label the target as proposed until approved.
-2. **Trace dependencies.** Follow relevant producers and consumers through callers,
-   implementations, models, queries, serializers, UI, jobs, events, integrations,
-   configuration, and tests. Record precise source paths and the relationship.
-   Search beyond the changed declaration; bound each negative search by scope.
-3. **Assess boundaries.** Examine stored-data compatibility, constraints and
-   transformations; request/response and event contracts; validation, errors and
-   state transitions; deployment ordering, mixed versions, background work,
-   monitoring, and recovery where relevant. Separate code-defined schema from
-   actually observed database contents or deployed versions.
+2. **Trace dependencies.** Trace callers, peers and downstream consumers
+   outside the diff through models, queries, serializers, UI, jobs, events,
+   integrations, configuration and tests. Cite paths and relationships.
+   Bound negative searches by scope.
+3. **Assess boundaries.** Map each client, job and stored format against
+   each rollout phase. Trace requests, responses, events, validation, errors,
+   constraints, conversions and state transitions. Check old writes after backfill and new
+   data on rollback. Distinguish code from observed data and deployments.
+   Flag unverified readers before field removal. Include monitoring and recovery.
 4. **Classify findings.** Use **Confirmed impact** for a demonstrated dependency
    and incompatible change; **Likely impact** when evidence fits but a key boundary
    is unverified; **Possible risk** for a plausible untested condition; **Unknown**
@@ -51,11 +52,9 @@ that no consumer or stored record exists.
 
 ## Output and boundaries
 
-Deliver proposed change, confirmed dependencies, affected components, data/API
-impact, behavioral impact, operational risks, compatibility assessment, recommended
-mitigations, verification requirements, and unknowns. Include a small source-backed
-dependency diagram only when useful. An assessment is complete when evidence and
-coverage limits are clear enough to choose the next safe action.
+Report the proposal, dependencies, behavioral, API, data and operational
+risks, compatibility, mitigations, checks and unknowns. Add a small sourced
+diagram if helpful. Make the next safe action clear.
 
 Do not edit source, execute migrations, modify data, or trigger deployment or
 external effects unless separately authorized. Requested analysis documents are
@@ -67,7 +66,7 @@ dependency graph service.
 
 Anāgataṃsa-ñāṇa: When a contract changes, inspect immediate consumers and stored-data compatibility.
 
-Under active PANDA-LOOP-001 return verified terminology, remaining assumptions,
+Under active PANDA-LOOP return verified terminology, remaining assumptions,
 blocked decisions and the evidence needed to resolve them before Gate 1.
 
 Before asking, inspect available conventions, callers, types, schemas, ADRs, configs, fixtures, tests and decisions. Cite facts as path:line. Separate policy unknowns and missing evidence. Never ask what the project answers.

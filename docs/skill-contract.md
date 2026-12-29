@@ -50,3 +50,26 @@ in `tests/baselines/exceptions.json`. Keys are total names, `skills.<name>.<fiel
 or `chains.<name>.session`. Record old, limit, reason, review, trigger, from_revision
 and to_revision. Revisions are the source inventory digests in the two profiles.
 A candidate-only snapshot or grant cannot approve an increase.
+
+## Typed invocation
+
+ADR 01 assigns each workflow to one explicitly selected owner. A tier describes
+invocation rights. A profile selects files for installation. The nine orchestrators
+use `tier: orchestrator`, literal `disable-model-invocation: true`, string
+`metadata.invocation_mode: user-only` and a local Codex policy with
+`allow_implicit_invocation: false`. Disciplines use `tier: discipline`, literal
+`false` and their existing eligible mode. A profile alone grants no authority.
+
+Declare cross-skill edges in `contracts/composition.json` with canonical names,
+local source and trigger. Only an orchestrator may invoke a discipline.
+A recommendation is inert. A handoff stops until explicit selection.
+Use the local resource graph for reads. Keep the fixed, expanded and defect
+cost cohorts separate from invocation rights. Review indirect prose for
+hidden calls and fallback loops. Free text cannot prove host enforcement.
+
+Regenerate with `python scripts/package_inventory.py` followed by
+`python scripts/check_manifest_parity.py --write`. CI parses duplicate-safe
+YAML and checks profiles, policies, sources and edges. The Node-only checker
+binds those parsed headers and exact source bytes to the packaged projection.
+Any byte change requires regeneration and review. The trusted CLI is the
+verification boundary. It cannot attest to a replacement of itself.
