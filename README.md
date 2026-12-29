@@ -27,7 +27,7 @@ Start with the [complete usage guide](docs/usage.md): invocation syntax, inputs,
 copyable examples and expected outputs for every skill.
 
 **Upgrading from v2.2.0?** Follow the [upgrade and recovery steps](#v230).
-Use the candidate CLI for these steps. A plain unpinned `update` keeps the
+Use the v2.3.0 CLI for these steps. A plain unpinned `update` keeps the
 current selection, even if you previously installed all 31. Review
 `update --profile full --dry-run --destination .agents/skills` to add Design,
 Examine, Verify Bootstrap and Correct. Use `$panda-lead` explicitly for
@@ -138,7 +138,7 @@ documentation; Spec defines proposed contracts and design.
 
 ## Install from this checkout
 
-Use one method to avoid duplicate skill names. Check out the versioned release once the tag is available. For the latest merged code, use `main` in place of the tag.
+Use one method to avoid duplicate skill names. Check out the `v2.3.0` release tag. For the latest merged code, use `main` in place of the tag.
 
 ```sh
 git clone --branch v2.3.0 https://github.com/refactorroom/panda-suite.git
@@ -150,7 +150,8 @@ recursive checkout or bootstrap is needed. This command installs from source.
 
 **License status:** original Suite files use MIT; Buddhist Method retains its MIT
 license. The pinned Panda Debugger revision has no LICENSE file. Its owner authorized
-redistribution in the Panda Suite npm package; the Suite license does not cover it.
+redistribution in the Panda Suite npm package and the Claude Code and Codex plugins.
+The Suite license does not cover it.
 See [source notices](SOURCE_NOTICES.md).
 
 ### Claude Code
@@ -230,7 +231,7 @@ In this checkout, preview [project settings](docs/usage.md#project-settings) wit
 `--approve-config` digest. Rollback preserves the project file.
 
 Use the package built from a verified tag to [pin a project selection](docs/usage.md#project-skill-locks).
-The untagged candidate cannot issue pins. With the tag-bound CLI,
+An untagged checkout cannot issue pins. With the tag-bound CLI,
 preview `install --profile core --write-lock --destination .agents/skills --dry-run`.
 Review the full selection, then omit `--dry-run`. Share `.panda/skills-lock.json`
 and use the matching package with `install --destination .agents/skills`
@@ -638,7 +639,7 @@ skill selection in live sessions was not tested.
 **Before starting**, keep the v2.2.0 package and a private backup of the
 destination, its state, adjacent recovery archive and project files. Run
 these commands from the project root with Node 20 or newer. Set `CLI` to
-the absolute path of the verified v2.3.0 candidate's `bin/panda-suite.js`. Run one
+the absolute path of `bin/panda-suite.js` in the verified v2.3.0 package. Run one
 line at a time. Review every preview and stop on unexpected changes.
 
 **Already pinned?** If `.panda/skills-lock.json` exists, skip the unpinned
@@ -647,9 +648,17 @@ versions, use the tag-bound package and review
 `node "$CLI" update --repin --dry-run --destination .agents/skills`.
 A profile can gain members. Only remove `--dry-run` after approving the
 selector, names and digests. An untagged checkout cannot issue this pin.
-A public v2.2.0 pin blocks ordinary update with the new package. Doctor exits 2.
-A development pin from a different inventory also blocks repin. Keep that
-installation and use its exact package or a separate clean destination.
+The published v2.2.0 CLI cannot create pins. A development pin from a different
+inventory blocks both update and repin. Keep that installation and use its
+exact package or a separate clean destination.
+
+**New Codex hook.** On macOS and Linux, the first project `init` also creates
+`.codex/hooks.json` and `.codex/panda-quoted.cjs`. After you trust the hook in
+Codex, it can block some prompts and tool calls. Preview with `--dry-run` or
+skip it with `--no-codex-hook`. Existing managed projects stay unchanged.
+
+**Optional validator.** Install the archive that matches v2.3.0. The new CLI
+does not use a v2.2.0 validator and reports `unavailable` until you do.
 
 **Update the same selection.** Start with an unpinned v2.2.0 `core`
 installation. Plain update keeps the eight selected skills. An old full
