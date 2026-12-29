@@ -69,11 +69,65 @@ class Distribution(unittest.TestCase):
     def test_release_omits_gui_and_installer_payloads(self):
         for name in ("lib/itcl4.3.9/itcl.tcl", "lib/thread3.0.7/ttrace.tcl", "lib/libtcl9tk9.0.so",
                      "lib/tk9.0/a", "lib/python3.12/lib-dynload/_tkinter.cpython-312-darwin.so",
+                     "lib/python3.12/lib-dynload/_dbm.cpython-312-x86_64-linux-gnu.so",
+                     "lib/python3.12/lib-dynload/_dbm.cpython-312-darwin.so",
                      "lib/python3.12/test/wheeldata/wheel.whl", "lib/python3.12/ensurepip/_bundled/pip.whl"):
             self.assertTrue(build.excluded(name), name)
         for name in ("lib/python3.12/unittest/main.py", "tests/schemas/worker.schema.json",
-                     "lib/python3.12/LICENSE.txt", "lib/python3.12/lib-dynload/_ssl.so"):
+                     "lib/python3.12/LICENSE.txt", "lib/python3.12/lib-dynload/_ssl.so",
+                     "lib/python3.12/dbm/dumb.py", "notices/libyaml.txt"):
             self.assertFalse(build.excluded(name), name)
+
+    def test_linked_library_notices_are_complete_and_target_bound(self):
+        names = {"notices/libyaml.txt", "notices/rust/LICENSE-APACHE", "notices/rust/LICENSE-MIT",
+                 "notices/rust/COPYRIGHT-library.html", "notices/rust/git-commit-hash"}
+        texts = {target: build.linked_notices(target) for target in build.STANDALONE}
+        for target, files in texts.items():
+            self.assertEqual(set(files), names)
+            self.assertIn(b"Kirill Simonov", files["notices/libyaml.txt"])
+            build.verify_linked_notices(target, files)
+            for name in names:
+                with self.subTest(target=target, name=name):
+                    with self.assertRaisesRegex(ValueError, "linked library notices"):
+                        build.verify_linked_notices(target, {k: v for k, v in files.items() if k != name})
+                    with self.assertRaisesRegex(ValueError, "linked library notices"):
+                        build.verify_linked_notices(target, {**files, name: files[name] + b"changed"})
+            with self.assertRaisesRegex(ValueError, "linked library notices"):
+                build.verify_linked_notices(target, {**files, "notices/extra.txt": b"unreviewed"})
+        # Each wheel embeds its own Rust release, so the reports are not interchangeable.
+        with self.assertRaisesRegex(ValueError, "linked library notices"):
+            build.verify_linked_notices("linux-x64", texts["darwin-arm64"])
+
+    def test_evidence_rejects_berkeley_db_and_missing_linked_notices(self):
+        from io import BytesIO
+        import tarfile
+
+        target = "linux-x64"
+        info = dict(platform=target, dependencies=dict(build.dependency_pins()),
+                    version=build.version(), python=build.PYTHON)
+        base = {"runtime.json": json.dumps(info).encode(), "deps/" + build.SBOM: b"{}", "LICENSE": b"a",
+                "NOTICES.txt": b"b", "lib/python3.12/LICENSE.txt": b"c", **build.linked_notices(target)}
+        with tempfile.TemporaryDirectory() as tmp:
+            folder = Path(tmp)
+            for name in ("packed.tap", "absent.tap"):
+                (folder / name).write_text("")
+
+            def check(files):
+                archive = folder / f"validator-{build.version()}-{target}.tar"
+                with tarfile.open(archive, "w") as tar:
+                    for name, data in files.items():
+                        member = tarfile.TarInfo(name)
+                        member.size = len(data)
+                        tar.addfile(member, BytesIO(data))
+                return build.evidence(target, folder, {"local": True})
+
+            with patch.object(build, "test_count", return_value=2), patch.object(build, "verify_dependencies"), \
+                    patch.object(build, "crate_inputs", return_value={}), patch.object(build, "verify_licences"):
+                self.assertEqual(check(base)["target"], target)
+                with self.assertRaisesRegex(ValueError, "optional runtime contents"):
+                    check({**base, "lib/python3.12/lib-dynload/_dbm.cpython-312-x86_64-linux-gnu.so": b"x"})
+                with self.assertRaisesRegex(ValueError, "linked library notices"):
+                    check({k: v for k, v in base.items() if k != "notices/libyaml.txt"})
 
     def test_native_manifest_is_target_bound(self):
         from hashlib import sha256
