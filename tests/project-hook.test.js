@@ -6,7 +6,7 @@ const os = require('node:os');
 const { spawnSync, execFileSync } = require('node:child_process');
 
 function fixture(t) {
-  const home = fs.mkdtempSync(path.join(os.tmpdir(), 'panda-init-'));
+  const home = fs.realpathSync.native(fs.mkdtempSync(path.join(os.tmpdir(), 'panda-init-')));
   t.after(() => fs.rmSync(home, { recursive: true, force: true }));
   const cwd = path.join(home, "Panda's project");
   fs.mkdirSync(cwd);
