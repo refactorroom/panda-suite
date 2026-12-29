@@ -79,12 +79,14 @@ class Distribution(unittest.TestCase):
             self.assertFalse(build.excluded(name), name)
 
     def test_linked_library_notices_are_complete_and_target_bound(self):
-        names = {"notices/libyaml.txt", "notices/rust/LICENSE-APACHE", "notices/rust/LICENSE-MIT",
+        names = {"notices/panda-suite.txt", "notices/libyaml.txt",
+                 "notices/rust/LICENSE-APACHE", "notices/rust/LICENSE-MIT",
                  "notices/rust/COPYRIGHT-library.html", "notices/rust/git-commit-hash"}
         texts = {target: build.linked_notices(target) for target in build.STANDALONE}
         for target, files in texts.items():
             self.assertEqual(set(files), names)
             self.assertIn(b"Kirill Simonov", files["notices/libyaml.txt"])
+            self.assertEqual(files["notices/panda-suite.txt"], (build.ROOT / "LICENSE").read_bytes())
             build.verify_linked_notices(target, files)
             for name in names:
                 with self.subTest(target=target, name=name):
@@ -128,6 +130,8 @@ class Distribution(unittest.TestCase):
                     check({**base, "lib/python3.12/lib-dynload/_dbm.cpython-312-x86_64-linux-gnu.so": b"x"})
                 with self.assertRaisesRegex(ValueError, "linked library notices"):
                     check({k: v for k, v in base.items() if k != "notices/libyaml.txt"})
+                with self.assertRaisesRegex(ValueError, "linked library notices"):
+                    check({k: v for k, v in base.items() if k != "notices/panda-suite.txt"})
 
     def test_native_manifest_is_target_bound(self):
         from hashlib import sha256
