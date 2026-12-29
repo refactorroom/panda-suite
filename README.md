@@ -631,7 +631,9 @@ publication. The 31 original skills still work individually. Design, Examine,
 Verify Bootstrap and Correct can each be installed alone or with `full` (35).
 
 For offline commands run `export PANDA_SUITE_SKIP_UPDATE_CHECK=1` first.
-Save each plugin source revision before upgrading. Both hosts still need live verification.
+Save each plugin source revision before upgrading. Plugin upgrade and
+restore from GitHub passed on Claude Code 2.1.353 and Codex 0.179.0. Automatic
+skill selection in live sessions was not tested.
 
 **Before starting**, keep the v2.2.0 package and a private backup of the
 destination, its state, adjacent recovery archive and project files. Run
