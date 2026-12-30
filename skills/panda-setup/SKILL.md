@@ -16,7 +16,7 @@ Leave ordinary features
 to implementation. For optional project settings, preview `init --project-config
 --dry-run`. Apply only the approved diff. Managed rollback preserves settings.
 
-## Infer the request
+## Modes
 
 - **New project** — Create a minimal app in an empty or absent destination.
 - **Existing project** — Fill gaps. Preserve architecture, dependencies,
@@ -30,16 +30,16 @@ Only for container, infrastructure or CI authoring or requested upgrades read [o
 ## Authorization
 
 An explicit setup request authorizes reversible edits inside the target
-project: generated or adapted source, dependency installation into the project,
+project: generated or adapted source, dependency installation,
 agent instruction files, `.gitignore`, example environment files, and local
 verification. It does not authorize commits, pushes, deployment, global tool
 installation, user/global host configuration, real credentials,
 paid or external services, deleting user files, or rewriting the Git index.
-Under active, not quoted, PANDA-ADLC or PANDA-LOOP make no feature, migration or
-high-risk edits without user-approved Gates 1 and 2 for this scope and revision.
-If missing, stop and ask the user to select Lead.
-Ask only for unresolved consequential choices or actions outside this scope.
-Continue independent work.
+Under active, not quoted, PANDA-ADLC or PANDA-LOOP make no feature, migration,
+public API, substantial multi-file or high-risk edits without user-approved Gates 1
+and 2 for this scope and revision. If missing, stop and ask the user to select Lead.
+Ask only for open consequential choices or out-of-scope actions.
+Continue unaffected work.
 
 ## Workflow
 
@@ -51,8 +51,8 @@ Continue independent work.
 6. Follow [Git ignores](references/gitignore-and-artifacts.md). Preserve rules and trackable examples. Check with Git. Report tracked sensitive or temporary files without touching the index.
 7. Verify [readiness](references/readiness.md) through actual install, build, types, lint, tests and smoke request or page load. Require all applicable checks for readiness.
 
-Reruns must preserve customizations without duplicates.
-On failure stop dependent work, preserve results and give the error and resume
+Inspect before editing. Reruns preserve customizations without duplicates.
+On failure stop dependent work, preserve results and give error and resume
 steps. Give commands for missing tools. Label unverified versions.
 Report changed files, stack choices with current sources, startup commands,
 each check with command and status, gaps and user actions.

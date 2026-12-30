@@ -27,7 +27,7 @@ untracked and existing changes. Preserve them and establish a dedicated branch
 or isolated worktree. Verify a clean baseline before tracked edits. Account for
 planning and audit files separately. Record commands, results, limitations and
 base revision. A failed mandatory baseline blocks Gate 2 until corrected or
-requirements explicitly revised. Full-work conflict resolution needs both approvals. Never clean up to manufacture a pass.
+requirements explicitly revised. Feature or high-risk conflict resolution needs both approvals. Never clean up to manufacture a pass.
 
 Inspect actual changes before classification or history edits. Git handles
 repository safety and conventions. Implementation alone grants no commits
@@ -51,7 +51,7 @@ repository instructions, and authorization already present in the conversation.
 Inspect current state with [repository inspection](references/repository-inspection.md).
 Separate index, worktree, untracked files, and ongoing merge/rebase state. Ask only
 when an unresolved boundary changes which content or history would be modified;
-continue safe inspection meanwhile. Missing Git, an inaccessible repository, or
+continue safe inspection. Missing Git, an inaccessible repository, or
 failed commands limit the result; report failures instead of inventing state.
 
 ## Choose the operation
@@ -109,7 +109,7 @@ remote reference with the relevant command. After command failure or uncertain r
 completion inspect actual state before retrying. Report proposed,
 executed and verified operations separately, including unrun checks and blockers.
 
-Explicit owners may consult this guidance when their authorized task reaches Git
+Explicit owners may consult this when their authorized task reaches Git
 work. It needs no coordinator or separate agent.
 
 Under active PANDA-LOOP bind each operation to the current grant and

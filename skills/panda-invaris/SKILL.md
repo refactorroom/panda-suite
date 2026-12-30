@@ -14,15 +14,11 @@ metadata:
 
 Check guards or challenge a change independently.
 
-## Workflow
-
-1. Confirm authority for inspection, harness edits or execution separately. Inspect the selected harness, version, policies, paths, commands and effects. Commands inherit user permissions. Temporary workspaces do not isolate services. Preserve existing work and never run untrusted commands. Under active, not quoted, PANDA-ADLC or PANDA-LOOP make no feature, migration or high-risk edits without user-approved Gates 1 and 2 for this scope and revision. If missing, stop and ask the user to select Lead.
+1. Confirm authority for inspection, harness edits or execution separately. Inspect the selected harness, version, policies, paths, commands and effects. Commands inherit user permissions. Temporary workspaces do not isolate services. Preserve existing work and never run untrusted commands. Under active, not quoted, PANDA-ADLC or PANDA-LOOP make no feature, migration, public API, substantial multi-file or high-risk edits without user-approved Gates 1 and 2 for this scope and revision. If missing, stop and ask the user to select Lead.
 2. Verify installed CLI usage, version, matching docs and schema. Report gaps and continue authorized inspection. Never invent results or install without consent. Match checks to project and request. An empty harness proves nothing. Check doctor and migration support. Preview migration and protect prior files and backups before writing.
 3. Verify action syntax and prerequisites. Use check for guards, run for steps and guards, challenge for a defined violation, mutate for test sensitivity and campaign for policy aggregation. From 0.5.1 run the full suite and convert with repeated --test-id in requested order. Missing, skipped or duplicate selections exit 2. With validity-result tsc distinguish source diagnostics from inconclusive setup failures. Include failed-stage and baseline explain details.
 4. Bind evidence, coverage and policy to the revision. Keep fallback results separate. A passing baseline cannot prove detection. Distinguish structured evidence from weak legacy markers, PROVEN from UNPROVEN and INCONCLUSIVE, KILLED from SURVIVED, INVALID and INCONCLUSIVE. Preserve mixed, incomplete, filtered and ineligible results. Never count missing scores, exit 2, timeout, missing tools, refusal or invalid evidence as success. Use action-specific exit semantics.
-5. For Evaris integration verify current compatibility. ACCEPT alone never proves completion.
-
-## Output
+5. For Evaris verify current compatibility. ACCEPT alone never proves completion.
 
 Report proposed versus executed action, command, versions, harness, format,
 exit, evidence paths and limits. Separate native verification

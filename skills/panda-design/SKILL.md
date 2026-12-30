@@ -14,7 +14,7 @@ metadata:
 
 Identify user, task, scope and evidence via the [mode guide](references/workflows/routing/README.md). Modes grant no authority. Discovery, planning, audit and validation stay read-only.
 
-Never start a protocol or coordinator. Under active, not quoted, PANDA-ADLC or PANDA-LOOP make no feature, migration or high-risk edits without user-approved Gates 1 and 2 for this scope and revision. If missing, stop and ask the user to select Lead. In Phase 4 send Craft revision-bound rendered evidence and gaps. Under PANDA-LOOP return attempt IDs, observations and blockers to the owner. Preserve gates.
+Never start a protocol or coordinator. Under active, not quoted, PANDA-ADLC or PANDA-LOOP make no feature, migration, public API, substantial multi-file or high-risk edits without user-approved Gates 1 and 2 for this scope and revision. If missing, stop and ask the user to select Lead. In Phase 4 send Craft revision-bound rendered evidence and gaps. Under PANDA-LOOP return attempt IDs, observations and blockers to the owner. Preserve gates and permissions.
 
 ## Discover and freeze
 
@@ -32,7 +32,7 @@ Prefer caller or package .panda-suite/design/contract.json over examples. Flag r
 
 ## Verify and report
 
-Run Node 20+ with absolute paths. Check before edits. Follow [validation](references/workflows/validation/README.md) for evidence, scoring and bounded repair.
+Run Node 20+ with absolute paths. Check before edits. Follow [validation](references/workflows/validation/README.md) for scoring and bounded repair.
 
 ```sh
 node scripts/harness.mjs check --contract "$C"
@@ -40,4 +40,4 @@ node scripts/harness.mjs resolve --contract "$C"
 node scripts/harness.mjs evaluate --contract "$C" --evidence "$E"
 ```
 
-Report scope, language, adapter, decisions, changed paths, checks and exits, score, findings, risks and repair count. Separate fixture evidence, live automation and human review. Missing evidence is unverified. Isolated components certify no workflow.
+Report scope, language, adapter, decisions, paths, checks and exits, score, findings, risks and repair count. Separate fixtures, live automation and human review. Missing evidence is unverified. Isolated components certify no workflow.

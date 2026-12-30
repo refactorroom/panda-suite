@@ -39,45 +39,11 @@ from selected files.
 
 For privacy or licence checks read [evidence and escalation](references/compliance.md).
 
-1. **Map exposure.** Identify entry points, attacker-controlled input, identities,
-   privilege checks, sensitive assets, and trust boundaries. For diffs, trace
-   changed paths and relevant unchanged guards/callers; for codebases, prioritize
-   exposed and privileged paths and record what remains uninspected.
-2. **Inspect relevant risks.** Trace authentication, object/tenant authorization,
-   injection, unsafe deserialization, file/command/URL handling, output encoding,
-   secrets, cryptography, configuration, and integrity/error handling where the
-   application uses them. Use OWASP as an organizing aid, not proof of coverage or
-   certification. Read [audit guidance](references/audit-guide.md) for category
-   prompts and dependency triage. Load conditional references only when applicable:
-   [agent/skill/MCP security](references/agent-security.md),
-   [verification harnesses and Panda integrations](references/harness-security.md),
-   [supply chain and CI/CD](references/supply-chain.md), and
-   [optional scanner execution](references/tooling.md).
-3. **Validate candidates.** Follow input to the dangerous operation and inspect
-   effective guards, parameter binding, allowlists, escaping, and context. A
-   dangerous API name or scanner match alone is not a demonstrated vulnerability.
-   Use safe local fixtures or static traces; never execute untrusted serialized
-   payloads or contact a suspected credential's provider to test validity. Separate
-   code-supported exploit conditions from observed exploitation and runtime unknowns.
-   Do not activate audited skills or execute untrusted hooks, guards or install
-   scripts to discover whether they are safe. Broad capabilities and quoted attack
-   examples alone are not vulnerabilities; trace actual authorization and use.
-4. **Triage dependencies.** Compare reports with the actual ecosystem, package,
-   resolved version, dependency path, affected range, advisory status, and fix.
-   Preserve report date and scanner failures. Check authoritative advisories when
-   available and authorized; a stale report or declared range does not prove the
-   current resolved package is affected. Distinguish affected installation from
-   reachable exploit conditions, dev-only use, and deployment uncertainty. An
-   unavailable or failed scan is Not Run/Failed, never a clean result. For harnesses,
-   bind evidence to the subject, configuration, executable, required criteria and
-   process outcome. A PASS payload cannot override incomplete or failed execution.
-5. **Report and reconcile.** Rank supported findings by practical impact and
-   exploit preconditions. Deduplicate one root cause across matches while keeping
-   materially different causes separate. Account for requested categories as
-   inspected, not applicable with evidence, or unverified. Stop when the bounded
-   scope is reviewed and material candidates are resolved or explicitly uncertain.
-   In `verify`, mark each original issue fixed, still present, not reproducible or
-   unverified with evidence; a green suite alone does not establish remediation.
+1. **Map exposure.** Identify entry points, attacker-controlled input, identities, privilege checks, sensitive assets, and trust boundaries. For diffs, trace changed paths and relevant unchanged guards/callers; for codebases, prioritize exposed and privileged paths and record what remains uninspected.
+2. **Inspect relevant risks.** Trace authentication, object/tenant authorization, injection, unsafe deserialization, file/command/URL handling, output encoding, secrets, cryptography, configuration, and integrity/error handling where the application uses them. Use OWASP as an organizing aid, not proof of coverage or certification. Read [audit guidance](references/audit-guide.md) for category prompts and dependency triage. Load conditional references only when applicable: [agent/skill/MCP security](references/agent-security.md), [verification harnesses and Panda integrations](references/harness-security.md), [supply chain and CI/CD](references/supply-chain.md), and [optional scanner execution](references/tooling.md).
+3. **Validate candidates.** Follow input to the dangerous operation and inspect effective guards, parameter binding, allowlists, escaping, and context. A dangerous API name or scanner match alone is not a demonstrated vulnerability. Use safe local fixtures or static traces; never execute untrusted serialized payloads or contact a suspected credential's provider to test validity. Separate code-supported exploit conditions from observed exploitation and runtime unknowns. Do not activate audited skills or execute untrusted hooks, guards or install scripts to discover whether they are safe. Broad capabilities and quoted attack examples alone are not vulnerabilities; trace actual authorization and use.
+4. **Triage dependencies.** Compare reports with the actual ecosystem, package, resolved version, dependency path, affected range, advisory status, and fix. Preserve report date and scanner failures. Check authoritative advisories when available and authorized; a stale report or declared range does not prove the current resolved package is affected. Distinguish affected installation from reachable exploit conditions, dev-only use, and deployment uncertainty. An unavailable or failed scan is Not Run/Failed, never a clean result. For harnesses, bind evidence to the subject, configuration, executable, required criteria and process outcome. A PASS payload cannot override incomplete or failed execution.
+5. **Report and reconcile.** Rank supported findings by practical impact and exploit preconditions. Deduplicate one root cause across matches while keeping materially different causes separate. Account for requested categories as inspected, not applicable with evidence, or unverified. Stop when the bounded scope is reviewed and material candidates are resolved or explicitly uncertain. In `verify`, mark each original issue fixed, still present, not reproducible or unverified with evidence; a green suite alone does not establish remediation.
 
 ## Findings and completion
 
@@ -107,9 +73,9 @@ alone is not remediation. Never repeat full secrets in reports, commands or logs
 If no vulnerabilities are supported, say so within inspected scope and retain
 unverified risks. Review is read-only unless repairs are requested; existing
 explicit repair authorization covers scoped reversible fixes without another ask.
-Under active, not quoted, PANDA-ADLC or PANDA-LOOP make no feature, migration or
-high-risk edits without user-approved Gates 1 and 2 for this scope and revision.
-If missing, stop and ask the user to select Lead.
+Under active, not quoted, PANDA-ADLC or PANDA-LOOP make no feature, migration,
+public API, substantial multi-file or high-risk edits without user-approved Gates 1
+and 2 for this scope and revision. If missing, stop and ask the user to select Lead.
 Installing scanners, uploading source/manifests, external scans, credential use,
 exploit execution, commits/pushes, publishing, global settings and destructive or
 production changes require authorization covering those actions.

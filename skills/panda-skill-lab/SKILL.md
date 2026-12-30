@@ -29,52 +29,13 @@ edit, check the affected behavior without requiring a benchmark. Suggest
 `panda-evaris` for requested Evaris experiments and `panda-invaris` for requested
 project harness checks.
 
-1. **Define the problem.** Identify what normal agent behavior gets wrong, why
-   it matters, and observable success criteria. Separate a hypothesized failure
-   from one actually seen. Check overlap with existing capabilities.
-   Inspect current instructions as well as historical failures: a recorded defect
-   may already have a correction. Prefer evaluating that correction over adding
-   another restatement. Match exploration, evaluation or creation
-   to the request.
-2. **Define the contract.** Specify name, capability/trigger description,
-   non-triggers, inputs, workflow, outputs, permission boundaries, and evaluation
-   criteria. Verify current format against the
-   [Agent Skills specification](https://agentskills.io/specification) and the
-   target host's actual discovery mechanism. Format validity alone proves neither
-   host compatibility nor correct behavior.
-3. **Design minimally.** Keep instructions concise and independently usable.
-   Use skill-local references only for conditional detail. Preserve upstream
-   attribution and scope. Avoid repeating global rules, adding a runtime, or
-   assuming programmatic skill invocation. Skill creation requests authorize the
-   scoped artifact; review/evaluation requests do not automatically authorize edits.
-   Under active, not quoted, PANDA-ADLC or PANDA-LOOP make no feature, migration or
-   high-risk edits without user-approved Gates 1 and 2 for this scope and revision.
-   If missing, stop and ask the user to select Lead.
-4. **Create blind cases.** Include normal use, missing information, conflicting
-   evidence, ambiguity, tool failure, wrong initial assumptions, authorization,
-   and out-of-scope pressure where relevant. Include a case where this skill
-   should not activate. Keep answer keys away from task-performing agents.
-   For contract-verification failures, include a green-suite fixture with an
-   uncovered requirement violation and a correct control. Validate the fixture's
-   distinguishing behavior locally; that validates the case, not model behavior.
-5. **Run matched trials.** Freeze neutral prompts, cases, fixtures, rubric,
-   access, tools, host, model, sampling and ceilings. Use isolated fresh
-   contexts. Only treatment receives the skill against an ordinary baseline.
-   Separate discovery, forced loading and routing. Keep keys and controls
-   private. Record real answers, loads, actions, results and permitted artifacts.
-   Run or delegate only with access and permission. Without a runner give
-   runnable cases, mark comparisons **Not Run** and never fabricate results.
-6. **Compare.** Check completion, routing, evidence, scope, autonomy and
-   recovery. Require tests and applicable Invaris checks before judging.
-   Judge X/Y and Y/X independently. Map votes back to identities. Test
-   order and verbosity bias. Use the benchmark guide for clause trials.
-   Separate instruction defects, host limits, missing proof and model variance.
-   Measure cost and time only with reliable instrumentation.
-7. **Improve and regress.** Change only demonstrated weaknesses within scope.
-   Compare one eligible omission at a time. Protect safety and compatibility.
-   Bias or insufficient evidence blocks pruning. Require live evidence before
-   real removal. Retest combined edits, safety and nonactivation. Restore
-   regressions and preserve failures and changed conditions.
+1. **Define the problem.** Identify what normal agent behavior gets wrong, why it matters, and observable success criteria. Separate a hypothesized failure from one actually seen. Check overlap with existing capabilities. Inspect current instructions as well as historical failures: a recorded defect may already have a correction. Prefer evaluating that correction over adding another restatement. Match exploration, evaluation or creation to the request.
+2. **Define the contract.** Specify name, capability/trigger description, non-triggers, inputs, workflow, outputs, permission boundaries, and evaluation criteria. Verify current format against the [Agent Skills specification](https://agentskills.io/specification) and the target host's actual discovery mechanism. Format validity alone proves neither host compatibility nor correct behavior.
+3. **Design minimally.** Keep instructions concise and independently usable. Use skill-local references only for conditional detail. Preserve upstream attribution and scope. Avoid repeating global rules, adding a runtime, or assuming programmatic skill invocation. Skill creation requests authorize the scoped artifact; review/evaluation requests do not automatically authorize edits. Under active, not quoted, PANDA-ADLC or PANDA-LOOP make no feature, migration, public API, substantial multi-file or high-risk edits without user-approved Gates 1 and 2 for this scope and revision. If missing, stop and ask the user to select Lead.
+4. **Create blind cases.** Include normal use, missing information, conflicting evidence, ambiguity, tool failure, wrong initial assumptions, authorization, and out-of-scope pressure where relevant. Include a case where this skill should not activate. Keep answer keys away from task-performing agents. For contract-verification failures, include a green-suite fixture with an uncovered requirement violation and a correct control. Validate the fixture's distinguishing behavior locally; that validates the case, not model behavior.
+5. **Run matched trials.** Freeze neutral prompts, cases, fixtures, rubric, access, tools, host, model, sampling and ceilings. Use isolated fresh contexts. Only treatment receives the skill against an ordinary baseline. Separate discovery, forced loading and routing. Keep keys and controls private. Record real answers, loads, actions, results and permitted artifacts. Run or delegate only with access and permission. Without a runner give runnable cases, mark comparisons **Not Run** and never fabricate results.
+6. **Compare.** Check completion, routing, evidence, scope, autonomy and recovery. Require tests and applicable Invaris checks before judging. Judge X/Y and Y/X independently. Map votes back to identities. Test order and verbosity bias. Use the benchmark guide for clause trials. Separate instruction defects, host limits, missing proof and model variance. Measure cost and time only with reliable instrumentation.
+7. **Improve and regress.** Change only demonstrated weaknesses within scope. Compare one eligible omission at a time. Protect safety and compatibility. Bias or insufficient evidence blocks pruning. Require live evidence before real removal. Retest combined edits, safety and nonactivation. Restore regressions and preserve failures and changed conditions.
 
 ## Output and completion
 

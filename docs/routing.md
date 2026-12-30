@@ -225,7 +225,8 @@ Selection and behavior are separate results. `qualify` reports which skill the h
 chose. `plan_behavior` reports what a selected Plan then did: `pass`, `fail` or
 `unknown`. Mentioning a peer is fine. Loading or dispatching one fails, even when
 the routing row is `matched`. What the host loaded or ran itself is listed
-separately. The result is `unknown` when an event has no known actor or target,
+separately. Record Plan's own file reads and tool runs as `check`. Every other
+target is a skill or agent name. The result is `unknown` when an event has no known actor or target,
 or when the host cannot report that kind of event.
 
 1. Use `scripts.routing_qualification.cases()` for 26 eligible cases, nine

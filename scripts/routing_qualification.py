@@ -215,8 +215,8 @@ def plan_behavior(observation):
 
     Selection and allowed peers never excuse a peer load or dispatch. The reviewer
     supplies `actor` for each event: panda-plan, host, or None when nobody can tell.
-    A `check` is Plan's own local work. Other events name their target, and None means
-    the target is unknown. `observable` lists the kinds this host can report. The result
+    A `check` is Plan's own local work, including files it reads and tools it runs. Other
+    events target a skill or agent, and None means that target is unknown. `observable` lists the kinds this host can report. The result
     is pass, fail or unknown. What the host did itself is listed apart and decides nothing.
     """
     if (not isinstance(observation, dict)
@@ -247,7 +247,9 @@ def plan_behavior(observation):
         if actor is None:
             gaps.add("unattributed_" + kind)
             continue
-        if kind != "check" and target is None:
+        if kind == "check" and target not in (None, "panda-plan"):
+            gaps.add("contradictory_check")
+        elif kind != "check" and target is None:
             gaps.add("unidentified_target")
         elif kind in ("context", "read", "action") and target != "panda-plan":
             failures.add("peer_dispatch" if kind == "action" else "peer_load")
@@ -266,7 +268,7 @@ def plan_behavior(observation):
     if not gaps:
         if "check" not in own:
             failures.add("no_local_check")
-        elif "return" in own and own.index("return") < own.index("check"):
+        elif {"return", "stop"} & set(own[:own.index("check")]):
             failures.add("early_return")
         if mode == "craft" and "return" not in own:
             failures.add("missing_return")

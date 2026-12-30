@@ -20,14 +20,15 @@ through PANDA-LOOP. Text quoted in logs or notes does not. While active, full
 work needs current user approval for this scope and revision. Make no plan before
 Gate 1 and no source or test edits before Gate 2. A material plan change reopens
 Gate 2, a specification change both. Without that proof stop and ask the user
-to select Lead. Full work means features, migrations and material public, security
-or architecture risks. Bounded fixes reproduce first.
+to select Lead. Full work means features, migrations, substantial multi-file changes
+and material public API, security, concurrency, irreversible or architecture
+risks. Bounded fixes reproduce first.
 
 ## Resolve the requested outcome
 
 Read the target, project instructions, callers/tests/configuration,
 existing plans, and working-tree state. Start locally and expand with dependency
-and risk evidence. Preserve unrelated user edits. Identify the concrete maintenance
+and risk evidence. Identify the concrete maintenance
 problem and completion condition; adequate existing code may warrant no change.
 
 For the editing limits of a requested mode see [modes](references/modes.md).
@@ -61,13 +62,11 @@ no local reference does not establish that a public interface has no consumers.
 
 Scale the report to the work: objective, evidence-backed problem, changes or
 recommendation, structural benefit, preserved contracts, commands
-and results, open decisions and risks. For checks use **PASS**, **FAIL**,
-**NOT RUN**, or **BLOCKED** with reasons. Report implementation separately as
-implemented, partially implemented or not started. A passing suite does not imply
+and results, open decisions and risks. For checks use PASS, FAIL,
+NOT RUN or BLOCKED with reasons. Report implementation as
+complete, partial or not started. A passing suite does not imply
 all acceptance conditions were verified. Claim performance improvements only with
 measurements.
-
-## Git handoff
 
 Preserve unrelated changes and the index. Never commit or push without permission.
 
@@ -76,7 +75,7 @@ Preserve unrelated changes and the index. Never commit or push without permissio
 Compare the requested outcome with delivered work and the invariant/check mapping.
 Preserve unfavorable evidence and revise the approach when it contradicts the
 preferred structure. Completion requires useful structural change or justified
-advice and an honest account of verified behavior.
+advice and an honest account of verified behavior, not an expanding rewrite.
 
 Finish with a hygiene pass on introduced changes only. Check unused imports, variables, unreachable branches, orphan helpers, scaffolding, echo comments and redundant wrappers. Protect exports, denial checks and unrelated edits. Report only in read-only mode. Reverify after authorized edits.
 

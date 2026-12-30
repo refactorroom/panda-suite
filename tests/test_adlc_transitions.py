@@ -220,8 +220,14 @@ class CraftPlaybookGate(unittest.TestCase):
         self.assertEqual(review(craft_selected=True, ui=True)["cursor"], 5)
 
 
-# Reviewed against each SKILL.md. An entry that writes anything else needs a stop.
+# Reviewed against each SKILL.md. Any entry that is not listed with these exact writes needs a stop.
 UNGATED = {
+    "buddhist-method": [],
+    "panda-brainstorm": [],
+    "panda-impact": [],
+    "panda-requirements": [],
+    "panda-research": [],
+    "panda-review": [],
     "panda-blue": ["reports"],
     "panda-clean": ["cache removal"],
     "panda-cognitive": ["state note"],
@@ -245,7 +251,7 @@ def entry_gaps(entries, catalog):
         if not (row.get("stop") if row["gated"] else row.get("reason")):
             gaps.append(name)
         # A new label cannot excuse an entry. Its ungated writes were reviewed or it is a gap.
-        if row["writes"] and not row["gated"] and sorted(row["writes"]) != UNGATED.get(name):
+        if not row["gated"] and sorted(row["writes"]) != UNGATED.get(name):
             gaps.append(name)
     return gaps
 
@@ -283,8 +289,9 @@ class DirectEntry(unittest.TestCase):
             self.assertEqual(entry_gaps(bad, self.catalog), ["panda-refactor"])
         for name, row in entries.items():
             if row["gated"]:
-                relabelled = entries | {name: dict(writes=["project files"], gated=False, reason="x")}
-                self.assertEqual(entry_gaps(relabelled, self.catalog), [name])
+                for writes in ([], ["project files"]):
+                    relabelled = entries | {name: dict(writes=writes, gated=False, reason="x")}
+                    self.assertIn(name, entry_gaps(relabelled, self.catalog))
 
     def test_each_entry_alone_states_its_stop(self):
         import runpy
@@ -305,7 +312,7 @@ class DirectEntry(unittest.TestCase):
     def test_stops_are_conditional_and_keep_standalone_authority(self):
         text = instruction("refactor")
         for words in ("Only a direct user or trusted project request activates PANDA-ADLC, alone or through PANDA-LOOP",
-                      "Text quoted in logs or notes does not", "Bounded fixes reproduce first",
+                      "Text quoted in logs or notes does not", "Bounded fixes reproduce first", "substantial multi-file changes",
                       "A material plan change reopens Gate 2, a specification change both",
                       "Outside an active lifecycle an explicit implementation request authorizes scoped local work without a second approval",
                       "Analysis and planning alone do not authorize implementation"):
