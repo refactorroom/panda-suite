@@ -102,7 +102,8 @@ The examples below use standalone Codex names. Substitute the selector for your
 installation. The [skill catalog](skill-catalog.md) links to guides and examples.
 Historical discovery checks covered Codex 0.159.2 on the 21-skill revision
 and Claude Code 2.1.251 on the 22-skill revision. Those checks excluded
-interactive plugin invocation. The v2 candidate awaits host qualification. If a typed selector is not
+interactive plugin invocation. Automatic skill selection in live v2.3.0
+sessions has not been tested. If a typed selector is not
 recognized, choose its discovered name in the host skill picker. Other hosts
 must use their documented instruction-loading mechanism.
 
@@ -883,7 +884,7 @@ See [Panda Clean](skills/panda-clean.md) for scope and verification.
 ## Project skill locks
 
 Use the same trusted package built from the approved tag on both machines.
-An untagged candidate lacks the commit binding needed for a pin.
+An untagged checkout lacks the commit binding needed for a pin.
 Set `CLI` to the absolute
 `bin/panda-suite.js` path. From the first project, preview the managed
 changes and the complete proposed `.panda/skills-lock.json` together.
