@@ -207,6 +207,18 @@ test('packed CLI consumer contract', async t => {
       assert.equal(view.add.length,4);
       assert.deepEqual(view.lock.after.skills,current.inventory);
       assert.deepEqual(before,files(dir));
+      // Each selector expands with the v2.2.0 profiles. The new members were never in that release.
+      const pick=names=>Object.fromEntries(names.map(name=>[name,prior.inventory[name]]));
+      for (const [selector,names] of [
+        [{profile:'full'},original.full],[{profile:'core'},original.core],[{names:['panda-clean','panda-plan']},['panda-clean','panda-plan']],
+      ]) {
+        const pin={...lock,selector,skills:pick(names)};
+        fs.writeFileSync(file,JSON.stringify(pin));
+        assert.deepEqual(JSON.parse(cli.run(['update','--repin','--dry-run',...args])).lock.before,pin);
+        fs.writeFileSync(file,JSON.stringify({...pin,skills:{...pin.skills,'panda-design':current.inventory['panda-design']}}));
+        cli.run(['update','--repin','--dry-run',...args],1);
+      }
+      fs.writeFileSync(file,JSON.stringify(lock));
       cli.run(['update','--repin',...args]);
       installed(cli,target,groups.full,current.inventory);
       const pinned=fs.readFileSync(file);
