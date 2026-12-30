@@ -4,11 +4,16 @@ The owner serializes calls and Git mutations, supplies trusted worker identities
 child handles and current grants, and retains the ledger through retries. This
 helper neither authenticates the caller nor executes worker-supplied commands.
 Lost ledger or uncertain ownership means stop and retain the worktrees.
+
+A grant is a mapping with access, owns_paths, read_paths and excluded_paths,
+already limited by the host and parent. Only owned paths outside every exclusion
+may change. A net diff cannot show transient writes or effects outside Git.
 """
 
 import hashlib
 import os
 import subprocess
+import unicodedata
 from pathlib import Path
 from typing import NamedTuple
 
@@ -21,6 +26,17 @@ class Attempt(NamedTuple):
     branch: str
     tree: Path
     review: bool
+
+
+class Grant(NamedTuple):
+    access: str
+    owns_paths: tuple
+    read_paths: tuple
+    excluded_paths: tuple
+
+
+class OutOfScope(ValueError):
+    """The delivered change itself is not covered, so this attempt cannot pass."""
 
 
 def require(condition, reason):
@@ -83,9 +99,87 @@ def pending(tree):
     return proof.hexdigest()
 
 
+def fold(path):
+    folded = unicodedata.normalize("NFD", path).casefold()
+    return unicodedata.normalize("NFC", folded)
+
+
 def overlaps(left, right):
-    a, b = left.casefold() + "/", right.casefold() + "/"
+    a, b = fold(left) + "/", fold(right) + "/"
     return a.startswith(b) or b.startswith(a)
+
+
+def within(path, roots):
+    return any(path == root or path.startswith(root + "/") for root in roots)
+
+
+def snapshot(grant):
+    """Copy a coordinator grant into an immutable value, or refuse it."""
+    require(isinstance(grant, dict) and set(grant) == set(Grant._fields), "unverified grant")
+    require(grant["access"] in ("read-only", "write"), "unverified grant")
+    for field in Grant._fields[1:]:
+        paths = grant[field]
+        require(isinstance(paths, list) and all(isinstance(p, str) for p in paths), "unverified grant")
+        for path in paths:
+            require(path.isprintable() and path == path.strip()
+                    and path == unicodedata.normalize("NFC", path)
+                    and not any(c in path for c in "\\:*?[]")
+                    and all(part not in ("", ".", "..") for part in path.split("/")),
+                    "ambiguous grant path")
+        require(len({fold(p) for p in paths}) == len(paths), "ambiguous grant path")
+    require(grant["access"] == "write" or not grant["owns_paths"], "read-only grant owns paths")
+    return Grant(grant["access"], *(tuple(grant[f]) for f in Grant._fields[1:]))
+
+
+def narrows(new, old):
+    """A later grant may only remove access. Restoring or adding any is a new grant."""
+    return ((new.access == old.access or new.access == "read-only")
+            and all(within(p, old.owns_paths) for p in new.owns_paths)
+            and all(within(p, old.read_paths) for p in new.read_paths)
+            and all(within(p, new.excluded_paths) for p in old.excluded_paths))
+
+
+def permits(grant, path):
+    # Match ownership exactly. Match exclusions in either direction and across
+    # spellings, since replacing a parent or changing case can reach the same file.
+    return within(path, grant.owns_paths) and not any(
+        overlaps(path, excluded) for excluded in grant.excluded_paths)
+
+
+def changes(tree, base, tip):
+    """Map each path in the net change to its modes and blobs, without following links."""
+    fields = git(tree, "diff-tree", "-r", "-z", "--raw", "--no-abbrev", "--no-renames",
+                 "--ignore-submodules=none", base, tip).split(b"\0")
+    require(fields.pop() == b"" and len(fields) % 2 == 0, "cannot verify Git state")
+    return {os.fsdecode(path): meta.decode("ascii")
+            for meta, path in zip(fields[::2], fields[1::2])}
+
+
+def ambiguous(tree, tip, paths):
+    """Find changed paths whose spelling collides with another path in the tip."""
+    def prefixes(path):
+        parts = path.split("/")
+        return ["/".join(parts[:i]) for i in range(1, len(parts) + 1)]
+
+    spellings = {}
+    for path in git(tree, "ls-tree", "-r", "-z", "--name-only", tip).split(b"\0"):
+        for prefix in prefixes(os.fsdecode(path)):
+            spellings.setdefault(fold(prefix), set()).add(prefix)
+    return [p for p in paths if any(len(spellings.get(fold(x), ())) > 1 for x in prefixes(p))]
+
+
+def check_scope(tree, base, tip, grants):
+    """Refuse the whole change unless every path is covered by one of the grants."""
+    delta = changes(tree, base, tip)
+    for reason, paths in (
+        ("unverified nested repository", [p for p, meta in delta.items()
+                                          if "160000" in meta[1:].split()[:2]]),
+        ("ambiguous path", ambiguous(tree, tip, delta)),
+        ("outside grant", [p for p in delta if not any(permits(g, p) for g in grants)]),
+    ):
+        if paths:
+            raise OutOfScope(reason, sorted(paths))
+    return delta
 
 
 class Batch:
@@ -101,10 +195,13 @@ class Batch:
     def _pinned(self):
         require(identity(self.owner) == self.origin and rev(self.owner) == self.base, "base moved")
 
-    def reserve(self, unit, worker, tree, branch, *, authorized, review=False):
+    def reserve(self, unit, worker, tree, branch, *, authorized, review=False, grant=None):
+        """Without a grant the attempt can run and be cancelled, but never delivered."""
         require(authorized is True and type(review) is bool, "dispatch denied")
         require(all(isinstance(s, str) and s.strip() == s and s for s in (unit, worker, branch)),
                 "missing identity")
+        grant = None if grant is None else snapshot(grant)
+        require(not review or grant is None or grant.access == "read-only", "review must be read-only")
         self._pinned()
         require(worker not in self.records and worker not in self.prior_workers,
                 "worker already used")
@@ -126,12 +223,13 @@ class Batch:
             require(not overlaps(prior.branch, branch) and not overlaps(str(prior.tree), str(tree)),
                     "shared reservation")
             if prior.unit == unit:
-                require(item["state"] in ("passed", "failed", "cancelled"), "unit in flight")
+                require(item["state"] in ("passed", "failed", "cancelled", "withheld"),
+                        "unit in flight")
                 child = item.get("process")
                 require(child is None or child.poll() is not None, "prior process still running")
                 number += 1
         job = Attempt(unit, number, worker, self.base, branch, tree, review)
-        self.records[worker] = dict(assignment=job, state="reserved")
+        self.records[worker] = dict(assignment=job, state="reserved", grant=grant)
         return job
 
     def _record(self, job, *states):
@@ -182,7 +280,23 @@ class Batch:
         require(process is None or process.poll() is None, "expired process")
         record["state"] = "running"
 
-    def finish(self, job, result):
+    def _scope(self, job, record, tip, current):
+        """Apply the current grant, then compare the exact change to what remains."""
+        require(record["grant"] is not None and current is not None, "missing grant")
+        current = snapshot(current)
+        require(narrows(current, record["grant"]), "altered grant")
+        record["grant"] = current
+        try:
+            check_scope(job.tree, self.base, tip, [current])
+        except OutOfScope as error:
+            reason, paths = error.args
+            record.pop("tip", None)
+            record.update(state="withheld", withheld=dict(
+                reason=reason, paths=paths, owner=job.worker, tree=job.tree, branch=job.branch,
+                base=self.base, tip=tip, changes=changes(job.tree, self.base, tip)))
+            raise
+
+    def finish(self, job, result, *, current_grant=None):
         record = self._record(job, "running", "paused", "reserved")
         require(record["state"] != "reserved" or result == "cancelled", "not started")
         require(result in ("passed", "failed", "cancelled"), "unknown result")
@@ -195,21 +309,32 @@ class Batch:
             head = rev(job.tree)
             git(job.tree, "merge-base", "--is-ancestor", self.base, head)
             require(not job.review or head == self.base, "reviewer changed revision")
+            self._scope(job, record, head, current_grant)
             record["tip"] = head
         record["state"] = result
         return record.get("tip")
 
-    def delivery(self, job):
+    def _retained(self, job):
         record = self._record(job, "passed")
         require(identity(job.tree) == record["stamp"] and rev(job.tree) == record["tip"]
                 and clean(job.tree), "retain changed worktree")
         return record["tip"]
 
-    def check_join(self, jobs):
-        """Recheck the pin and return exact tips for an isolated integration trial."""
+    def delivery(self, job, *, current_grant=None):
+        self._pinned()
+        tip = self._retained(job)
+        self._scope(job, self.records[job.worker], tip, current_grant)
+        return tip
+
+    def check_join(self, jobs, *, current_grants=None):
+        """Recheck the pin and scope, then return exact tips for an isolated integration trial.
+
+        Map each attempt to its current grant. One refusal returns no tips.
+        """
         self._pinned()
         require(jobs and len({j.unit for j in jobs}) == len(jobs), "ambiguous batch")
-        return [self.delivery(job) for job in jobs]
+        require(isinstance(current_grants, dict), "missing grant")
+        return [self.delivery(job, current_grant=current_grants.get(job)) for job in jobs]
 
     def check_cleanup(self, job, verified_revision, *, authorized, stopped):
         """Recheck immediately before separately authorized, non-forced removal."""
@@ -219,4 +344,4 @@ class Batch:
         require(process is None or process.poll() is not None, "live process")
         require(identity(self.owner) == self.origin and rev(self.owner) == verified_revision,
                 "stale integration proof")
-        git(self.owner, "merge-base", "--is-ancestor", self.delivery(job), verified_revision)
+        git(self.owner, "merge-base", "--is-ancestor", self._retained(job), verified_revision)
