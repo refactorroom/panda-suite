@@ -3,10 +3,10 @@
   "profile": "full",
   "distribution": "standalone",
   "version": "2.3.0",
-  "revision": "ae883c146511687cdf1cf36069d59eb30729ddd51db3cfec23c328af33c66327",
+  "revision": "0993c477ccd3a03415ab20189bbe0d02975daa4877b381468dd35a45a38cf3a4",
   "totals": {
     "discovery": 2849,
-    "body": 36714,
+    "body": 36641,
     "references": 73574,
     "fixed": 19080,
     "expanded": 21788,
@@ -158,7 +158,7 @@
     },
     "panda-design": {
       "discovery": 89,
-      "body": 723,
+      "body": 721,
       "resources": {
         "assets/contracts/README.md": 358,
         "references/adapters/mui/README.md": 257,
@@ -191,8 +191,8 @@
         "references/workflows/validation/README.md": 495
       },
       "largest": 927,
-      "worst": 6907,
-      "single": 1739,
+      "worst": 6905,
+      "single": 1737,
       "cap": 1900,
       "references": 4810
     },
@@ -244,7 +244,7 @@
     },
     "panda-git": {
       "discovery": 76,
-      "body": 1580,
+      "body": 1578,
       "resources": {
         "references/commit-conventions.md": 1134,
         "references/conflict-resolution.md": 308,
@@ -253,8 +253,8 @@
         "references/repository-inspection.md": 360
       },
       "largest": 1134,
-      "worst": 4281,
-      "single": 2790,
+      "worst": 4279,
+      "single": 2788,
       "cap": 1900,
       "references": 2625
     },
@@ -308,11 +308,11 @@
     },
     "panda-learn": {
       "discovery": 74,
-      "body": 1273,
+      "body": 1262,
       "resources": {},
       "largest": 0,
-      "worst": 1347,
-      "single": 1347,
+      "worst": 1336,
+      "single": 1336,
       "cap": 1900,
       "references": 0
     },
@@ -342,13 +342,13 @@
     },
     "panda-perf": {
       "discovery": 79,
-      "body": 1289,
+      "body": 1272,
       "resources": {
         "references/profiling.md": 762
       },
       "largest": 762,
-      "worst": 2130,
-      "single": 2130,
+      "worst": 2113,
+      "single": 2113,
       "cap": 1900,
       "references": 762
     },
@@ -410,7 +410,7 @@
     },
     "panda-refactor": {
       "discovery": 96,
-      "body": 1503,
+      "body": 1502,
       "resources": {
         "references/compatibility.md": 658,
         "references/modes.md": 193,
@@ -419,8 +419,8 @@
         "references/specialist-routing.md": 247
       },
       "largest": 658,
-      "worst": 2935,
-      "single": 2257,
+      "worst": 2934,
+      "single": 2256,
       "cap": 1900,
       "references": 1336
     },
@@ -475,7 +475,7 @@
     },
     "panda-security": {
       "discovery": 84,
-      "body": 1807,
+      "body": 1790,
       "resources": {
         "assets/findings.example.json": 599,
         "assets/findings.schema.json": 1966,
@@ -488,14 +488,14 @@
         "references/tooling.md": 462
       },
       "largest": 1966,
-      "worst": 9138,
-      "single": 3857,
+      "worst": 9121,
+      "single": 3840,
       "cap": 1900,
       "references": 4682
     },
     "panda-setup": {
       "discovery": 95,
-      "body": 1190,
+      "body": 1189,
       "resources": {
         "references/_principles/artifact.md": 22,
         "references/_principles/behavior.md": 24,
@@ -522,34 +522,34 @@
         "references/stacks/vue-vite.md": 385
       },
       "largest": 876,
-      "worst": 8975,
-      "single": 2161,
+      "worst": 8974,
+      "single": 2160,
       "cap": 1900,
       "references": 7690
     },
     "panda-simplify": {
       "discovery": 79,
-      "body": 770,
+      "body": 769,
       "resources": {
         "references/principles.md": 120
       },
       "largest": 120,
-      "worst": 969,
-      "single": 969,
+      "worst": 968,
+      "single": 968,
       "cap": 1900,
       "references": 120
     },
     "panda-skill-lab": {
       "discovery": 78,
-      "body": 1390,
+      "body": 1369,
       "resources": {
         "assets/cases.md": 171,
         "assets/scorecard.md": 293,
         "references/benchmark.md": 1140
       },
       "largest": 1140,
-      "worst": 3072,
-      "single": 2608,
+      "worst": 3051,
+      "single": 2587,
       "cap": 1900,
       "references": 1140
     },
