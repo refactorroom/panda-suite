@@ -3,6 +3,7 @@
 import hashlib
 import json
 import os
+import re
 import secrets
 import subprocess
 import tempfile
@@ -110,6 +111,17 @@ def validate_checkpoint(record, plan_bytes, root, *, aliases=None):
     return errors
 
 
+def _current_base(record, current):
+    return (
+        current.get("project_verified") is True
+        and current.get("scope_verified") is True
+        and all(
+            record[k] == current[k]
+            for k in ("plan_hash", "base_revision", "decisions", "modified_files")
+        )
+    )
+
+
 def reconcile(record, current):
     """Recheck a validated checkpoint against independent present-day evidence.
 
@@ -120,14 +132,7 @@ def reconcile(record, current):
     deps = {t["id"]: set(t["depends_on"]) for t in graph["tasks"]}
     done = set(record["completed"])
     eligible = done & set(current["passes"]) & deps.keys()
-    if (
-        current.get("project_verified") is not True
-        or current.get("scope_verified") is not True
-        or any(
-            record[k] != current[k]
-            for k in ("plan_hash", "base_revision", "decisions", "modified_files")
-        )
-    ):
+    if not _current_base(record, current):
         eligible.clear()
     joint = set(record.get("joint_tasks", []))
     if graph["schema_version"] == 2:
@@ -148,7 +153,93 @@ def reconcile(record, current):
     return sorted(deps.keys() - eligible - blocked), sorted(done - eligible), sorted(blocked)
 
 
+def _text(value):
+    return isinstance(value, str) and bool(value) and value == value.strip()
+
+
+def _review_gap(record, current, reopened):
+    """Say why fresh evidence cannot describe the current delivery, or return None."""
+    if not _current_base(record, current):
+        return "base, plan, decisions, files, project or scope changed"
+    if reopened:
+        return "completed work reopened"
+    target, review = current.get("review_target"), current.get("review_evidence")
+    if not isinstance(review, dict):
+        return "no current review evidence"
+    if not isinstance(target, dict):
+        return "delivered target not observed"
+    build = target.get("build")
+    if (
+        not isinstance(build, dict)
+        or set(build) != {"revision", "artifact", "diff"}
+        or not _text(build["revision"])
+        or any(
+            not isinstance(build[k], str) or not re.fullmatch("[a-f0-9]{64}", build[k])
+            for k in ("artifact", "diff")
+        )
+        or not _text(target.get("scope"))
+    ):
+        return "delivered target not observed"
+    if (
+        review.get("build") != build
+        or review.get("scope") != target["scope"]
+        or review.get("plan_hash") != current["plan_hash"]
+        or "integration_revision" not in review
+        or review["integration_revision"] != current.get("integration_revision")
+    ):
+        return "review covers another target"
+    if not _text(target.get("reviewer")) or review.get("reviewer") != target["reviewer"]:
+        return "reviewer identity unverified"
+    order = target.get("checks_completed"), review.get("sequence")
+    if any(type(n) is not int for n in order) or order[1] <= order[0]:
+        return "review predates completed checks"
+    if not _text(review.get("ref")):
+        return "missing review reference"
+    kind, verdict = review.get("review"), review.get("verdict")
+    if kind == "self":
+        return None if verdict == "SELF_REVIEW_ONLY" else "invalid self-review verdict"
+    if kind != "independent" or verdict not in ("PASS", "CHANGES_REQUIRED", "BLOCKED"):
+        return "unknown review class or verdict"
+    contributors = target.get("contributors")
+    if not isinstance(contributors, list) or not contributors or not all(map(_text, contributors)):
+        return "role history unverified"
+    if review["reviewer"].casefold() in {name.casefold() for name in contributors}:
+        return "reviewer took part in this change"
+    if verdict == "PASS" and review.get("disposition") not in ("none", "resolved"):
+        return "findings not resolved"
+    return None
+
+
+def _effective_review(record, current, reopened):
+    gap = _review_gap(record, current, reopened)
+    if gap:
+        saved = record["review"]
+        return dict(review="pending" if saved == "independent" else saved,
+                    review_verdict=None, review_ref=None, review_reason=gap)
+    review = current["review_evidence"]
+    verdict = review["verdict"]
+    return dict(review=review["review"], review_verdict=verdict, review_ref=review["ref"],
+                review_reason=None if verdict == "PASS" else "current verdict is " + verdict)
+
+
 def review_trace(record, current):
+    """Derive a current trace from a validated record without changing it.
+
+    historical_review is only what was saved. review, review_verdict, review_ref and
+    review_reason describe the present, so a saved "independent" becomes "pending"
+    unless current supplies both of these, observed separately by the coordinator:
+
+    review_target: scope, build {revision, artifact, diff}, reviewer (host identity),
+    contributors (every implementer and unit reviewer), checks_completed (ledger order).
+    review_evidence: the same scope, build and reviewer, plan_hash,
+    integration_revision, sequence (ledger order), review (independent or self),
+    verdict, disposition (none, resolved or open) and ref.
+
+    One review covers the whole change. An independent class is not a PASS.
+    """
+    schema = read_json(ROOT / "tests/schemas/checkpoint.schema.json")
+    if not jsonschema.Draft202012Validator(schema).is_valid(record):
+        raise ValueError("invalid checkpoint")
     pending, reopened, blocked = reconcile(record, current)
     links = current.get("links") or []
     trace = []
@@ -181,7 +272,8 @@ def review_trace(record, current):
         pending=pending,
         reopened=reopened,
         blocked=blocked,
-        review=record["review"],
+        historical_review=record["review"],
+        **_effective_review(record, current, reopened),
         findings=current.get("findings"),
         approvals=current.get("approvals"),
         last_check_complete=(record["last_check"] or {}).get("exit") is not None,
