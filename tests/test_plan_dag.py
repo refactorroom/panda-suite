@@ -162,6 +162,21 @@ class VersionTwo(unittest.TestCase):
         with self.assertRaises(ValueError):
             resolve_resources(self.graph, {"service:store": "db:billing", "db:billing": "service:store"})
 
+    def test_untrustworthy_alias_maps_stop_even_when_unused(self):
+        from scripts.validate_plan_dag import resolve_resources
+
+        before = json.dumps(self.graph)
+        for aliases in (
+            None, [], "alias:store", {"alias:store": None}, {"alias:store": ""}, {"alias:store": " "}, {1: "db:x"},
+            {"": "db:x"}, {"unknown:x": "db:x"},
+            {"alias:store": "db:x", "ALIAS: Store": "db:x"}, {"database:x": "db:y", "db:X": "db:z"},
+            {"alias:unused": "alias:unused"}, {"cache:a": "cache:b", "cache:b": "cache:a"},
+        ):
+            with self.subTest(aliases), self.assertRaises(ValueError):
+                resolve_resources(self.graph, aliases)
+        self.assertEqual(json.dumps(self.graph), before)
+        self.assertEqual(resolve_resources(self.graph, {"cache:a": "cache:b"}), self.graph)
+
     def test_serial_and_parallel(self):
         for limit, expected in [(1, [["A"], ["B"], ["C"], ["D"]]), (2, [["A"], ["B", "C"], ["D"]])]:
             batches = []

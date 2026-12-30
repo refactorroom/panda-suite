@@ -19,12 +19,40 @@ else:
     from validate_plan_dag import frontier, parse_plan, resolve_resources, safe, validate_graph
 
 
+BINDINGS_REQUIRED = "resource bindings required for a joint or concurrent claim"
+
+
 def compatible_batch(graph, completed, batch):
     """Replay admission for exactly these members with their current resource bindings."""
     if not batch:
         return True
     withheld = {t["id"] for t in graph["tasks"]} - batch - completed
     return set(frontier(graph, completed - batch, (), withheld, len(batch))) == batch
+
+
+def binding_status(graph, record, aliases=None):
+    """Say whether current bindings settle each claimed batch: ok, required or conflict.
+
+    Call with a validated v2 graph. A malformed mapping raises ValueError. Batches of
+    one need no binding. "required" means only an unresolved alias: handle is in the way.
+    """
+    graph = resolve_resources(graph, {} if aliases is None else aliases)
+    completed = set(record["completed"])
+    unbound = {
+        name: "unbound:" + name
+        for task in graph["tasks"]
+        for name in task["shared_mutable_state"]
+        if name.startswith("alias:")
+    }
+    # If distinct resources would still clash, no binding can help.
+    best = resolve_resources(graph, unbound)
+    status = "ok"
+    for batch in (set(record.get("joint_tasks", [])) & completed, set(record["in_progress"])):
+        if not compatible_batch(best, completed, batch):
+            return "conflict"
+        if not compatible_batch(graph, completed, batch):
+            status = "required"
+    return status
 
 
 def validate_checkpoint(record, plan_bytes, root, *, aliases=None):
@@ -66,19 +94,18 @@ def validate_checkpoint(record, plan_bytes, root, *, aliases=None):
         proof[k, e["criterion"]] = e["result"]
         revisions.setdefault(k, set()).add(e["revision"])
     if graph["schema_version"] == 2:
-        if aliases is not None:
-            try:
-                graph = resolve_resources(graph, aliases)
-            except ValueError as error:
-                return [str(error)]
+        try:
+            status = binding_status(graph, record, aliases)
+        except ValueError as error:
+            return [str(error)]
         # A checkpoint describes one joint batch. Never silently shrink its membership.
         integrated = {task for task, criterion in proof if criterion == "integration"}
         if integrated - joint:
             errors.append("integration evidence outside joint batch")
-        completed = set(record["completed"])
-        for batch in (joint & completed, set(record["in_progress"])):
-            if not compatible_batch(graph, completed, batch):
-                errors.append("incompatible batch or missing predecessor")
+        if status == "conflict":
+            errors.append("incompatible batch or missing predecessor")
+        elif status == "required":
+            errors.append(BINDINGS_REQUIRED)
     if joint.intersection(record["completed"]):
         if not joint.issubset(record["completed"]):
             errors.append("incomplete joint batch")

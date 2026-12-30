@@ -7,6 +7,8 @@ import unittest
 from pathlib import Path
 
 from scripts.checkpoint import (
+    BINDINGS_REQUIRED,
+    binding_status,
     read_json,
     reconcile,
     review_trace,
@@ -305,6 +307,75 @@ class BatchResume(unittest.TestCase):
         trace = review_trace(record, current)
         self.assertEqual((trace["review"], trace["review_verdict"]), ("self", "SELF_REVIEW_ONLY"))
         self.assertTrue(trace["review_reason"])
+
+    def handle(self, name):
+        """Bind C's resource to a name the coordinator must resolve."""
+        data = self.data.replace(b"db:shipping", name.encode())
+        (self.root / "plan.md").write_bytes(data)
+        graph = json.loads(data.decode().split("```json\n")[1].split("\n```")[0])
+        plan_hash = hashlib.sha256(data).hexdigest()
+        return data, graph, dict(self.record, plan_hash=plan_hash), dict(self.current, plan_hash=plan_hash)
+
+    def private(self):
+        subprocess.run(["git", "init", "-q"], cwd=self.root, check=True)
+        (self.root / ".gitignore").write_text("/.panda-suite/\n")
+
+    def test_same_bindings_decide_save_and_resume(self):
+        from scripts.validate_plan_dag import frontier, resolve_resources
+
+        self.private()
+        for name in ("alias:store", "service:store", "ALIAS:Store"):
+            with self.subTest(name):
+                data, graph, record, current = self.handle(name)
+                good, bad = {name: "db:shipping"}, {name: "database:Billing"}
+                self.assertEqual(binding_status(graph, record, good), "ok")
+                path = save(record, data, self.root, authorized=True, redacted=True, aliases=good)
+                raw, saved = path.read_bytes(), sorted(path.parent.iterdir())
+                self.assertNotIn(b"db:shipping", raw)
+                loaded = read_json(path)
+                fresh = dict(current, graph=resolve_resources(graph, good))
+                self.assertEqual(reconcile(loaded, fresh)[1], [])
+
+                # The same record is refused as a new claim after the store moves.
+                self.assertEqual(binding_status(graph, record, bad), "conflict")
+                with self.assertRaises(ValueError):
+                    save(record, data, self.root, authorized=True, redacted=True, aliases=bad)
+                self.assertEqual(sorted(path.parent.iterdir()), saved)
+                resolved = resolve_resources(graph, bad)
+                moved = dict(current, graph=resolved)
+                self.assertEqual(reconcile(loaded, moved)[1], list("BCD"))
+                self.assertEqual(reconcile(loaded, dict(moved, passes=list("BCD")))[1], list("ABCD"))
+                unfinished = dict(loaded, completed=list("ABC"), evidence=[
+                    e for e in loaded["evidence"] if e["task"] != "D"])
+                pending, reopened, _ = reconcile(unfinished, moved)
+                self.assertEqual((pending, reopened), (list("BCD"), ["B", "C"]))
+                self.assertEqual(frontier(resolved, {"A"}, (), (), 2), ["B"])
+                self.assertEqual(frontier(resolved, {"A"}, {"B"}, (), 2), [])
+                self.assertEqual(path.read_bytes(), raw)
+
+    def test_unresolved_handle_defers_only_shared_claims(self):
+        self.private()
+        data, graph, record, _ = self.handle("alias:store")
+        one = record["evidence"][:1]
+        running = dict(record, completed=["A"], joint_tasks=[], in_progress=["B", "C"], evidence=one)
+        for claim in (record, running):
+            for aliases in (None, {}, {"alias:other": "db:shipping"}, {"alias:store": "alias:later"}):
+                with self.subTest(aliases):
+                    self.assertEqual(binding_status(graph, claim, aliases), "required")
+                    self.assertEqual(validate_checkpoint(claim, data, self.root, aliases=aliases), [BINDINGS_REQUIRED])
+            with self.assertRaises(ValueError):
+                save(claim, data, self.root, authorized=True, redacted=True)
+        for alone in (dict(running, in_progress=["C"]), dict(running, in_progress=["B"]), dict(running, in_progress=[])):
+            self.assertEqual(validate_checkpoint(alone, data, self.root), [])
+        # A literal name needs no binding, and no binding can rescue a real clash.
+        data, graph, record, _ = self.handle("service:store")
+        self.assertEqual(validate_checkpoint(record, data, self.root), [])
+        both = json.loads(json.dumps(graph).replace("service:store", "alias:store").replace("db:billing", "alias:store"))
+        self.assertEqual(binding_status(both, record), "conflict")
+        for bad in ({"cache:a": "cache:a"}, {"alias:store": ""}, []):
+            self.assertTrue(validate_checkpoint(record, data, self.root, aliases=bad))
+            with self.assertRaises(ValueError):
+                binding_status(graph, record, bad)
 
     def test_live_aliases_are_rechecked_on_resume(self):
         from scripts.validate_plan_dag import frontier, resolve_resources
