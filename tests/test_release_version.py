@@ -13,7 +13,7 @@ def notes(root, version, prior, warning=""):
     """Synthetic bilingual notes. T20 owns the real guide."""
     path = root / f"docs/v{version}.md"
     path.parent.mkdir(exist_ok=True)
-    path.write_text(f"# Upgrade\n\n## EN · v{version}\n\nFrom v{prior}. {warning}\n\n"
+    path.write_text(f"# Upgrade from v{prior} · notes\n\n## EN · v{version}\n\nFrom v{prior}. {warning}\n\n"
                     f"## TH · v{version}\n\nอัปเกรดจาก v{prior} {warning}\n")
     return path
 
@@ -100,6 +100,10 @@ class Predecessor(unittest.TestCase):
             for language in ("From v2.3.0", "จาก v2.3.0"):
                 path.write_text(text.replace(language, language.replace("v2.3.0", "v2.2.0")))
                 with self.assertRaisesRegex(ValueError, "predecessor"):
+                    decide(path)
+            for title in ("from v2.2.0 ", "from v2.3.01 ", "to v2.3.0 "):
+                path.write_text(text.replace("from v2.3.0 ", title, 1))
+                with self.assertRaisesRegex(ValueError, "another predecessor"):
                     decide(path)
 
 

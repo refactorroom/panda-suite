@@ -633,8 +633,10 @@ directly. Neither request authorizes edits or publication.
 
 **What changes in use**
 
-- **Direct edits** — When PANDA-ADLC or PANDA-LOOP is active, skills that edit
-  source or tests stop until the required approvals exist.
+- **Direct edits** — When PANDA-ADLC or PANDA-LOOP is active, skills stop before
+  feature, migration, public API, large multi-file or high-risk edits until the
+  required approvals exist. Small bounded fixes can still proceed with your
+  permission to edit.
 - **Worker delivery** — Lead's worktree helper refuses committed changes
   outside a worker's assigned files, even when tests pass.
 - **Review history** — A saved `review` label is history. After resuming it
@@ -653,8 +655,8 @@ offline commands run `export PANDA_SUITE_SKIP_UPDATE_CHECK=1` first. Run one
 line at a time. Review every preview and stop on unexpected changes.
 
 **Unpinned project.** This example starts with a v2.3.0 `core` installation
-and no `.panda/skills-lock.json`. Doctor reports recognized older files and
-exits 0. If it reports `DRIFT`, stop and compare your edits with the backup.
+and no `.panda/skills-lock.json`. Doctor exits 0 and labels changed skills
+`v2.3.0` and identical ones `unversioned`. If it reports `DRIFT`, stop and compare your edits with the backup.
 
 ```sh
 node "$CLI" doctor --json --destination .agents/skills
@@ -713,7 +715,7 @@ node "$CLI" doctor --json --destination .agents/skills
 
 Rollback after a repin restores the skill files, not the lock. Doctor then
 reports `mismatch` and exits 1 if the files differ. If only the version label is
-older, it reports the older generation without a mismatch. Restore the saved
+older, it reports `unversioned` and exits 0 without a mismatch. Restore the saved
 lock and use the v2.3.0 CLI, or repin again, with the lock's owner.
 
 **Coming from v2.2.0?** Start with this same v2.4.0 CLI. A full installation

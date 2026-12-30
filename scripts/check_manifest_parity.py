@@ -61,12 +61,17 @@ def docs_errors(path, text):
 # Current guides only. Versioned guides, trial records and frozen inventories keep
 # their original counts and are never rewritten.
 GUIDANCE = {
-    "README.md": ["Codex may choose among {disciplines} eligible skills. {explicit}\nrequest explicit selection"],
+    "README.md": ["Codex may choose among {disciplines} eligible skills. {explicit}\nrequest explicit selection",
+                  "The profiles are core\n({core}), architect ({architect}, including core), security ({security}), "
+                  "docs-brand ({docs_brand}) and full ({full})."],
     "README.th.md": ["Codex เลือกได้อัตโนมัติ {disciplines} ทักษะ ส่วน {explicit_th}\n",
+                     "โปรไฟล์มี core ({core}),\narchitect ({architect} รวม core), security ({security}), "
+                     "docs-brand ({docs_brand}) และ full ({full})", "ของทั้ง {skills} skills",
                      "ปัจจุบัน Panda Plan ตรวจสอบเองโดยไม่โหลดทักษะอื่น"],
     "docs/architecture.md": ["Panda Suite is {skills} independent instruction skills.", "to the same {skills} folders.",
                              "It may recommend Brainstorm, Impact or Debugger but never loads or\ndispatches them.",
                              "Phase 4 stops until you select Craft separately"],
+    "docs/usage.md": ["The other {disciplines} skills\nremain eligible"],
     "docs/routing.md": ["Direct Plan compares alternatives, traces consumers and checks defect evidence\nlocally.",
                         "No discipline invokes another skill.", "มี {skills} ทักษะ"],
     "docs/panda-craft.md": ["Plan works directly on new plans and substantive revisions.",
@@ -75,10 +80,12 @@ GUIDANCE = {
 }
 # Sentences that make Plan start another skill. This is a tripwire for known wording,
 # so a prose change still needs a reader.
+PEER = "Brainstorm|Impact|Debugger|Research|Review|Craft|Test|Execute"
 DISPATCH = re.compile(
-    r"\bPlan\b(?:\s+\w+){0,3}\s+(?:loads?|invokes?|dispatch(?:es)?|calls?|launch(?:es)?|starts?|delegates?)\s+"
-    r"[^.]*\b(?:Brainstorm|Impact|Debugger|Research|Review|Craft|peers?|skills?|specialists?)\b"
-    r"|Plan\s*(?:จะ)?(?:เรียกใช้|เรียก|โหลด|สั่ง)ทักษะ", re.I)
+    r"\b(?:Plan|panda-plan)\b((?:\s+[\w-]+){0,4}?)\s+(?:loads?|invokes?|dispatch(?:es)?|calls?|launch(?:es)?|"
+    r"starts?|delegates?|runs?|uses?|consults?)\s+(?:[\w-]+\s+){0,3}?"
+    rf"(?:{PEER}|panda-[\w-]+|peers?|skills?|specialists?)\b"
+    rf"|Plan\s*(?:จะ)?(?:เรียกใช้|เรียก|โหลด|สั่ง|ใช้)\s*(?:ทักษะ|{PEER})")
 
 
 def guidance_errors(root, catalog):
@@ -87,6 +94,12 @@ def guidance_errors(root, catalog):
     values = dict(skills=len(catalog), disciplines=len(catalog) - len(explicit),
                   explicit=", ".join(names[:-1]) + " and " + names[-1],
                   explicit_th=", ".join(names[:-1]) + " และ " + names[-1])
+    profiles = read_json(root / "profiles.json")["profiles"]
+
+    def members(name):
+        return set(profiles[name]["members"]).union(*map(members, profiles[name]["extends"]))
+
+    values.update((name.replace("-", "_"), len(members(name))) for name in profiles)
     errors = []
     for path, statements in GUIDANCE.items():
         text = (root / path).read_text()
@@ -94,8 +107,9 @@ def guidance_errors(root, catalog):
             if (wanted := statement.format(**values)) not in text:
                 errors.append(f"{path}: missing current guidance {wanted!r}")
         for sentence in re.split(r"(?<=[.!?])\s|\n\n", re.sub(r"```.*?```", "", text, flags=re.S)):
-            flat = " ".join(sentence.split())
-            if DISPATCH.search(flat) and not re.search(r"\b(?:never|not|without)\b|ไม่", flat):
+            flat = " ".join(re.sub(r"[*`]", "", sentence).split())
+            # Only a negation between Plan and the verb makes the sentence safe.
+            if any(not re.search(r"\b(?:never|not|cannot)\b", match[1] or "") for match in DISPATCH.finditer(flat)):
                 errors.append(f"{path}: implicit Plan dispatch: {flat}")
     return errors
 

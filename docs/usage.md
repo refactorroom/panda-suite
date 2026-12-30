@@ -104,7 +104,7 @@ installation. The [skill catalog](skill-catalog.md) links to guides and examples
 Historical discovery checks covered Codex 0.159.2 on the 21-skill revision
 and Claude Code 2.1.251 on the 22-skill revision. Those checks excluded
 interactive plugin invocation. Automatic skill selection in live v2.3.0
-sessions has not been tested. If a typed selector is not
+and v2.4.0 sessions has not been tested. If a typed selector is not
 recognized, choose its discovered name in the host skill picker. Other hosts
 must use their documented instruction-loading mechanism.
 
@@ -1595,7 +1595,7 @@ remain eligible for automatic use. Eligibility does not guarantee selection.
 
 ## Check routing evidence
 
-For v2.3 request Lead explicitly for coordination. You can still invoke
+Since v2.3 request Lead explicitly for coordination. You can still invoke
 Plan, Execute, Refactor or Design directly. If the same
 selector resolves to multiple origins, verify the installation before continuing.
 

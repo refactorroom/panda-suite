@@ -73,7 +73,11 @@ def qualify(root, candidate, approval, old=None):
     )
     if approval != expected:
         raise ValueError("missing or mismatched maintainer decision")
-    sections = re.split(r"^## ", notes.read_text(), flags=re.MULTILINE)
+    text = notes.read_text()
+    # A passing mention is not enough. The title names the release being upgraded.
+    if not text.startswith(f"# Upgrade from v{old['version']} "):
+        raise ValueError("migration title names another predecessor")
+    sections = re.split(r"^## ", text, flags=re.MULTILINE)
     if len(sections) != 3:
         raise ValueError("expected two migration sections")
     for label, section in zip(("EN", "TH"), sections[1:]):

@@ -823,7 +823,8 @@ changes as project inputs. The lock alone cannot authenticate its author.
 The [local index](../bin/release-index.json) and
 [lock reader](../bin/selection-lock.js) distinguish the 31-skill
 v2.2.0 release from the 35-skill development inventory that previously
-shared its version. The old development record identifies the commit
+shared its version. They also recognize the exact v2.3.0 release and expand each
+old lock with the profiles of its own release. The old development record identifies the commit
 containing those skill bytes. A staged release binds its tag commit.
 Doctor verifies the package, inventory, profile, notice and plugin digests
 offline under `data.checks.release`. A source checkout without a known

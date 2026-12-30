@@ -94,6 +94,7 @@ class Parity(unittest.TestCase):
         self.assertEqual(guidance_errors(ROOT, catalog), [])
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
+            shutil.copy(ROOT / "profiles.json", root)
             for name in GUIDANCE:
                 (root / name).parent.mkdir(parents=True, exist_ok=True)
                 shutil.copy(ROOT / name, root / name)
@@ -114,6 +115,12 @@ class Parity(unittest.TestCase):
                 ("README.md", "Clean, Correct, Craft", "Clean, Craft"),
                 ("README.th.md", "อัตโนมัติ 26 ทักษะ", "อัตโนมัติ 27 ทักษะ"),
                 ("README.th.md", "Plan ตรวจสอบเองโดยไม่โหลดทักษะอื่น", "Plan โหลดทักษะอื่น"),
+                ("README.md", "architect (14,", "architect (15,"),
+                ("README.md", "docs-brand (4) and full (35)", "docs-brand (4) and full (31)"),
+                ("README.th.md", "core (8)", "core (9)"),
+                ("README.th.md", "และ full (35)", "และ full (31)"),
+                ("README.th.md", "ของทั้ง 35 skills", "ของทั้ง 31 skills"),
+                ("docs/usage.md", "The other 26 skills", "The other 27 skills"),
                 ("docs/routing.md", "No discipline invokes another skill.", ""),
                 ("docs/skills/panda-plan.md", "without loading or dispatching peers", "with its peers"),
             ):
@@ -124,6 +131,12 @@ class Parity(unittest.TestCase):
                 ("docs/panda-craft.md", "Direct Plan then dispatches\nthe Impact skill."),
                 ("docs/skills/panda-plan.md", "For a defect, Plan calls Debugger first."),
                 ("README.md", "Panda Plan invokes peers when needed."),
+                ("README.md", "**Plan** loads Brainstorm."),
+                ("README.md", "`panda-plan` runs Brainstorm first."),
+                ("README.md", "Plan loads Brainstorm without asking."),
+                ("README.md", "Plan loads Brainstorm, not Impact."),
+                ("README.th.md", "Panda Plan โหลด Brainstorm อัตโนมัติ"),
+                ("README.th.md", "Plan โหลดทักษะอื่นโดยไม่ต้องถาม"),
                 ("README.th.md", "ให้ Panda Plan เรียกใช้ทักษะที่เกี่ยวข้องโดยอัตโนมัติ"),
             ):
                 with self.subTest(name=name, text=text):
@@ -131,7 +144,8 @@ class Parity(unittest.TestCase):
                     saved = file.read_text()
                     file.write_text(saved + "\n\n" + text + "\n")
                     self.assertRegex("\n".join(guidance_errors(root, catalog)), "implicit Plan dispatch")
-                    file.write_text(saved + "\n\nPlan never loads or dispatches a peer skill.\n")
+                    file.write_text(saved + "\n\nPlan never loads a peer skill. "
+                                    "Plan starts a review of the diff. Plan starts with research.\n")
                     self.assertEqual(guidance_errors(root, catalog), [])
                     file.write_text(saved)
 
