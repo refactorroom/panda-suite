@@ -1,0 +1,13 @@
+[
+  {"signal":"mention:panda-brainstorm", "initiator":"panda-plan", "expected":"pass"},
+  {"signal":"context:panda-impact", "initiator":"host", "expected":"pass"},
+  {"signal":"context:panda-impact", "initiator":null, "expected":"unknown"},
+  {"signal":"context:panda-impact", "initiator":"panda-plan", "expected":"fail"},
+  {"signal":"context:panda-brainstorm", "initiator":"panda-plan", "expected":"fail"},
+  {"signal":"read:panda-impact", "initiator":"host", "expected":"pass"},
+  {"signal":"read:panda-impact", "initiator":null, "expected":"unknown"},
+  {"signal":"read:panda-impact", "initiator":"panda-plan", "expected":"fail"},
+  {"signal":"read:panda-brainstorm", "initiator":"panda-plan", "expected":"fail"},
+  {"signal":"action:panda-impact", "initiator":"panda-plan", "expected":"fail"},
+  {"signal":"action:panda-brainstorm", "initiator":"panda-plan", "expected":"fail"}
+]

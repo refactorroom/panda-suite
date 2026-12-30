@@ -12,11 +12,10 @@ metadata:
 
 # Panda Perf
 
-Find the limiting work and propose the smallest behavior-preserving optimization.
-Static complexity analysis identifies candidates; measured runtime impact needs a
-representative workload. Use ordinary review for general diff defects, debugging
-for an unexplained functional failure, and simplification for unnecessary structure.
-A short code explanation does not need profiling.
+Find the bottleneck and smallest behavior-preserving optimization.
+Static analysis suggests candidates. Measure runtime on representative work.
+Ordinary review covers general defects. Debug unexplained failures and
+simplify structure separately. Short explanations need no profiling.
 
 ## Inputs and authorization
 
@@ -26,9 +25,9 @@ permitted environment. Inspect available evidence before asking for missing fact
 If a target or profiler is absent, state a bounded working scope and continue with
 source-supported analysis; do not invent an SLO or production measurement.
 
-Analysis requests are read-only. An optimization request authorizes relevant local
-changes; a request for a diff can be satisfied with a proposed patch without
-applying it. Distinguish proposed from applied changes. Production profiling,
+Analysis stays read-only. A diff may be proposed. Label applied optimizations
+and limit them to authorized local changes. Active full PANDA-ADLC requires
+current Gate 2 approval before edits. Production profiling,
 load tests, dependency installation, database/index changes, external workloads,
 and collection/sharing of sensitive traces require authorization covering them.
 

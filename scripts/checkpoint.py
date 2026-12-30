@@ -3,9 +3,11 @@
 import hashlib
 import json
 import os
+import re
 import secrets
 import subprocess
 import tempfile
+import unicodedata
 from pathlib import Path
 
 import jsonschema
@@ -18,12 +20,42 @@ else:
     from validate_plan_dag import frontier, parse_plan, resolve_resources, safe, validate_graph
 
 
+BINDINGS_REQUIRED = "resource bindings required for a joint or concurrent claim"
+
+
 def compatible_batch(graph, completed, batch):
     """Replay admission for exactly these members with their current resource bindings."""
     if not batch:
         return True
     withheld = {t["id"] for t in graph["tasks"]} - batch - completed
     return set(frontier(graph, completed - batch, (), withheld, len(batch))) == batch
+
+
+def binding_status(graph, record, aliases=None):
+    """Say whether current bindings settle each claimed batch: ok, required or conflict.
+
+    Call with a validated v2 graph. A malformed mapping raises ValueError. Batches of
+    one need no binding. "required" means only an unresolved alias: handle is in the way.
+    """
+    graph = resolve_resources(graph, {} if aliases is None else aliases)
+    completed = set(record["completed"])
+    reserved = {name for task in graph["tasks"] for name in task["shared_mutable_state"]}
+    unbound = {}
+    for name in sorted(reserved):
+        if name.startswith("alias:"):
+            target = "unbound:" + name
+            while target in reserved:
+                target = "unbound:" + target
+            unbound[name] = target
+    # If distinct resources would still clash, no binding can help.
+    best = resolve_resources(graph, unbound)
+    status = "ok"
+    for batch in (set(record.get("joint_tasks", [])) & completed, set(record["in_progress"])):
+        if not compatible_batch(best, completed, batch):
+            return "conflict"
+        if not compatible_batch(graph, completed, batch):
+            status = "required"
+    return status
 
 
 def validate_checkpoint(record, plan_bytes, root, *, aliases=None):
@@ -64,20 +96,21 @@ def validate_checkpoint(record, plan_bytes, root, *, aliases=None):
             errors.append(f"{k}: ambiguous criterion evidence")
         proof[k, e["criterion"]] = e["result"]
         revisions.setdefault(k, set()).add(e["revision"])
+    if graph["schema_version"] == 1 and aliases:
+        errors.append("resource bindings need a v2 plan")
     if graph["schema_version"] == 2:
-        if aliases is not None:
-            try:
-                graph = resolve_resources(graph, aliases)
-            except ValueError as error:
-                return [str(error)]
+        try:
+            status = binding_status(graph, record, aliases)
+        except ValueError as error:
+            return [str(error)]
         # A checkpoint describes one joint batch. Never silently shrink its membership.
         integrated = {task for task, criterion in proof if criterion == "integration"}
         if integrated - joint:
             errors.append("integration evidence outside joint batch")
-        completed = set(record["completed"])
-        for batch in (joint & completed, set(record["in_progress"])):
-            if not compatible_batch(graph, completed, batch):
-                errors.append("incompatible batch or missing predecessor")
+        if status == "conflict":
+            errors.append("incompatible batch or missing predecessor")
+        elif status == "required":
+            errors.append(BINDINGS_REQUIRED)
     if joint.intersection(record["completed"]):
         if not joint.issubset(record["completed"]):
             errors.append("incomplete joint batch")
@@ -110,6 +143,17 @@ def validate_checkpoint(record, plan_bytes, root, *, aliases=None):
     return errors
 
 
+def _current_base(record, current):
+    return (
+        current.get("project_verified") is True
+        and current.get("scope_verified") is True
+        and all(
+            record[k] == current[k]
+            for k in ("plan_hash", "base_revision", "decisions", "modified_files")
+        )
+    )
+
+
 def reconcile(record, current):
     """Recheck a validated checkpoint against independent present-day evidence.
 
@@ -120,14 +164,7 @@ def reconcile(record, current):
     deps = {t["id"]: set(t["depends_on"]) for t in graph["tasks"]}
     done = set(record["completed"])
     eligible = done & set(current["passes"]) & deps.keys()
-    if (
-        current.get("project_verified") is not True
-        or current.get("scope_verified") is not True
-        or any(
-            record[k] != current[k]
-            for k in ("plan_hash", "base_revision", "decisions", "modified_files")
-        )
-    ):
+    if not _current_base(record, current):
         eligible.clear()
     joint = set(record.get("joint_tasks", []))
     if graph["schema_version"] == 2:
@@ -148,7 +185,136 @@ def reconcile(record, current):
     return sorted(deps.keys() - eligible - blocked), sorted(done - eligible), sorted(blocked)
 
 
+def _text(value):
+    return isinstance(value, str) and bool(value) and value == value.strip()
+
+
+STAGES = ("specification", "quality")
+# Least acceptable first. One adverse stage decides the combined verdict.
+VERDICTS = ("BLOCKED", "CHANGES_REQUIRED", "SELF_REVIEW_ONLY", "PASS")
+
+
+def _identity(name):
+    """Compare host names without case or Unicode spelling differences."""
+    folded = unicodedata.normalize("NFD", name).casefold()
+    return unicodedata.normalize("NFC", folded)
+
+
+def _delivery_gap(record, current, reopened):
+    """Say why no review can describe the current delivery, or return None."""
+    if not _current_base(record, current):
+        return "base, plan, decisions, files, project or scope changed"
+    if reopened:
+        return "completed work reopened"
+    if not isinstance(current.get("review_evidence"), dict):
+        return "no current review evidence"
+    target = current.get("review_target")
+    build = target.get("build") if isinstance(target, dict) else None
+    if (
+        not isinstance(build, dict)
+        or set(build) != {"revision", "artifact", "diff"}
+        or not _text(build["revision"])
+        or any(
+            not isinstance(build[k], str) or not re.fullmatch("[a-f0-9]{64}", build[k])
+            for k in ("artifact", "diff")
+        )
+        or not _text(target.get("scope"))
+    ):
+        return "delivered target not observed"
+    return None
+
+
+def _evidence_gap(current, review, stage=None):
+    """Compare one review, or one ADLC stage of it, with the observed delivery."""
+    target = current["review_target"]
+    if not isinstance(review, dict):
+        return "missing review"
+    if (
+        review.get("build") != target["build"]
+        or review.get("scope") != target["scope"]
+        or review.get("plan_hash") != current["plan_hash"]
+        or "integration_revision" not in review
+        or review["integration_revision"] != current.get("integration_revision")
+    ):
+        return "review covers another target"
+    reviewer = target.get("reviewer")
+    if isinstance(reviewer, dict):
+        reviewer = reviewer.get(stage)
+    if not _text(reviewer) or review.get("reviewer") != reviewer:
+        return "reviewer identity unverified"
+    order = target.get("checks_completed"), review.get("sequence")
+    if any(type(n) is not int for n in order) or order[1] <= order[0]:
+        return "review predates completed checks"
+    if not _text(review.get("ref")):
+        return "missing review reference"
+    kind, verdict = review.get("review"), review.get("verdict")
+    if kind == "self":
+        return None if verdict == "SELF_REVIEW_ONLY" else "invalid self-review verdict"
+    if kind != "independent" or verdict not in ("PASS", "CHANGES_REQUIRED", "BLOCKED"):
+        return "unknown review class or verdict"
+    contributors = target.get("contributors")
+    if not isinstance(contributors, list) or not contributors or not all(map(_text, contributors)):
+        return "role history unverified"
+    if _identity(reviewer) in {_identity(name) for name in contributors}:
+        return "reviewer took part in this change"
+    if verdict == "PASS" and review.get("disposition") not in ("none", "resolved"):
+        return "findings not resolved"
+    return None
+
+
+def _effective_review(record, current, reopened):
+    # Only an explicit False or absence means ADLC is inactive.
+    names = STAGES if current.get("adlc", False) is not False else (None,)
+    gap, evidence, stages = _delivery_gap(record, current, reopened), current.get("review_evidence"), {}
+    if not gap:
+        rows = {name: evidence if name is None else evidence.get(name) for name in names}
+        for name, row in rows.items():
+            missing = _evidence_gap(current, row, name)
+            if missing and not gap:
+                gap = f"{name}: {missing}" if name else missing
+            stages[name] = dict(
+                review=None if missing else row["review"], verdict=None if missing else row["verdict"],
+                ref=None if missing else row["ref"], reason=missing,
+            )
+    detail = stages if names == STAGES and stages else None
+    if gap:
+        saved = record["review"]
+        return dict(review="pending" if saved == "independent" else saved, review_verdict=None,
+                    review_ref=None, review_reason=gap, review_stages=detail)
+    name = min(stages, key=lambda key: VERDICTS.index(stages[key]["verdict"]))
+    verdict = stages[name]["verdict"]
+    kinds = {row["review"] for row in stages.values()}
+    return dict(
+        review="self" if "self" in kinds else "independent",
+        review_verdict=verdict,
+        review_ref=stages[name]["ref"],
+        review_reason=None if verdict == "PASS" else f"current {name or 'review'} verdict is {verdict}",
+        review_stages=detail,
+    )
+
+
 def review_trace(record, current):
+    """Derive a current trace from a validated record without changing it.
+
+    historical_review is only what was saved. review, review_verdict, review_ref and
+    review_reason describe the present, so a saved "independent" becomes "pending"
+    unless current supplies both of these, observed separately by the coordinator:
+
+    review_target: scope, build {revision, artifact, diff}, reviewer (host identity),
+    contributors (every implementer and unit reviewer), checks_completed (ledger order).
+    review_evidence: the same scope, build and reviewer, plan_hash,
+    integration_revision, sequence (ledger order), review (independent or self),
+    verdict, disposition (none, resolved or open) and ref.
+
+    One review covers the whole change. An independent class is not a PASS, and a
+    PASS is not acceptance while pending, reopened or blocked is non-empty.
+    With current["adlc"] active, supply review_evidence as two such rows named
+    specification and quality for the same delivery. One reviewer may cover both, or
+    map review_target reviewer by stage. The least acceptable stage decides.
+    """
+    schema = read_json(ROOT / "tests/schemas/checkpoint.schema.json")
+    if not jsonschema.Draft202012Validator(schema).is_valid(record):
+        raise ValueError("invalid checkpoint")
     pending, reopened, blocked = reconcile(record, current)
     links = current.get("links") or []
     trace = []
@@ -181,7 +347,8 @@ def review_trace(record, current):
         pending=pending,
         reopened=reopened,
         blocked=blocked,
-        review=record["review"],
+        historical_review=record["review"],
+        **_effective_review(record, current, reopened),
         findings=current.get("findings"),
         approvals=current.get("approvals"),
         last_check_complete=(record["last_check"] or {}).get("exit") is not None,

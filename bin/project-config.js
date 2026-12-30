@@ -107,19 +107,62 @@ function userRoles(root) {
   return user.roles;
 }
 
-function suggestions(root) {
-  const values = {};
-  const pkg = path.join(root, 'package.json');
-  const stat = fs.lstatSync(pkg, { throwIfNoEntry: false });
-  if (stat?.isFile() && stat.size <= 1048576) {
+const lockManagers = new Map([
+  ['package-lock.json', 'npm'],
+  ['pnpm-lock.yaml', 'pnpm'],
+  ['yarn.lock', 'yarn'],
+  ['bun.lock', 'bun'],
+  ['bun.lockb', 'bun'],
+]);
+
+function declaredManager(value) {
+  if (typeof value !== 'string') return;
+  const version = /^(npm|pnpm|yarn|bun)@(?:0|[1-9]\d*)(?:\.(?:0|[1-9]\d*)){2}(?:-([A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)*))?(?:\+[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)*)?$/;
+  const match = version.exec(value);
+  if (!match || match[2]?.split('.').some((id) => /^0\d+$/.test(id))) return;
+  return match[1];
+}
+
+// Only regular root files can supply commands. The preview exposes no script bodies.
+function packageEvidence(root) {
+  const regular = (name) => {
+    const stat = fs.lstatSync(path.join(root, name), { throwIfNoEntry: false });
+    return stat?.isFile() && stat.nlink === 1 ? stat : null;
+  };
+  const locks = [...lockManagers.keys()].filter(regular);
+  const managers = new Set(locks.map((name) => lockManagers.get(name)));
+  const pkg = regular('package.json');
+  let manifest;
+  if (pkg && pkg.size <= 1048576) {
     try {
-      const data = strictJSON(fs.readFileSync(pkg, 'utf8'));
-      const manager = /^(npm|pnpm|yarn|bun)@/.exec(data.packageManager)?.[1] || 'npm';
-      for (const name of commands)
-        if (typeof data.scripts?.[name] === 'string') values[name] = manager + ' run ' + name;
+      manifest = strictJSON(fs.readFileSync(path.join(root, 'package.json'), 'utf8'));
+      object(manifest);
     } catch {
-      // An unreadable manifest cannot supply command suggestions.
+      manifest = undefined;
     }
+  }
+  const declared = declaredManager(manifest?.packageManager);
+  if (declared) managers.add(declared);
+  let reason;
+  if ((pkg && !manifest) || (manifest && Object.hasOwn(manifest, 'packageManager') && !declared))
+    reason = 'invalid_declaration';
+  else if (managers.size > 1) reason = 'conflict';
+  else if (!managers.size) reason = 'no_manager';
+
+  const scripts = {};
+  for (const name of commands) {
+    const script = manifest?.scripts?.[name];
+    if (typeof script === 'string' && script.trim()) scripts[name] = script;
+  }
+  const manager = reason ? undefined : managers.values().next().value;
+  const digest = hash(JSON.stringify([locks, manifest?.packageManager, scripts, reason]));
+  return { manifest, declared, manager, reason, digest, scripts: Object.keys(scripts) };
+}
+
+function suggestions(root, evidence) {
+  const values = {};
+  if (evidence.manager) {
+    for (const name of evidence.scripts) values[name] = evidence.manager + ' run ' + name;
   }
   for (const [key, names, folder] of [
     [
@@ -145,7 +188,7 @@ function suggestions(root) {
   return values;
 }
 
-function load(root) {
+function load(root, evidence = packageEvidence(root)) {
   check(
     root !== path.parse(root).root &&
       (!exists(os.homedir()) || root !== fs.realpathSync(os.homedir())),
@@ -153,13 +196,13 @@ function load(root) {
   const raw = read(root);
   const before = raw === null ? null : strictJSON(raw);
   if (raw !== null) validate(root, before);
-  const detected = suggestions(root);
+  const detected = suggestions(root, evidence);
   const personal = userRoles(root);
-  return { raw, before, detected, personal };
+  return { raw, before, detected, personal, evidence };
 }
 
 function propose(root, input, options, answers = {}) {
-  const { raw, before, detected, personal } = input;
+  const { raw, before, detected, personal, evidence } = input;
   const after = { schema_version: 1 };
   if (before?.commands) after.commands = {};
   const sources = {};
@@ -199,11 +242,23 @@ function propose(root, input, options, answers = {}) {
   const next = isDeepStrictEqual(before, after) ? raw : JSON.stringify(after, null, 2) + '\n';
   check(Buffer.byteLength(next) <= 1048576);
   const action = raw === null ? 'create' : raw === next ? 'retain' : 'replace';
+  const conflicts = {};
+  if (evidence.manager) {
+    for (const key of commands) {
+      if (sources[key] !== 'existing') continue;
+      const saved = /^(npm|pnpm|yarn|bun)\s+run\s+\S/.exec(after.commands[key].trim())?.[1];
+      if (saved && saved !== evidence.manager) conflicts[key] = { saved, detected: evidence.manager };
+    }
+  }
   return {
     raw,
     next,
     personal,
-    view: { path: relative, action, before, after, sources, roleSources },
+    packageDigest: evidence.digest,
+    view: {
+      path: relative, action, before, after, sources, roleSources, manager_reason: evidence.reason,
+      ...(Object.keys(conflicts).length ? { command_conflicts: conflicts } : {}),
+    },
   };
 }
 
@@ -227,6 +282,7 @@ function preview(root, proposal, effects) {
       raw,
       next,
       proposal.personal,
+      proposal.packageDigest,
       effects,
       require('./skill-inventory.json'),
     ]),
@@ -237,6 +293,8 @@ function preview(root, proposal, effects) {
 
 function current(root, proposal) {
   validate(root, proposal.view.after);
+  if (packageEvidence(root).digest !== proposal.packageDigest)
+    throw Error('Package manager or scripts changed. Preview again.');
   if (!isDeepStrictEqual(userRoles(root), proposal.personal) || read(root) !== proposal.raw)
     throw Error('Project config changed. Preview again.');
 }
@@ -383,6 +441,8 @@ function summary(info) {
 module.exports = {
   display,
   fields,
+  lockManagers,
+  packageEvidence,
   load,
   propose,
   preview,

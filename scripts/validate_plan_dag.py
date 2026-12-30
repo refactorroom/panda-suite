@@ -69,6 +69,10 @@ def resolve_resources(graph, aliases):
     """
     if graph["schema_version"] != 2:
         raise ValueError("resource aliases require v2")
+    if not isinstance(aliases, dict) or not all(
+        isinstance(name, str) and name.strip() for pair in aliases.items() for name in pair
+    ):
+        raise ValueError("invalid or ambiguous resource alias")
     mapping = {}
     for source, dest in aliases.items():
         key, target = resource_id(source), resource_id(dest)
@@ -86,6 +90,9 @@ def resolve_resources(graph, aliases):
             name = mapping[name]
         return name
 
+    # Check every chain, since an unused cycle still makes the mapping untrustworthy.
+    for name in mapping:
+        resolve(name)
     tasks = []
     for task in graph["tasks"]:
         names = [resolve(name) for name in task["shared_mutable_state"]]

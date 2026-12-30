@@ -113,6 +113,37 @@ def glossary(path, item):
     return path, old, text
 
 
+def accepted_history(numbers, records):
+    """Read only the link field immediately after the accepted status."""
+    accepted, parents, successors = set(), {}, {}
+    for path, raw in records.items():
+        content = raw.decode().replace("\r\n", "\n")
+        header = re.match(r"# [^\n]+\n+Status: Accepted(?:\n+|$)", content)
+        if not header:
+            continue
+        accepted.add(path)
+        line, _, rest = content[header.end():].partition("\n")
+        if not line.startswith("Supersedes ["):
+            continue
+        link = re.fullmatch(r"Supersedes \[([0-9]{4})\]\(([\w.-]+)\)", line)
+        require(link and not rest.lstrip("\n").startswith("Supersedes ["),
+                "malformed ADR link, reconcile manually")
+        prior = numbers.get(int(link[1]))
+        require(prior and prior.name == link[2], "inconsistent ADR link, reconcile manually")
+        require(prior not in successors, "multiple ADR successors, reconcile manually")
+        parents[path] = prior
+        successors[prior] = path
+    require(successors.keys() <= accepted, "unaccepted ADR predecessor, reconcile manually")
+    # A chain has one head. Any accepted records unreachable from heads form a cycle.
+    visited = set()
+    for path in accepted - parents.keys():
+        while path is not None:
+            visited.add(path)
+            path = successors.get(path)
+    require(visited == accepted, "cyclic ADR links, reconcile manually")
+    return accepted, parents, successors
+
+
 def decision(root, folder, item):
     require(set(item) - {"supersedes"} == {"kind", "slug", *SECTIONS},
             "adr requires slug, context, decision, rejected, consequences and optional supersedes")
@@ -125,32 +156,54 @@ def decision(root, folder, item):
                 "unsupported numbering, reconcile manually")
         if m:
             number, key = int(m[1]), m[2].casefold()
-            require(number not in numbers and key not in occupied, "occupied ADR number or slug")
+            require(number not in numbers and key not in occupied,
+                    "occupied ADR number or slug, reconcile manually")
             path = local(root, file.relative_to(root).as_posix())
             require(path.is_file(), "invalid decision file")
             numbers[number] = occupied[key] = path
-    path = occupied.get(slug)
-    if path is None:
-        number = max(numbers, default=0) + 1
-        require(number <= 9999, "ADR sequence exhausted")
-        path = folder / f"{number:04d}-{slug}.md"
+    records = {file: file.read_bytes() for file in numbers.values()}
+    accepted, parents, successors = accepted_history(numbers, records)
+    next_number = max(numbers, default=0) + 1
+    path = occupied.get(slug, folder / f"{next_number:04d}-{slug}.md")
     text = f"# {path.stem}\n\nStatus: Accepted\n"
+    target = None
     if "supersedes" in item:
         prior = clean(item["supersedes"])
         require(re.fullmatch("[0-9]{4}", prior) and int(prior) in numbers
-                and int(prior) < int(path.name[:4]), "unknown or invalid predecessor")
+                and numbers[int(prior)] in accepted, "unknown or invalid predecessor, reconcile manually")
         target = numbers[int(prior)]
         require(re.fullmatch(r"[\w.-]+", target.name), "unsupported predecessor link")
         text += f"\nSupersedes [{prior}]({target.name})\n"
     for field, title in SECTIONS.items():
         text += f"\n## {title}\n\n{clean(item[field])}\n"
-    for candidate in ([path] if slug in occupied else numbers.values()):
-        raw = candidate.read_bytes()
-        existing = raw.decode("utf-8")
-        if existing.replace("\r\n", "\n").partition("\n")[2] == text.partition("\n")[2]:
-            return candidate, raw, existing
-    require(slug not in occupied, "ADR is immutable, use a new slug and supersedes")
-    return path, None, text
+    body = text.partition("\n")[2]
+    matches = [
+        candidate for candidate in ([path] if slug in occupied else accepted)
+        if candidate in accepted
+        and records[candidate].decode().replace("\r\n", "\n").partition("\n")[2] == body
+    ]
+    require(len(matches) <= 1, "ambiguous ADR content, reconcile manually")
+    if matches:
+        path = matches[0]
+        text = records[path].decode()
+    else:
+        require(slug not in occupied, "ADR is immutable, use a new slug and supersedes")
+        require(next_number <= 9999, "ADR sequence exhausted")
+        if target is not None:
+            require(target not in successors, "ADR already superseded, reconcile manually")
+            parents[path] = target
+
+    # Bind only this decision's chain. A concurrent identical write stays idempotent.
+    latest = path
+    while latest in successors:
+        latest = successors[latest]
+    chain = []
+    current = latest
+    while current is not None:
+        data = text.encode() if current == path else records[current]
+        chain.append((current.name, hashlib.sha256(data).hexdigest()))
+        current = parents.get(current)
+    return path, records.get(path), text, latest, chain
 
 
 def publish(root_fd, relative, old, data):
@@ -201,21 +254,30 @@ def settle(root, item, *, accepted=False, write=None):
             fcntl.flock(fd, fcntl.LOCK_EX)
         term = item["kind"] == "term"
         dest = destination(root, term)
-        path, old, text = glossary(dest, item) if term else decision(root, dest, item)
+        if term:
+            path, old, text = glossary(dest, item)
+            preimage = [str(path), None if old is None else old.decode(), text]
+        else:
+            path, old, text, latest, chain = decision(root, dest, item)
+            preimage = [str(path), chain]
         location = path.relative_to(root)
         data = text.encode()
-        token = hashlib.sha256(json.dumps([str(path), None if old is None else old.decode(), text],
-                                          ensure_ascii=False).encode()).hexdigest()
+        token = hashlib.sha256(json.dumps(preimage, ensure_ascii=False).encode()).hexdigest()
+        if apply and (not term or old != data):
+            require(write == token, "stale preview, reconcile and review again")
         result = dict(path=location.as_posix(), preimage=token, status="pending", draft=text)
         if old == data:
             result.update(status="unchanged")
         elif apply:
-            require(write == token, "stale preview, reconcile and review again")
             require(term or old is None, "cannot replace an existing ADR")
             publish(fd, location, old, data)
             result.update(status="written")
         elif not term:
             result["draft"] = text.replace("Status: Accepted", "Status: Proposed", 1)
+        if not term and (apply or old == data):
+            result["applicability"] = "current" if latest == path else "superseded"
+            if latest != path:
+                result["successor_path"] = latest.relative_to(root).as_posix()
         return result
     finally:
         if fd is not None:

@@ -304,3 +304,31 @@ v2.2.0 ใช้คำสั่งในตารางเพื่อติด�
 ให้พักผลไว้ ฟิลด์ `expected_origin` คือแหล่งที่กำหนดไว้ ส่วน `origin` มาจากการเลือก
 ทักษะหลักที่สังเกตได้ หากยืนยันไม่ได้จะเป็น null การเห็นเนื้อหาจากแหล่งอื่นยังต้อง
 บันทึกไว้ แต่ไม่นับว่าส่งเนื้อหาที่ต้องการสำเร็จ
+
+## Behavior evidence for v2.4
+
+### Direct Plan behavior
+
+A matched primary identifies the selected skill. It does not establish how
+Plan performed the work. After qualifying the route, apply
+`scripts.routing_qualification.plan_behavior(observation, initiators=actors)`
+to the normalized direct Plan observation. Keep the independent reviewer’s
+mapping from event receipt to verified initiator outside the capture. Use
+`host` for incidental host activity and `panda-plan` only for actions
+attributed to Plan. The event source identifies the recorder.
+
+A local Plan action after delivery can pass. A recommendation alone is allowed.
+Plan requesting another skill’s instructions or dispatching it fails, even
+when routing matched. A missing action or uncertain attribution stays unknown.
+Retain host exposure in the route report. A separate workflow check verifies
+the single handoff to explicitly selected Craft and the Phase 4 stop.
+
+### Separate schedules
+
+Keep the 57 routing cases per host build, origin and policy separate from
+the six task families in the [verification guide](verification.md).
+The routing control expects 56 matches and one duplicate-origin stop.
+Use a complete ledger and independently checked prior session history.
+A missing primary signal, unverified receipt, reused session or incomplete
+roster withholds credit. A matched route alone gives no task-completion
+credit. Keep automatic and forced behavior comparisons separate.

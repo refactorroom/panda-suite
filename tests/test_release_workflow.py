@@ -112,7 +112,7 @@ class Workflow(unittest.TestCase):
                         self.assertEqual(out.read_text(), f"checksum={checksum}\n")
                     return result
 
-            for tag in ("v2.3.0-rc.1", "v02.3.0", "v2.3.1", "v2.3.0;exit 0"):
+            for tag in ("v2.4.0-rc.1", "v02.4.0", "v2.4.1", "v2.4.0;exit 0"):
                 run("admit", tag=tag, success=False)
             run("admit", sha="0" * 40, success=False)
             run("admit")
@@ -126,7 +126,7 @@ class Workflow(unittest.TestCase):
             self.assertIn("attempt 2", run("publish").stdout)
             with closing(sqlite3.connect(state / "destinations.db")) as db:
                 self.assertEqual(db.execute("SELECT data FROM objects WHERE key=?",
-                                            (LATEST,)).fetchone(), (b"2.3.0",))
+                                            (LATEST,)).fetchone(), (b"2.4.0",))
             with closing(sqlite3.connect(state / "journal.db")) as db:
                 self.assertEqual(db.execute("SELECT count(*) FROM events WHERE state='writing'")
                                  .fetchone(), (20,))
@@ -275,7 +275,7 @@ exec(compile(text, __file__, "exec"))
             self.assertTrue(api.writes[-1][1].endswith("/latest"))
             def independent(writes):
                 paths = [p for count, p in api.downloads if count == writes]
-                self.assertEqual(paths.count("/panda-suite/-/panda-suite-2.3.0.tgz"), 1)
+                self.assertEqual(paths.count("/panda-suite/-/panda-suite-2.4.0.tgz"), 1)
                 self.assertEqual(sorted(p.rsplit("/", 1)[1] for p in paths if "/assets/" in p),
                                  sorted(map(str, range(1, 18))))
                 self.assertGreaterEqual(paths.count("/panda-suite"), 3)

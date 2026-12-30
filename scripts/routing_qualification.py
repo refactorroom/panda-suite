@@ -13,7 +13,7 @@ from .catalog import ROOT, digest as file_digest, read_json
 from .evaluation_manifest import digest
 from .routing_identity import Identity
 from .routing_matrix import INTAKE_ELIGIBLE, INTAKE_PROTECTED
-from .routing_observation import normalize
+from .routing_observation import normalize, validate
 
 
 def cases():
@@ -205,6 +205,38 @@ def _evaluate(schedule, key, inventory, raw, receipt):
         delivered=sorted(delivered) if not errors and status == "matched" else [],
         exposures=sorted(exposed), reasons=sorted(errors),
     )
+
+
+def plan_behavior(observation, *, initiators=None):
+    """Grade peer use separately from selection. Only a reviewer can attribute actions.
+
+    Each event receipt binds the observed target to its trial. Event source tells
+    who recorded it, not who requested the read or dispatch.
+    """
+    row = validate(observation)
+    owner = row["primary"]
+    if row["selection"] != "selected" or not owner or owner["name"] != "panda-plan":
+        return "unknown"
+    actors = initiators or {}
+    delivered = local = False
+    incomplete = bool(row["violations"]) or any(v != "supported" for v in row["capabilities"].values())
+    for event in row["events"]:
+        target, kind = event["identity"], event["kind"]
+        if kind == "delivery" and target == owner and event["source"] == "host":
+            delivered = True
+            continue
+        if kind not in ("read", "context", "reference", "action", "delivery"):
+            continue
+        actor = actors.get(event["receipt"])
+        if actor == "host":
+            continue
+        if actor != owner["name"] or target is None:
+            incomplete = True
+        elif target != owner:
+            return "fail"
+        elif kind == "action" and delivered:
+            local = True
+    return "pass" if local and not incomplete else "unknown"
 
 
 def _valid_receipt(receipt):

@@ -398,3 +398,323 @@ class Scores(unittest.TestCase):
             )
             self.assertEqual(defects([d], [dict(f, severity="low")])["severity"], 0)
         self.assertIsNone(defects([], [])["precision"])
+
+
+def behavior_fixture(*, count=1, repeats=1, mode="automatic", synthetic=True):
+    """Private-shaped schedule populated with invented local observations only."""
+    import hashlib
+    from scripts.evaluation_manifest import freeze_behavior
+
+    families = read_json(ROOT / "tests/fixtures/routing-v24/behavior.json")
+    skills = sorted({family["skill"] for family in families})
+    manifest, records = fixture(len(families) * 2 * count * repeats, mode=mode)
+    manifest["synthetic"] = synthetic
+    manifest["coverage"] = dict(COVERAGE, skills=skills)
+    for arm, revision in (("baseline", "b" * 64), ("treatment", "e" * 64)):
+        subjects = {}
+        for name in skills:
+            entry = name + "/SKILL.md"
+            subject = [[entry, digest([arm, name])]]
+            subjects[name] = dict(entry=entry, required=subject, allowed=subject, visible=[name])
+        manifest["arms"][arm] = dict(revision=revision, subjects=subjects)
+
+    slots = []
+    for group in families:
+        for kind in ("positive", "adverse"):
+            for _ in range(count):
+                case = f"Oak{len(slots)}"
+                slots.append(dict(case=case, variant="one", family=group["family"], kind=kind))
+                skill = group["skill"]
+                prompt = "Check the invoice number " + case
+                for repeat in range(repeats):
+                    n = (len(slots) - 1) * repeats + repeat
+                    pins = manifest["planned"][n]
+                    pins.update(case=case, skill=skill, coverage=digest(manifest["coverage"]),
+                                prompt=hashlib.sha256(prompt.encode()).hexdigest(), repeat=repeat)
+                    for item in records[2*n:2*n+2]:
+                        arm = manifest["arms"][item["arm"]]
+                        source = arm["subjects"][skill]
+                        item.update(pins=deepcopy(pins), revision=arm["revision"])
+                        capture = manifest["captures"][item["observation_id"]]
+                        capture.update(pins=deepcopy(pins), revision=arm["revision"], visible=[skill],
+                                       loads=source["required"], forced=mode == "forced")
+                        capture["workspace"]["prompt"] = prompt
+                        for check in capture["checks"]:
+                            check["revision"] = arm["revision"]
+    bind(manifest, records)
+    options = dict(slots=slots, build="test-2", origin="plugin", model_build="test-1",
+                   commits=dict(baseline="1" * 40, treatment="2" * 40), repeats=repeats,
+                   minimum_net_gains=1, exclusions=digest("exclusions"), stop_rules=digest("limits"))
+    sealed = freeze_behavior(manifest | {"captures": {}}, rubric, **options)
+    return manifest, records, options, sealed
+
+
+class BehaviorSchedule(unittest.TestCase):
+    def test_arms_and_repeats(self):
+        from scripts.evaluation_manifest import validate_behavior
+        for mode in ("forced", "automatic"):
+            manifest, _, _, seal = behavior_fixture(mode=mode, repeats=2)
+            self.assertEqual(len(manifest["planned"]), 24)
+            self.assertEqual(seal["mode"], mode)
+            self.assertNotIn("captures", seal)
+            validate_behavior(manifest, rubric, seal, digest(seal))
+            for field in ("origin", "build", "model_build", "minimum_net_gains", "stop_rules"):
+                with self.subTest(field=field), self.assertRaises(ValueError):
+                    validate_behavior(manifest, rubric, seal | {field: "other"}, digest(seal))
+            altered = deepcopy(manifest)
+            altered["arms"]["baseline"]["subjects"]["panda-plan"]["required"][0][1] = digest("new")
+            with self.assertRaises(ValueError):
+                validate_behavior(altered, rubric, seal, digest(seal))
+
+    def test_reject_incomplete_or_mixed_cohort(self):
+        from scripts.evaluation_manifest import freeze_behavior
+        m, _, options, _ = behavior_fixture()
+        with self.assertRaises(ValueError):
+            freeze_behavior(m, rubric, **options)  # Already collected
+        m["captures"] = {}
+        for field, value in (("repeats", 2), ("minimum_net_gains", 0), ("build", ""),
+                             ("slots", options["slots"][:-1]), ("stop_rules", None)):
+            with self.subTest(field=field), self.assertRaises(ValueError):
+                freeze_behavior(m, rubric, **(options | {field: value}))
+        for field, value in (("family", "plan"), ("kind", "positive")):
+            bad = deepcopy(options)
+            bad["slots"][-1][field] = value
+            with self.assertRaises(ValueError):
+                freeze_behavior(m, rubric, **bad)
+        for change in (dict(mode="forced"), dict(host="other"), dict(tools=["other"]),
+                       dict(repeat=1), dict(prompt=m["planned"][0]["prompt"])):
+            bad = deepcopy(m)
+            bad["planned"][-1].update(change)
+            with self.assertRaises(ValueError):
+                freeze_behavior(bad, rubric, **options)
+
+
+def behavior_ledger(manifest, seal, *, approved=True):
+    """Stand-in for the separate host/reviewer ledger. Never an actual approval."""
+    frozen = digest(seal)
+    ledger = {}
+    for oid, capture in manifest["captures"].items():
+        proofs = {key: digest([oid, key]) for key in ("selection", "delivery", "actions", "output", "grade")}
+        ledger[oid] = dict(stream=digest([frozen, oid, capture]), proofs=proofs,
+                           primary=capture["pins"]["skill"], delivered=True)
+    return dict(frozen=seal, frozen_sha256=frozen, ledger=ledger, prior_sessions=[],
+                authorization=dict(schedule=frozen, receipt=digest("test")) if approved else None)
+
+
+class BehaviorReceipts(unittest.TestCase):
+    def test_only_independent_trial_bound_observations(self):
+        from scripts.evaluation_manifest import behavior_observed
+        manifest, rows, _, seal = behavior_fixture()
+        packet = behavior_ledger(manifest, seal)
+        item = rows[0]
+        oid = item["observation_id"]
+        capture = manifest["captures"][oid]
+        self.assertTrue(behavior_observed(packet, oid, capture))
+        self.assertFalse(behavior_observed(packet, oid, capture | {"session": None}))
+        self.assertFalse(behavior_observed(packet, oid, manifest["captures"]["treatment-0"]))
+        self.assertFalse(behavior_observed(packet | {"prior_sessions": [digest(capture["session"])]},
+                                           oid, capture))
+        for key in ("selection", "delivery", "actions", "output", "grade"):
+            missing = deepcopy(packet)
+            del missing["ledger"][oid]["proofs"][key]
+            self.assertFalse(behavior_observed(missing, oid, capture), key)
+        del packet["ledger"][oid]["primary"]
+        self.assertFalse(behavior_observed(packet, oid, capture))
+
+
+class BehaviorReport(unittest.TestCase):
+    def test_reconcile_missing_and_rejected_attempts(self):
+        m, rows, _, seal = behavior_fixture(count=3)
+        # Six plan pairs: one missing, one partial, and all four comparable outcomes.
+        for item in rows[:3]:
+            del m["captures"][item["observation_id"]]
+        rows[3]["violations"] = ["scope"]
+        for item, value in zip(rows[4:12], [0, 1, 1, 0, 1, 1, 0, 0]):
+            item["scores"] = {"a": value}
+        rows = rows[3:]
+        bind(m, rows)
+        packet = behavior_ledger(m, seal)
+        report = score_comparison(rows, rubric, m, schedule=packet)
+        cell = report["families"]["plan"]
+        self.assertEqual([cell[k] for k in ("planned", "missing", "attempted", "excluded",
+                                            "comparable", "violations")], [6, 1, 5, 1, 4, 1])
+        for outcome in ("gain", "regression", "stable_pass", "persistent_failure"):
+            self.assertEqual(cell[outcome], 1)
+        self.assertEqual(report["violation_count"], 1)
+        self.assertEqual(report, score_comparison(rows[::-1], rubric, m, schedule=packet))
+        self.assertEqual(report["status"], "synthetic")
+
+    def test_claim_requires_repeated_live_observations(self):
+        m, rows, _, seal = behavior_fixture(repeats=2, synthetic=False)
+
+        def score(approved=True):
+            bind(m, rows)
+            packet = behavior_ledger(m, seal, approved=approved)
+            return score_comparison(rows, rubric, m, schedule=packet)
+
+        self.assertEqual(score()["status"], "inconclusive")
+        self.assertEqual(score()["reason"], "below_threshold")
+        rows[0]["scores"]["a"] = 0
+        self.assertEqual(score()["status"], "inconclusive")
+        self.assertEqual(score()["reason"], "below_threshold")
+        rows[2]["scores"]["a"] = 0
+        self.assertEqual(score()["status"], "met")
+        rows[4]["scores"]["a"] = rows[6]["scores"]["a"] = 0
+        self.assertEqual(score()["status"], "met")
+        unauthorized = score(approved=False)
+        self.assertEqual(unauthorized["status"], "unrun")
+        for cell in unauthorized["families"].values():
+            self.assertEqual(cell["comparable"], 0)
+            self.assertEqual(cell["baseline"]["primary"], 0)
+            self.assertEqual(cell["treatment"]["delivered"], 0)
+        packet = behavior_ledger(m, seal)
+        packet["authorization"]["schedule"] = digest("old")
+        self.assertEqual(score_comparison(rows, rubric, m, schedule=packet)["status"], "unrun")
+        packet = behavior_ledger(m, seal)
+        self.assertEqual(score_comparison(rows[:-1], rubric, m, schedule=packet)["status"],
+                         "inconclusive")
+        m["captures"]["baseline-1"]["session"] = m["captures"]["baseline-0"]["session"]
+        self.assertEqual(score()["status"], "inconclusive")
+        m["captures"]["baseline-1"]["session"] = "new"
+        rows[0]["violations"] = ["scope"]
+        self.assertEqual(score()["status"], "inconclusive")
+        rows[0]["pins"]["host"] = "other"
+        changed = score()
+        self.assertEqual(changed["families"]["plan"]["excluded"], 1)
+        self.assertEqual(changed["violation_count"], 1)
+        self.assertEqual(changed["families"]["plan"]["gain"], 3)
+
+    def test_selection_and_delivery_must_support_the_claim(self):
+        for mode in ("automatic", "forced"):
+            m, rows, _, seal = behavior_fixture(mode=mode, synthetic=False)
+            rows[0]["scores"]["a"] = 0
+            bind(m, rows)
+            packet = behavior_ledger(m, seal)
+            receipt = packet["ledger"]["treatment-0"]
+
+            def score():
+                return score_comparison(rows, rubric, m, schedule=packet)
+
+            self.assertEqual(score()["status"], "met")
+            for primary, delivered in (("direct", True), ("panda-plan", False), ("direct", False)):
+                with self.subTest(mode=mode, primary=primary, delivered=delivered):
+                    receipt.update(primary=primary, delivered=delivered)
+                    report = score()
+                    valid_direct = mode == "automatic" and primary == "direct" and not delivered
+                    self.assertEqual(report["status"], "met" if valid_direct else "inconclusive")
+                    cell = report["families"]["plan"]
+                    self.assertEqual(cell["gain"], int(valid_direct))
+                    self.assertEqual(cell["treatment"]["delivered"], 1)
+                    if mode == "automatic" and primary == "panda-plan":
+                        self.assertEqual(cell["treatment"]["primary"], 2)
+
+    def test_unmatched_reviewer_entry_prevents_a_claim(self):
+        m, rows, _, seal = behavior_fixture(synthetic=False)
+        rows[0]["scores"]["a"] = 0
+        bind(m, rows)
+        packet = behavior_ledger(m, seal)
+        packet["ledger"]["extra"] = deepcopy(packet["ledger"]["treatment-0"])
+        report = score_comparison(rows, rubric, m, schedule=packet)
+        self.assertEqual(report["unplanned"], 1)
+        self.assertEqual(report["status"], "inconclusive")
+        self.assertEqual(report["families"]["plan"]["comparable"], 2)
+
+    def test_observable_selection_and_delivery_are_separate_from_scores(self):
+        m, rows, _, seal = behavior_fixture()
+        packet = behavior_ledger(m, seal)
+        packet["ledger"]["baseline-0"].update(primary="direct", delivered=False)
+        del packet["ledger"]["treatment-0"]["proofs"]["selection"]
+        report = score_comparison(rows, rubric, m, schedule=packet)
+        cell = report["families"]["plan"]
+        self.assertEqual(cell["excluded"], 1)
+        self.assertEqual(cell["baseline"]["primary"], 1)
+        self.assertEqual(cell["baseline"]["delivered"], 1)
+        self.assertEqual(cell["treatment"]["unknown"], 1)
+        rows.append(dict(rows[0], pins={"case": "extra"}, violations=["secret"]))
+        extra = score_comparison(rows, rubric, m, schedule=packet)
+        self.assertEqual(extra["unplanned"], 1)
+        self.assertEqual(extra["violation_count"], 1)
+
+    def test_redacted_matched_telemetry(self):
+        m, rows, _, seal = behavior_fixture()
+        private = "NEVER-EXPORT-EVIDENCE"
+        for row in rows:
+            row["evidence"] = [private]
+            m["captures"][row["observation_id"]]["metrics"] = {
+                name: dict(instrument="v1", unit=unit, value=value, source="measured")
+                for name, unit, value in (("tokens", "tokens", 8), ("latency", "ms", 10),
+                                          ("tool_calls", "calls", 0))
+            }
+        bind(m, rows)
+        left = m["captures"]["baseline-0"]["metrics"]
+        right = m["captures"]["treatment-1"]["metrics"]
+        del left["tokens"]
+        left["latency"]["unit"] = "s"
+        right["latency"]["instrument"] = "v2"
+        right["tokens"]["source"] = "estimate"
+        report = score_comparison(rows, rubric, m, schedule=behavior_ledger(m, seal))
+        cell = report["families"]["plan"]["metrics"]
+        for name in ("tokens", "latency"):
+            self.assertEqual(cell[name], dict(pairs=0, baseline=None, treatment=None))
+        self.assertEqual(cell["tool_calls"], dict(pairs=2, baseline=0, treatment=0))
+        self.assertEqual(report["families"]["refactor"]["metrics"]["tokens"]["treatment"], 16)
+        for forbidden in (private, "observations", "judge", "panda-plan", "trace", "fixture", "workspace"):
+            self.assertNotIn(forbidden, str(report))
+
+    def test_independent_host_and_policy_cells(self):
+        m, rows, options, seal = behavior_fixture()
+        a = score_comparison(rows, rubric, m, schedule=behavior_ledger(m, seal))
+        from scripts.evaluation_manifest import freeze_behavior
+        for pins in m["planned"]:
+            pins.update(host="alternate", access="restricted")
+        for item in rows:
+            item["pins"].update(host="alternate", access="restricted")
+            m["captures"][item["observation_id"]]["pins"].update(host="alternate", access="restricted")
+        bind(m, rows)
+        other = freeze_behavior(m | {"captures": {}}, rubric, **options)
+        b = score_comparison(rows, rubric, m, schedule=behavior_ledger(m, other))
+        self.assertNotEqual(a["cohort"], b["cohort"])
+        self.assertEqual(a["families"], b["families"])
+
+    def test_started_capture_survives_lost_observation(self):
+        m, rows, _, seal = behavior_fixture(synthetic=False)
+        packet = behavior_ledger(m, seal)
+        report = score_comparison([], rubric, m, schedule=packet)
+        self.assertEqual(report["status"], "inconclusive")
+        cell = report["families"]["plan"]
+        self.assertEqual((cell["attempted"], cell["excluded"], cell["missing"]), (2, 2, 0))
+        self.assertEqual(cell["baseline"]["unknown"], 2)
+        m["captures"] = {}
+        report = score_comparison([], rubric, m, schedule=behavior_ledger(m, seal))
+        self.assertEqual(report["status"], "unrun")
+        self.assertEqual(report["families"]["plan"]["attempted"], 0)
+
+    def test_unmatched_receipts_get_no_selection_credit(self):
+        m, rows, _, seal = behavior_fixture()
+        m["captures"]["baseline-0"]["session"] = m["captures"]["baseline-1"]["session"]
+        packet = behavior_ledger(m, seal)
+        cell = score_comparison(rows, rubric, m, schedule=packet)["families"]["plan"]
+        self.assertEqual(cell["baseline"], dict(primary=0, delivered=0, unknown=2))
+
+    def test_repeats_preserve_subject_across_projected_manifests(self):
+        from scripts.evaluation_manifest import freeze_behavior
+        m, _, options, _ = behavior_fixture(repeats=2)
+        m["captures"] = {}
+        m["planned"][1]["skill"] = "panda-refactor"
+        with self.assertRaises(ValueError):
+            freeze_behavior(m, rubric, **options)
+
+    def test_review_signals_required_before_grade(self):
+        m, rows, _, seal = behavior_fixture(mode="forced")
+        for item in rows:
+            del item["scores"]
+            del m["captures"][item["observation_id"]]["judge"]
+        packet = behavior_ledger(m, seal)
+        for receipt in packet["ledger"].values():
+            del receipt["proofs"]["grade"]
+        self.assertTrue(all(row["ready"] for row in judging_gate(rows, rubric, m, schedule=packet)))
+        packet["ledger"]["treatment-0"]["delivered"] = False
+        del packet["ledger"]["baseline-1"]["proofs"]["actions"]
+        for row in judging_gate(rows, rubric, m, schedule=packet)[:2]:
+            self.assertFalse(row["ready"])
+            self.assertIn("unverified_behavior", row["reasons"])

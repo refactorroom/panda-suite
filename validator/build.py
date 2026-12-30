@@ -509,6 +509,8 @@ def exercise(target, source, output):
         del blob, tar
         env = dict(os.environ, npm_config_offline="true", PANDA_SUITE_SKIP_UPDATE_CHECK="1")
         env.pop("PANDA_VALIDATOR_BUILD", None)
+        for name in ("TGZ", "COMMIT", "SHA256"):
+            env.pop("PANDA_CANDIDATE_" + name, None)
         test = ["node", "--test", "--test-reporter=tap", "tests/validator.test.js"]
         for name, cmd in (("absent", test), ("packed", [*test, "tests/package.test.js"])):
             if name == "packed":
@@ -545,8 +547,81 @@ def verify_pair(root, source):
     return digests
 
 
+def final_checks(tap, target, package_digest):
+    """Accept only the named Node test on the selected package and actual platform."""
+    required = ["ok 1 - offline packed CLI validates without a system Python", "1..1",
+                "# tests 1", "# suites 0", "# pass 1", "# fail 0", "# cancelled 0",
+                "# skipped 0", "# todo 0"]
+    results = re.findall(r"^(?:(?:not )?ok\b|\d+\.\.|# (?:tests|suites|pass|fail|cancelled|skipped|todo)\b).*$",
+                         tap, re.M)
+    if (not tap.startswith("TAP version 13\n") or results != required
+            or re.search(r"^ *(?:Bail out!|not ok\b)| # (?:SKIP|TODO)\b", tap, re.M | re.I)
+            or re.findall(r"^# Final SHA-256.*$", tap, re.M) != ["# Final SHA-256 " + package_digest]
+            or re.findall(r"^# PANDA_VALIDATOR_EXERCISED.*$", tap, re.M) !=
+            ["# PANDA_VALIDATOR_EXERCISED " + target]):
+        raise ValueError("incomplete final package exercise")
+
+
+def final_package(target, bundle, record_sha256, receipt_path, output):
+    """Exercise the reviewed bytes after assembly without creating a replacement package."""
+    from scripts.release_parity import revision, verify, validator
+
+    if output.resolve().is_relative_to(bundle.resolve()):
+        raise ValueError("keep evidence outside the release bundle")
+    require_target(target)
+    release = verify(bundle, record_sha256)
+    if revision(ROOT, release["tag"]) != release["commit"]:
+        raise ValueError("final source mismatch")
+    package = bundle / f"panda-suite-{version()}.tgz"
+    archive = bundle / f"validator-{version()}-{target}.tar"
+    digests = {a["name"]: a["sha256"] for a in release["artifacts"]}
+    reader, = re.findall(r"^const readerDigest = '([a-f0-9]{64})';$",
+                         (ROOT / "bin/validator.js").read_text(), re.MULTILINE)
+    native = receipt_path.read_bytes()
+    receipt = json.loads(native)
+    source = receipt["source"]
+    if (receipt["target"] != target or receipt["archive"] != archive.name
+            or receipt["sha256"] != digests[archive.name] or source["commit"] != release["commit"]
+            or not source["run"] or not source["attempt"] or source["environment"] != "github-hosted"):
+        raise ValueError("wrong hosted validator receipt")
+    validator(archive, target, version(), reader, ROOT)
+    blob = archive.read_bytes()
+    if hashlib.sha256(blob).hexdigest() != digests[archive.name]:
+        raise ValueError("archive changed before extraction")
+    with tempfile.TemporaryDirectory() as tmp:
+        runtime = Path(tmp) / "runtime"
+        with tarfile.open(fileobj=io.BytesIO(blob)) as tar:
+            if not all(member.isfile() for member in tar):
+                raise ValueError("non-file in release archive")
+            tar.extractall(runtime, filter="data")
+        env = dict(HOME=tmp, PATH=os.environ["PATH"], npm_config_offline="true",
+                   PANDA_SUITE_SKIP_UPDATE_CHECK="1", PANDA_VALIDATOR_BUILD=str(runtime),
+                   PANDA_VALIDATOR_REQUIRED="1", PANDA_CANDIDATE_TGZ=str(package),
+                   PANDA_CANDIDATE_COMMIT=release["commit"],
+                   PANDA_CANDIDATE_SHA256=digests[package.name])
+        result = subprocess.run(["node", "--test", "--test-reporter=tap", "tests/validator.test.js"],
+                                cwd=ROOT, env=env, text=True, stdout=subprocess.PIPE,
+                                stderr=subprocess.STDOUT, timeout=600)
+    print(result.stdout, end="")
+    if result.returncode:
+        raise ValueError("final package failed")
+    final_checks(result.stdout, target, digests[package.name])
+    verify(bundle, record_sha256)
+    if revision(ROOT, release["tag"]) != release["commit"]:
+        raise ValueError("source changed during test")
+    with output.open("x") as out:
+        json.dump(dict(target=target, source=release["commit"], record=record_sha256,
+                       archive=digests[archive.name], package=digests[package.name],
+                       reader=reader, native_receipt_sha256=hashlib.sha256(native).hexdigest(),
+                       os=sys.platform, arch=platform.machine(),
+                       tap=result.stdout), out, indent=2)
+
+
 if __name__ == "__main__":
     match sys.argv[1:]:
+        case ["final", target, folder, record, receipt, output]:
+            sys.path.insert(0, str(ROOT))
+            final_package(target, Path(folder).absolute(), record, Path(receipt), Path(output))
         case ["fetch", target, dest]:
             fetch(target, Path(dest).resolve())
         case ["exercise", target, src, dest]:
@@ -562,4 +637,4 @@ if __name__ == "__main__":
         case [home]:
             print(build(Path(home).resolve()))
         case _:
-            raise SystemExit("expected STAGING_HOME, fetch TARGET DIR, exercise TARGET INPUTS OUT, parity-requirements or verify-both DIR")
+            raise SystemExit("expected STAGING_HOME, fetch TARGET DIR, exercise TARGET INPUTS OUT, parity-requirements, verify-both DIR or final TARGET BUNDLE RECORD_SHA256 RECEIPT OUTPUT")

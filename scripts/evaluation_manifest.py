@@ -299,3 +299,113 @@ def visible_inputs(workspace, pins, coverage):
     if (not files or hashlib.sha256(prompt.encode()).hexdigest() != pins["prompt"]
             or digest(context) != pins["context"] or digest(files) != pins["fixture"]):
         raise ValueError("changed workspace inputs")
+
+
+# One sealed host/build, origin, policy and selection mode per comparison.
+# Keys and rubric stay with the reviewer. The ordinary v2 reader is unchanged.
+BEHAVIOR_FAMILIES = ("plan", "refactor", "bounded_fix", "worker_retry", "checkpoint", "prerequisite")
+
+
+def behavior_subject(manifest, skill):
+    """Project both releases onto one skill's existing v2 exposure contract."""
+    arms = {}
+    for name, arm in manifest["arms"].items():
+        if "subjects" in arm:
+            subject = arm["subjects"].get(skill)
+            if not isinstance(subject, dict):
+                raise ValueError("missing subject inventory")
+            arm = dict(subject, revision=arm["revision"])
+        arms[name] = arm
+    return dict(manifest, arms=arms)
+
+
+def freeze_behavior(manifest, rubric, *, slots, build, origin, model_build, commits, repeats,
+                    minimum_net_gains, exclusions, stop_rules):
+    """Freeze all inputs before the first session. Store the returned digest separately."""
+    if (manifest.get("schema_version") != 2 or manifest.get("captures") or not manifest["planned"]
+            or not isinstance(slots, list) or type(repeats) is not int or repeats < 1
+            or type(minimum_net_gains) is not int or not 1 <= minimum_net_gains <= len(slots)
+            or not all(isinstance(v, str) and v.strip() for v in (build, origin, model_build))
+            or not all(isinstance(v, str) and re.fullmatch("[a-f0-9]{64}", v)
+                       for v in (exclusions, stop_rules))
+            or not isinstance(commits, dict) or commits.keys() != {"baseline", "treatment"}
+            or not all(isinstance(v, str) and re.fullmatch("[a-f0-9]{40}", v) for v in commits.values())
+            or len(set(commits.values())) != 2):
+        raise ValueError("invalid behavior schedule")
+    arms = manifest["arms"]
+    if (arms.keys() != commits.keys() or any(a["revision"] == "ordinary" for a in arms.values())
+            or arms["baseline"]["revision"] == arms["treatment"]["revision"]):
+        raise ValueError("distinct package digests required")
+    first = manifest["planned"][0]
+    # v2 binds all other common conditions inside a skill. Also bind them across skills.
+    common = ("host", "model", "mode", "sampling", "access", "tools", "tokens", "turns", "seconds")
+    conditions = digest([first[k] for k in common])
+    subjects = {}
+    actual = set()
+    prompts = {}
+    repeat_subjects = {}
+    for pins in manifest["planned"]:
+        if digest([pins[k] for k in common]) != conditions:
+            raise ValueError("mixed behavior cohort")
+        key = pins["case"], pins["variant"]
+        if repeat_subjects.setdefault(key, pins["skill"]) != pins["skill"]:
+            raise ValueError("behavior repeat subject drift")
+        if prompts.setdefault(pins["prompt"], key) != key:
+            raise ValueError("reused behavior prompt")
+        actual.add((*key, pins["repeat"]))
+        subjects.setdefault(pins["skill"], []).append(pins)
+    for skill, planned in subjects.items():
+        validate_manifest(dict(behavior_subject(manifest, skill), planned=planned), rubric)
+    families = set()
+    expected = set()
+    for row in slots:
+        if (not isinstance(row, dict) or row.keys() != {"case", "variant", "family", "kind"}
+                or not all(isinstance(v, str) and v.strip() for v in row.values())):
+            raise ValueError("invalid behavior slot")
+        families.add((row["family"], row["kind"]))
+        expected.update((row["case"], row["variant"], i) for i in range(repeats))
+    if (families != {(name, kind) for name in BEHAVIOR_FAMILIES for kind in ("positive", "adverse")}
+            or actual != expected or len(actual) != len(slots) * repeats
+            or len(actual) != len(manifest["planned"])):
+        raise ValueError("missing or duplicate behavior coverage")
+    return dict(schema="panda.behavior/v1", manifest_sha256=digest(dict(manifest, captures={})),
+                mode=first["mode"], build=build, origin=origin, model_build=model_build,
+                slots=slots, commits=commits, repeats=repeats, minimum_net_gains=minimum_net_gains,
+                exclusions=exclusions, stop_rules=stop_rules)
+
+
+def validate_behavior(manifest, rubric, frozen, frozen_sha256):
+    """Recreate the frozen comparison with the observation ledger removed."""
+    if not isinstance(frozen, dict) or digest(frozen) != frozen_sha256:
+        raise ValueError("behavior schedule drift")
+    fields = ("slots", "build", "origin", "model_build", "commits", "repeats",
+              "minimum_net_gains", "exclusions", "stop_rules")
+    expected = freeze_behavior(dict(manifest, captures={}), rubric,
+                               **{k: frozen.get(k) for k in fields})
+    if frozen != expected:
+        raise ValueError("behavior manifest drift")
+
+
+def behavior_observed(schedule, observation_id, capture, *, before=False):
+    """Check independent receipts for one captured arm, never the model's answer."""
+    if (not isinstance(capture, dict) or not isinstance(capture.get("pins"), dict)
+            or not capture["pins"].get("skill")):
+        return False
+    receipt = schedule["ledger"].get(observation_id)
+    if not isinstance(receipt, dict):
+        return False
+    proofs = receipt.get("proofs")
+    session = capture.get("session")
+    required = {"selection", "delivery", "actions", "output"}
+    if not before:
+        required.add("grade")
+    return (isinstance(session, str) and bool(session.strip())
+            and digest(session) not in schedule["prior_sessions"]
+            and receipt.get("stream") == digest([schedule["frozen_sha256"], observation_id, capture])
+            and isinstance(proofs, dict)
+            and proofs.keys() == required
+            and all(isinstance(v, str) and re.fullmatch("[a-f0-9]{64}", v) for v in proofs.values())
+            and type(receipt.get("delivered")) is bool
+            and (receipt.get("primary") == capture["pins"]["skill"]
+                 or (receipt.get("primary") == "direct" and not receipt["delivered"]))
+            and (capture.get("mode") == "automatic" or receipt["delivered"]))

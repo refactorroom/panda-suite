@@ -365,7 +365,7 @@ class ContractCases:
         cls.addClassCleanup(tmp.cleanup)
         root = Path(tmp.name).resolve()
         with patch.dict(os.environ, environment(root), clear=True):
-            cls.release = fixture(root / "candidate", "2.3.0")
+            cls.release = fixture(root / "candidate", "2.4.0")
         cls.expected = {item.key: item.payload()
                         for item in cls.release.destinations(cls.release.verify())}
         cls.version, cls.candidate, *cls.assets = cls.expected
@@ -584,7 +584,7 @@ class ContractCases:
                     self.service.alter(key, change)
                     self.refused(**request)
                     self.service.alter(key, data)
-        self.refused(**(request | {"body": remote.encode("2.4.0")}))
+        self.refused(**(request | {"body": remote.encode("2.5.0")}))
         self.refused(role="consumer", **request)
         self.service.alter(LATEST, b"2.1.0")
         self.refused(**request)
@@ -592,7 +592,7 @@ class ContractCases:
         self.service.alter(LATEST, b"2.2.0")
         self.assertIn(self.send(**request)[0], WRITE_OK)
         self.assertTrue(self.service.observe() ==
-                        (self.expected | {LATEST: b"2.3.0"}, [self.version, *self.assets, LATEST]))
+                        (self.expected | {LATEST: b"2.4.0"}, [self.version, *self.assets, LATEST]))
 
     def test_fresh_grant_cannot_demote_newer_stable(self):
         self.stage()
@@ -847,7 +847,7 @@ class ContractCases:
 
     def check_repeat(self, attempt):
         before = self.service.observe()
-        self.assertTrue(before == (self.expected | {LATEST: b"2.3.0"},
+        self.assertTrue(before == (self.expected | {LATEST: b"2.4.0"},
                                    [self.version, *self.assets, LATEST]))
         rows, traffic = self.job(attempt)
         self.assertTrue(all(method == "GET" for _, method, _ in traffic))
@@ -901,6 +901,6 @@ class PublicationContract(ContractCases, unittest.TestCase):
             with self.assertRaisesRegex(AssertionError, "changed provider state"):
                 self.refused(**request)
         state, effects = self.service.observe()
-        self.assertEqual(state[LATEST], b"2.3.0")
+        self.assertEqual(state[LATEST], b"2.4.0")
         self.assertNotIn(self.assets[-1], state)
         self.assertEqual(effects[-1], LATEST)

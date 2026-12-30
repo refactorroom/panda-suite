@@ -114,7 +114,7 @@ metadata, then use `dependency_digest` on the reviewed files with paths relative
 to `deps/`. Repeat on each target when inputs or installation metadata change.
 
 Each leg also runs all Node tests twice in fresh homes with the verified
-v2.2.0 consumer fixture. First omit the runtime. Then extract the exact
+v2.2.0 and v2.3.0 consumer fixtures. First omit the runtime. Then extract the exact
 archive matching the receipt into another private directory and require
 the bundled path. Both runs must report the same positive count with no skips.
 Each leg records SHA-256 hashes of the receipt and both full transcripts in
@@ -138,6 +138,57 @@ the candidate. Automated receipts always leave redistribution pending.
 Withhold both archives on missing approval, changed inputs, expired artifacts
 or failed tests. Quarantine the affected pair. Keep the previous matching CLI
 and runtime available until the replacement passes both legs and review.
+
+## Check the assembled package on both targets
+
+After an authorized build, keep the bundle immutable. Use the independently
+retained SHA-256 of `release.json` and a clean checkout of its tag. Run the
+following offline for each target on its own machine with Node 20 and a fresh
+private output path. Set `TARGET` to `darwin-arm64` or `linux-x64`.
+
+```sh
+python validator/build.py final "$TARGET" "$BUNDLE" "$RECORD_SHA256" "$NATIVE_RECEIPT" "$FINAL_JSON"
+```
+
+Use the exact hosted `receipt.json` for this target as `NATIVE_RECEIPT` and
+keep `FINAL_JSON` outside the release directory. Its native receipt digest
+binds this test to one run and attempt.
+
+This verifies the release record, relocates the selected runtime into a new
+home, checks the package bytes and commit, then exercises the installed probe
+and reader parity through the packed CLI. The test does no repacking. Preserve
+the JSON result and every failed attempt separately. Rehearse the consumer
+walkthrough with `PANDA_CANDIDATE_TGZ`, `PANDA_CANDIDATE_SHA256` and
+`PANDA_CANDIDATE_COMMIT` from this verified record, plus both verified
+predecessors in `PANDA_BASE_TGZ` and `PANDA_PREVIOUS_TGZ`.
+
+For a protected main push, combine the two results with the existing private
+[release evidence](../scripts/check_release_evidence.py). Prepare a separate
+owner-only JSON file keyed by target. Each entry may include these fields.
+
+- `final` holds that target's complete JSON output.
+- `review` repeats the exact `target`, `source` commit and `record`, `package`,
+  `archive`, `reader` and `native_receipt_sha256` digests. Include the native receipt's `licences` map,
+  `reviewer` name, ISO `date` (YYYY-MM-DD), redacted `reference` to the decision
+  and explicit `provenance` and `approved` booleans. Retain
+  the independent signed and dated decision outside the bundle.
+- `prior_failures` lists redacted evidence references for unsuccessful attempts.
+- Supply `download` only after retrieving the named public release asset.
+  Record its `release_tag`, `archive` filename and measured `sha256`.
+  Remove this observation if the asset disappears or changes.
+
+```sh
+python scripts/check_release_evidence.py --root "$ARTIFACTS" \
+  --expected "$EXPECTED" --receipts "$RECEIPTS" --bundle "$BUNDLE" \
+  --record-sha256 "$RECORD_SHA256" --observations "$OBSERVATIONS"
+```
+
+Check both rows of `distribution.targets`. A missing or failed technical result
+or missing approval holds the pair. Two passing and approved targets can still
+have `download_verified=false`, as with v2.3.0. Authenticate observations
+independently. This comparison neither fetches assets nor grants publication
+authority. Without a verified download keep the Node-only workflow and serial
+handoff available.
 
 ## การตรวจสอบก่อนเผยแพร่
 
@@ -169,7 +220,7 @@ and runtime available until the replacement passes both legs and review.
 ตรวจ RECORD, INSTALLER และ REQUESTED แล้วใช้ `dependency_digest` กับเส้นทาง
 สัมพัทธ์จาก `deps/` แยกแต่ละแพลตฟอร์มเมื่อข้อมูลนำเข้าหรือข้อมูลการติดตั้งเปลี่ยน
 
-แต่ละแพลตฟอร์มต้องทดสอบ Node ครบชุดสองครั้งในโฮมใหม่พร้อมแพ็กเกจ v2.2.0 ที่ตรวจแล้ว
+แต่ละแพลตฟอร์มต้องทดสอบ Node ครบชุดสองครั้งในโฮมใหม่พร้อมแพ็กเกจ v2.2.0 และ v2.3.0 ที่ตรวจแล้ว
 ครั้งแรกไม่ใช้รันไทม์ ครั้งที่สองให้แตกไฟล์จาก tar ที่ตรงกับแฮชในใบรับรองผล
 ลงในโฟลเดอร์ส่วนตัวใหม่ ต้องรันจำนวนเท่ากัน มากกว่าศูนย์ และไม่ข้ามการทดสอบ
 ตรวจลำดับผลทดสอบ แผน TAP และตัวระบุรันไทม์ เก็บไฟล์ tar ใบรับรองผลและบันทึก TAP

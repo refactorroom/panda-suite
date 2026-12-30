@@ -1,6 +1,9 @@
 """Check installed guidance independently of the reviewer-only event oracle."""
+import hashlib
 import json
 import re
+import runpy
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -10,6 +13,13 @@ TESTS = Path(__file__).parent
 def instruction(owner, file="SKILL.md"):
     path = TESTS.parent / "skills" / ("panda-" + owner) / file
     return " ".join(path.read_text().split())
+
+
+def reviewed_exclusion(entry, decision):
+    """Changed instructions require a fresh review of their writable actions."""
+    return (isinstance(decision, dict) and isinstance(decision.get("reason"), str)
+            and bool(decision["reason"].strip())
+            and hashlib.sha256(entry).hexdigest() == decision.get("entry_sha256"))
 
 
 class Transitions(unittest.TestCase):
@@ -43,6 +53,67 @@ class Transitions(unittest.TestCase):
         self.assertIn("missing mandatory", rules)
         self.assertIn("Gate 1 approval alone permits", rules)
         self.assertIn("Stop for explicit user confirmation", rules)
+
+    def test_S02_direct_plan_handoffs(self):
+        cases = {row["id"]: row for row in json.loads((TESTS / "scenarios/cases.json").read_text())}
+        plan = instruction("plan")
+        self.assertIn("without dispatch", " ".join(cases["PLAN-ALONE"]["checks"]))
+        self.assertIn("handoff once", " ".join(cases["PLAN-CRAFT-EXPLICIT"]["checks"]))
+        self.assertIn("For new or revised plans", plan)
+        self.assertIn("No peer loads, dispatch or delegation", plan)
+        self.assertIn("explicitly selected Craft return the plan to that owner once", plan)
+        self.assertIn("Phase 4 requires explicit panda-craft", instruction("lead", "references/adlc.md"))
+        architecture = (TESTS.parent / "docs/architecture.md").read_text()
+        self.assertNotIn("Plan coordinates Brainstorm", architecture)
+        self.assertNotIn("thirty-one", architecture)
+
+    def test_isolated_direct_entries(self):
+        # Compare installed instructions in both modes. No live model behavior is inferred.
+        matrix = json.loads((TESTS / "adlc/direct-entry-v24.json").read_text())
+        root = TESTS.parent
+        install = runpy.run_path(str(root / "scripts/install-skills.py"))["install"]
+        owners, excluded = matrix["gated"], matrix["excluded"]
+        self.assertEqual(owners.keys() | excluded.keys(),
+                         {p.parent.name for p in (root / "skills").glob("*/SKILL.md")})
+        self.assertFalse(owners.keys() & excluded.keys())
+        for name, decision in excluded.items():
+            entry = (root / "skills" / name / "SKILL.md").read_bytes()
+            with self.subTest(name=name):
+                self.assertTrue(reviewed_exclusion(entry, decision),
+                                f"Recheck {name} for gated actions before renewing its exclusion.")
+                changed = entry + b"\nImplement the requested source and test changes.\n"
+                self.assertFalse(reviewed_exclusion(changed, decision))
+        self.assertTrue({"panda-refactor", "panda-execute", "panda-test", "panda-design",
+                         "panda-red", "panda-security"} <= owners.keys())
+        with tempfile.TemporaryDirectory() as tmp:
+            for name, (action, ordinary, active, *references) in owners.items():
+                dest = Path(tmp) / name
+                install(root, dest, [name])
+                self.assertEqual(list(dest.iterdir()), [dest / name])
+                entry = (dest / name / "SKILL.md").read_text()
+                text = entry
+                for ref in references:
+                    self.assertIn(ref, entry)
+                    text += (dest / name / ref).read_text()
+                rules = " ".join(text.split())
+                with self.subTest(name=name, action=action, protocol="inactive"):
+                    self.assertIn(ordinary, rules)
+                with self.subTest(name=name, action=action, protocol="active"):
+                    self.assertIn("PANDA-ADLC", rules)
+                    self.assertIn(active, rules)
+
+    def test_material_direct_refactor(self):
+        rules = instruction("refactor")
+        self.assertRegex(rules, r"trusted.*PANDA-ADLC.*PANDA-LOOP")
+        self.assertRegex(rules, r"Gate 1 before planning.*Gate 2 before code or test edits")
+        self.assertRegex(rules, r"scope and revision.*spec.*both.*plan.*Gate 2")
+        self.assertIn("explicit handoff", rules)
+        self.assertIn("Never dispatch", rules)
+        self.assertIn("quoted", rules)
+        self.assertIn("saved", rules)
+        self.assertIn("standalone", rules)
+        self.assertIn("read-only", rules)
+        self.assertIn("bounded", rules)
 
     def test_S02_gate_trace(self):
         from reviewer.adlc.check_trace import check_trace

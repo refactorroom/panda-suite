@@ -2,18 +2,20 @@
 
 ## Upgrade a managed project
 
-Follow the [v2.2.0 migration walkthrough in English or Thai](v2.3.0.md).
-Check which copy your host uses before updating. The installer manages
-only its own destination. For an unpinned project, preview `update --dry-run`
-with that destination. An older full installation stays at 31 skills.
-Choose `update --profile full` separately to add Design, Examine, Verify
-Bootstrap and Correct. Preview each change before applying it. The second
-change replaces the first rollback point.
+Use the [v2.3.0 to v2.4.0 walkthrough in English or Thai](v2.4.0.md).
+Keep the verified prior package and a private backup of the destination,
+state, adjacent archive, lock and project files. Check which copy your host
+loads. For an unpinned project, `update --dry-run` previews the same selection.
+Both v2.3.0 and v2.4.0 ship 35 skills. The [v2.2.0 walkthrough](v2.3.0.md)
+covers the original 31. Only an explicit expansion such as `update --profile
+full` adds the other four. Preview each change before applying it.
 
-If a [project lock](#project-skill-locks) exists, use the matching package.
-Keep `.panda/config.json`, the lock and your instructions under project
-control. CLI rollback leaves them in place. Update plugins separately and
-reload the host. A local source or pinned tag needs an explicit source change.
+For a [project lock](#project-skill-locks), use the matching package or
+review `update --repin --dry-run` with the tag-bound target package.
+A no-op keeps the recovery point. Each changed generation replaces it.
+Rollback leaves the lock, settings, instructions and hooks intact.
+Resolve a lock mismatch separately. Restore plugins in each host and
+compare the actual loaded revision and skill files after reloading.
 
 ## Opt into the development lifecycle
 
@@ -971,7 +973,13 @@ existing settings and local suggestions, in that order. The preview shows each
 source. The profile defaults to core. Unknown optional settings stay absent.
 
 - Set `--profile`, `--issue-tracker`, `--build`, `--test` and `--verify`.
-  Package scripts supply suggestions. Preview and doctor never run them.
+  Suggest only existing root scripts when an exact npm, pnpm, Yarn or Bun
+  `packageManager` version or one unambiguous root lock family identifies
+  the manager. Conflicts, malformed declarations and missing evidence leave
+  optional commands unset. Check the preview’s `manager_reason`. Existing
+  commands win. If a saved run command names a different manager, check
+  `command_conflicts` in the preview. Preview again if evidence changes.
+  Preview and Doctor never run scripts.
 - Use project-relative paths for `--glossary-path` (Markdown) and `--adr-dir`.
 - Pass a role map such as `--roles '{"review":{"reasoning":"small"}}'` to
   replace the project role map. Personal roles in `~/.panda/config.json`
@@ -1464,9 +1472,29 @@ read-only Python API. Construct `Batch(owner_path, base_sha, prior_workers=used_
 with an absolute resolved Path. Keep one owner and serialize ledger changes.
 Call `reserve` before Git allocation, then `start` before dispatch, `track` for
 an owned child handle, `pause` and `resume` for an exceptional continuation,
-`finish` for the local result, `check_join` to recheck the pin and tips, and
-`check_cleanup` with the independently verified
-target SHA before removal. Supply grants and stopped status from current observations.
+`finish` for the local result, `check_join` to recheck the pin and tips,
+`check_combined` to credit the batch, and `check_cleanup` with the independently
+verified target SHA before removal. Supply grants and stopped status from current
+observations.
+
+Pass `reserve` a `grant` with `access`, `owns_paths`, `read_paths` and
+`excluded_paths`. Supply it again as `current_grant` to `finish` and as
+`current_grants`, keyed by attempt, to `check_join`. Later grants can only remove
+access. Any committed change outside the grant withholds the whole tip and keeps its
+worktree as evidence, even when tests pass. To protect part of an owned directory,
+list it in `excluded_paths`. Listing it in `read_paths` does not stop edits. Paths are literal, so names containing
+`*`, `?`, `[` or `]` need the manual check.
+
+After integrating the returned tips elsewhere, call `check_combined` with the exact
+revision, the same `grants` and `receipts` for its `checks` and independent `review`.
+It credits every member or none. Changes outside the members' grants need a separate
+`extra_grant`. If a member is later withheld or retried, the whole batch loses its
+credit. Before dispatch call `declare_joint` with the names of units that only count
+together, because a member can fail before any join. Units declared or joined together
+lose any separate credit and can only be credited together. Start a new `Batch` to
+regroup them. Name a combination reviewer who has no attempt in this batch, because the
+ledger cannot tell one from a unit reviewer.
+
 For resume the helper accepts ordinary tracked edits and rejects unverified files,
 conflicts and changed submodules. A nested dirty marker cannot identify edited bytes.
 The helper checks local facts. It cannot authenticate host identities or grant
@@ -1474,6 +1502,10 @@ permissions. Preserve the ledger and evidence outside worker control. Treat erro
 or missing history as blockers. Without the helper apply these checks manually.
 Without isolation use safe authorized native serial work. If independent review is
 required but unavailable, leave it blocked.
+
+When replaying an architecture decision, `unchanged` describes file content.
+Check `applicability` and follow `successor_path` if superseded. Reconcile conflicting
+links or changed history and preview again before accepting a replacement.
 
 ## Inspect a project offline
 
@@ -1488,6 +1520,7 @@ node "$CLI" explain panda-plan --destination "$SKILLS_DIR" --json
 node "$CLI" doctor --destination "$SKILLS_DIR" --json
 node "$CLI" validate plan plan.md --root "$PWD" --json
 node "$CLI" validate checkpoint state.json --plan plan.md --root "$PWD" --json
+node "$CLI" validate checkpoint state.json --plan plan.md --bindings bindings.json --root "$PWD" --json
 node "$CLI" validate worker brief.json --parent parent.json --root "$PWD" --json
 ```
 
@@ -1498,9 +1531,42 @@ unavailable tooling, invalid options or I/O error. Recheck manually if unavailab
 Never treat a checked file as a grant to run commands. A parent record must come
 from the coordinator and include current scope, remaining limits and role flags.
 
-Check `doctor --json` first. Require `data.validator.available` and version 2 in
-the relevant `data.validator.artifacts.plan` or `.worker` list before writing v2.
-If any consumer lacks support, preserve all constraints in a serial handoff.
+For a checkpoint with a v2 plan, `--bindings` supplies what shared resource names
+currently point to. Resolve them yourself and bind the file to the exact plan bytes:
+
+```json
+{"schema_version": 1, "plan_hash": "<SHA-256 of plan.md>", "aliases": {"alias:store": "db:shipping"}}
+```
+
+Joint or concurrent work that depends on an unresolved `alias:` name returns
+`BINDINGS_REQUIRED` with exit 2. Withhold joint credit until you supply the file.
+Pending work, single tasks and literal names need none. If you cannot confirm whether
+a literal name now points elsewhere, defer joint acceptance and run the tasks serially. Bindings that make two
+tasks share a resource, or a malformed or mismatched file, exit 1. The file is
+never stored in the checkpoint, so resolve the names again on each resume.
+
+A saved `review` label is history. In the development checkout `review_trace` returns
+it as `historical_review`. Its `review` field is now the current state, so a saved
+`independent` reads `pending` until fresh evidence matches the delivered revision,
+artifact and diff. Use `review_verdict` and `review_reason` for the outcome, and
+accept nothing while `pending`, `reopened` or `blocked` lists a task.
+
+Passive `doctor --json` checks metadata without running Python. An available
+validator starts as `untested`. An absent or incompatible one is `unavailable`.
+Before writing v2 with a trusted installed runtime, run
+`node "$CLI" doctor --probe-validator --destination "$SKILLS_DIR" --json`.
+Require a fresh `data.validator.operational` of `ready`, `available: true` and
+2 in `data.validator.artifacts.plan` or `.worker` for every consumer. This
+checks fixed examples with the isolated interpreter. It does not run project
+commands. The separate project verifier remains under `data.checks.verifier`.
+
+A failed control, timeout or import failure gives `failed`. An unsuccessful
+requested probe exits 2. Do not combine this flag with `--adlc`.
+Never reuse proof after this operation, a failure or a version, platform or
+readerDigest change. Treat an older response missing operational evidence
+as untested. Preserve all constraints and review status serially if any consumer
+lacks proof. Validation of a malformed artifact by a healthy reader still exits 1.
+
 V1 graphs and briefs remain valid. Checkpoints stay at version 1 and bind exact
 plan bytes for both versions. Validation alone cannot restore completion or grants.
 
@@ -1533,7 +1599,7 @@ remain eligible for automatic use. Eligibility does not guarantee selection.
 
 ## Check routing evidence
 
-For v2.3 request Lead explicitly for coordination. You can still invoke
+For v2.4 request Lead explicitly for coordination. You can still invoke
 Plan, Execute, Refactor or Design directly. If the same
 selector resolves to multiple origins, verify the installation before continuing.
 
@@ -1650,6 +1716,8 @@ folder while its installed version still shows the old release.
      started with `--plugin-dir`, restart with the saved checkout instead.
 3. Restart the host. Inspect `codex plugin list --json` or
    `claude plugin list --json` and the host's loaded skill list. Verify
-   the source, version and names against the saved installation. A complete
-   v2.2.0 plugin has 31 skills and v2.3.0 has 35. Stop on any discrepancy.
+   the loaded source revision, plugin manifest and every skill file against
+   the verified checkout after both upgrade and restore. A complete v2.2.0
+   plugin has 31 skills. Both v2.3.0 and v2.4.0 have 35. Stop on any discrepancy.
+   Test live routing separately.
    Preserve the old copy and leave project configuration and locks intact.

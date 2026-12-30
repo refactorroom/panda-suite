@@ -96,10 +96,10 @@ conservative report view. It is not a network client, scanner, sandbox,
 authorization oracle or evidence-authentication service. `help` and `request`
 validate requests only; they do not invoke a model or launch scanners.
 
-Source changes, remediation, scanner installation, global settings, publication,
-external sharing and bounty submission need authorization covering those actions.
-Existing scoped implementation requests authorize the requested local edits, not
-unrelated assessment activity.
+Source changes, remediation, scanner installs, global settings, publication,
+external sharing and bounty submissions each need authorization.
+Explicitly scoped local repair requests grant no assessment rights. Active full
+PANDA-ADLC requires Gate 2 before edits.
 
 For substantial report composition prefer available `panda-write` with the
 structured facts and explicit output paths; use the local template/helper fallback

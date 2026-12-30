@@ -12,11 +12,29 @@ const { checkPackage } = require('./contract-checks');
 const relative = '.panda/skills-lock.json';
 
 const { identity: releaseIdentity } = require('./release');
+// Immutable identities from the original packages. Both predecessors shared
+// these four subsets. Each full profile spans that version's inventory.
 const released = Object.freeze({
-  version: '2.2.0',
-  commit: '8155cf9b171bdfdbf357257725a1e04fc0cd07c4',
-  inventory_sha256: '25b85b687e80d7919af550d3e75520d363c29dad1da7945c521fae574ff50706',
+  '2.2.0': {
+    commit: '8155cf9b171bdfdbf357257725a1e04fc0cd07c4',
+    inventory_sha256: '25b85b687e80d7919af550d3e75520d363c29dad1da7945c521fae574ff50706',
+  },
+  '2.3.0': {
+    commit: '77c9d9ca827e0a73e4d05503602c7ceb149f0d6e',
+    inventory_sha256: 'f80ecc98389c41e57724e4d77f9343068e636e38b01e345a0bab7fd4547e1a39',
+  },
 });
+const core = [
+  'panda-debugger', 'panda-execute', 'panda-git', 'panda-lead',
+  'panda-plan', 'panda-requirements', 'panda-review', 'panda-test',
+];
+const previousProfiles = {
+  core,
+  architect: [...core, 'panda-brainstorm', 'panda-impact', 'panda-refactor',
+    'panda-research', 'panda-simplify', 'panda-spec'],
+  'docs-brand': ['panda-learn', 'panda-logo', 'panda-manual', 'panda-write'],
+  security: ['panda-blue', 'panda-evaris', 'panda-invaris', 'panda-red', 'panda-security'],
+};
 
 function check(ok, message = 'Invalid project lock. Check the selection and file digests.') {
   if (!ok) throw Error(message);
@@ -101,39 +119,36 @@ function validate(pin, { contract, current, development }, repin) {
       /^[a-f0-9]{40}$/.test(commit),
   );
   const identity = { version, commit, inventory_sha256 };
-  const previous = same(identity, released);
   const preview = same(identity, development);
+  const previous = !preview && version !== current.version && Object.hasOwn(released, version);
   if (!previous && !preview && version !== current.version) unavailable();
   check(
-    previous || preview || same(identity, current),
+    previous ? same({ commit, inventory_sha256 }, released[version]) : preview || same(identity, current),
     'Project lock commit or inventory digest mismatch.',
   );
   check(selector && Object.keys(selector).length === 1);
   if (Object.hasOwn(selector, 'profile'))
-    check(
-      typeof selector.profile === 'string' &&
-        Object.hasOwn(require('../profiles.json').profiles, selector.profile),
-    );
+    check(typeof selector.profile === 'string' && selector.profile.length);
   else if (Object.hasOwn(selector, 'names')) check(same(named(selector.names), selector));
   else check(selector.all === true);
-  const expected = build(selector, preview ? development : current);
+  let expected;
   if (previous) {
-    // Only compare an old pin for explicit migration. Never install substitutes.
-    Object.assign(expected, released);
-    const legacy = contract.legacy['v2.2.0'];
-    for (const name of Object.keys(expected.skills)) {
-      if (!Object.hasOwn(legacy, name) && !selector.names) {
-        delete expected.skills[name];
-        continue;
-      }
+    // Validate the original selection before proposing any expanded membership.
+    const legacy = contract.legacy['v' + version];
+    const profiles = { ...previousProfiles, full: Object.keys(legacy) };
+    const profile = selector.all ? 'full' : selector.profile;
+    check(selector.names || Object.hasOwn(profiles, profile));
+    const skills = {};
+    for (const name of selector.names ?? profiles[profile]) {
       const files = pin.skills?.[name];
-      check(files);
-      const entries = Object.keys(files)
-        .sort()
-        .map((k) => [k, files[k]]);
+      check(Object.hasOwn(legacy, name) && files);
+      const entries = Object.keys(files).sort().map((k) => [k, files[k]]);
       check(hash(JSON.stringify(entries)) === legacy[name]);
-      expected.skills[name] = files;
+      skills[name] = files;
     }
+    expected = { schema_version: 1, package: 'panda-suite', ...identity, selector, skills };
+  } else {
+    expected = build(selector, preview ? development : current);
   }
   check(same(pin, expected));
   if ((previous || preview) && !repin) unavailable();

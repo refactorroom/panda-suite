@@ -12,10 +12,10 @@ metadata:
 
 # Panda Simplify
 
-Recommend the smallest design that satisfies real requirements. Fewer lines alone
-are not evidence of improvement. Default to analysis; edit only when requested. Performance and memory profiling
-with measured optimization diffs belongs with the performance workflow; simpler
-structure alone does not establish lower runtime cost.
+Prefer the smallest design meeting real requirements. Default to analysis
+and edit only when requested. Active full PANDA-ADLC requires Gate 2 before
+edits. Fewer lines prove neither improvement nor lower cost. Use performance
+profiling to measure optimization diffs.
 
 ## Evidence and ranking
 

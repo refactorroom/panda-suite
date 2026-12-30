@@ -2,18 +2,19 @@
 const fs = require('node:fs'),
   path = require('node:path');
 const readline = require('node:readline/promises');
+const config = require('./project-config');
 
-function detect(root) {
+function managerLabel(name) {
+  return name === 'bun' ? 'Bun' : name === 'yarn' ? 'Yarn' : name;
+}
+
+function detect(root, evidence = config.packageEvidence(root)) {
   const observations = [],
     warnings = [],
     patterns = [];
   const markers = [
     [/^go\.mod$/, 'Go, go test'],
     [/^package\.json$/, 'Node'],
-    [/^package-lock\.json$/, 'npm'],
-    [/^bun\.lockb?$/, 'Bun'],
-    [/^yarn\.lock$/, 'Yarn'],
-    [/^pnpm-lock\.yaml$/, 'pnpm'],
     [/^tsconfig.*\.json$/, 'TypeScript'],
     [/^(pyproject\.toml|requirements.*\.txt|uv\.lock|setup\.py)$/, 'Python'],
     [/\.(slnx?|csproj|fsproj)$/i, '.NET'],
@@ -62,18 +63,22 @@ function detect(root) {
         continue;
       }
       if (!item.isFile()) continue;
+      const manager = config.lockManagers.get(item.name);
+      if (manager && fs.lstatSync(file, { throwIfNoEntry: false })?.nlink === 1)
+        add(managerLabel(manager), 'filename');
       for (const [pattern, label] of markers) if (pattern.test(item.name)) add(label, 'filename');
       if (!['package.json', 'pyproject.toml'].includes(item.name)) continue;
       try {
         if (fs.statSync(file).size > 1048576) throw Error();
-        const text = fs.readFileSync(file, 'utf8');
         if (item.name === 'pyproject.toml') {
+          const text = fs.readFileSync(file, 'utf8');
           if (!/^\s*\[[\w.-]+\]/m.test(text)) throw Error();
           for (const match of text.matchAll(/^\s*\[tool\.(pytest|ruff|mypy)(?:\.[\w.-]+)?\]\s*$/gm))
             add(match[1], 'tool table');
           continue;
         }
-        const data = JSON.parse(text);
+        const data = dir === root ? evidence.manifest : JSON.parse(fs.readFileSync(file, 'utf8'));
+        if (dir === root && evidence.declared) add(managerLabel(evidence.declared), 'packageManager');
         if (!data || Array.isArray(data) || typeof data !== 'object') throw Error();
         if (dir === root && Object.hasOwn(data, 'workspaces')) {
           const list = Array.isArray(data.workspaces) ? data.workspaces : data.workspaces?.packages;
@@ -201,7 +206,8 @@ function projectHook(root, options) {
 
 async function init(options) {
   const root = process.cwd();
-  const report = detect(root);
+  const evidence = config.packageEvidence(root);
+  const report = detect(root, evidence);
   console.log('Detected', JSON.stringify(report));
   const signals = [
     ...new Set(
@@ -211,9 +217,8 @@ async function init(options) {
     ),
   ];
   if (signals.length) console.log('Suggested core for project checks:', signals.join(', '));
-  const config = require('./project-config');
   const ops = require('./operations');
-  const input = options.projectConfig ? config.load(root) : null;
+  const input = options.projectConfig ? config.load(root, evidence) : null;
   const interactive =
     process.stdin.isTTY &&
     !options.yes &&

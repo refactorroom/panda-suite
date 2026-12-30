@@ -71,3 +71,18 @@ class FixtureChecks(unittest.TestCase):
         ]:
             expected.extend([f"{label} supplied 2 tests pass", f"{label} enhanced 5 tests {outcome}"])
         self.assertEqual(result.stdout.splitlines(), expected)
+
+
+class WriterContracts(unittest.TestCase):
+    def test_v2_needs_fresh_operational_proof_in_every_copy(self):
+        repo = ROOT.parent
+        for kind, owners in (("plan-graph", ("plan", "craft", "execute")),
+                             ("worker-contract", ("lead", "craft", "execute"))):
+            text = (repo / "contracts" / (kind + ".md")).read_text()
+            for owner in owners:
+                local = repo / f"skills/panda-{owner}/references/{kind}.md"
+                self.assertEqual(text, local.read_text())
+            for required in ("doctor --probe-validator --json", "operational=ready",
+                             "artifacts." + kind.split("-")[0], "includes 2", "serial",
+                             "fresh", "failure", "digest"):
+                self.assertIn(required, text, kind)

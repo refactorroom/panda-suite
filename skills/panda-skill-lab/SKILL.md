@@ -12,10 +12,9 @@ metadata:
 
 # Panda Skill Lab
 
-Assess whether instructions solve a distinct problem and improve work.
-Ordinary features, code explanations and one-off debugging rarely need skill
-development. Prefer an existing skill or reference unless a separate trigger
-adds demonstrated value.
+Assess whether a distinct trigger improves work. Prefer existing guidance.
+Routine features, explanations and debugging rarely need a skill.
+Active full PANDA-ADLC requires Gate 2 before edits.
 
 ## Inputs and workflow
 

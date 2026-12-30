@@ -54,7 +54,7 @@ class Parity(unittest.TestCase):
                 saved = file.read_bytes()
                 item = json.loads(saved)
                 if "marketplace" in name:
-                    item["plugins"][0]["version"] = "2.3.0"
+                    item["plugins"][0]["version"] = "2.4.0"
                 else:
                     item["selfUpdate"] = True
                 file.write_text(json.dumps(item))
@@ -75,6 +75,11 @@ class Parity(unittest.TestCase):
             index.write_text("{}")
             self.assertIn("bin/release-index.json: stale generated projection", parity(root))
             self.assertFalse(parity(root, True))
+            guide = root / "docs/routing.md"
+            saved = guide.read_text()
+            guide.write_text(saved.replace("dispatching it fails", "dispatching it passes"))
+            self.assertTrue(any(e.startswith("docs/routing.md:") for e in parity(root)))
+            guide.write_text(saved)
             (root / "docs/invocation-matrix.md").write_text("missing")
             self.assertTrue(parity(root))
             from scripts.package_inventory import write_inventory
@@ -85,6 +90,54 @@ class Parity(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "allow_implicit_invocation"):
                 write_inventory(root)
             self.assertEqual(target.read_bytes(), saved)
+
+    def test_current_guidance(self):
+        from scripts.catalog import resolve_catalog
+        from scripts.check_manifest_parity import guidance_errors
+
+        catalog = resolve_catalog()
+        self.assertFalse(guidance_errors(ROOT, catalog))
+        # Historical Plan invocation and older skill counts remain in their labeled contexts.
+        mutations = [
+            ("README.md", "Lead requires explicit invocation", "Lead can start automatically"),
+            ("README.th.md", "ต้องเรียกเองอย่างชัดเจน", "เรียกได้อัตโนมัติ"),
+            ("README.th.md", "ห้ามโหลดหรือเรียกทักษะอื่น", "ให้เรียกทักษะอื่นอัตโนมัติ"),
+            ("README.th.md", "ห้ามโหลดหรือเรียกทักษะอื่น",
+             "ห้ามโหลดหรือเรียกทักษะอื่น แต่ Plan เรียกใช้ Impact ได้โดยอัตโนมัติ"),
+            ("README.md", "architect (14,", "architect (15,"),
+            ("README.th.md", "docs-brand (4)", "docs-brand (7)"),
+            ("README.md", "| `panda-plan` |", "| `panda-clean` |"),
+            ("README.th.md", "เลือกได้อัตโนมัติ 26", "เลือกได้อัตโนมัติ 35"),
+            ("README.md", "Lead, Red, Release, Setup", "Lead, Red, Review, Setup"),
+            ("docs/architecture.md", "35 independently", "31 independently"),
+            ("docs/architecture.md", "same 35 folders", "same thirty-one folders"),
+            ("docs/architecture.md", "Nine orchestrators", "Eight orchestrators"),
+            ("docs/architecture.md", "other 26", "other 27"),
+            ("docs/architecture.md", "five profiles", "six profiles"),
+            ("docs/architecture.md", "are informational.",
+             "are informational. Plan coordinates Brainstorm and Impact directly."),
+            ("docs/routing.md", "No discipline invokes", "Every discipline invokes"),
+            ("docs/panda-craft.md", "returns one handoff", "returns two handoffs"),
+            ("docs/skills/panda-plan.md", "without loading", "by loading"),
+            ("site/index.md", "core, architect, security", "core, architect, extra"),
+        ]
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            for name in ("README.md", "README.th.md", "profiles.json"):
+                shutil.copy(ROOT / name, root / name)
+            for name in ("docs", "site"):
+                shutil.copytree(ROOT / name, root / name)
+            for name, before, after in mutations:
+                with self.subTest(name=name, mutation=after):
+                    path = root / name
+                    saved = path.read_text()
+                    try:
+                        self.assertIn(before, saved)
+                        path.write_text(saved.replace(before, after, 1))
+                        failures = guidance_errors(root, catalog)
+                        self.assertTrue(any(e.startswith(name + ":") for e in failures), failures)
+                    finally:
+                        path.write_text(saved)
 
     def test_policy_types_and_denials(self):
         from scripts.catalog import resolve_catalog

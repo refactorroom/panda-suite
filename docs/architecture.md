@@ -2,8 +2,9 @@
 
 With explicit [lifecycle activation](usage.md#opt-into-the-development-lifecycle), Lead tracks scope, approvals and phase. Craft reconciles evidence for one delivered revision. Test establishes the failure before Execute corrects it. The host controls access and side effects. The reviewer tools under tests/ are offline checks and are never required by installed skills.
 
-Panda Suite is thirty-one independent instruction skills. Panda Lead is a small
-router; the host model and its existing tools perform work. There is no server,
+Panda Suite has 35 independently installable skills across five profiles.
+Nine orchestrators require explicit selection. The other 26 are disciplines.
+Panda Lead routes work. The host model and its existing tools perform it. There is no server,
 database, scheduler, agent loop, or programmatic skill invocation API.
 
 [Skills of Skills](v2.0.0.md) refines eight existing workflows. The host resolves
@@ -28,7 +29,7 @@ execution and interruption handling. No specialist depends on this skill.
    discovery; delegate only when available, authorized, and useful. Reading a
    file is described as instruction loading, not a simulated tool invocation.
 5. **Use one portable manifest and a Claude compatibility manifest.** Both point
-   to the same thirty-one folders. A Codex fallback is added only if local testing
+   to the same 35 folders. A Codex fallback is added only if local testing
    demonstrates that this installed CLI needs it. No MCP or hooks are needed.
 6. **Evaluate claims at the correct level.** Validators prove package invariants;
    real fixture tasks test behavior. No performance or token-saving claim follows
@@ -66,14 +67,12 @@ readiness audits: current-version selection, minimal structure, agent
 instructions, ignore rules and verified commands. It does not start a lifecycle
 for later feature work. See [Setup design and evaluation](panda-setup.md).
 
-Craft coordinates explicitly selected Panda or external specialists. For new
-plans and substantive revisions, Plan coordinates Brainstorm and Impact directly,
-adding Debugger for unexplained behavior, defects or regressions. Honor
-exclusions, disclose missing peers and perform available checks directly.
-Reuse active coordination and return one handoff from Plan. Lead retains general workflow selection and coordination;
-Craft focuses on their shared outcome contract, handoffs and acceptance evidence.
-Neither is a prerequisite for the other. This overlap is intentional; added
-behavioral benefit remains an evaluation question. See [Craft design and checks](panda-craft.md).
+Direct Plan checks alternatives, impact and defects locally for new plans and
+substantive revisions. It never loads peers or dispatches work. Recommendations
+are informational. When the user explicitly selects Craft to coordinate, Plan
+returns the result to Craft once. A full lifecycle still stops at Phase 4 for
+explicit Craft selection. Lead coordinates the overall workflow. Craft checks
+the shared outcome, handoffs and acceptance evidence. See [Craft design and checks](panda-craft.md).
 
 ## Portable contracts
 

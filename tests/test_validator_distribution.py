@@ -339,6 +339,7 @@ not ok 1 - offline packed CLI validates without a system Python
         target = "linux-x64"
         tap = ("TAP version 13\n    ok 1 - fresh install\n    1..1\nok 1 - packed CLI consumer contract\n"
                "ok 2 - offline packed CLI validates without a system Python\n"
+               "# Previous SHA-256 c7ecf1d1bd310357b0974f128d5a1f907c24f5deaeb8b42ea5253f47a327f780\n"
                "# Base SHA-256 863e2e67f1bb6a80baaac5203bbb495b2acde0a1ea8f80164fd4b5996b332af2\n"
                "# PANDA_VALIDATOR_EXERCISED linux-x64\n1..2\n# tests 3\n# suites 0\n# pass 3\n"
                "# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 12.4\n")
@@ -372,6 +373,8 @@ not ok 1 - offline packed CLI validates without a system Python
                         tap.replace("    ok 1 - fresh install\n", ""), tap.replace("    1..1\n", ""),
                         tap.replace("    ok 1 - fresh install\n    1..1\n", "").replace(" 3\n", " 2\n"),
                         tap.replace("Base SHA-256 8", "Base SHA-256 9"),
+                        tap.replace("Previous SHA-256 c", "Previous SHA-256 d"),
+                        tap + "# Set PANDA_PREVIOUS_TGZ for the v2.3.0 compatibility lane.\n",
                         tap + "# Set PANDA_BASE_TGZ for the packed mixed v2.2.0 rehearsal.\n", absent):
                 bundle.write_text(bad)
                 with self.subTest(bad=bad), self.assertRaises(ValueError):
@@ -485,3 +488,46 @@ not ok 1 - offline packed CLI validates without a system Python
             env = dict(GITHUB_HEAD_REF=branch, HEAD_REPO_ID=head, BASE_REPO_ID=base)
             result = subprocess.run(["bash", "-c", guard["run"]], env=env, capture_output=True)
             self.assertEqual(result.returncode == 0, valid, (branch, head, base))
+
+
+class FinalPackage(unittest.TestCase):
+    def test_final_transcript_is_bound_to_the_exact_package_and_target(self):
+        tap = ("TAP version 13\nok 1 - offline packed CLI validates without a system Python\n"
+               "# Final SHA-256 " + "e" * 64 + "\n# PANDA_VALIDATOR_EXERCISED linux-x64\n"
+               "1..1\n# tests 1\n# suites 0\n# pass 1\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n")
+        build.final_checks(tap, "linux-x64", "e" * 64)
+        for change in (tap.replace("linux-x64", "darwin-arm64"), tap.replace("e"*64, "a"*64),
+                       tap.replace("skipped 0", "skipped 1"), tap.replace("ok 1", "not ok 1"),
+                       tap.replace("# Final", "# Source"), tap + "1..1\n", tap[:-10]):
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                build.final_checks(change, "linux-x64", "e" * 64)
+
+    def test_final_output_cannot_modify_bundle_even_through_a_link(self):
+        with tempfile.TemporaryDirectory() as temp:
+            base = Path(temp)
+            bundle, link = base / "bundle", base / "link"
+            bundle.mkdir()
+            link.symlink_to(bundle, target_is_directory=True)
+            for folder in (bundle, link):
+                with self.assertRaisesRegex(ValueError, "outside the release bundle"):
+                    build.final_package("linux-x64", bundle, "0"*64, base / "receipt", folder / "proof")
+            self.assertFalse(list(bundle.iterdir()))
+
+    def test_candidate_needs_approved_bytes_and_commit(self):
+        import subprocess
+        script = """
+const { verifiedCandidate } = require('./tests/candidate-package');
+const assert = require('node:assert/strict');
+const file = require.resolve('./package.json');
+const bytes = require('node:fs').readFileSync(file);
+const digest = require('node:crypto').createHash('sha256').update(bytes).digest('hex');
+const env = { PANDA_CANDIDATE_TGZ: file, PANDA_CANDIDATE_SHA256: digest,
+              PANDA_CANDIDATE_COMMIT: '1'.repeat(40) };
+assert.equal(verifiedCandidate({}), null);
+assert.deepEqual(verifiedCandidate(env), bytes);
+for (const k of Object.keys(env)) {
+  assert.throws(() => verifiedCandidate({ ...env, [k]: undefined }));
+  assert.throws(() => verifiedCandidate({ ...env, [k]: '0'.repeat(env[k].length) }));
+}
+"""
+        subprocess.run(["node", "-e", script], cwd=build.ROOT, check=True)
