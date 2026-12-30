@@ -467,7 +467,7 @@ class WorkerIsolation(unittest.TestCase):
         cases = [None, {}, {"checks": self.receipts(good)["checks"]}, {"review": self.receipts(good)["review"]},
                  dict(self.receipts(good), checks=old["checks"]), dict(self.receipts(good), review=old["review"]),
                  self.receipts(good, verdict="CHANGES_REQUIRED"), self.receipts(good, reference=" ")]
-        cases += [self.receipts(good, reviewer=x) for x in (None, "", "one", "two")]
+        cases += [self.receipts(good, reviewer=x) for x in (None, "", "one", "two", "One", "TWO")]
         for item in cases:
             with self.subTest(item), self.assertRaises(ValueError):
                 self.combined([a, b], good, receipts=item)
@@ -512,6 +512,59 @@ class WorkerIsolation(unittest.TestCase):
                 with self.assertRaises(ValueError):
                     lose([a, b], good)
                 self.assertEqual(self.credit(a, b, other), [None, None, alone])
+
+    def test_failed_batch_is_never_credited_in_parts(self):
+        a, b, other = (self.start(unit, unit + "1") for unit in ("price", "quantity", "notes"))
+        (other.tree / "notes").write_text("1")
+        self.commit(other.tree)
+        one, two, three = self.deliver(a, 4), self.deliver(b, 2), self.finish(other)
+        self.join(a, b)
+        _, alone = self.combine("alone", one)
+        with self.assertRaisesRegex(ValueError, "incomplete batch"):
+            self.combined([a], alone)
+        _, good = self.combine("good", one, two)
+        self.combined([a, b], good)
+        self.grants[b] = grant("quantity", excluded=["quantity"])
+        with self.assertRaisesRegex(ValueError, "outside grant"):
+            self.join(a, b)
+        with self.assertRaisesRegex(ValueError, "incomplete batch"):
+            self.combined([a], alone)
+        self.assertEqual(self.credit(a, b), [None, None])
+
+        # Other units stay independent, and a corrected or larger batch still counts.
+        _, separate = self.combine("separate", three)
+        self.combined([other], separate)
+        retry = self.start("quantity", "again")
+        _, all_three = self.combine("all", one, self.deliver(retry, 2), three)
+        self.combined([a, retry, other], all_three)
+        self.assertEqual(self.credit(a, retry, other), [all_three] * 3)
+        for jobs in (None, [], [None], iter([a]), [a._replace(attempt=9)]):
+            with self.assertRaises(ValueError):
+                self.combined(jobs, alone)
+
+    def test_every_check_keeps_a_revocation(self):
+        a, b, c = self.start("price", "one"), self.start("quantity", "two"), self.start("notes", "three")
+        revoked = grant("price", excluded=["price"])
+        original = self.grants[a]
+        (a.tree / "price").write_text("4")
+        self.commit(a.tree)
+        (a.tree / "price").write_text("dirty")
+        self.grants[a] = revoked
+        with self.assertRaisesRegex(ValueError, "unverified delivery"):
+            self.finish(a)
+        self.git(a.tree, "checkout", "-q", "price")
+        self.grants[a] = original
+        with self.assertRaisesRegex(ValueError, "altered grant"):
+            self.finish(a)
+
+        (c.tree / "notes").write_text("1")
+        self.commit(c.tree)
+        _, good = self.combine("good", self.deliver(b, 2), self.finish(c))
+        self.combined([b, c], good)
+        self.git(self.repo, "merge", "-q", "--ff-only", good)
+        with self.assertRaisesRegex(ValueError, "outside grant"):
+            self.batch.delivery(b, current_grant=grant("quantity", excluded=["quantity"]))
+        self.assertEqual(self.credit(b, c), [None, None])
 
     def test_revocation_counts_even_when_another_member_stops_the_join(self):
         a = self.start("price", "one", scope=grant("price", read=[]))
@@ -610,6 +663,7 @@ class WorkerIsolation(unittest.TestCase):
         self.finish(look)
         with self.assertRaisesRegex(ValueError, "review is not a delivery"):
             self.combined([a, b, look], good)
+        self.join(a, b, look)
         self.batch.prior_workers.add("earlier")
         for name in ("reader", "earlier"):
             with self.assertRaisesRegex(ValueError, "not independent"):

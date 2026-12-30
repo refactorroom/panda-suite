@@ -204,8 +204,6 @@ def _stage_gap(row, target):
 
 
 def _quality_gap(review, target, pointer, ui, non_ui_reason, adlc):
-    if type(adlc) is not bool:
-        return "resolve ADLC state"
     if type(ui) is not bool or (not ui and not reason(non_ui_reason)):
         return "resolve UI impact or explain exclusion"
     if not isinstance(review, dict) or review.get("ui") is not ui:
@@ -290,7 +288,10 @@ def replay(owner, title, subject, events, *, verified, craft_required, inapplica
         if index == review:
             if type(craft_required) is not bool:
                 return pause(index, "resolve Craft requirement")
-            if craft_required or craft_selected is True:
+            if type(adlc) is not bool:
+                return pause(index, "resolve ADLC state")
+            # Active ADLC requires the Craft gate for changes, whatever craft_required says.
+            if craft_required or (adlc and title in CHANGES) or craft_selected is True:
                 if craft_selected is not True:
                     return pause(index, "explicit Craft selection required")
                 target = verified[(*binding, "runtime", "records")]["target"] if title in CODING else None

@@ -15,13 +15,15 @@ Scope rules, also for a manual check:
    `git diff-tree -r -z --raw --no-abbrev --no-renames --ignore-submodules=none "$BASE" "$TIP"`
    and compare it with the attempt's current grant. Later grants only remove access.
 2. A path must equal an owned path or sit below one. Reading is not owning.
+   To protect part of an owned directory, exclude it. Listing it as readable does not.
    An excluded or revoked path, a nested repository (mode 160000) or names that
    differ only by case or Unicode form withhold the whole tip, even if tests pass.
 3. Keep a withheld branch, tree, owner, reason and listing. Retry under a fresh ID.
 4. Credit joint members together, on one combined revision that contains every
    latest tip and no withheld work, stays inside their grants and has passing checks
    and an independent review of that revision. Its reviewer has no attempt in this
-   batch. Losing one member withdraws the credit of all.
+   batch. Losing one member withdraws the credit of all, and units once
+   joined can only be credited together. Start a new batch to regroup them.
 5. If a conflict needs another file, stop before editing it. Get a separate grant,
    then renew the listing, checks and review. A review cannot widen a grant.
 
@@ -216,6 +218,7 @@ class Batch:
         self.origin = identity(owner)
         self.prior_workers = set(prior_workers)
         self.records = {}
+        self.joined = set()
         self._pinned()
 
     def _pinned(self):
@@ -315,14 +318,18 @@ class Batch:
         require(process is None or process.poll() is None, "expired process")
         record["state"] = "running"
 
-    def _scope(self, job, record, tip, current):
-        """Apply the current grant, then compare the exact change to what remains."""
+    def _narrow(self, record, current):
+        """Keep a revocation before any other check can fail and lose it."""
         require(record["grant"] is not None and current is not None, "missing grant")
         current = snapshot(current)
         require(narrows(current, record["grant"]), "altered grant")
         record["grant"] = current
+
+    def _scope(self, job, record, tip, current):
+        """Apply the current grant, then compare the exact change to what remains."""
+        self._narrow(record, current)
         try:
-            check_scope(self.owner, self.base, tip, [current])
+            check_scope(self.owner, self.base, tip, [record["grant"]])
         except OutOfScope as error:
             reason, paths = error.args
             record.pop("tip", None)
@@ -337,6 +344,7 @@ class Batch:
         require(record["state"] != "reserved" or result == "cancelled", "not started")
         require(result in ("passed", "failed", "cancelled"), "unknown result")
         if result == "passed":
+            self._narrow(record, current_grant)
             self._pinned()
             process = record.get("process")
             require(process is None or process.poll() is not None, "live process")
@@ -357,17 +365,27 @@ class Batch:
         return record["tip"]
 
     def delivery(self, job, *, current_grant=None):
+        record = self._record(job, "passed")
+        self._scope(job, record, record["tip"], current_grant)
         self._pinned()
-        tip = self._retained(job)
-        self._scope(job, self.records[job.worker], tip, current_grant)
-        return tip
+        return self._retained(job)
+
+    def _members(self, jobs):
+        require(isinstance(jobs, (list, tuple)) and jobs
+                and all(isinstance(j, Attempt) and self.records.get(j.worker, {}).get("assignment") == j
+                        for j in jobs), "wrong attempt")
+        require(len({j.unit for j in jobs}) == len(jobs), "ambiguous batch")
+        return frozenset(j.unit for j in jobs)
 
     def check_join(self, jobs, *, current_grants=None):
         """Recheck the pin and scope, then return exact tips for an isolated integration trial.
 
         Map each attempt to its current grant. One refusal returns no tips.
         """
-        require(jobs and len({j.unit for j in jobs}) == len(jobs), "ambiguous batch")
+        self._members(jobs)
+        units = frozenset(j.unit for j in jobs if not j.review)
+        if len(units) > 1:
+            self.joined.add(units)
         require(isinstance(current_grants, dict), "missing grant")
         # Record every revocation first, so another member's failure cannot lose one.
         refused = None
@@ -393,9 +411,11 @@ class Batch:
         {revision, reviewer, verdict, reference}. Paths outside the members' grants
         need a separate write grant. Neither receipt can supply it.
         """
+        units = self._members(jobs)
         self._withdraw(jobs)
-        tips = self.check_join(jobs, current_grants=grants)
         require(not any(job.review for job in jobs), "review is not a delivery")
+        require(all(units >= group or not units & group for group in self.joined), "incomplete batch")
+        tips = self.check_join(jobs, current_grants=grants)
         require(isinstance(revision, str) and re.fullmatch("[0-9a-f]{40}|[0-9a-f]{64}", revision)
                 and git(self.owner, "rev-parse", "--verify", revision + "^{commit}").decode().strip()
                 == revision, "inexact revision")
@@ -426,7 +446,7 @@ class Batch:
                     and item["reference"].strip(), "unverified " + name)
         reviewer = receipts["review"].get("reviewer")
         require(isinstance(reviewer, str) and reviewer.strip() == reviewer and reviewer
-                and reviewer not in self.records and reviewer not in self.prior_workers,
+                and fold(reviewer) not in {fold(w) for w in (*self.records, *self.prior_workers)},
                 "reviewer is not independent")
 
     def check_cleanup(self, job, verified_revision, *, authorized, stopped):

@@ -7,6 +7,7 @@ import re
 import secrets
 import subprocess
 import tempfile
+import unicodedata
 from pathlib import Path
 
 import jsonschema
@@ -93,6 +94,8 @@ def validate_checkpoint(record, plan_bytes, root, *, aliases=None):
             errors.append(f"{k}: ambiguous criterion evidence")
         proof[k, e["criterion"]] = e["result"]
         revisions.setdefault(k, set()).add(e["revision"])
+    if graph["schema_version"] == 1 and aliases:
+        errors.append("resource bindings need a v2 plan")
     if graph["schema_version"] == 2:
         try:
             status = binding_status(graph, record, aliases)
@@ -189,6 +192,12 @@ STAGES = ("specification", "quality")
 VERDICTS = ("BLOCKED", "CHANGES_REQUIRED", "SELF_REVIEW_ONLY", "PASS")
 
 
+def _identity(name):
+    """Compare host names without case or Unicode spelling differences."""
+    folded = unicodedata.normalize("NFD", name).casefold()
+    return unicodedata.normalize("NFC", folded)
+
+
 def _delivery_gap(record, current, reopened):
     """Say why no review can describe the current delivery, or return None."""
     if not _current_base(record, current):
@@ -244,7 +253,7 @@ def _evidence_gap(current, review, stage=None):
     contributors = target.get("contributors")
     if not isinstance(contributors, list) or not contributors or not all(map(_text, contributors)):
         return "role history unverified"
-    if reviewer.casefold() in {name.casefold() for name in contributors}:
+    if _identity(reviewer) in {_identity(name) for name in contributors}:
         return "reviewer took part in this change"
     if verdict == "PASS" and review.get("disposition") not in ("none", "resolved"):
         return "findings not resolved"
@@ -295,7 +304,8 @@ def review_trace(record, current):
     integration_revision, sequence (ledger order), review (independent or self),
     verdict, disposition (none, resolved or open) and ref.
 
-    One review covers the whole change. An independent class is not a PASS.
+    One review covers the whole change. An independent class is not a PASS, and a
+    PASS is not acceptance while pending, reopened or blocked is non-empty.
     With current["adlc"] active, supply review_evidence as two such rows named
     specification and quality for the same delivery. One reviewer may cover both, or
     map review_target reviewer by stage. The least acceptable stage decides.

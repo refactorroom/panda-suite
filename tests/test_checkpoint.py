@@ -288,7 +288,8 @@ class BatchResume(unittest.TestCase):
             with self.subTest(evidence):
                 self.assert_not_current(record, dict(self.reviewed(), review_evidence=evidence), ".")
         for change, reason in [
-            (dict(contributors=["Fresh"]), "took part"), (dict(contributors=["maker", "fresh"]), "took part"),
+            (dict(contributors=["Fresh"]), "took part"),
+            (dict(reviewer="fr\u00e9sh", contributors=["FRE\u0301SH"]), "took part"), (dict(contributors=["maker", "fresh"]), "took part"),
             (dict(contributors=[]), "role history"), (dict(contributors=None), "role history"),
             (dict(contributors="maker"), "role history"), (dict(reviewer=None), "identity"),
             (dict(checks_completed=None), "predates"), (dict(checks_completed=8), "predates"),
@@ -297,6 +298,8 @@ class BatchResume(unittest.TestCase):
             with self.subTest(change):
                 current = self.reviewed()
                 current["review_target"].update(change)
+                if "contributors" in change and "reviewer" in change:
+                    current["review_evidence"]["reviewer"] = change["reviewer"]
                 self.assert_not_current(record, current, reason)
 
         # Adverse and self-review results stay visible and are never a pass.
@@ -354,6 +357,19 @@ class BatchResume(unittest.TestCase):
                 self.assertEqual(frontier(resolved, {"A"}, (), (), 2), ["B"])
                 self.assertEqual(frontier(resolved, {"A"}, {"B"}, (), 2), [])
                 self.assertEqual(path.read_bytes(), raw)
+
+    def test_bindings_need_a_v2_plan(self):
+        graph = read_json(Path("tests/fixtures/plans/diamond.json"))
+        rows = "\n".join(f"- [ ] {t['id']} — {t['title']}\n  {' '.join(t['acceptance'])}" for t in graph["tasks"])
+        data = f"{rows}\n## Task graph\n```json\n{json.dumps(graph)}\n```".encode()
+        (self.root / "plan.md").write_bytes(data)
+        record = read_json(Path("tests/fixtures/checkpoints/partial.json"))
+        record.update(plan_hash=hashlib.sha256(data).hexdigest(), snapshot_id="s1", completed=[], evidence=[])
+        for aliases in (None, {}):
+            self.assertEqual(validate_checkpoint(record, data, self.root, aliases=aliases), [])
+        for aliases in ({"service:store": "db:shipping"}, "junk"):
+            self.assertEqual(validate_checkpoint(record, data, self.root, aliases=aliases),
+                             ["resource bindings need a v2 plan"])
 
     def test_unresolved_handle_defers_only_shared_claims(self):
         self.private()

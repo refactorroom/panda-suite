@@ -1473,14 +1473,16 @@ Pass `reserve` a `grant` with `access`, `owns_paths`, `read_paths` and
 `excluded_paths`. Supply it again as `current_grant` to `finish` and as
 `current_grants`, keyed by attempt, to `check_join`. Later grants can only remove
 access. Any committed change outside the grant withholds the whole tip and keeps its
-worktree as evidence, even when tests pass. Paths are literal, so names containing
+worktree as evidence, even when tests pass. To protect part of an owned directory,
+list it in `excluded_paths`. Listing it in `read_paths` does not stop edits. Paths are literal, so names containing
 `*`, `?`, `[` or `]` need the manual check.
 
 After integrating the returned tips elsewhere, call `check_combined` with the exact
 revision, the same `grants` and `receipts` for its `checks` and independent `review`.
 It credits every member or none. Changes outside the members' grants need a separate
 `extra_grant`. If a member is later withheld or retried, the whole batch loses its
-credit. Name a combination reviewer who has no attempt in this batch, because the
+credit. Units once joined can only be credited together, so start a new `Batch` to
+regroup them. Name a combination reviewer who has no attempt in this batch, because the
 ledger cannot tell one from a unit reviewer.
 
 For resume the helper accepts ordinary tracked edits and rejects unverified files,
@@ -1524,9 +1526,16 @@ currently point to. Resolve them yourself and bind the file to the exact plan by
 
 Joint or concurrent work that depends on an unresolved `alias:` name returns
 `BINDINGS_REQUIRED` with exit 2. Withhold joint credit until you supply the file.
-Pending work, single tasks and literal names need none. Bindings that make two
+Pending work, single tasks and literal names need none. If you cannot confirm whether
+a literal name now points elsewhere, defer joint acceptance and run the tasks serially. Bindings that make two
 tasks share a resource, or a malformed or mismatched file, exit 1. The file is
 never stored in the checkpoint, so resolve the names again on each resume.
+
+A saved `review` label is history. In the development checkout `review_trace` returns
+it as `historical_review`. Its `review` field is now the current state, so a saved
+`independent` reads `pending` until fresh evidence matches the delivered revision,
+artifact and diff. Use `review_verdict` and `review_reason` for the outcome, and
+accept nothing while `pending`, `reopened` or `blocked` lists a task.
 
 Check `doctor --json` first. Require `data.validator.available` and version 2 in
 the relevant `data.validator.artifacts.plan` or `.worker` list before writing v2.

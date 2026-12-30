@@ -258,18 +258,23 @@ class Playbooks(unittest.TestCase):
                       health={"panda-craft": "healthy", "panda-review": "healthy"}, checks={"panda-review": row})
         checked[(*binding, "craft", "review")] = review
 
-        def replay(adlc, **stages):
+        def replay(adlc, craft=True, **stages):
             row.pop("stages", None)
             if stages:
                 row["stages"] = {k: v for k, v in stages.items() if v is not None}
-            state = self.api.replay(LEAD, "Feature", SUBJECT, events, verified=checked, craft_required=True,
-                                    craft_selected=True, edit_authorized=True, ui=False, non_ui_reason=why, adlc=adlc)
+            state = self.api.replay(LEAD, "Feature", SUBJECT, events, verified=checked, craft_required=craft,
+                                    craft_selected=craft, edit_authorized=True, ui=False, non_ui_reason=why, adlc=adlc)
             return state["cursor"], state["tasks"][4].get("reason")
 
         self.assertEqual(replay(False), (None, None))
         self.assertEqual(replay(True, specification=stage, quality=stage), (None, None))
         self.assertEqual(replay(True)[0], 5)
         self.assertEqual(replay(None, specification=stage, quality=stage)[0], 5)
+        # Saying Craft is not required cannot switch the active protocol's gate off.
+        self.assertEqual(replay(False, craft=False), (None, None))
+        self.assertEqual(replay(True, craft=False, specification=stage, quality=stage),
+                         (5, "explicit Craft selection required"))
+        self.assertEqual(replay(None, craft=False), (5, "resolve ADLC state"))
         for name, other in (("specification", "quality"), ("quality", "specification")):
             for change in (None, dict(stage, status="CHANGES_REQUIRED"), dict(stage, status="BLOCKED"),
                            dict(stage, status="SELF_REVIEW_ONLY"), dict(stage, disposition="open"),
