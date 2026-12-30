@@ -2,8 +2,10 @@
 
 import hashlib
 import json
+import platform
 import sys
 import warnings
+from importlib.metadata import version
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -105,7 +107,83 @@ def validate(kind, project, file, context, bindings=None):
     return "ok", {}
 
 
+def controls():
+    """Check every reader version on fixed examples. Raise if any verdict is wrong."""
+    task = dict(id="T1", title="Read the receipt", depends_on=[], owns_paths=["probe/a"],
+                read_paths=[], acceptance=["A1"], verify_cmd="touch untrusted", size="S", risk="low")
+    contract = dict(scope="Read one receipt.", shared_mutable_state=[],
+                    acceptance_check=dict(kind="command", command="touch untrusted"))
+    stops = ["budget", "scope-change", "missing-input", "denial"]
+    brief = dict(non_goals=["Edits"], access="read-only", read_paths=["probe"], owns_paths=[],
+                 principles=["P1"], evidence=["commands-and-exits", "file-lines", "unknowns"],
+                 max_tokens=100, max_turns=1, escalation="Return the blocker")
+    legacy = dict(objective="Read the receipt", stop_on=stops)
+    current = dict(role="review", goal="Read the receipt", constraints=["Read only"],
+                   file_pointers=["probe/a"], done_check="Return findings", stop_conditions=stops)
+    parent = dict(access="read-only", read_paths=["probe"], owns_paths=[], max_tokens=100,
+                  max_turns=1, step_worker=False, final_reviewer=True)
+
+    def text(graph):
+        return ("- [ ] T1 \u2014 Read the receipt\n  A1\n\n## Task graph\n```json\n"
+                + json.dumps(graph) + "\n```\n")
+
+    def accepts(call, *args, **kwargs):
+        try:
+            return call(*args, **kwargs) is not None
+        except ValueError:
+            return False
+
+    verdicts = []
+    for number, extra, more in ((1, {}, legacy), (2, contract, current)):
+        graph = dict(schema_version=number, plan_id="probe", integration_cmd="touch untrusted",
+                     tasks=[dict(task, **extra)])
+        cyclic = dict(graph, tasks=[dict(graph["tasks"][0], depends_on=["T1"])])
+        for sample, expected in ((graph, True), (dict(graph, approved=True), False), (cyclic, False)):
+            verdicts.append(accepts(parse_plan, text(sample), root=HERE) is expected)
+        worker = dict(schema_version=number, **brief, **more)
+        for sample, expected in ((worker, True), (dict(worker, approved=True), False),
+                                 (dict(worker, max_tokens=101), False)):
+            errors = validate_worker_input(json.dumps(sample), parent, root=HERE)
+            verdicts.append((not errors) is expected)
+            if number == 2:
+                verdicts.append(accepts(resolve_worker, json.dumps(sample), parent, root=HERE) is expected)
+        content = text(graph).encode()
+        record = dict(
+            schema_version=1, plan_id="probe", plan_path="absent-probe-plan.md", base_revision=None,
+            plan_hash=hashlib.sha256(content).hexdigest(), snapshot_id="probe", completed=["T1"],
+            in_progress=[], blocked=[], modified_files=[], decisions=[], blockers={},
+            evidence=[dict(task="T1", criterion="A1", result="pass", revision="probe", location="probe")],
+            last_check=dict(command="touch untrusted", exit=None, revision="probe"),
+            resume_prompt="touch untrusted", review="pending",
+        )
+        # The plan exists only in memory, so its missing file is the one permitted finding.
+        missing = ["untrusted plan path"]
+        for sample, expected in ((record, True), (dict(record, approved=True), False),
+                                 (dict(record, evidence=[]), False)):
+            verdicts.append((validate_checkpoint(sample, content, HERE) == missing) is expected)
+    if not all(verdicts):
+        raise RuntimeError("wrong control verdict")
+
+
+def probe():
+    """Prove these imports and readers work here, then report the exact runtime identity."""
+    controls()
+    info = read_json(HERE / "runtime.json")
+    readers = {name: hashlib.sha256((HERE / name).read_bytes()).hexdigest() for name in info["readers"]}
+    pins = {name: version(name) for name in info["dependencies"]}
+    payload = json.dumps([pins, readers], separators=(",", ":")).encode()
+    machine = {"x86_64": "x64"}.get(platform.machine(), platform.machine())
+    return dict(
+        version=info["version"], platform=f"{sys.platform}-{machine}",
+        readerDigest=hashlib.sha256(payload).hexdigest(),
+        artifacts=dict(plan=[1, 2], worker=[1, 2], checkpoint=[1]),
+    )
+
+
 if __name__ == "__main__":
+    if sys.argv[1:] == ["probe"]:
+        print(json.dumps(dict(status="ok", data=probe(), diagnostics=[])))
+        sys.exit()
     diagnostics = []
     try:
         status, data = validate(*sys.argv[1:])

@@ -156,3 +156,139 @@ test('doctor and project lock reject missing or stale local projections offline'
   }
   assert.equal(doctor(0).data.checks.release.status, 'ok');
 });
+
+// A stand-in for the interpreter behind the real reader bytes, pins and digest.
+function stubRuntime(home, version = require('../package.json').version) {
+  const platform = process.platform + '-' + process.arch;
+  const dir = path.join(fs.realpathSync(home), '.panda-suite/validators', version, platform);
+  const readers = {};
+  const sources = ['catalog', 'checkpoint', 'validate_plan_dag', 'validate_worker', 'worker_roles', 'check_budgets']
+    .map((name) => 'scripts/' + name + '.py')
+    .concat(['checkpoint', 'worker', 'worker-v2', 'plan', 'plan-v2'].map((n) => 'tests/schemas/' + n + '.schema.json'))
+    .map((name) => [name, name])
+    .concat([['validator/run.py', 'run.py']]);
+  for (const [source, name] of sources) {
+    fs.mkdirSync(path.dirname(path.join(dir, name)), { recursive: true });
+    fs.copyFileSync(source, path.join(dir, name));
+    readers[name] = require('../bin/state').hash(fs.readFileSync(source));
+  }
+  const pins = fs.readFileSync('validator/runtime.txt', 'utf8').trim().split('\n');
+  const dependencies = Object.fromEntries(pins.map((line) => line.split('==')));
+  const info = { version, platform, python: '3.12.16', dependencies, readers };
+  fs.writeFileSync(path.join(dir, 'runtime.json'), JSON.stringify(info));
+  const python = path.join(dir, 'bin/python3.12');
+  const calls = path.join(dir, 'calls');
+  fs.mkdirSync(path.dirname(python));
+  const body = (code) => {
+    fs.rmSync(calls, { force: true });
+    fs.writeFileSync(python, `#!${process.execPath}
+require('node:fs').appendFileSync(${JSON.stringify(calls)}, JSON.stringify([process.argv.slice(2), process.cwd()]) + '\\n');
+${code}`, { mode: 0o755 });
+  };
+  body('');
+  const identity = {
+    version,
+    platform,
+    readerDigest: require('../bin/state').hash(JSON.stringify([dependencies, readers])),
+    artifacts: { plan: [1, 2], worker: [1, 2], checkpoint: [1] },
+  };
+  return { dir, python, body, identity, calls: () => (fs.existsSync(calls) ? fs.readFileSync(calls, 'utf8').trim().split('\n').map(JSON.parse) : []) };
+}
+const answer = (data, extra = {}) =>
+  `console.log(${JSON.stringify(JSON.stringify({ status: 'ok', data, diagnostics: [], ...extra }))})`;
+
+test('ordinary lifecycle work never starts an installed validator', (t) => {
+  const { cwd, run } = fixture(t);
+  const validator = () => JSON.parse(run(['doctor', '--json'])).data.validator;
+  const lifecycle = () => {
+    run(['install', '--skill', 'panda-plan']);
+    run(['update', '--profile', 'core']);
+    run(['rollback']);
+    run(['doctor']);
+  };
+  lifecycle();
+  assert.deepEqual([validator().available, validator().operational], [false, 'unavailable']);
+  // A validator for an earlier release is not evidence for this one.
+  const old = stubRuntime(cwd, '2.2.0');
+  assert.equal(validator().operational, 'unavailable');
+  const probe = JSON.parse(run(['doctor', '--probe-validator', '--json'], 2));
+  assert.equal(probe.data.validator.operational, 'unavailable');
+  assert.deepEqual(probe.diagnostics.map((d) => d.code), ['VALIDATOR_UNAVAILABLE']);
+  assert.deepEqual(old.calls(), []);
+  const current = stubRuntime(cwd);
+  assert.deepEqual([validator().available, validator().operational], [true, 'untested']);
+  run(['update', '--profile', 'core']);
+  run(['rollback']);
+  run(['explain', 'panda-plan', '--json']);
+  run(['suggest', 'write a plan', '--json']);
+  assert.deepEqual(current.calls(), []);
+});
+
+test('an explicit probe needs one exact reply and never stores readiness', (t) => {
+  const { cwd, run } = fixture(t);
+  run(['install', '--profile', 'core']);
+  const stub = stubRuntime(cwd);
+  const { identity } = stub;
+  const probe = (exit) => JSON.parse(run(['doctor', '--probe-validator', '--json'], exit));
+  stub.body(answer(identity));
+  const ready = probe(0);
+  assert.equal(ready.status, 'ok');
+  assert.deepEqual(ready.data.validator, { available: true, operational: 'ready', ...identity });
+  assert.deepEqual(stub.calls(), [[['-I', '-S', '-B', path.join(stub.dir, 'run.py'), 'probe'], stub.dir]]);
+  assert.equal(JSON.parse(run(['doctor', '--json'])).data.validator.operational, 'untested');
+  for (const reply of [
+    'process.exit(1)',
+    answer(identity) + ';process.exit(1)',
+    'console.log("noise");' + answer(identity),
+    answer(identity) + ';' + answer(identity),
+    '',
+    answer({ ...identity, readerDigest: '0'.repeat(64) }),
+    answer({ ...identity, version: '0.0.0' }),
+    answer({ ...identity, platform: 'other' }),
+    answer({ ...identity, artifacts: { ...identity.artifacts, plan: [1] } }),
+    answer({ ...identity, approved: true }),
+    answer(identity, { status: 'invalid' }),
+    answer(identity, { diagnostics: [{ code: 'X' }] }),
+  ]) {
+    stub.body(reply);
+    const report = probe(2);
+    assert.equal(report.status, 'unavailable', reply);
+    assert.deepEqual([report.data.validator.available, report.data.validator.operational], [true, 'failed']);
+    assert.deepEqual(report.diagnostics.map((d) => d.code), ['VALIDATOR_FAILED']);
+    assert.match(report.data.next, /manual checks/);
+  }
+  // Unrelated findings stay visible and keep their own exit after a good probe.
+  fs.appendFileSync(path.join(cwd, 'dest/panda-plan/SKILL.md'), 'changed');
+  stub.body(answer(identity));
+  const drift = probe(1);
+  assert.equal(drift.data.validator.operational, 'ready');
+  assert.deepEqual(drift.diagnostics.map((d) => d.code), ['DRIFT']);
+  stub.body('');
+  assert.deepEqual(probe(2).diagnostics.map((d) => d.code), ['DRIFT', 'VALIDATOR_FAILED']);
+  fs.writeFileSync(stub.python, '#!/absent/interpreter\n');
+  assert.equal(probe(2).data.validator.operational, 'unavailable');
+  fs.chmodSync(stub.python, 0o644);
+  assert.deepEqual(
+    [probe(2).data.validator.available, probe(2).data.validator.operational],
+    [false, 'unavailable'],
+  );
+});
+
+test('a stalled validator is stopped at the shared limit and reported as failed', (t) => {
+  const { cwd } = fixture(t);
+  stubRuntime(cwd).body('setTimeout(() => {}, 60000)');
+  const script = `
+    const cp = require('node:child_process'), real = cp.spawnSync, limits = [];
+    cp.spawnSync = (file, args, options) => {
+      limits.push(options.timeout, Object.keys(options.env).length);
+      return real(file, args, { ...options, timeout: 500 });
+    };
+    const api = require(${JSON.stringify(require.resolve('../bin/validator.js'))});
+    const probe = api.probeValidator().operational;
+    const plan = api.validate({ kind: 'plan', root: '/', file: 'p' }).diagnostics[0].code;
+    console.log(JSON.stringify([probe, plan, limits]));`;
+  const out = require('node:child_process').execFileSync(process.execPath, ['-e', script], {
+    env: { ...process.env, HOME: cwd }, encoding: 'utf8',
+  });
+  assert.deepEqual(JSON.parse(out), ['failed', 'RUNTIME_FAILED', [30000, 0, 30000, 0]]);
+});
