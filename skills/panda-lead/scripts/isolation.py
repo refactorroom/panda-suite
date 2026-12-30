@@ -378,7 +378,7 @@ class Batch:
                 and all(isinstance(u, str) and u.strip() == u and u for u in units)
                 and len(set(units)) == len(units), "ambiguous batch")
         group = frozenset(units)
-        if group not in self.joined:
+        if not any(group <= known for known in self.joined):
             self.joined.add(group)
             self._withdraw([r["assignment"] for r in self.records.values()
                             if r["assignment"].unit in group])
@@ -390,27 +390,36 @@ class Batch:
         require(len({j.unit for j in jobs}) == len(jobs), "ambiguous batch")
         return frozenset(j.unit for j in jobs)
 
+    def _join(self, jobs):
+        units = [j.unit for j in jobs if not j.review]
+        if len(units) > 1:
+            self.declare_joint(units)
+
+    def _regrant(self, jobs, grants):
+        """Record every revocation first, so no other failure can lose one."""
+        require(isinstance(grants, dict), "missing grant")
+        refused = None
+        for job in jobs:
+            try:
+                record = self._record(job, "passed")
+                self._scope(job, record, record["tip"], grants.get(job))
+            except ValueError as error:
+                refused = refused or error
+        if refused:
+            # A call without every grant is a mistake, not a failed joint batch.
+            if all(grants.get(job) is not None for job in jobs):
+                self._withdraw(jobs)
+                self._join(jobs)
+            raise refused
+
     def check_join(self, jobs, *, current_grants=None):
         """Recheck the pin and scope, then return exact tips for an isolated integration trial.
 
         Map each attempt to its current grant. One refusal returns no tips.
         """
         self._members(jobs)
-        require(isinstance(current_grants, dict), "missing grant")
-        units = [j.unit for j in jobs if not j.review]
-        # An incomplete call is a mistake, not evidence that these units belong together.
-        if len(units) > 1 and all(current_grants.get(j) is not None for j in jobs):
-            self.declare_joint(units)
-        # Record every revocation first, so another member's failure cannot lose one.
-        refused = None
-        for job in jobs:
-            try:
-                record = self._record(job, "passed")
-                self._scope(job, record, record["tip"], current_grants.get(job))
-            except ValueError as error:
-                refused = refused or error
-        if refused:
-            raise refused
+        self._regrant(jobs, current_grants)
+        self._join(jobs)
         self._pinned()
         for job in jobs:
             require(not any(r["assignment"].unit == job.unit and r["assignment"].attempt > job.attempt
@@ -426,6 +435,7 @@ class Batch:
         need a separate write grant. Neither receipt can supply it.
         """
         units = self._members(jobs)
+        self._regrant(jobs, grants)
         require(not any(job.review for job in jobs), "review is not a delivery")
         require(all(units >= group or not units & group for group in self.joined), "incomplete batch")
         require(isinstance(revision, str) and re.fullmatch("[0-9a-f]{40}|[0-9a-f]{64}", revision)

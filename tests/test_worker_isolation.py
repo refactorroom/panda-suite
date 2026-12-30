@@ -474,6 +474,10 @@ class WorkerIsolation(unittest.TestCase):
             self.assertEqual(self.credit(a, b), [None, None])
         self.combined([a, b], good)
         self.assertEqual(self.credit(a, b), [good, good])
+        with self.assertRaisesRegex(ValueError, "unverified review"):
+            self.combined([a, b], good, receipts=self.receipts(good, verdict="CHANGES_REQUIRED"))
+        self.assertEqual(self.credit(a, b), [None, None])
+        self.combined([a, b], good)
         self.grants[b] = grant("quantity", excluded=["quantity"])
         with self.assertRaisesRegex(ValueError, "outside grant"):
             self.combined([a, b], good)
@@ -574,6 +578,7 @@ class WorkerIsolation(unittest.TestCase):
         self.finish(look)
         for call in (lambda: self.batch.check_join([a, c], current_grants={}),
                      lambda: self.combined([a, b, c], "0" * 40),
+                     lambda: self.combined([a, b, c], good, grants={a: self.grants[a], b: self.grants[b]}),
                      lambda: self.combined([a], good), lambda: self.combined([a, b, look], good)):
             with self.assertRaises(ValueError):
                 call()
@@ -585,10 +590,42 @@ class WorkerIsolation(unittest.TestCase):
         # A real wider batch replaces the narrower results.
         self.join(a, b, c)
         self.assertEqual(self.credit(a, b, c), [None] * 3)
+        _, wide = self.combine("wide", one, two, three)
+        self.combined([a, b, c], wide)
+        self.join(b, c)
+        self.assertEqual(self.credit(a, b, c), [wide] * 3)
         with self.assertRaisesRegex(ValueError, "incomplete batch"):
             self.combined([a, b], good)
         with self.assertRaisesRegex(ValueError, "already used"):
             self.start("extra", "PRICE1")
+
+    def test_mistaken_combination_still_keeps_a_revocation(self):
+        for number, partial in enumerate((False, True)):
+            with self.subTest(partial=partial):
+                self.batch = self.module["Batch"](self.repo, self.base)
+                a, b = self.start("price", f"one{number}"), self.start("quantity", f"two{number}")
+                one, two = self.deliver(a, 4), self.deliver(b, 2)
+                _, good = self.combine(f"good{number}", one, two)
+                self.combined([a, b], good)
+                original = self.grants[b]
+                self.grants[b] = grant("quantity", excluded=["quantity"])
+                with self.assertRaisesRegex(ValueError, "outside grant"):
+                    self.combined([b] if partial else [a, b], good if partial else "0" * 40)
+                self.assertEqual(self.credit(a, b), [None, None])
+                with self.assertRaises(ValueError):
+                    self.batch.delivery(b, current_grant=original)
+
+        # A first combination that fails on scope also marks its units as joint.
+        self.batch = self.module["Batch"](self.repo, self.base)
+        a, b = self.start("price", "left"), self.start("quantity", "right")
+        one = self.deliver(a, 4)
+        _, both = self.combine("both", one, self.deliver(b, 2))
+        self.grants[b] = grant("quantity", excluded=["quantity"])
+        with self.assertRaisesRegex(ValueError, "outside grant"):
+            self.combined([a, b], both)
+        _, alone = self.combine("only", one)
+        with self.assertRaisesRegex(ValueError, "incomplete batch"):
+            self.combined([a], alone)
 
     def test_every_check_keeps_a_revocation(self):
         a, b, c = self.start("price", "one"), self.start("quantity", "two"), self.start("notes", "three")
