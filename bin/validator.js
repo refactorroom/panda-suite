@@ -7,7 +7,7 @@ const { failure } = require('./diagnostics');
 const version = require('../package.json').version;
 const platform = process.platform + '-' + process.arch;
 // Bind the CLI to the reader sources, schemas and dependency pins even within a suite version.
-const readerDigest = '49c177c12bef11b95cf69152a0b939b2eee91c708eee7ef21ca51a33c248c812';
+const readerDigest = 'fd972f2d517255f7ba21f5f4d75f82d92e51a7c32549667ebeabaeddbe6cf39f';
 const { hash: sha256, strictJSON } = require('./state');
 function location() {
   const home = fs.realpathSync(os.homedir());
@@ -49,7 +49,7 @@ function validatorAvailability() {
     };
   }
 }
-function validate({ kind, root, file, parent, plan }) {
+function validate({ kind, root, file, parent, plan, bindings }) {
   let dir;
   try {
     dir = location();
@@ -62,7 +62,10 @@ function validate({ kind, root, file, parent, plan }) {
   }
   const proc = spawnSync(
     path.join(dir, 'bin/python3.12'),
-    ['-I', '-S', '-B', path.join(dir, 'run.py'), kind, root, file, parent ?? plan ?? ''],
+    [
+      ...['-I', '-S', '-B', path.join(dir, 'run.py'), kind, root, file, parent ?? plan ?? ''],
+      ...(bindings === undefined ? [] : [bindings]),
+    ],
     { cwd: dir, env: {}, encoding: 'utf8', timeout: 30000 },
   );
   if (proc.status !== 0)
@@ -74,7 +77,7 @@ function validate({ kind, root, file, parent, plan }) {
   const result = JSON.parse(proc.stdout);
   if (result.status === 'invalid' && !result.diagnostics.length)
     return failure('invalid', 'INVALID_ARTIFACT', 'Check the artifact, context and project paths.');
-  if (result.status === 'error')
+  if (result.status === 'error' && !result.diagnostics.length)
     return failure('error', 'IO_ERROR', 'Cannot read required inputs.');
   if (result.data.budget_warning)
     result.diagnostics = [

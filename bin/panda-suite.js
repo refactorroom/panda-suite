@@ -24,7 +24,7 @@ function parse(args) {
     suggest: ['json'],
     profiles: ['json'],
     explain: ['json'],
-    validate: ['root', 'plan', 'parent', 'json'],
+    validate: ['root', 'plan', 'parent', 'bindings', 'json'],
     rollback: ['dry-run'],
   };
   if (!Object.hasOwn(allowed, command)) throw Error('Expected a command. Use --help for usage.');
@@ -97,7 +97,8 @@ function parse(args) {
     (!options.root ||
       !path.isAbsolute(options.root) ||
       seen.has('plan') !== (options.kind === 'checkpoint') ||
-      seen.has('parent') !== (options.kind === 'worker'))
+      seen.has('parent') !== (options.kind === 'worker') ||
+      (seen.has('bindings') && options.kind !== 'checkpoint'))
   )
     throw Error('Expected absolute root and matching context');
   if (options.yes && options.nonInteractive) throw Error('Choose one unattended mode');
@@ -135,7 +136,7 @@ async function main() {
   suggest "<goal>" [--json]  Offline choices only. Lead requires explicit invocation.
   profiles list [--json]
   explain NAME [--json]
-  validate (plan FILE | checkpoint FILE --plan PLAN | worker FILE --parent PARENT) --root ROOT [--json]
+  validate (plan FILE | checkpoint FILE --plan PLAN [--bindings FILE] | worker FILE --parent PARENT) --root ROOT [--json]
   rollback [--dry-run]`);
   if (
     ['profiles', 'explain', 'validate', 'suggest'].includes(options.command) ||

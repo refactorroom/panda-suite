@@ -136,13 +136,15 @@ test('offline packed CLI validates without a system Python', (t) => {
           tmp,
           args[1],
           args[3] ?? '',
+          ...(args[5] === undefined ? [] : [args[5]]),
         ],
         { cwd: bundle, env, encoding: 'utf8' },
       ),
     );
     assert.equal(source.status, expected);
-    assert.equal(run(args, expected === 'ok' ? 0 : 1), source.status);
+    assert.equal(run(args, { ok: 0, invalid: 1 }[expected] ?? 2), source.status);
     assert.deepEqual(report.data, source.data);
+    if (source.diagnostics.length) assert.deepEqual(report.diagnostics, source.diagnostics);
   }
   const duplicate = (obj) => '{"schema_version":1,' + JSON.stringify(obj).slice(1);
   const hash = (value) => require('node:crypto').createHash('sha256').update(value).digest('hex');
@@ -293,6 +295,128 @@ print(json.dumps([frontier(graph, done, [], blocked, 2),
       assert.deepEqual(JSON.parse(resumed), [['B', 'C'], ['A']]);
     }
   }
+  // The source reader and the packed CLI must reach the same decision on one binding.
+  const planText = (g) =>
+    g.tasks
+      .map((task) => '- [ ] ' + task.id + ' — ' + task.title + '\n  ' + task.acceptance.join(' '))
+      .join('\n') +
+    '\n## Task graph\n```json\n' +
+    JSON.stringify(g) +
+    '\n```';
+  const claim = (g, text, completed, extra = {}) => ({
+    ...snapshot,
+    plan_hash: hash(text),
+    completed,
+    modified_files: [],
+    evidence: completed.flatMap((task) =>
+      [
+        ...g.tasks.find((t) => t.id === task).acceptance,
+        ...(extra.joint_tasks?.includes(task) ? ['integration'] : []),
+      ].map((criterion) => ({ ...snapshot.evidence[0], task, criterion, revision: 'joint' })),
+    ),
+    ...extra,
+  });
+  const joint = ['A', 'B', 'C'];
+  const bound = [...checkpoint, '--bindings', 'bindings.json'];
+  const context = (text, aliases, extra = {}) => ({
+    schema_version: 1,
+    plan_hash: hash(text),
+    aliases,
+    ...extra,
+  });
+  const code = () => report.diagnostics[0]?.code;
+  for (const handle of ['alias:store', 'service:store']) {
+    const g = structuredClone(v2);
+    g.tasks[2].shared_mutable_state = [handle];
+    const text = planText(g);
+    write('plan.md', text);
+    for (const record of [
+      claim(g, text, joint, { joint_tasks: ['B', 'C'] }),
+      claim(g, text, ['A'], { in_progress: ['B', 'C'] }),
+    ]) {
+      write('state.json', record);
+      write('bindings.json', context(text, { [handle]: 'db:shipping' }));
+      parity(bound, 'ok');
+      write('bindings.json', context(text, { [handle]: 'database:Billing' }));
+      parity(bound, 'invalid');
+      if (handle === 'service:store') {
+        parity(checkpoint, 'ok'); // A literal name needs no file.
+        continue;
+      }
+      const before = fs.readFileSync(path.join(tmp, 'state.json'), 'utf8');
+      parity(checkpoint, 'unavailable');
+      assert.equal(code(), 'BINDINGS_REQUIRED');
+      for (const aliases of [{}, { 'alias:other': 'db:shipping' }, { [handle]: 'alias:later' }]) {
+        write('bindings.json', context(text, aliases));
+        parity(bound, 'unavailable');
+        assert.equal(code(), 'BINDINGS_REQUIRED');
+      }
+      // Another defect is never hidden behind a missing binding.
+      write('state.json', { ...record, plan_hash: '0'.repeat(64) });
+      parity(checkpoint, 'invalid');
+      assert.equal(fs.readFileSync(path.join(tmp, 'plan.md'), 'utf8'), text);
+      write('state.json', record);
+      assert.equal(fs.readFileSync(path.join(tmp, 'state.json'), 'utf8'), before);
+    }
+    for (const alone of [
+      claim(g, text, []),
+      claim(g, text, ['A'], { in_progress: ['C'] }),
+      claim(g, text, ['A', 'C']),
+    ]) {
+      write('state.json', alone);
+      parity(checkpoint, 'ok');
+    }
+    write('state.json', claim(g, text, joint, { joint_tasks: ['B', 'C'] }));
+    const good = { [handle]: 'db:shipping' };
+    write('bindings.json', context(text, good));
+    parity(bound, 'ok');
+    const files = () =>
+      fs.readdirSync(tmp).map((name) => [name, fs.statSync(path.join(tmp, name)).mtimeMs]);
+    for (const bad of [
+      context(text, good, { plan_hash: '0'.repeat(64) }),
+      context(text, good, { plan_hash: hash(text).toUpperCase() }),
+      context(text, good, { schema_version: 2 }),
+      context(text, good, { schema_version: true }),
+      context(text, good, { schema_version: 1.5 }),
+      context(text, good, { command: 'touch untrusted' }),
+      { schema_version: 1, aliases: good },
+      context(text, null),
+      context(text, [handle]),
+      context(text, { [handle]: null }),
+      context(text, { [handle]: '' }),
+      context(text, { ...good, '': 'db:x' }),
+      context(text, { ...good, 'cache:a': 'cache:b', 'cache:b': 'cache:a' }),
+      context(text, { ...good, 'database:x': 'db:y', 'db:X': 'db:z' }),
+      JSON.stringify(context(text, good)).replace('"aliases":{', '"aliases":{"' + handle + '":"db:x",'),
+      '[]',
+      'not json',
+    ]) {
+      write('bindings.json', bad);
+      const seen = files();
+      parity(bound, 'invalid');
+      assert.deepEqual(files(), seen);
+    }
+    const named = (file) => [...checkpoint, '--bindings', file];
+    write('bindings.json', context(text, good));
+    fs.symlinkSync(path.join(tmp, 'bindings.json'), path.join(tmp, 'linked.json'));
+    for (const file of ['../bindings.json', path.join(tmp, 'bindings.json'), 'linked.json', 'nested'])
+      parity(named(file), 'invalid');
+    fs.unlinkSync(path.join(tmp, 'linked.json'));
+    parity(named('absent.json'), 'error');
+    assert.equal(code() ?? 'IO_ERROR', 'IO_ERROR');
+    // A corrupt plan is reported before any question about bindings.
+    write('plan.md', text.replace('"schema_version":2', '"schema_version":2,"schema_version":2'));
+    parity(checkpoint, 'invalid');
+    parity(named('absent.json'), 'invalid');
+  }
+  const v1Text = planText(graph);
+  write('plan.md', v1Text);
+  write('state.json', claim(graph, v1Text, ['T1']));
+  parity(checkpoint, 'ok');
+  write('bindings.json', context(v1Text, {}));
+  parity(bound, 'error');
+  assert.equal(code(), 'USAGE');
+
   const metadata = JSON.parse(fs.readFileSync(path.join(bundle, 'runtime.json')));
   for (const change of [{ platform: 'wrong' }, { version: '0.0.0' }, { readers: null }, { dependencies: {} }]) {
     fs.writeFileSync(path.join(bundle, 'runtime.json'), JSON.stringify({ ...metadata, ...change }));
