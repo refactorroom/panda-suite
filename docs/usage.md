@@ -2,10 +2,11 @@
 
 ## Upgrade a managed project
 
-Follow the [v2.2.0 migration walkthrough in English or Thai](v2.3.0.md).
+Follow the [v2.3.0 to v2.4.0 walkthrough in English or Thai](v2.4.0.md).
+The [v2.3.0 guide](v2.3.0.md) describes the earlier change from v2.2.0.
 Check which copy your host uses before updating. The installer manages
 only its own destination. For an unpinned project, preview `update --dry-run`
-with that destination. An older full installation stays at 31 skills.
+with that destination. A full v2.2.0 installation stays at 31 skills.
 Choose `update --profile full` separately to add Design, Examine, Verify
 Bootstrap and Correct. Preview each change before applying it. The second
 change replaces the first rollback point.
@@ -1711,6 +1712,7 @@ folder while its installed version still shows the old release.
      started with `--plugin-dir`, restart with the saved checkout instead.
 3. Restart the host. Inspect `codex plugin list --json` or
    `claude plugin list --json` and the host's loaded skill list. Verify
-   the source, version and names against the saved installation. A complete
-   v2.2.0 plugin has 31 skills and v2.3.0 has 35. Stop on any discrepancy.
+   the source, version and names against the saved installation. v2.3.0 and
+   v2.4.0 both have 35 skills, so compare the source revision and skill files
+   as well. A complete v2.2.0 plugin has 31. Stop on any discrepancy.
    Preserve the old copy and leave project configuration and locks intact.

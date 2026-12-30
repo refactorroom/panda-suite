@@ -499,5 +499,126 @@ test('packed CLI consumer contract', async t => {
         assert.deepEqual(files(c.dir), saved);
       }
     });
+
+    const guide = read(path.join(__dirname, 'fixtures/releases/upgrade-v2.4.0.json'));
+    for (const language of ['EN', 'TH']) {
+      await t.test(language + ' v2.4.0 guide from the released v2.3.0 package', () => {
+        const notes = fs.readFileSync(path.join(__dirname, '../docs/v2.4.0.md'), 'utf8');
+        const section = notes.split('## ' + language + ' · ')[1].split('\n## ')[0];
+        const lines = [...section.matchAll(/^```sh\n([\s\S]*?)^```$/gm)]
+          .flatMap(m => m[1].trim().split('\n'));
+        const goal = guide.goals[language];
+        const folder = '.agents/skills';
+        const at = ['--destination', folder];
+        // Run reviewed arguments only, each with its documented line. Never evaluate Markdown.
+        function project(name, pkg, extra = {}) {
+          const dir = path.join(root, 'guide-' + language + '-' + name);
+          const target = path.join(dir, folder);
+          fs.mkdirSync(path.join(dir, '.panda'), { recursive: true });
+          fs.mkdirSync(path.join(dir, '.codex'));
+          fs.writeFileSync(path.join(dir, '.panda/config.json'), '{"schema_version":1,"profile":"core"}\n');
+          fs.writeFileSync(path.join(dir, '.codex/hooks.json'), '{"mine":true}\n');
+          fs.writeFileSync(path.join(dir, 'AGENTS.md'), 'project instructions');
+          const before = consumer(prior, dir, env);
+          before.run(['install', '--profile', 'core', ...(extra.pinned ? ['--write-lock'] : []), ...at]);
+          fs.mkdirSync(path.join(target, 'mine'));
+          fs.writeFileSync(path.join(target, 'mine/keep'), 'private');
+          const user = () => ['.panda/config.json', '.codex/hooks.json', 'AGENTS.md', folder + '/mine/keep']
+            .map(f => hash(fs.readFileSync(path.join(dir, f))));
+          const saved = user();
+          const after = consumer(pkg, dir, { ...env, PATH: '' });
+          function group(name) {
+            return guide.steps.filter(s => s.group === name).map(({ args, exit }) => {
+              assert.equal(lines.shift(), 'node "$CLI" ' + args.replace('GOAL', '"' + goal + '"') +
+                ' --destination ' + folder);
+              const readonly = /^(doctor|suggest)|--dry-run/.test(args);
+              const state = files(dir);
+              const out = after.run([...args.split(' ').map(a => (a === 'GOAL' ? goal : a)), ...at], exit);
+              if (readonly) assert.deepEqual(files(dir), state, args);
+              assert.deepEqual(user(), saved, args);
+              return /--json|--dry-run/.test(args) && !args.startsWith('rollback') ? JSON.parse(out) : out;
+            });
+          }
+          return { dir, target, before, after, group, saved, user };
+        }
+
+        const a = project('unpinned', current);
+        const [health, preview, , advice, core] = a.group('update');
+        assert.ok(Object.values(health.data.generations).includes('v2.3.0'));
+        assert.deepEqual(preview.add, []);
+        assert.deepEqual([...preview.replace, ...preview.refresh].sort(), groups.core);
+        installed(a.after, a.target, groups.core, current.inventory);
+        assert.equal(advice.data.candidates[0].name, 'panda-review');
+        const missing = core.data.gates.flatMap(g => g.required).filter(s => s.health === 'missing');
+        assert.deepEqual(missing.map(s => s.name),
+          ['panda-brainstorm', 'panda-impact', 'panda-spec', 'panda-craft', 'panda-release']);
+        const [growth, , full] = a.group('expand');
+        assert.deepEqual(growth.add, groups.full.filter(name => !groups.core.includes(name)));
+        installed(a.after, a.target, groups.full, current.inventory);
+        assert.ok(full.data.gates.every(g => !g.blocked));
+        a.group('rollback');
+        installed(a.after, a.target, groups.core, current.inventory);
+
+        // The documented way back: roll back right after the plain update, then use the old CLI.
+        const b = project('restore', current);
+        b.after.run(['update', ...at]);
+        b.after.run(['update', ...at]);
+        b.after.run(['rollback', ...at]);
+        installed(b.before, b.target, groups.core, prior.inventory);
+        assert.deepEqual(b.user(), b.saved);
+
+        const c = project('pinned', pinPackage, { pinned: true });
+        const [review] = c.group('repin');
+        const lock = path.join(c.dir, '.panda/skills-lock.json');
+        assert.deepEqual(read(lock), review.lock.after);
+        installed(c.after, c.target, groups.core, current.inventory);
+        assert.equal(c.group('validator')[0].data.validator.operational, 'unavailable');
+        assert.deepEqual(lines, []);
+      });
+    }
+
+    await t.test('repin rollback restores bytes, keeps the lock and tells drift from age', () => {
+      const pinned = consumer(pinPackage, app, env);
+      const aged = groups.full.filter(same).slice(0, 2);
+      assert.equal(aged.length, 2);
+      for (const [label, names] of [['changed', ['panda-lead', 'panda-plan']], ['aged', aged]]) {
+        const dir = path.join(root, 'repin-' + label);
+        const folder = path.join(dir, '.agents/skills');
+        const target = ['--destination', folder];
+        const lock = path.join(dir, '.panda/skills-lock.json');
+        const skills = names.flatMap(name => ['--skill', name]);
+        old.run(['install', ...skills, '--write-lock', ...target]);
+        const original = fs.readFileSync(lock);
+        fs.writeFileSync(path.join(folder, 'notes.txt'), 'mine');
+        pinned.run(['update', '--repin', ...target]);
+        const replaced = fs.readFileSync(lock);
+        const { previous } = read(path.join(folder, '.panda-suite-state.json'));
+        pinned.run(['update', ...target]);
+        pinned.run(['update', '--repin', ...target]);
+        assert.deepEqual(read(path.join(folder, '.panda-suite-state.json')).previous, previous);
+
+        const backup = path.join(path.dirname(folder), previous.path);
+        const archive = fs.readFileSync(backup);
+        fs.writeFileSync(backup, archive.subarray(1));
+        const damaged = files(dir);
+        pinned.run(['rollback', ...target], 1);
+        assert.deepEqual(files(dir), damaged);
+        fs.writeFileSync(backup, archive);
+
+        pinned.run(['rollback', ...target]);
+        assert.deepEqual(fs.readFileSync(lock), replaced);
+        assert.equal(fs.readFileSync(path.join(folder, 'notes.txt'), 'utf8'), 'mine');
+        for (const name of names) assert.deepEqual(files(path.join(folder, name)), prior.inventory[name]);
+        const drift = label === 'changed';
+        const report = pinned.report(['doctor', ...target], drift ? 'invalid' : 'ok', drift ? 1 : 0);
+        assert.equal(report.data.checks.lock.status, drift ? 'mismatch' : 'ok');
+        for (const name of names)
+          assert.equal(report.data.generations[name], drift ? 'v2.3.0' : 'unversioned');
+        // Going back completely also needs the saved lock and the matching CLI.
+        fs.writeFileSync(lock, original);
+        installed(old, folder, names, prior.inventory);
+        assert.equal(old.report(['doctor', ...target]).data.checks.lock.status, 'ok');
+      }
+    });
   }
 });
