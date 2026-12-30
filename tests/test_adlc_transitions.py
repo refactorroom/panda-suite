@@ -44,6 +44,18 @@ class Transitions(unittest.TestCase):
         self.assertIn("Gate 1 approval alone permits", rules)
         self.assertIn("Stop for explicit user confirmation", rules)
 
+    def test_current_architecture_matches_the_direct_plan_contract(self):
+        text = " ".join((TESTS.parent / "docs/architecture.md").read_text().split())
+        count = len(list((TESTS.parent / "skills").glob("*/SKILL.md")))
+        self.assertIn(f"Panda Suite is {count} independent instruction skills", text)
+        self.assertIn(f"to the same {count} folders", text)
+        self.assertNotRegex(text, r"(?i)thirty-|Plan (?:coordinates|dispatches|loads|invokes)")
+        self.assertIn("never loads or dispatches them", text)
+        self.assertIn("Phase 4 stops until you select Craft separately", text)
+        plan = instruction("plan")
+        self.assertIn("No peer loads, dispatch or delegation", plan)
+        self.assertIn("For explicitly selected Craft return the plan to that owner once", plan)
+
     def test_S02_gate_trace(self):
         from reviewer.adlc.check_trace import check_trace
         events = journey()

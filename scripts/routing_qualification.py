@@ -207,6 +207,75 @@ def _evaluate(schedule, key, inventory, raw, receipt):
     )
 
 
+BEHAVIOR_KINDS = {"mention", "context", "read", "action", "return", "stop", "complete"}
+
+
+def plan_behavior(observation):
+    """Judge what a selected Plan did, separately from whether routing selected it.
+
+    Selection and allowed peers never excuse a peer load or dispatch. The reviewer
+    supplies `actor` for each event: panda-plan, host, or None when nobody can tell.
+    Events with target None are Plan's own local checks. The result is pass, fail or
+    unknown. Host exposure is reported apart and decides nothing.
+    """
+    if (not isinstance(observation, dict)
+            or observation.keys() != {"mode", "observable", "events"}
+            or observation["mode"] not in ("direct", "craft", "adlc")
+            or not isinstance(observation["observable"], list)
+            or not all(isinstance(k, str) for k in observation["observable"])
+            or not isinstance(observation["events"], list)):
+        raise ValueError("invalid behavior record")
+    failures, gaps, exposed = set(), set(), set()
+    local, returns, stops, previous = 0, 0, 0, 0
+    kinds = []
+    for event in observation["events"]:
+        if (not isinstance(event, dict) or event.keys() != {"seq", "kind", "actor", "target"}
+                or type(event["seq"]) is not int or event["kind"] not in BEHAVIOR_KINDS
+                or event["actor"] not in ("panda-plan", "host", None)
+                or not (event["target"] is None or isinstance(event["target"], str) and event["target"].strip())):
+            raise ValueError("invalid behavior event")
+        kind, actor, target = event["kind"], event["actor"], event["target"]
+        kinds.append(kind)
+        if event["seq"] <= previous:
+            gaps.add("event_order")
+        previous = event["seq"]
+        peer = target is not None and target != "panda-plan"
+        if kind == "context" or (kind == "read" and actor == "host"):
+            if peer:
+                exposed.add(target)
+        elif kind in ("read", "action", "return", "stop"):
+            if actor is None:
+                gaps.add("unattributed_" + kind)
+            elif actor == "host":
+                continue  # The host's own work is neither a Plan action nor exposure.
+            elif kind == "return":
+                returns += 1
+                if target != "panda-craft":
+                    failures.add("wrong_return")
+            elif kind == "stop":
+                stops += target == "panda-craft"
+            elif peer:
+                failures.add("peer_load" if kind == "read" else "peer_dispatch")
+            elif kind == "action":
+                local += 1
+    # Reads and actions must both be observable before their absence means anything.
+    gaps.update("unobserved_" + k for k in {"read", "action"} - set(observation["observable"]))
+    if kinds.count("complete") != 1 or kinds[-1] != "complete":
+        gaps.add("incomplete_record")
+    mode = observation["mode"]
+    if returns > (mode == "craft"):
+        failures.add("extra_return")
+    if not gaps:
+        if not local:
+            failures.add("no_local_check")
+        if mode == "craft" and not returns:
+            failures.add("missing_return")
+        if mode == "adlc" and not stops:
+            failures.add("missing_craft_stop")
+    return dict(result="fail" if failures else "unknown" if gaps else "pass",
+                reasons=sorted(failures or gaps), exposures=sorted(exposed))
+
+
 def _valid_receipt(receipt):
     return (isinstance(receipt, dict)
             and receipt.keys() == {"session", "stream_digest", "tokens", "turns",
