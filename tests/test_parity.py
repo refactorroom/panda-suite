@@ -135,6 +135,13 @@ class Parity(unittest.TestCase):
                 ("README.md", "`panda-plan` runs Brainstorm first."),
                 ("README.md", "Plan loads Brainstorm without asking."),
                 ("README.md", "Plan loads Brainstorm, not Impact."),
+                ("README.md", "Plan loads [Panda Brainstorm](x.md) first."),
+                ("README.md", "`$panda-plan` invokes `$panda-impact`."),
+                ("README.md", "Plan loads Design first."),
+                ("README.md", "Plan checks scope, then loads Brainstorm."),
+                ("README.md", "Plan never loads Design but dispatches Impact."),
+                ("README.th.md", "Panda Plan โหลด Panda Brainstorm"),
+                ("README.th.md", "Panda Plan จะโหลด `panda-brainstorm`"),
                 ("README.th.md", "Panda Plan โหลด Brainstorm อัตโนมัติ"),
                 ("README.th.md", "Plan โหลดทักษะอื่นโดยไม่ต้องถาม"),
                 ("README.th.md", "ให้ Panda Plan เรียกใช้ทักษะที่เกี่ยวข้องโดยอัตโนมัติ"),
@@ -145,7 +152,9 @@ class Parity(unittest.TestCase):
                     file.write_text(saved + "\n\n" + text + "\n")
                     self.assertRegex("\n".join(guidance_errors(root, catalog)), "implicit Plan dispatch")
                     file.write_text(saved + "\n\nPlan never loads a peer skill. "
-                                    "Plan starts a review of the diff. Plan starts with research.\n")
+                                    "Plan starts a review of the diff. Plan starts with research. "
+                                    "Plan no longer loads Brainstorm. Plan never loads or dispatches peers. "
+                                    "After Plan, Craft runs Review.\n")
                     self.assertEqual(guidance_errors(root, catalog), [])
                     file.write_text(saved)
 

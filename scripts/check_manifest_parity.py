@@ -80,12 +80,29 @@ GUIDANCE = {
 }
 # Sentences that make Plan start another skill. This is a tripwire for known wording,
 # so a prose change still needs a reader.
-PEER = "Brainstorm|Impact|Debugger|Research|Review|Craft|Test|Execute"
-DISPATCH = re.compile(
-    r"\b(?:Plan|panda-plan)\b((?:\s+[\w-]+){0,4}?)\s+(?:loads?|invokes?|dispatch(?:es)?|calls?|launch(?:es)?|"
-    r"starts?|delegates?|runs?|uses?|consults?)\s+(?:[\w-]+\s+){0,3}?"
-    rf"(?:{PEER}|panda-[\w-]+|peers?|skills?|specialists?)\b"
-    rf"|Plan\s*(?:จะ)?(?:เรียกใช้|เรียก|โหลด|สั่ง|ใช้)\s*(?:ทักษะ|{PEER})")
+VERB = (r"\b(?:loads?|invokes?|dispatch(?:es)?|calls?|launch(?:es)?|starts?|delegates?|"
+        r"runs?|uses?|consults?)\s+(?:[\w-]+\s+){0,3}?")
+
+
+def dispatches(sentence, catalog):
+    """Whether Plan, or a clause that still has Plan as its subject, starts a peer."""
+    names = [n for n in catalog if n != "panda-plan"]
+    peers = "|".join(re.escape(p) for n in names
+                     for p in (n, n.removeprefix("panda-").replace("-", " ").title()))
+    # Compare the words a reader sees: no emphasis, link targets or invocation prefix.
+    flat = " ".join(re.sub(r"\]\([^)]*\)|[\[\]*`$]", "", sentence).split())
+    if re.search(rf"Plan\s*(?:จะ)?(?:เรียกใช้|เรียก|โหลด|สั่ง|ใช้)\s*(?:Panda\s+)?(?:ทักษะ|{peers})", flat):
+        return True
+    for match in re.finditer(VERB + rf"(?:{peers}|panda-(?!plan\b)[\w-]+|peers?|skills?|specialists?)\b", flat):
+        plan = list(re.finditer(r"\b(?:Plan|panda-plan)\b", flat[:match.start()]))
+        if not plan:
+            continue
+        clause = re.split(r";|\b(?:but|then|and)\b", flat[plan[-1].end():match.start()])[-1].split()
+        # Another subject or a negation in the same clause makes it safe.
+        if (len(clause) <= 4 and not any(w[0].isupper() for w in clause)
+                and not {"never", "not", "cannot", "no"} & set(clause)):
+            return True
+    return False
 
 
 def guidance_errors(root, catalog):
@@ -107,10 +124,8 @@ def guidance_errors(root, catalog):
             if (wanted := statement.format(**values)) not in text:
                 errors.append(f"{path}: missing current guidance {wanted!r}")
         for sentence in re.split(r"(?<=[.!?])\s|\n\n", re.sub(r"```.*?```", "", text, flags=re.S)):
-            flat = " ".join(re.sub(r"[*`]", "", sentence).split())
-            # Only a negation between Plan and the verb makes the sentence safe.
-            if any(not re.search(r"\b(?:never|not|cannot)\b", match[1] or "") for match in DISPATCH.finditer(flat)):
-                errors.append(f"{path}: implicit Plan dispatch: {flat}")
+            if dispatches(sentence, catalog):
+                errors.append(f"{path}: implicit Plan dispatch: {' '.join(sentence.split())}")
     return errors
 
 

@@ -91,6 +91,10 @@ class Predecessor(unittest.TestCase):
                     notes_sha256=digest(path)) | changes)
 
             path = notes(root, "2.4.0", "2.3.0")
+            with self.assertRaisesRegex(ValueError, "stale predecessor.*none"):
+                decide(path)
+            notes(root, "2.3.0", "2.2.0")
+            notes(root, "2.10.0", "2.9.0")
             self.assertEqual(decide(path), path)
             for changes in (dict(compatibility="breaking"), dict(notes_sha256="c" * 64),
                             dict(commit="b" * 40), dict(version="2.3.0")):
@@ -105,6 +109,21 @@ class Predecessor(unittest.TestCase):
                 path.write_text(text.replace("from v2.3.0 ", title, 1))
                 with self.assertRaisesRegex(ValueError, "another predecessor"):
                     decide(path)
+
+    def test_next_release_cannot_reuse_this_predecessor(self):
+        """Notes copied with the old title would otherwise hide a removal made since v2.4.0."""
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            for version, prior in (("2.3.0", "2.2.0"), ("2.4.0", "2.3.0")):
+                notes(root, version, prior)
+            for version in ("2.4.1", "2.5.0", "2.10.0"):
+                path = notes(root, version, "2.3.0")
+                candidate = dict(self.new, version=version)
+                approval = dict(version=version, commit=candidate["commit"], compatibility="compatible",
+                                notes_sha256=digest(path))
+                with self.subTest(version=version), self.assertRaisesRegex(ValueError, "stale.*v2.4.0.*PREVIOUS"):
+                    qualify(root, candidate, approval)
+                path.unlink()
 
 
 class VersionPolicy(unittest.TestCase):
@@ -162,6 +181,7 @@ class VersionPolicy(unittest.TestCase):
                 qualify(root, candidate, approval, old)
             path = root / "docs/v2.3.0.md"
             path.parent.mkdir()
+            (path.parent / "v2.2.0.md").touch()
             text = notes.read_text()
             for broken in (text.split("## TH")[0], text.replace("TH · v2.3.0", "TH · v2.2.0"),
                            text.replace("$panda-lead", "Lead"), text.replace("$panda-review", "")):

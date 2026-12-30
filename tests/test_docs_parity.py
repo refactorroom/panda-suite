@@ -17,7 +17,8 @@ TERMS = (
 WARNINGS = (
     {"EN": "private backup of", "TH": "ไว้เป็นการส่วนตัว"},
     {"EN": "stop on unexpected changes", "TH": "หากพบสิ่งที่ไม่ได้คาดไว้ให้หยุด"},
-    {"EN": "Doctor exits 0 and labels changed skills", "TH": "คำสั่ง Doctor จะจบด้วยรหัส 0"},
+    {"EN": "Doctor exits 0 and labels changed skills\n`v2.3.0` and identical ones `unversioned`",
+     "TH": "คำสั่ง Doctor จะจบด้วยรหัส 0 ระบุทักษะที่ไฟล์เปลี่ยนเป็น `v2.3.0`\nและทักษะที่ไฟล์เหมือนเดิมเป็น `unversioned`"},
     {"EN": "Exit 1 is expected on core", "TH": "สำหรับ core คำสั่งนี้จะจบด้วยรหัส 1"},
     {"EN": "Expect exit 0 on a healthy full install", "TH": "เมื่อติดตั้ง full ครบและไฟล์ถูกต้อง ควรได้รหัส 0"},
     {"EN": "`mismatch` and exits 1 if the files differ", "TH": "`mismatch` และจบด้วยรหัส 1"},
@@ -25,6 +26,8 @@ WARNINGS = (
     {"EN": "exits 2 with `unavailable`", "TH": "`unavailable` และจบด้วยรหัส 2"},
     {"EN": "A plain v2.4.0 update stops without changes", "TH": "การอัปเดตปกติด้วย v2.4.0 จะหยุดโดยไม่แก้ไฟล์"},
     {"EN": "helper refuses committed changes", "TH": "ไม่รับคอมมิตที่แก้ไฟล์นอกขอบเขตที่มอบหมาย"},
+    {"EN": "skills stop before\n  feature, migration, public API, large multi-file or high-risk edits until the\n  required approvals exist",
+     "TH": "ทักษะจะหยุดก่อนเพิ่มฟีเจอร์ ย้ายข้อมูลหรือระบบ\n  แก้ API สาธารณะ แก้หลายไฟล์ในวงกว้าง หรือแก้ส่วนที่มีความเสี่ยงสูง จนกว่าจะได้รับอนุมัติที่จำเป็น"},
     {"EN": "Small bounded fixes can still proceed", "TH": "การแก้ไขเล็กที่มีขอบเขตชัดเจนยังทำได้"},
     {"EN": "Neither request authorizes edits or publication", "TH": "ไม่ได้ให้สิทธิ์แก้ไขหรือเผยแพร่ผลงาน"},
     {"EN": "Only the last changed generation is\nrecoverable", "TH": "กู้คืนได้เพียงหนึ่งขั้นก่อนการเปลี่ยนแปลงล่าสุด"},

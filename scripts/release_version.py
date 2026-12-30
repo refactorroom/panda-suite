@@ -16,6 +16,7 @@ RELEASES = {
     "2.2.0": "f2eb917640702937a79d259f242478141c9f3bd449ac57ee85b20ce6658b540e",
     "2.3.0": "2d711ed3c6a3f079c37529c1fbfc86eddd9cf9eaa31637c5a299e5f687fec44d",
 }
+# Update with its snapshot after each release. qualify() rejects a stale value.
 PREVIOUS = "2.3.0"
 
 
@@ -67,6 +68,14 @@ def qualify(root, candidate, approval, old=None):
     notes = root / f"docs/v{version}.md"
     if not notes.is_file() or notes.is_symlink():
         raise ValueError("missing migration notes")
+    # Every release keeps its guide, so the newest older guide names the predecessor.
+    guides = [tuple(map(int, m[1].split("."))) for p in notes.parent.glob("v*.md")
+              if (m := re.fullmatch(rf"v({VERSION})\.md", p.name))]
+    older = max((g for g in guides if g < tuple(map(int, version.split(".")))), default=None)
+    if older != tuple(map(int, old["version"].split("."))):
+        found = "v" + ".".join(map(str, older)) if older else "none"
+        raise ValueError(f"stale predecessor: compared with v{old['version']} but the newest older guide is "
+                         f"{found}. Pin that release's snapshot and update PREVIOUS")
     expected = dict(
         version=version, commit=candidate["commit"], compatibility=classification,
         notes_sha256=digest(notes),

@@ -24,6 +24,21 @@ from the [test workflow](../.github/workflows/tests.yml).
 )
 ```
 
+After adding, removing or renaming a Node test, compare a full run without a
+validator to the reviewed list. Hosted CI rejects a stale list.
+
+```sh
+(
+  set -eu
+  test -s "${PANDA_BASE_TGZ:?original archive required}"
+  export PANDA_BASE_TGZ
+  tap=$(mktemp)
+  env -u PANDA_PREVIOUS_TGZ -u PANDA_VALIDATOR_REQUIRED -u PANDA_VALIDATOR_BUILD \
+    node --test --test-reporter=tap tests/*.test.js > "$tap"
+  python validator/lanes.py cases "$tap"
+)
+```
+
 Require both language runs, all 35 individual installs, old selection
 preservation, approved changes to the lock and one-generation recovery.
 Compare against each target separately. Record the exact base, tree,
@@ -865,7 +880,10 @@ The release-only gate
 compares the inventory digest, selector definitions and invocation modes
 against the frozen v2.3.0 commit. Changing the content at that version fails,
 including a same-count replacement or a changed invocation mode. The older v2.2.0
-snapshot stays for historical comparison only.
+snapshot stays for historical comparison only. After each release, add its
+snapshot to `tests/fixtures/releases` and `RELEASES`, then update `PREVIOUS` in
+`scripts/release_version.py`. The gate stops if a newer guide exists than that
+release's. The next guide's title starts with `# Upgrade from v<PREVIOUS>`.
 
 For an approved stable tag use trusted external inputs and an empty output
 directory outside the checkout. Verify the origin of both target builds and the
