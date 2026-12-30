@@ -542,6 +542,54 @@ class WorkerIsolation(unittest.TestCase):
             with self.assertRaises(ValueError):
                 self.combined(jobs, alone)
 
+    def test_declared_batch_survives_a_failure_before_any_join(self):
+        self.batch.declare_joint(["price", "quantity"])
+        a, b = self.start("price", "one"), self.start("quantity", "two")
+        one = self.deliver(a, 4)
+        (b.tree / "price").write_text("5")
+        self.commit(b.tree)
+        self.refuse(b, "outside grant", "price")
+        _, alone = self.combine("alone", one)
+        with self.assertRaisesRegex(ValueError, "incomplete batch"):
+            self.combined([a], alone)
+        self.assertEqual(self.credit(a, b), [None, None])
+        retry = self.start("quantity", "three")
+        _, good = self.combine("good", one, self.deliver(retry, 2))
+        self.combined([a, retry], good)
+        self.assertEqual(self.credit(a, retry), [good, good])
+        for units in (None, "price", [], ["price"], ["price", "price"], ["price", " "], ["price", 1]):
+            with self.subTest(units), self.assertRaisesRegex(ValueError, "ambiguous batch"):
+                self.batch.declare_joint(units)
+
+    def test_mistaken_calls_neither_lock_units_nor_drop_credit(self):
+        a, b, c = (self.start(unit, unit + "1") for unit in ("price", "quantity", "notes"))
+        (c.tree / "notes").write_text("1")
+        self.commit(c.tree)
+        one, two, three = self.deliver(a, 4), self.deliver(b, 2), self.finish(c)
+        _, good = self.combine("good", one, two)
+        _, alone = self.combine("alone", three)
+        self.combined([a, b], good)
+        self.combined([c], alone)
+        look = self.start("look", "reader", review=True)
+        self.finish(look)
+        for call in (lambda: self.batch.check_join([a, c], current_grants={}),
+                     lambda: self.combined([a, b, c], "0" * 40),
+                     lambda: self.combined([a], good), lambda: self.combined([a, b, look], good)):
+            with self.assertRaises(ValueError):
+                call()
+            self.assertEqual(self.credit(a, b, c), [good, good, alone])
+        self.combined([a, b], good)
+        self.join(a, b)
+        self.assertEqual(self.credit(a, b, c), [good, good, alone])
+
+        # A real wider batch replaces the narrower results.
+        self.join(a, b, c)
+        self.assertEqual(self.credit(a, b, c), [None] * 3)
+        with self.assertRaisesRegex(ValueError, "incomplete batch"):
+            self.combined([a, b], good)
+        with self.assertRaisesRegex(ValueError, "already used"):
+            self.start("extra", "PRICE1")
+
     def test_every_check_keeps_a_revocation(self):
         a, b, c = self.start("price", "one"), self.start("quantity", "two"), self.start("notes", "three")
         revoked = grant("price", excluded=["price"])

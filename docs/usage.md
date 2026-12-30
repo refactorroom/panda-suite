@@ -1481,7 +1481,9 @@ After integrating the returned tips elsewhere, call `check_combined` with the ex
 revision, the same `grants` and `receipts` for its `checks` and independent `review`.
 It credits every member or none. Changes outside the members' grants need a separate
 `extra_grant`. If a member is later withheld or retried, the whole batch loses its
-credit. Units once joined can only be credited together, so start a new `Batch` to
+credit. Before dispatch call `declare_joint` with the names of units that only count
+together, because a member can fail before any join. Units declared or joined together
+lose any separate credit and can only be credited together. Start a new `Batch` to
 regroup them. Name a combination reviewer who has no attempt in this batch, because the
 ledger cannot tell one from a unit reviewer.
 
