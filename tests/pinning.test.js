@@ -492,6 +492,14 @@ test('a pin that already covers the need is never offered a repin', (t) => {
   fresh.run(['install']);
   assert.equal(JSON.parse(fresh.run(['doctor', '--adlc', '--json'])).status, 'ok');
 
+  // The pin covers the need, but an extra managed skill makes the plain update fail.
+  const extra = project(t);
+  extra.run(['install', '--skill', 'panda-logo']);
+  extra.write({ ...lock, selector: { names: ['panda-perf'] }, skills: { 'panda-perf': lock.skills['panda-perf'] } });
+  extra.run(['update', '--dry-run'], 1);
+  assert.equal(JSON.parse(extra.run(['suggest', 'performance', '--json'])).data.candidates[0].health, 'missing');
+  assert.doesNotMatch(extra.run(['suggest', 'performance']), /--dry-run/);
+
   // Preflight failures stop at advice: no command to copy, nothing written.
   fs.appendFileSync(path.join(dest, 'panda-perf/SKILL.md'), 'local edit');
   const spoiled = () => {

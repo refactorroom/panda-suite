@@ -399,6 +399,13 @@ test('packed CLI consumer contract', async t => {
         for (const name of names)
           assert.equal(generations[name], same(name) ? 'unversioned' : 'v2.3.0', name);
         const before = files(parent);
+        // Changed required skills are recognized as an older release that a plain update refreshes.
+        if (names.includes('panda-lead')) {
+          const { data } = JSON.parse(cli.run(['doctor', '--adlc', '--json', ...target], 1));
+          assert.ok(data.remedy.includes("panda-suite update --destination '" + folder + "' --dry-run"), data.remedy);
+          const [lead] = JSON.parse(cli.run(['suggest', 'coordinate', '--json', ...target])).data.candidates;
+          assert.match(lead.remedy, /^panda-suite update --destination .*--dry-run$/);
+        }
         const preview = () => JSON.parse(cli.run(['update', '--dry-run', ...target]));
         const { add, replace, retain, refresh = [] } = preview();
         assert.deepEqual(add, []);
