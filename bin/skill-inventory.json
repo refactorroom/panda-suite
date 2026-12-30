@@ -84,7 +84,7 @@
     "references/_principles/edge.md": "84d8153f29851fc824a7071aa5b74fe0097e4cb37f3ec6f06a1f5fcb8cb1747b",
     "references/_principles/subtract.md": "b87f6abe416fe064054e9865b2384c502dc41879850563f5d1f1159891e04765",
     "references/acceptance.md": "9df6639a227efdb6ed74fc2e10b0dab2d8a7891441c3487fda705bb79a72e0b0",
-    "references/adlc.md": "510904f3ce0b24cf42f3cc151557c6c0a4937c9615fe5293a086b48ee5d54ca5",
+    "references/adlc.md": "eb5e893a70683c446a4f047608427c9a3493863e38a7f882d484ac386e566ee2",
     "references/loop.md": "56adc9242d37652c516ef5e08b5674339c5c12981e98205c67218da010e7dd82",
     "references/plan-graph.md": "5625675c44957754dc3e7dccb3c855ebd63abf0e205b55b7e3515fe24191b685",
     "references/principles.md": "efbe99ffbe074665ecf9e1c71e476c9b25629adb6280aa524df78765c286ee04",
@@ -189,7 +189,7 @@
     "references/issue-sync.md": "c4f38cf875ad5e988510129ef7706f2339e427dba29b3cfd7a1ea75b9decb712",
     "references/plan-graph.md": "5625675c44957754dc3e7dccb3c855ebd63abf0e205b55b7e3515fe24191b685",
     "references/principles.md": "efbe99ffbe074665ecf9e1c71e476c9b25629adb6280aa524df78765c286ee04",
-    "references/resume.md": "4dc53af9087ef9bb12dbf0c3f406a2f2b05f49a07d30f98adff0c543d4236908",
+    "references/resume.md": "357055ca8a170fb8d2df69d7a057af9a0868fb07f5e1f600fc71d5fc31363c33",
     "references/subagent-execution.md": "5e39adfaa9ff84032897beb0af855a7aa603943dbb8f16579705972664449cb8",
     "references/verification.md": "dc7e06d07f6b24d5598cbc4bb3acb9a4ba659a098e33cd8aa4ce321a51c7b6e2",
     "references/worker-contract.md": "e3ccf0cbdc26fae71e29c5ae91ca69e940b2a26d4fa703e5633623f4d72abf8f"
@@ -222,16 +222,16 @@
     "references/_principles/edge.md": "84d8153f29851fc824a7071aa5b74fe0097e4cb37f3ec6f06a1f5fcb8cb1747b",
     "references/_principles/subtract.md": "b87f6abe416fe064054e9865b2384c502dc41879850563f5d1f1159891e04765",
     "references/adlc.md": "6bff6a791d17c8f779e805476baca5e2e00e7de7d27712bf1a0eb74dcf3575b4",
-    "references/handoff.md": "a52e6ee82dc551821310dba24e5d5b696cff639b5048dbc33f53a729c5f5fbbf",
+    "references/handoff.md": "8acb591ba82dfbf2839094409afb5b8eb889e28a791a6678c65b5ed65bbae1ff",
     "references/loop.md": "857086a3b1900e8a568ecfd7d0c62e8325ec6eba10321120bc97a926fa4d465c",
     "references/playbooks.md": "8fb8d05c936142a47e954bb41358acc913e2e56031c3c12881a8c2b1ce8ae7cb",
     "references/principles.md": "efbe99ffbe074665ecf9e1c71e476c9b25629adb6280aa524df78765c286ee04",
-    "references/resume.md": "4dc53af9087ef9bb12dbf0c3f406a2f2b05f49a07d30f98adff0c543d4236908",
+    "references/resume.md": "357055ca8a170fb8d2df69d7a057af9a0868fb07f5e1f600fc71d5fc31363c33",
     "references/routes.md": "8d29d0ac4c9688eccc7174df341e39499a37e73bc868cdd91d73169932e67bae",
     "references/routing.md": "c47a004d42e506cd2e0309a41d226bd5904a04a0646b43961b2570dd7bee2416",
     "references/worker-contract.md": "e3ccf0cbdc26fae71e29c5ae91ca69e940b2a26d4fa703e5633623f4d72abf8f",
-    "scripts/isolation.py": "a02e3b756c272b27bd3a74d08af6e174688827b279cb80e379dc7a9578f135d7",
-    "scripts/playbooks.py": "1a9cd5edf0ed16e69c8756db9fe7445cf50a9446c36984c5155cec6142078398"
+    "scripts/isolation.py": "2fdf366677a422f2980fbf296c88506eea458cee72712f666c5b606a05a42b8b",
+    "scripts/playbooks.py": "8bace5d7e49c82f0144b40718a51d85d83c33bb836dc380898242474c842d87f"
   },
   "panda-learn": {
     "SKILL.md": "8fe36767ea31a0c98ad62400877a336f893695e3a02d1b0b58e8b41080c2c4d0"
