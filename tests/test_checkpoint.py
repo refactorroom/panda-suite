@@ -1,6 +1,8 @@
 import copy
 import hashlib
 import json
+import os
+import runpy
 import subprocess
 import tempfile
 import unittest
@@ -376,6 +378,154 @@ class BatchResume(unittest.TestCase):
             self.assertTrue(validate_checkpoint(record, data, self.root, aliases=bad))
             with self.assertRaises(ValueError):
                 binding_status(graph, record, bad)
+
+    def staged(self, specification=None, quality=None):
+        """The same delivery reviewed in two ADLC stages by one eligible reviewer."""
+        current = self.reviewed()
+        row = current["review_evidence"]
+        stages = dict(specification=dict(row, ref="spec-1", **(specification or {})),
+                      quality=dict(row, ref="quality-1", **(quality or {})))
+        return dict(current, adlc=True, review_evidence=stages)
+
+    def test_adlc_needs_both_stages_on_one_delivery(self):
+        record = dict(self.record, review="independent")
+        trace = review_trace(record, self.staged())
+        self.assertEqual((trace["review"], trace["review_verdict"], trace["review_reason"]),
+                         ("independent", "PASS", None))
+        self.assertEqual({k: v["ref"] for k, v in trace["review_stages"].items()},
+                         dict(specification="spec-1", quality="quality-1"))
+        self.assertIsNone(review_trace(record, self.reviewed())["review_stages"])
+
+        for verdict in ("CHANGES_REQUIRED", "BLOCKED"):
+            for stage in ("specification", "quality"):
+                with self.subTest(verdict, stage=stage):
+                    trace = review_trace(record, self.staged(**{stage: dict(verdict=verdict)}))
+                    self.assertEqual(trace["review_verdict"], verdict)
+                    self.assertIn(stage, trace["review_reason"])
+        other = dict(revision="combined", artifact="d" * 64, diff="c" * 64)
+        for stage in ("specification", "quality"):
+            for change, reason in [(dict(build=other), "target"), (dict(disposition="open"), "resolved"),
+                                   (dict(sequence=7), "predates"), (dict(reviewer="maker"), "identity"),
+                                   (dict(verdict=None), "class")]:
+                with self.subTest(change, stage=stage):
+                    trace = self.assert_not_current(record, self.staged(**{stage: change}), stage + ".*" + reason)
+                    self.assertEqual(trace["review_stages"][stage]["verdict"], None)
+            missing = self.staged()
+            del missing["review_evidence"][stage]
+            self.assert_not_current(record, missing, stage + ": missing")
+        # A combined PASS cannot stand in for the stages, nor an unknown activation.
+        for active in (True, None, "yes"):
+            self.assert_not_current(record, dict(self.reviewed(), adlc=active), "specification: missing")
+
+        two = self.staged(quality=dict(reviewer="second"))
+        two["review_target"]["reviewer"] = dict(specification="fresh", quality="second")
+        self.assertEqual(review_trace(record, two)["review_verdict"], "PASS")
+        two["review_target"]["contributors"].append("second")
+        self.assert_not_current(record, two, "quality: reviewer took part")
+
+        # Self-review stays labeled and never becomes the independent pass.
+        mixed = self.staged(quality=dict(review="self", verdict="SELF_REVIEW_ONLY"))
+        trace = review_trace(record, mixed)
+        self.assertEqual((trace["review"], trace["review_verdict"]), ("self", "SELF_REVIEW_ONLY"))
+        self.assertIn("quality", trace["review_reason"])
+
+    def test_rejected_worker_retry_and_moved_binding_reopen_together(self):
+        """Follow one batch from delivery through review, interruption and a changed store."""
+        from scripts.validate_plan_dag import frontier, resolve_resources
+
+        data, graph, record, current = self.handle("alias:store")
+        shipping, billing = {"alias:store": "db:shipping"}, {"alias:store": "db:billing"}
+        env = dict(PATH=os.environ["PATH"], HOME=str(self.root), GIT_CONFIG_NOSYSTEM="1", LC_ALL="C")
+
+        def git(tree, *args):
+            return subprocess.check_output(["git", *args], cwd=tree, env=env, text=True).strip()
+
+        def sha(text):
+            return hashlib.sha256(text.encode()).hexdigest()
+
+        owner = self.root / "owner"
+        for task in "abcd":
+            (owner / "src" / task).mkdir(parents=True)
+            (owner / "src" / task / "file").write_text("old")
+        (owner / "plan.md").write_bytes(data)
+        (owner / ".gitignore").write_text("/.panda-suite/\n")
+        git(owner, "init", "-q", "-b", "main")
+        git(owner, "config", "user.name", "Fixture")
+        git(owner, "config", "user.email", "fixture@example.invalid")
+        git(owner, "add", ".")
+        git(owner, "commit", "-qm", "A verified")
+        base = git(owner, "rev-parse", "HEAD")
+        guard = runpy.run_path("skills/panda-lead/scripts/isolation.py")["Batch"](owner, base)
+        grants = {}
+
+        def deliver(unit, worker, *paths):
+            tree = self.root / worker
+            grant = dict(access="write", owns_paths=["src/" + unit.lower()], read_paths=["src"], excluded_paths=[])
+            job = guard.reserve(unit, worker, tree, worker, authorized=True, grant=grant)
+            grants[job] = grant
+            git(owner, "worktree", "add", "-qb", worker, str(tree), base)
+            guard.start(job, authorized=True)
+            for path in paths:
+                (tree / path).write_text(worker)
+            git(tree, "commit", "-qam", worker)
+            return job, guard.finish(job, "passed", current_grant=grant)
+
+        self.assertEqual(frontier(resolve_resources(graph, shipping), {"A"}, (), (), 2), ["B", "C"])
+        b, tip_b = deliver("B", "b1", "src/b/file")
+        with self.assertRaisesRegex(ValueError, "outside grant"):
+            deliver("C", "c1", "src/c/file", "src/a/file")
+        c1 = guard.records["c1"]["assignment"]
+        with self.assertRaises(ValueError):
+            guard.check_join([b, c1], current_grants=grants)
+        with self.assertRaises(ValueError):
+            guard.reserve("C", "c2", self.root / "c2", "c2", authorized=False)
+        c, tip_c = deliver("C", "c2", "src/c/file")
+
+        trial = self.root / "trial"
+        git(owner, "worktree", "add", "-qb", "trial", str(trial), base)
+        for tip in (tip_b, tip_c):
+            git(trial, "merge", "-q", "--no-edit", tip)
+        revision = git(trial, "rev-parse", "HEAD")
+        receipts = dict(checks=dict(revision=revision, result="passed", reference="checks"),
+                        review=dict(revision=revision, reviewer="fresh", verdict="PASS", reference="spec-1"))
+        delta = guard.check_combined([b, c], revision, grants=grants, receipts=receipts)
+        self.assertEqual(sorted(delta), ["src/b/file", "src/c/file"])
+
+        files = [dict(path=p, kind="modified", before=sha("old"), after=sha((trial / p).read_text()))
+                 for p in sorted(delta)]
+        record.update(completed=list("ABC"), base_revision=base, modified_files=files, review="independent",
+                      evidence=[dict(e, revision=revision) for e in record["evidence"] if e["task"] != "D"])
+        path = save(record, data, trial, authorized=True, redacted=True, aliases=shipping)
+        raw = path.read_bytes()
+        loaded = read_json(path)
+        build = dict(revision=revision, artifact=sha(git(trial, "ls-tree", "-r", revision)),
+                     diff=sha(git(trial, "diff", "--binary", base, revision)))
+        self.record = loaded
+        fresh = self.staged()
+        fresh.update(loaded, graph=resolve_resources(graph, shipping), integration_revision=revision,
+                     integration_passes=["B", "C"], passes=list("ABC"))
+        fresh["review_target"].update(build=build, contributors=sorted(guard.records))
+        for row in fresh["review_evidence"].values():
+            row.update(build=build, plan_hash=loaded["plan_hash"], integration_revision=revision)
+        trace = review_trace(loaded, fresh)
+        self.assertEqual((trace["review_verdict"], trace["reopened"], trace["pending"]), ("PASS", [], ["D"]))
+
+        moved = dict(fresh, graph=resolve_resources(graph, billing))
+        trace = self.assert_not_current(loaded, moved, "reopened")
+        self.assertEqual((trace["reopened"], trace["pending"]), (["B", "C"], list("BCD")))
+        self.assertEqual(frontier(moved["graph"], {"A"}, (), (), 2), ["B"])
+        with self.assertRaises(ValueError):
+            save(record, data, trial, authorized=True, redacted=True, aliases=billing)
+        self.assertEqual(path.read_bytes(), raw)
+
+        # Returning to shipping is not enough once checks ran again. Review must follow them.
+        again = copy.deepcopy(fresh)
+        again["review_target"]["checks_completed"] = 9
+        self.assert_not_current(loaded, again, "specification: review predates")
+        for row in again["review_evidence"].values():
+            row["sequence"] = 10
+        self.assertEqual(review_trace(loaded, again)["review_verdict"], "PASS")
+        self.assertEqual(git(owner, "rev-parse", "HEAD"), base)
 
     def test_live_aliases_are_rechecked_on_resume(self):
         from scripts.validate_plan_dag import frontier, resolve_resources

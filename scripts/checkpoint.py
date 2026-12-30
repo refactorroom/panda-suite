@@ -184,18 +184,21 @@ def _text(value):
     return isinstance(value, str) and bool(value) and value == value.strip()
 
 
-def _review_gap(record, current, reopened):
-    """Say why fresh evidence cannot describe the current delivery, or return None."""
+STAGES = ("specification", "quality")
+# Least acceptable first. One adverse stage decides the combined verdict.
+VERDICTS = ("BLOCKED", "CHANGES_REQUIRED", "SELF_REVIEW_ONLY", "PASS")
+
+
+def _delivery_gap(record, current, reopened):
+    """Say why no review can describe the current delivery, or return None."""
     if not _current_base(record, current):
         return "base, plan, decisions, files, project or scope changed"
     if reopened:
         return "completed work reopened"
-    target, review = current.get("review_target"), current.get("review_evidence")
-    if not isinstance(review, dict):
+    if not isinstance(current.get("review_evidence"), dict):
         return "no current review evidence"
-    if not isinstance(target, dict):
-        return "delivered target not observed"
-    build = target.get("build")
+    target = current.get("review_target")
+    build = target.get("build") if isinstance(target, dict) else None
     if (
         not isinstance(build, dict)
         or set(build) != {"revision", "artifact", "diff"}
@@ -207,15 +210,26 @@ def _review_gap(record, current, reopened):
         or not _text(target.get("scope"))
     ):
         return "delivered target not observed"
+    return None
+
+
+def _evidence_gap(current, review, stage=None):
+    """Compare one review, or one ADLC stage of it, with the observed delivery."""
+    target = current["review_target"]
+    if not isinstance(review, dict):
+        return "missing review"
     if (
-        review.get("build") != build
+        review.get("build") != target["build"]
         or review.get("scope") != target["scope"]
         or review.get("plan_hash") != current["plan_hash"]
         or "integration_revision" not in review
         or review["integration_revision"] != current.get("integration_revision")
     ):
         return "review covers another target"
-    if not _text(target.get("reviewer")) or review.get("reviewer") != target["reviewer"]:
+    reviewer = target.get("reviewer")
+    if isinstance(reviewer, dict):
+        reviewer = reviewer.get(stage)
+    if not _text(reviewer) or review.get("reviewer") != reviewer:
         return "reviewer identity unverified"
     order = target.get("checks_completed"), review.get("sequence")
     if any(type(n) is not int for n in order) or order[1] <= order[0]:
@@ -230,7 +244,7 @@ def _review_gap(record, current, reopened):
     contributors = target.get("contributors")
     if not isinstance(contributors, list) or not contributors or not all(map(_text, contributors)):
         return "role history unverified"
-    if review["reviewer"].casefold() in {name.casefold() for name in contributors}:
+    if reviewer.casefold() in {name.casefold() for name in contributors}:
         return "reviewer took part in this change"
     if verdict == "PASS" and review.get("disposition") not in ("none", "resolved"):
         return "findings not resolved"
@@ -238,15 +252,34 @@ def _review_gap(record, current, reopened):
 
 
 def _effective_review(record, current, reopened):
-    gap = _review_gap(record, current, reopened)
+    # Only an explicit False or absence means ADLC is inactive.
+    names = STAGES if current.get("adlc", False) is not False else (None,)
+    gap, evidence, stages = _delivery_gap(record, current, reopened), current.get("review_evidence"), {}
+    if not gap:
+        rows = {name: evidence if name is None else evidence.get(name) for name in names}
+        for name, row in rows.items():
+            missing = _evidence_gap(current, row, name)
+            if missing and not gap:
+                gap = f"{name}: {missing}" if name else missing
+            stages[name] = dict(
+                review=None if missing else row["review"], verdict=None if missing else row["verdict"],
+                ref=None if missing else row["ref"], reason=missing,
+            )
+    detail = stages if names == STAGES and stages else None
     if gap:
         saved = record["review"]
-        return dict(review="pending" if saved == "independent" else saved,
-                    review_verdict=None, review_ref=None, review_reason=gap)
-    review = current["review_evidence"]
-    verdict = review["verdict"]
-    return dict(review=review["review"], review_verdict=verdict, review_ref=review["ref"],
-                review_reason=None if verdict == "PASS" else "current verdict is " + verdict)
+        return dict(review="pending" if saved == "independent" else saved, review_verdict=None,
+                    review_ref=None, review_reason=gap, review_stages=detail)
+    name = min(stages, key=lambda key: VERDICTS.index(stages[key]["verdict"]))
+    verdict = stages[name]["verdict"]
+    kinds = {row["review"] for row in stages.values()}
+    return dict(
+        review="self" if "self" in kinds else "independent",
+        review_verdict=verdict,
+        review_ref=stages[name]["ref"],
+        review_reason=None if verdict == "PASS" else f"current {name or 'review'} verdict is {verdict}",
+        review_stages=detail,
+    )
 
 
 def review_trace(record, current):
@@ -263,6 +296,9 @@ def review_trace(record, current):
     verdict, disposition (none, resolved or open) and ref.
 
     One review covers the whole change. An independent class is not a PASS.
+    With current["adlc"] active, supply review_evidence as two such rows named
+    specification and quality for the same delivery. One reviewer may cover both, or
+    map review_target reviewer by stage. The least acceptable stage decides.
     """
     schema = read_json(ROOT / "tests/schemas/checkpoint.schema.json")
     if not jsonschema.Draft202012Validator(schema).is_valid(record):

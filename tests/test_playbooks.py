@@ -246,6 +246,39 @@ class Playbooks(unittest.TestCase):
         self.assertIn("Investigation stays read-only", guide)
         self.assertIn("Security Review stays within authorized scope", guide)
 
+    def test_adlc_review_needs_two_current_stage_verdicts(self):
+        pin = self.api.select(LEAD, "Feature", SUBJECT)
+        events, checked = history(pin)
+        binding = (SUBJECT, "Feature", pin["sha256"])
+        target = checked[(*binding, "runtime", "records")]["target"]
+        why = "Only server-side indexes changed"
+        row = dict(status="PASS", ref="observation-5", target=target)
+        stage = dict(status="PASS", ref="stage", target=target, disposition="none")
+        review = dict(ui=False, target=target, exclusion=why, triggers=dict(security=False, perf=False, skills=False),
+                      health={"panda-craft": "healthy", "panda-review": "healthy"}, checks={"panda-review": row})
+        checked[(*binding, "craft", "review")] = review
+
+        def replay(adlc, **stages):
+            row.pop("stages", None)
+            if stages:
+                row["stages"] = {k: v for k, v in stages.items() if v is not None}
+            state = self.api.replay(LEAD, "Feature", SUBJECT, events, verified=checked, craft_required=True,
+                                    craft_selected=True, edit_authorized=True, ui=False, non_ui_reason=why, adlc=adlc)
+            return state["cursor"], state["tasks"][4].get("reason")
+
+        self.assertEqual(replay(False), (None, None))
+        self.assertEqual(replay(True, specification=stage, quality=stage), (None, None))
+        self.assertEqual(replay(True)[0], 5)
+        self.assertEqual(replay(None, specification=stage, quality=stage)[0], 5)
+        for name, other in (("specification", "quality"), ("quality", "specification")):
+            for change in (None, dict(stage, status="CHANGES_REQUIRED"), dict(stage, status="BLOCKED"),
+                           dict(stage, status="SELF_REVIEW_ONLY"), dict(stage, disposition="open"),
+                           dict(stage, ref=""), dict(stage, target=dict(target, artifact="0" * 64))):
+                with self.subTest(name, change=change):
+                    cursor, reason = replay(True, **{name: change, other: stage})
+                    self.assertEqual(cursor, 5)
+                    self.assertIn(name, reason)
+
     def test_domain_prompts_reuse_the_existing_evidence(self):
         cases = json.loads((CASES / "requests.json").read_text())
         self.assertEqual([c["task"] for c in cases],

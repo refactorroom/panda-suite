@@ -31,14 +31,14 @@ unavailable checks and proposals (Not Run). Explain skips. No mandatory skips.
 
 Coordinate panda-review for specification compliance then engineering quality.
 Record separate PASS, CHANGES_REQUIRED, BLOCKED or permitted SELF_REVIEW_ONLY
-verdicts. Unauthorized scope and critical defects always block. Correct within
+verdicts. Never merge them. Unauthorized scope and critical defects block. Correct within
 permission. After verification use a fresh independent reviewer when supported
 and permitted, excluding implementers and task reviewers. One whole-change
 review may cover both stages and Execute for identical scope, revision and
 evidence. Disclose unavailable delegation. Explicitly required independent review remains blocked
-if unavailable. After relevant edits invalidate affected captures, checks and review.
-Repeat checks and renew verdicts. Require all mandatory criteria, triggered
-checks and current reviews to pass. Report residual risks.
+if unavailable. Relevant edits invalidate affected captures, checks and review.
+Repeat checks and renew verdicts. All mandatory criteria, triggered
+checks and current reviews must pass. Report residual risks.
 
 ## Phase 5 evidence package
 

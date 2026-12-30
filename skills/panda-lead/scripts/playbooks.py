@@ -191,7 +191,21 @@ def _browser_gap(review, checks):
     return None
 
 
-def _quality_gap(review, target, pointer, ui, non_ui_reason):
+def _stage_gap(row, target):
+    """Under ADLC one combined status cannot stand in for its two verdicts."""
+    stages = row.get("stages")
+    if not isinstance(stages, dict) or set(stages) != {"specification", "quality"}:
+        return "record separate specification and quality verdicts"
+    for name, stage in stages.items():
+        if (not isinstance(stage, dict) or stage.get("target") != target or not text(stage.get("ref"))
+                or stage.get("status") != "PASS" or stage.get("disposition") not in ("none", "resolved")):
+            return "pending current " + name + " verdict"
+    return None
+
+
+def _quality_gap(review, target, pointer, ui, non_ui_reason, adlc):
+    if type(adlc) is not bool:
+        return "resolve ADLC state"
     if type(ui) is not bool or (not ui and not reason(non_ui_reason)):
         return "resolve UI impact or explain exclusion"
     if not isinstance(review, dict) or review.get("ui") is not ui:
@@ -226,6 +240,8 @@ def _quality_gap(review, target, pointer, ui, non_ui_reason):
             return "pending current " + owner + " evidence"
     if checks["panda-review"]["ref"] != pointer:
         return "review reference changed"
+    if adlc and (gap := _stage_gap(checks["panda-review"], current)):
+        return gap
     if triggers["skills"] and not any(map(passed, ("panda-skill-lab", "panda-invaris", "panda-evaris"))):
         return "pending behavioral evaluation and baseline comparison"
     return _browser_gap(review, checks) if ui else None
@@ -233,7 +249,7 @@ def _quality_gap(review, target, pointer, ui, non_ui_reason):
 
 def replay(owner, title, subject, events, *, verified, craft_required, inapplicable=None,
            edit_authorized=False, release_selected=False, publication_authorized=False,
-           craft_selected=False, ui=None, non_ui_reason=None):
+           craft_selected=False, ui=None, non_ui_reason=None, adlc=False):
     """Reconstruct status from ordered events and INDEPENDENT current host checks.
 
     Pass fresh permission decisions for this scope. Supply verified evidence
@@ -245,6 +261,8 @@ def replay(owner, title, subject, events, *, verified, craft_required, inapplica
     from current diff classification, installed health and verified results.
     Pin the agreed matrix independently. Rehash rendered and accessibility
     evidence per case from the current browser run before comparing verdicts.
+    With adlc=True from a trusted activation, panda-review also needs stages for
+    specification and quality, each with target, status, disposition and ref.
     Only supply a pointer after all applicable checks pass on that revision.
     This helper checks records, never the truth of their contents.
     """
@@ -277,7 +295,7 @@ def replay(owner, title, subject, events, *, verified, craft_required, inapplica
                     return pause(index, "explicit Craft selection required")
                 target = verified[(*binding, "runtime", "records")]["target"] if title in CODING else None
                 gap = _quality_gap(verified.get((*binding, "craft", "review")), target,
-                                   verified.get(key), ui, non_ui_reason)
+                                   verified.get(key), ui, non_ui_reason, adlc)
                 if gap:
                     return pause(index, gap)
         if title == "Release" and index == 3:
