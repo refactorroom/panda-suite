@@ -10,16 +10,21 @@ else:
     from release_index import INVENTORY, VERSION
 
 
-# Captured from the inventory, profiles and public catalog at the peeled v2.2.0
-# commit. This anchor also works in a shallow checkout without fetching a tag.
-BASE = ROOT / "tests/fixtures/releases/v2.2.0.json"
-BASE_SHA256 = "f2eb917640702937a79d259f242478141c9f3bd449ac57ee85b20ce6658b540e"
+# Hashes of snapshot() outputs from peeled tags. Shallow checkouts can use
+# these exact release identities without trusting a moving development tree.
+FIXTURES = ROOT / "tests/fixtures/releases"
+PREVIOUS = "2.3.0"
+SNAPSHOTS = {
+    "2.2.0": "f2eb917640702937a79d259f242478141c9f3bd449ac57ee85b20ce6658b540e",
+    "2.3.0": "2d711ed3c6a3f079c37529c1fbfc86eddd9cf9eaa31637c5a299e5f687fec44d",
+}
 
 
-def previous():
-    if digest(BASE) != BASE_SHA256:
+def previous(version=PREVIOUS):
+    path = FIXTURES / f"v{version}.json"
+    if version not in SNAPSHOTS or path.is_symlink() or digest(path) != SNAPSHOTS[version]:
         raise ValueError("prior release snapshot mismatch")
-    return read_json(BASE)
+    return read_json(path)
 
 
 def snapshot(root, commit):
@@ -33,8 +38,8 @@ def snapshot(root, commit):
     )
 
 
-def compare(candidate):
-    old = previous()
+def compare(candidate, *, baseline=PREVIOUS):
+    old = previous(baseline)
     version = candidate["version"]
     if not re.fullmatch(VERSION, version):
         raise ValueError("expected a stable version")
@@ -76,8 +81,10 @@ def qualify(root, candidate, approval):
             raise ValueError("stale or empty migration section")
         if label == "TH" and not re.search("[ก-๙]", body):
             raise ValueError("missing Thai migration guidance")
+        if f"v{PREVIOUS}" not in body:
+            raise ValueError("missing predecessor migration guidance")
         if candidate["modes"].get("panda-lead") == "user-only" and not all(
-            term in body for term in ("$panda-lead", "$panda-review", "v2.2.0")
+            term in body for term in ("$panda-lead", "$panda-review")
         ):
             raise ValueError("missing Lead and specialist migration guidance")
     return notes

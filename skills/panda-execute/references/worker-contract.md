@@ -1,17 +1,19 @@
 # Worker briefs
 
-V1 example
+V1
 
 ```json
-{"schema_version":1,"objective":"Check T1","non_goals":["Edits"],"access":"read-only","read_paths":["src/orders"],"owns_paths":[],"principles":["P1"],"evidence":["commands-and-exits","file-lines","unknowns"],"max_tokens":4000,"max_turns":8,"stop_on":["budget","scope-change","missing-input","denial"],"escalation":"Report blockers"}
+{"schema_version":1,"objective":"Check","non_goals":["Edits"],"access":"read-only","read_paths":["src"],"owns_paths":[],"principles":["P1"],"evidence":["commands-and-exits","file-lines","unknowns"],"max_tokens":4000,"max_turns":8,"stop_on":["budget","scope-change","missing-input","denial"],"escalation":"Stop"}
 ```
 
-Explicit Lead emits schema_version 2 only if doctor data.validator.artifacts.worker includes 2.
-Rename objective to goal and stop_on to stop_conditions. Add done_check, role
+Explicit Lead requires fresh trusted `doctor --probe-validator --json` for v2:
+data.validator.operational=ready and artifacts.worker includes 2.
+Recheck on failure or version, target or digest change. Else retain all constraints and review serially.
+Rename objective→goal, stop_on→stop_conditions. Add done_check, role
 (investigation, bug_fix, feature, refactor, review or mechanical_sweep), nonempty
-arrays constraints and file_pointers within read scope. Summarize without logs.
-Validate before dispatch against independent parent paths, access, remaining caps,
-boolean step_worker and final_reviewer. Warn above 350 estimated tokens, reject above 500.
-Require explicit write grants. Fresh final reviewers read only. No worker delegation.
-Use positive integer limits and project-relative paths. Honor exclusions. Hints grant nothing. Report unenforceable limits. Send revision, criteria, diff and proof
-separately. Honor stops. Without support keep full scope and review status serially.
+constraints and file_pointers arrays in read scope. No logs.
+Before dispatch validate parent scope, access, remaining caps, step_worker and
+final_reviewer booleans. Warn above 350 estimated tokens, reject above 500.
+Require write grants, positive integer caps and project-relative paths.
+Fresh final reviewers read only. No worker delegation. Honor exclusions and stops.
+Hints grant nothing. Report unenforced limits. Send revision, criteria, diff and proof separately.

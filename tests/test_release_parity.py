@@ -19,7 +19,7 @@ from scripts.release_parity import (
 )
 from validator.build import dependency_pins, reader_files
 
-VERSION = "2.3.0"
+VERSION = "2.4.0"
 TAG = "v" + VERSION
 
 
@@ -37,6 +37,8 @@ def candidate(root, version=VERSION, *, tools=False):
         (root / name).parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(ROOT / name, root / name)
     if tools:
+        # Workflow subprocesses resolve the classifier's frozen baseline in their own checkout.
+        shutil.copytree(ROOT / "tests/fixtures/releases", root / "tests/fixtures/releases")
         for name in ("scripts", "validator"):
             for module in (ROOT / name).glob("*.py"):
                 shutil.copyfile(module, root / name / module.name)
@@ -62,7 +64,7 @@ def candidate(root, version=VERSION, *, tools=False):
     git("add", "-f", ".")
     git("commit", "-qm", "Synthetic release")
     git("tag", tag)
-    return dict(version=version, compatibility="breaking", commit=git("rev-parse", "HEAD"),
+    return dict(version=version, compatibility="compatible", commit=git("rev-parse", "HEAD"),
                 notes_sha256=digest(root / f"docs/{tag}.md"))
 
 
@@ -158,12 +160,12 @@ class Release(unittest.TestCase):
         def follow(root, name, target):
             members = {p.relative_to(root).as_posix(): p for p in root.rglob("*") if p.is_file()}
             path, sep, fragment = target.partition("#")
-            if (path or name) not in members or not sep or fragment != "v230":
+            if (path or name) not in members or not sep or fragment != "v240":
                 raise ValueError("missing local guide")
             text = members[path or name].read_text()
-            if text.count("\n## v2.3.0\n") != 1:
+            if text.count("\n## v2.4.0\n") != 1:
                 raise ValueError("missing anchor")
-            return text.split("\n## v2.3.0\n")[1].strip()
+            return text.split("\n## v2.4.0\n")[1].strip()
 
         with tempfile.TemporaryDirectory() as tmp:
             isolated = Path(tmp)
@@ -182,8 +184,8 @@ class Release(unittest.TestCase):
                 for name, section in guides.items():
                     text = (root / name).read_text()
                     target, = re.findall(r"\]\(([^)]+)\)", next(
-                        line for line in text.splitlines() if line.startswith("**") and "v2.2.0" in line))
-                    self.assertEqual(text.count("](#v230)"), 1)
+                        line for line in text.splitlines() if line.startswith("**") and "v2.3.0" in line))
+                    self.assertEqual(text.count("](#v240)"), 1)
                     self.assertIn("restore that revision, reinstall" if name == "README.md"
                                   else "กลับไปใช้คอมมิตนั้น ติดตั้งปลั๊กอินใหม่", text)
                     self.assertNotIn("#restore-a-plugin", text)
@@ -192,7 +194,7 @@ class Release(unittest.TestCase):
                     # The bilingual consumer test executes these exact command blocks.
                     self.assertEqual(follow(root, name, target), section.split("\n", 1)[1].strip())
                     self.assertNotIn("](", section)
-                    for bad in ("docs/v2.3.0.md#v230", name.lower()+"#v230", "../"+name+"#v230", "#v220"):
+                    for bad in ("docs/v2.4.0.md#v240", name.lower()+"#v240", "../"+name+"#v240", "#v230", "#v220"):
                         with self.assertRaises(ValueError):
                             follow(root, name, bad)
                     (root / name).unlink()
@@ -201,7 +203,7 @@ class Release(unittest.TestCase):
 
     def test_fail_closed_and_leave_no_candidate(self):
         with self.assertRaisesRegex(ValueError, "wrong release tag"):
-            revision(self.root, "v2.3.1")
+            revision(self.root, "v2.4.1")
         folder = self.work / "rejected"
         folder.mkdir()
         with self.assertRaisesRegex(ValueError, "checksum"):
@@ -240,6 +242,7 @@ class Release(unittest.TestCase):
                       binding, stale)
         for i, (members, reason) in enumerate([
             (runtime(TARGETS[1]), "identity"), (runtime(target, "2.2.0"), "identity"),
+            (runtime(target, "2.3.0"), "identity"),
             (dict(raw, **{"bin/python3.12": runtime(TARGETS[1])["bin/python3.12"]}), "executable"),
             (dict(raw, **{"run.py": (b"wrong", False)}), "reader mismatch"),
             ({k: v for k, v in raw.items() if k != "NOTICES.txt"}, "missing"),
@@ -259,12 +262,12 @@ class Release(unittest.TestCase):
             self.assertEqual(entry["source"], local)
             manifest = json.loads(members[plugin][0])
             self.assertEqual(entry["name"], manifest["name"])
-            for pin in ("2.2.0", None):
+            for pin in ("2.2.0", "2.3.0", None):
                 cache = self.work / f"{host}-{pin}"
                 cache.mkdir()
                 project_file = cache / plugin
                 project_file.parent.mkdir(exist_ok=True)
-                project_file.write_text(json.dumps({"name": entry["name"], "version": "2.2.0"}))
+                project_file.write_text(json.dumps({"name": entry["name"], "version": pin or "2.3.0"}))
                 installed = read_json(project_file)
                 if installed["name"] == entry["name"] and pin in (None, manifest["version"]):
                     with tarfile.open(self.bundle / f"{host}-{VERSION}.tar") as tar:
@@ -302,7 +305,7 @@ class Release(unittest.TestCase):
                 cwd=app, stderr=subprocess.PIPE, env=dict(os.environ, HOME=str(self.work / "home"), PANDA_SUITE_SKIP_UPDATE_CHECK="1"),
             )
 
-        cli("install", "--skill", "panda-plan", "--write-lock")
+        cli("install", "--skill", "buddhist-method", "--write-lock")
         lock = read_json(app / ".panda/skills-lock.json")
         record = read_json(self.bundle / RECORD)
         for key in ("version", "inventory_sha256", "commit"):
@@ -310,9 +313,9 @@ class Release(unittest.TestCase):
         # A single byte-identical skill cannot establish package compatibility.
         previous = dict(version="2.2.0", commit="663d84506a6c9f5bc2e14308f46a18588397c373",
                         inventory_sha256="e27558b62f240ddd41f271f5c182b2432f17616a99583dcd3bc351c13bee0f76")
-        plan = json.dumps(lock["skills"]["panda-plan"], sort_keys=True, separators=(",", ":"))
-        self.assertEqual(hashlib.sha256(plan.encode()).hexdigest(),
-                         "7609ca7eee74b0f25a884f71a0a9d8c26ee51ff4ffafb9a4288a6dbffaacc752")
+        skill = json.dumps(lock["skills"]["buddhist-method"], sort_keys=True, separators=(",", ":"))
+        self.assertEqual(hashlib.sha256(skill.encode()).hexdigest(),
+                         "46e7d3e38cccf7fb296748eae21ac394ac21b85d6f1b91bb69e4197aa4e12eea")
         pin_path = app / ".panda/skills-lock.json"
         project(pin_path, **previous)
         def snapshot():
@@ -331,7 +334,9 @@ class Release(unittest.TestCase):
                 with self.assertRaises(subprocess.CalledProcessError) as caught:
                     cli("update", *flags)
                 self.assertEqual(caught.exception.returncode, 1)
-                self.assertIn(b"Pinned release unavailable", caught.exception.stderr)
+                expected = (b"Pinned release unavailable" if matching else
+                            b"Project lock commit or inventory digest mismatch")
+                self.assertIn(expected, caught.exception.stderr)
             self.assertEqual(snapshot(), before)
         if not matching:
             self.assertNotIn("development", read_json(self.bundle / INDEX))

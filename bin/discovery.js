@@ -4,7 +4,7 @@ const { hash, readRaw, strictJSON } = require('./state');
 const { failure } = require('./diagnostics');
 
 // Bound by check_manifest_parity.py to the reviewed terms and package contract.
-const indexDigest = 'b60f1b81246d3833f3515d7d69efa9125d85bc3c226f823c650433493428994f';
+const indexDigest = 'd5ed3770168139a339d8a46825b5406add4010d9c272b5ee64317c41604d9d82';
 
 function installed(data, name) {
   if (!data.managed || data.locked || data.journal) return 'unknown';
@@ -15,7 +15,7 @@ function installed(data, name) {
 }
 
 function legacy(data, name) {
-  return ['v2.2.0', 'pre-tier'].includes(data.generations[name]);
+  return ['v2.3.0', 'v2.2.0', 'pre-tier'].includes(data.generations[name]);
 }
 
 function preview(command, destination) {

@@ -8,17 +8,18 @@ test('offline packed CLI validates without a system Python', (t) => {
   const tmp = fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(), 'validator-')));
   t.after(() => fs.rmSync(tmp, { recursive: true, force: true }));
   const env = { HOME: tmp, PATH: '/no-system-tools' };
-  const [pack] = JSON.parse(
-    execFileSync('npm', [
-      'pack',
-      '--offline',
-      '--ignore-scripts',
-      '--json',
-      '--pack-destination',
-      tmp,
-    ]),
-  );
-  execFileSync('tar', ['-xf', path.join(tmp, pack.filename), '-C', tmp]);
+  const { verifiedCandidate, checkIdentity } = require('./candidate-package');
+  const candidate = verifiedCandidate();
+  if (candidate) {
+    execFileSync('tar', ['-xzf', '-', '-C', tmp], { input: candidate });
+    checkIdentity(path.join(tmp, 'package/bin'));
+    t.diagnostic('Final SHA-256 ' + process.env.PANDA_CANDIDATE_SHA256);
+  } else {
+    const [pack] = JSON.parse(execFileSync('npm', [
+      'pack', '--offline', '--ignore-scripts', '--json', '--pack-destination', tmp,
+    ]));
+    execFileSync('tar', ['-xf', path.join(tmp, pack.filename), '-C', tmp]);
+  }
   const cli = path.join(tmp, 'package/bin/panda-suite.js');
   let report;
   function run(args, exit) {
@@ -38,7 +39,17 @@ test('offline packed CLI validates without a system Python', (t) => {
     [cli, 'install', '--profile', 'core', '--destination', path.join(tmp, 'installed')],
     { cwd: tmp, env },
   );
+  function inspect(probe, exit) {
+    const args = [cli, 'doctor', '--destination', path.join(tmp, 'installed'), '--json'];
+    if (probe) args.push('--probe-validator');
+    const r = spawnSync(process.execPath, args, { cwd: tmp, env, encoding: 'utf8' });
+    assert.equal(r.status, exit, r.stdout + r.stderr);
+    return JSON.parse(r.stdout);
+  }
+  assert.equal(inspect(false, 0).data.validator.operational, 'unavailable');
+  assert.equal(inspect(true, 2).diagnostics[0].code, 'VALIDATOR_UNAVAILABLE');
   if (!process.env.PANDA_VALIDATOR_BUILD) {
+    assert.ok(!candidate, 'Final package verification requires a runtime');
     assert.notEqual(process.env.PANDA_VALIDATOR_REQUIRED, '1', 'PANDA_VALIDATOR_BUILD is required');
     t.diagnostic('No packaged runtime supplied. Only absent-component and Node-only checks ran.');
     return;
@@ -51,18 +62,66 @@ test('offline packed CLI validates without a system Python', (t) => {
     process.platform + '-' + process.arch,
   );
   fs.cpSync(process.env.PANDA_VALIDATOR_BUILD, bundle, { recursive: true });
-  const doctor = () =>
-    JSON.parse(
-      execFileSync(
-        process.execPath,
-        [cli, 'doctor', '--destination', path.join(tmp, 'installed'), '--json'],
-        { cwd: tmp, env, encoding: 'utf8' },
-      ),
-    ).data.validator;
+  const doctor = () => inspect(false, 0).data.validator;
   assert.deepEqual(doctor().artifacts, { plan: [1, 2], worker: [1, 2], checkpoint: [1] });
   const write = (name, data) =>
     fs.writeFileSync(path.join(tmp, name), typeof data === 'string' ? data : JSON.stringify(data));
   write('scripts.py', 'raise Exception("must not load")');
+  const ready = inspect(true, 0);
+  const installedFile = path.join(tmp, 'installed/panda-plan/SKILL.md');
+  const before = fs.readFileSync(installedFile);
+  fs.appendFileSync(installedFile, '\nchanged');
+  const drift = inspect(true, 1);
+  assert.equal(drift.data.validator.operational, 'ready');
+  assert.ok(drift.diagnostics.some(d => d.code === 'DRIFT'));
+  fs.writeFileSync(installedFile, before);
+  assert.equal(ready.data.validator.operational, 'ready');
+  assert.match(ready.data.validator.readerDigest, /^[a-f0-9]{64}$/);
+  assert.deepEqual(ready.data.validator.artifacts, doctor().artifacts);
+  assert.equal(ready.data.validator.platform, process.platform + '-' + process.arch);
+  assert.equal(ready.data.validator.version, require('../package.json').version);
+  assert.ok(ready.data.checks.verifier);
+  assert.equal(doctor().operational, 'untested');
+  const timeout = spawnSync(process.execPath, ['-e', `
+    const assert = require('node:assert/strict');
+    const child = require('node:child_process');
+    let calls = 0;
+    child.spawnSync = (file, args, options) => {
+      calls++;
+      assert.deepEqual(args.slice(0, 3), ['-I', '-S', '-B']);
+      assert.equal(args.at(-1), 'probe');
+      assert.equal(options.timeout, 30000);
+      assert.deepEqual(options.env, {});
+      return {status: null, error: Object.assign(Error('timeout'), {code: 'ETIMEDOUT'})};
+    };
+    const api = require(process.argv[1]);
+    assert.equal(api.validatorAvailability().operational, 'untested');
+    assert.equal(calls, 0);
+    assert.equal(api.probeValidator().operational, 'failed');
+    assert.equal(calls, 1);
+  `, path.join(tmp, 'package/bin/validator.js')], { cwd: tmp, env, encoding: 'utf8' });
+  assert.equal(timeout.status, 0, timeout.stderr);
+  const dependency = path.join(bundle, 'deps', 'jsonschema');
+  fs.renameSync(dependency, dependency + '.missing');
+  assert.equal(doctor().available, true);
+  assert.equal(inspect(true, 2).data.validator.operational, 'failed');
+  fs.renameSync(dependency + '.missing', dependency);
+  const interpreter = path.join(bundle, 'bin/python3.12');
+  fs.renameSync(interpreter, interpreter + '.original');
+  for (const reply of ['invalid', '{"status":"ok"}', '{"status":"invalid"}']) {
+    fs.writeFileSync(interpreter, "#!/bin/sh\n: > ran\necho '" + reply + "'\n", { mode: 0o755 });
+    assert.equal(doctor().operational, 'untested');
+    const mark = path.join(bundle, 'ran');
+    assert.equal(fs.existsSync(mark), false);
+    const failed = inspect(true, 2);
+    assert.equal(failed.data.validator.operational, 'failed');
+    assert.equal(failed.diagnostics[0].code, 'PROBE_FAILED');
+    fs.unlinkSync(mark);
+  }
+  fs.chmodSync(interpreter, 0o600);
+  assert.equal(inspect(true, 2).data.validator.operational, 'unavailable');
+  fs.renameSync(interpreter + '.original', interpreter);
+  assert.equal(inspect(true, 0).data.validator.operational, 'ready');
   write('plan.md', 'ordinary');
   assert.equal(run(plan, 0), 'legacy_sequential');
   assert.equal(run(['plan', 'absent'], 2), 'error');
@@ -325,6 +384,14 @@ print(json.dumps([frontier(graph, done, [], blocked, 2),
     ...extra,
   });
   const code = () => report.diagnostics[0]?.code;
+  const collision = structuredClone(v2);
+  collision.tasks[1].shared_mutable_state = ['unbound:alias:store'];
+  collision.tasks[2].shared_mutable_state = ['alias:store'];
+  const collisionPlan = planText(collision);
+  write('plan.md', collisionPlan);
+  write('state.json', claim(collision, collisionPlan, joint, { joint_tasks: ['B', 'C'] }));
+  parity(checkpoint, 'unavailable');
+  assert.equal(code(), 'BINDINGS_REQUIRED');
   for (const handle of ['alias:store', 'service:store']) {
     const g = structuredClone(v2);
     g.tasks[2].shared_mutable_state = [handle];
@@ -404,6 +471,9 @@ print(json.dumps([frontier(graph, done, [], blocked, 2),
     fs.unlinkSync(path.join(tmp, 'linked.json'));
     parity(named('absent.json'), 'error');
     assert.equal(code() ?? 'IO_ERROR', 'IO_ERROR');
+    // Missing context must not hide a stale plan digest.
+    write('plan.md', text + '\n');
+    parity(named('absent.json'), 'invalid');
     // A corrupt plan is reported before any question about bindings.
     write('plan.md', text.replace('"schema_version":2', '"schema_version":2,"schema_version":2'));
     parity(checkpoint, 'invalid');

@@ -6,11 +6,12 @@ from pathlib import Path
 import re
 import sys
 
-# Reviewed Node 20 TAP identities from tests/*.test.js, including the eight
+# Reviewed Node 20 TAP identities from tests/*.test.js, including the
 # consumer children. Reconcile each change to the source before updating.
 # Hash the ordered "ok" rows with indentation, numbering and final LF.
-CASE_DIGEST = "2fd46fe658c313eff8d67912b95c5a57463caa970d997978a1b20c4e06a6c46a"
+CASE_DIGEST = "9b0c21f3e0a53ef854f870144cc0aa88cced2b00952d9489bbfe7b2100bd6c22"
 BASE_DIGEST = "863e2e67f1bb6a80baaac5203bbb495b2acde0a1ea8f80164fd4b5996b332af2"
+PREVIOUS_DIGEST = "c7ecf1d1bd310357b0974f128d5a1f907c24f5deaeb8b42ea5253f47a327f780"
 
 
 def results(tap, target):
@@ -58,6 +59,9 @@ def results(tap, target):
     if ("Set PANDA_BASE_TGZ" in tap or
             re.findall(r"^# Base SHA-256.*$", tap, re.M) != ["# Base SHA-256 " + BASE_DIGEST]):
         raise ValueError("missing or wrong v2.2.0 regression package")
+    if ("Set PANDA_PREVIOUS_TGZ" in tap or
+            re.findall(r"^# Previous SHA-256.*$", tap, re.M) != ["# Previous SHA-256 " + PREVIOUS_DIGEST]):
+        raise ValueError("missing or wrong v2.3.0 regression package")
     return passed
 
 

@@ -2,6 +2,7 @@
 
 import hashlib
 import json
+import platform
 import sys
 import warnings
 from pathlib import Path
@@ -11,7 +12,7 @@ if __name__ == "__main__":
     sys.path[:0] = [str(HERE / "deps"), str(HERE)]
 from scripts.catalog import read_json, unique
 from scripts.checkpoint import BINDINGS_REQUIRED, validate_checkpoint
-from scripts.validate_plan_dag import safe, parse_plan, trusted_root, PlanIssue
+from scripts.validate_plan_dag import safe, parse_plan, trusted_root, validate_graph, PlanIssue
 from scripts.validate_worker import validate_worker_input
 from scripts.worker_roles import resolve_worker
 
@@ -38,6 +39,37 @@ def read_aliases(path, content):
     ):
         raise ValueError("invalid bindings")
     return context["aliases"]
+
+
+def probe():
+    """Exercise bundled readers only. No user paths, commands or project imports."""
+    info = read_json(HERE / "runtime.json")
+    target = {("darwin", "arm64"): "darwin-arm64", ("linux", "x86_64"): "linux-x64"}
+    if (target.get((sys.platform, platform.machine())) != info["platform"]
+            or platform.python_version() != info["python"]):
+        raise ValueError("runtime identity mismatch")
+    task = dict(id="T", title="Check", depends_on=[], owns_paths=[], read_paths=[],
+                acceptance=["A"], verify_cmd="check", size="S", risk="low",
+                scope="Check", shared_mutable_state=[],
+                acceptance_check=dict(kind="command", command="check"))
+    graph = dict(schema_version=2, plan_id="probe", integration_cmd="check", tasks=[task])
+    parent = dict(access="read-only", read_paths=["example"], owns_paths=[],
+                  step_worker=False, final_reviewer=False, max_tokens=400, max_turns=1)
+    brief = dict(schema_version=2, goal="Check", role="review", done_check="Report",
+                 non_goals=["Edits"], principles=["P1"], escalation="Stop",
+                 constraints=["Read only"], file_pointers=["example"],
+                 evidence=["commands-and-exits", "file-lines", "unknowns"],
+                 stop_conditions=["budget", "scope-change", "missing-input", "denial"],
+                 **{k: v for k, v in parent.items() if k not in {"step_worker", "final_reviewer"}})
+    if (validate_graph(graph, root=HERE) or not validate_graph(dict(graph, tasks=[]), root=HERE)
+            or validate_worker_input(json.dumps(brief), parent, root=HERE)
+            or not validate_worker_input(json.dumps(dict(brief, max_turns=2)), parent, root=HERE)
+            or not validate_checkpoint({}, b"", HERE)):
+        raise ValueError("unexpected reader verdict")
+    payload = json.dumps([info["dependencies"], info["readers"]], separators=(",", ":"))
+    return "ok", dict(version=info["version"], platform=info["platform"],
+                      readerDigest=hashlib.sha256(payload.encode()).hexdigest(),
+                      artifacts=dict(plan=[1, 2], worker=[1, 2], checkpoint=[1]))
 
 
 def validate(kind, project, file, context, bindings=None):
@@ -75,6 +107,8 @@ def validate(kind, project, file, context, bindings=None):
         if bindings is not None:
             if not graph or graph["schema_version"] != 2:
                 raise Outcome("error", "USAGE", "Bindings apply only to a checkpoint with a v2 plan.")
+            if record.get("plan_hash") != hashlib.sha256(content).hexdigest():
+                raise ValueError("plan digest mismatch")
             aliases = read_aliases(artifact(bindings), content)
         errors = validate_checkpoint(record, content, root, aliases=aliases)
         if errors == [BINDINGS_REQUIRED]:
@@ -108,7 +142,7 @@ def validate(kind, project, file, context, bindings=None):
 if __name__ == "__main__":
     diagnostics = []
     try:
-        status, data = validate(*sys.argv[1:])
+        status, data = probe() if sys.argv[1:] == ["probe"] else validate(*sys.argv[1:])
     except Outcome as error:
         status, data = error.status, {}
         diagnostics.append(error.diagnostic)

@@ -57,6 +57,15 @@ class Composition(unittest.TestCase):
         self.reject("skills/panda-lead/SKILL.md", lambda s: s + "\nInvoke panda-plan",
                     "COMPOSITION")
 
+    def test_predecessor_file_maps_are_frozen(self):
+        for version in ("v2.2.0", "v2.3.0", "pre-tier"):
+            def wrong_hash(text):
+                data = json.loads(text)
+                data["legacy"][version]["panda-lead"] = "0" * 64
+                return json.dumps(data)
+
+            self.reject("contracts/composition.json", wrong_hash, "legacy digest " + version)
+
     def test_edges(self):
         def change(edit):
             def mutate(s):

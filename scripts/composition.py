@@ -78,16 +78,27 @@ def check_edges(root, catalog, edges):
             == OWNERS - {"panda-lead"}, "terminal owner handoffs")
 
 
+# Hash canonical, name-sorted per-skill file maps captured from each release.
+# Newly generated catalog data must not silently change trusted predecessor bytes.
+LEGACY = {
+    "v2.2.0": "1ffad0603bd96eef7067222bbe201c2d94fe0b9e788fa204a813d3a931d4b198",
+    "pre-tier": "5be5ff633d578a651dcf1212aa960082b1f8607f8b3b9cb85f596f15fc72dac9",
+    "v2.3.0": "7678ecb68b94f3c273621f24a17616a20e27739a7ac27d5e55374c5ef92dd76f",
+}
+
+
 def compile_edges(root, catalog):
     doc = read_json(root / "contracts/composition.json")
     require(set(doc) == {"schema_version", "edges", "legacy"}
             and type(doc["schema_version"]) is int and doc["schema_version"] == 1, "version")
     generations = doc["legacy"]
-    require(set(generations) == {"v2.2.0", "pre-tier"}, "legacy generations")
+    require(set(generations) == set(LEGACY), "legacy generations")
     for label, snapshots in generations.items():
         require(isinstance(snapshots, dict) and snapshots and
                 all(name in catalog and isinstance(value, str) and re.fullmatch("[0-9a-f]{64}", value)
                     for name, value in snapshots.items()), label)
+        data = json.dumps(snapshots, sort_keys=True, separators=(",", ":")).encode()
+        require(hashlib.sha256(data).hexdigest() == LEGACY[label], "legacy digest " + label)
     edges = doc["edges"]
     check_edges(root, catalog, edges)
     resources = read_json(root / "contracts/resources.json")

@@ -16,15 +16,14 @@ Check guards or challenge a change independently. Evaris evaluates agents.
 
 ## Workflow
 
-1. Confirm authority for inspection, harness edits or execution separately.
-   Inspect the selected harness, version, policies, paths, commands and effects.
-   Commands inherit user permissions. Temporary workspaces do not isolate
-   services. Preserve existing work and never run untrusted commands.
-2. Verify installed CLI usage, version, matching docs and schema. Report
-   unavailable prerequisites and continue authorized inspection. Never invent
-   results or install without consent. Match checks to project and request.
-   An empty init harness proves nothing. Check doctor and migration support.
-   Preview migration and protect prior files and backups before writing.
+1. Authorize inspection, harness edits and runs separately. Active full
+   PANDA-ADLC requires Gate 2 before edits. Inspect harness, version,
+   policy, paths, commands and effects. Respect user permissions. Temporary
+   workspaces cannot isolate services. Preserve work. Reject untrusted commands.
+2. Check CLI usage, version, docs and schema. Report gaps. Continue authorized
+   inspection. Never invent results or install without consent. Match checks
+   to scope. Empty harnesses prove nothing. Check doctor and migration support.
+   Preview migration. Protect originals and backups.
 3. Verify action syntax and prerequisites. Use check for guards, run for
    steps and guards, challenge for a defined violation, mutate for selected
    test sensitivity and campaign for policy-based aggregation.

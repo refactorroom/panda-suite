@@ -1,0 +1,101 @@
+{
+  "gated": {
+    "panda-correct": ["implement a regression guard", "separate edit and execution authority", "Gate 2"],
+    "panda-debugger": ["repair a defect", "diagnosis-only", "both approvals", "references/chat-handoff.md"],
+    "panda-design": ["implement UI changes", "stay read-only", "Gate 2"],
+    "panda-execute": ["implement an approved unit", "read-only preflight", "Gate 2", "references/failure-recovery.md"],
+    "panda-invaris": ["edit test harnesses", "harness edits", "Gate 2"],
+    "panda-perf": ["apply a local optimization", "read-only", "Gate 2"],
+    "panda-plan": ["prepare a plan", "simple explanations directly", "Before Gate 1", "references/execution-handoff.md"],
+    "panda-red": ["make explicitly scoped local repairs", "grant no assessment rights", "Gate 2 before edits"],
+    "panda-refactor": ["plan or implement a structural change", "standalone", "Gate 2"],
+    "panda-security": ["make explicitly scoped local repairs", "Audits are read-only", "Gate 2 before edits"],
+    "panda-setup": ["generate project source", "Readiness audit", "Gate 2"],
+    "panda-simplify": ["remove code or add tests", "edit only when requested", "Gate 2"],
+    "panda-skill-lab": ["author skills and test fixtures", "review/evaluation requests", "Gate 2"],
+    "panda-test": ["write tests", "Analysis stays read-only", "Gate 2"],
+    "panda-verify-bootstrap": ["generate verification runner code", "With approval", "Gate 2"]
+  },
+  "excluded": {
+    "buddhist-method": {
+      "reason": "Reasoning principles only",
+      "entry_sha256": "41a62509f1a4e90607c1ba022b7fb50f5d631a9d2f500f030a26f02f2ccf0a68"
+    },
+    "panda-blue": {
+      "reason": "Investigation and remediation verification, source changes require separate authorization",
+      "entry_sha256": "bc4f486a3cad3e201f783acd490355e54859458050dd3767772b5c77c5939a3f"
+    },
+    "panda-brainstorm": {
+      "reason": "Proposals and decision records only",
+      "entry_sha256": "a9424a41aa04ba9bd4faee880281f5c9f13157f86aa57c22c064bc94359d1258"
+    },
+    "panda-clean": {
+      "reason": "Cleanup of selected derived files only",
+      "entry_sha256": "990e65a12da368c6f7cdcb0508ef07cd607cc97f8eb78e48739daac7999dcb69"
+    },
+    "panda-cognitive": {
+      "reason": "Checkpoint records only",
+      "entry_sha256": "0fb95e5254304122b13c40b080bcab57c8aa89b233ef2043895a33f4e57b513f"
+    },
+    "panda-craft": {
+      "reason": "Coordinates and verifies work under the lifecycle",
+      "entry_sha256": "bd4cd91192655c24c55c300482a1aa88afa1a06ef2a3f6445e14b41e4cc3c22e"
+    },
+    "panda-evaris": {
+      "reason": "Experiment setup, evidence import and evaluation",
+      "entry_sha256": "0e0230fa89db423e7949257e9fba2fcd74314ba47b391c40cebc56114b664b94"
+    },
+    "panda-examine": {
+      "reason": "Scope decisions and decision records only",
+      "entry_sha256": "a0457ed670d398d75da3fc6d9bf53a045e0be5ad3bba76a179b7225b37ad5321"
+    },
+    "panda-git": {
+      "reason": "Repository operations and baseline verification, no feature implementation",
+      "entry_sha256": "8e41238eda286a353f01ccd5e50219e9d877adc962ee779529be3c71867851db"
+    },
+    "panda-impact": {
+      "reason": "Read-only impact analysis",
+      "entry_sha256": "0cbfb1574f49143c60b21273f92cfc86eb92495a2a08f779ae764c23e933c92d"
+    },
+    "panda-lead": {
+      "reason": "Coordinates the lifecycle and delegates implementation",
+      "entry_sha256": "8ece89840b86b388017ce09e52fbf8e1f28c1fc7ca04ade359d6c639cd996bb2"
+    },
+    "panda-learn": {
+      "reason": "Walkthroughs only, implementation requires an explicit change of task",
+      "entry_sha256": "8fe36767ea31a0c98ad62400877a336f893695e3a02d1b0b58e8b41080c2c4d0"
+    },
+    "panda-logo": {
+      "reason": "Brand assets, UI implementation requires separate scope",
+      "entry_sha256": "6f53a267539cfacd0052b26e3640b046c7f71ffd0c44d3c66f1837157af9f448"
+    },
+    "panda-manual": {
+      "reason": "User documentation only",
+      "entry_sha256": "3a771c81d5c48a5567bd8a5be2cb98a08261415e3540eb5ae3033cf2f0a2ade5"
+    },
+    "panda-release": {
+      "reason": "Release assessment and notes",
+      "entry_sha256": "f255d8bc1422c3ec3f252aa4f0c504eef82b9a11fc022b0642e0aa744f9c26c7"
+    },
+    "panda-requirements": {
+      "reason": "Requirements only",
+      "entry_sha256": "377b3d3799fda90d04487f1b3c197aee294afb2bc96a1404324cd845d55efc7b"
+    },
+    "panda-research": {
+      "reason": "Research and source evidence only",
+      "entry_sha256": "3a1ca79f04788c5a77199bf5c2a928f72409df7b91c4b98795994b04130bb495"
+    },
+    "panda-review": {
+      "reason": "Review and triage, accepted corrections go to Execute",
+      "entry_sha256": "53122ad9a41fe6622dee74d7ad5697ff791bbc8146ddf73fb09acbf4dbd2fb5a"
+    },
+    "panda-spec": {
+      "reason": "Specification only with its own Gate 1 persistence rule",
+      "entry_sha256": "98428857ac880f41c5a0c6e70e685167b5250f2f661c3e7789f59b974fe2288c"
+    },
+    "panda-write": {
+      "reason": "Developer documentation only",
+      "entry_sha256": "4a0dcbdc631b1faeaa0a5d247eb4ddd4e3a46ade9c67fa196fd90a3683cd35b8"
+    }
+  }
+}

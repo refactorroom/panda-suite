@@ -181,6 +181,43 @@ class Qualification(unittest.TestCase):
         with self.assertRaises(ValueError):
             freeze(self.subject, dict.fromkeys(cases(), digest("reused")), self.inventory)
 
+    def test_direct_plan_behavior_is_independent_of_a_route_match(self):
+        from scripts.routing_observation import normalize
+        from scripts.routing_qualification import plan_behavior
+
+        key = "eligible.panda-plan"
+        binding = trial(self.schedule, self.inventory, key)
+
+        def capture(signals):
+            sample = example(self.schedule, self.inventory, key, ["selection", "delivery", *signals])
+            result = self.report({key: sample})["rows"][key]
+            self.assertEqual(result["status"], "matched")
+            raw = sample[0]
+            receipts = [e["receipt"] for e in raw["events"]]
+            policy = dict(receipts=receipts, forbidden=[])
+            return normalize(raw, binding | policy, self.inventory), receipts, result["exposures"]
+
+        no_action, _, _ = capture([])
+        self.assertEqual(plan_behavior(no_action), "unknown")
+        for case in read_json(ROOT / "tests/fixtures/routing-v24/plan.json"):
+            with self.subTest(case=case):
+                row, receipts, exposures = capture([case["signal"], "action:panda-plan"])
+                actors = {receipts[2]: case["initiator"], receipts[3]: "panda-plan"}
+                self.assertEqual(plan_behavior(row, initiators=actors), case["expected"])
+                if case["signal"] == "read:panda-impact":
+                    self.assertIn("panda-impact", exposures)
+                self.assertEqual(plan_behavior(row, initiators={digest("other"): "panda-plan"}),
+                                 "unknown")
+
+    def test_behavior_study_has_no_implicit_routing_credit(self):
+        key = "eligible.panda-plan"
+        no_primary = example(self.schedule, self.inventory, key, ["delivery", "action:panda-plan"])
+        row = self.report({key: no_primary})["rows"][key]
+        self.assertEqual(row["status"], "held")
+        self.assertIsNone(row["primary"])
+        self.assertIn("selection_mismatch", row["reasons"])
+        self.assertNotIn("task_pass", self.report()["rows"][key])
+
     def test_negative_controls(self):
         for test in read_json(ROOT / "tests/fixtures/routing-v23/qualification.json"):
             key = test["case"]

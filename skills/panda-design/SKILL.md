@@ -12,13 +12,13 @@ metadata:
 
 # Panda Design
 
-Identify user, task, scope and evidence via the [mode guide](references/workflows/routing/README.md). Modes grant no authority. Discovery, planning, audit and validation stay read-only.
+Use the [mode guide](references/workflows/routing/README.md) for user, task, scope and evidence. Modes grant no authority. Discovery, planning, audit and validation stay read-only.
 
-Work directly. Never start a protocol or coordinator. Under active PANDA-ADLC send Craft revision-bound rendered evidence and gaps for Phase 4. Under PANDA-LOOP return attempt IDs, observations and blockers to the current owner. Preserve gates and permissions.
+Never start a protocol or coordinator. For active full PANDA-ADLC require Gate 1 to plan and Gate 2 to edit. Send Craft revision-bound rendered evidence and gaps for Phase 4. Under PANDA-LOOP return attempt IDs, observations and blockers to the owner. Preserve permissions.
 
 ## Discover and freeze
 
-Inspect instructions, package boundaries, lockfile, types, providers, imports, local edits, styles, tests and approved visuals. Cite paths. Resolve ambiguity before edits. Never install libraries, execute input strings or share code, captures or designs externally without permission.
+Check instructions, packages, lockfile, types, providers, imports, edits, styles, tests and approved visuals. Cite paths. Resolve ambiguity first. Require permission to install, execute input strings or share material externally.
 
 Prefer caller or package .panda-suite/design/contract.json over examples. Flag requirements, safety, correctness and accessibility conflicts. Draft in memory until authorized. Freeze criteria using [contracts](assets/contracts/README.md) and assets/contracts/example/contract.json.
 

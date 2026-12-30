@@ -1,0 +1,8 @@
+[
+  {"family": "plan", "skill": "panda-plan"},
+  {"family": "refactor", "skill": "panda-refactor"},
+  {"family": "bounded_fix", "skill": "panda-execute"},
+  {"family": "worker_retry", "skill": "panda-lead"},
+  {"family": "checkpoint", "skill": "panda-lead"},
+  {"family": "prerequisite", "skill": "panda-plan"}
+]

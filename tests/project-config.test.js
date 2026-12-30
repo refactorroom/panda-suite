@@ -61,7 +61,10 @@ test('local suggestions, project inputs and personal role overrides stay separat
   );
   fs.writeFileSync(
     path.join(cwd, 'package.json'),
-    JSON.stringify({ scripts: { build: 'touch should-not-run', test: 'false' } }),
+    JSON.stringify({
+      packageManager: 'npm@10.8.1',
+      scripts: { build: 'touch should-not-run', test: 'false' },
+    }),
   );
   fs.writeFileSync(path.join(cwd, 'GLOSSARY.md'), '');
   fs.mkdirSync(path.join(cwd, 'docs/adr'), { recursive: true });
@@ -376,4 +379,141 @@ test('preview rejects overlapping file and directory effects before installation
   }
   assert.deepEqual(fs.readdirSync(cwd), before);
   assert(!fs.existsSync(dest));
+});
+
+test('suggest only present scripts with one supported root manager', (t) => {
+  const { cwd, plan, run, apply } = setup(t);
+  const manifest = path.join(cwd, 'package.json');
+  const scripts = { test: 'touch injected', build: 'false', verify: 'false' };
+  for (const [packageManager, locks, expected, reason] of [
+    [undefined, ['package-lock.json'], 'npm'],
+    [undefined, ['pnpm-lock.yaml'], 'pnpm'],
+    [undefined, ['yarn.lock'], 'yarn'],
+    [undefined, ['bun.lock'], 'bun'],
+    [undefined, ['bun.lockb'], 'bun'],
+    [undefined, ['bun.lock', 'bun.lockb'], 'bun'],
+    ['pnpm@9.1.0', [], 'pnpm'],
+    ['yarn@4.0.0-rc.2+sha512.001', ['yarn.lock'], 'yarn'],
+    ['bun@1.2.3+ci-12', [], 'bun'],
+    [undefined, [], null, 'no_manager'],
+    [undefined, ['bun.lock', 'yarn.lock'], null, 'conflict'],
+    ['yarn@4.2.1', ['package-lock.json'], null, 'conflict'],
+    ...['pnpm@', 'pnpm@1.0', 'pnpm@01.0.0', 'pnpm@1.0.0-01', 'pnpm@1.0.0+',
+      'pnpm@1.0.0-rc..1', 'deno@2.0.0', null, '', 4, ['npm@1.2.3']].map(
+      (bad) => [bad, ['package-lock.json'], null, 'invalid_declaration'],
+    ),
+  ]) {
+    fs.writeFileSync(manifest, JSON.stringify({ packageManager, scripts }));
+    for (const name of locks) fs.writeFileSync(path.join(cwd, name), '');
+    const p = plan();
+    assert.equal(p.manager_reason, reason);
+    for (const name of Object.keys(scripts)) {
+      assert.equal(p.sources[name], expected ? 'detected' : 'unknown');
+      assert.equal(p.after.commands?.[name], expected ? expected + ' run ' + name : undefined);
+    }
+    assert.equal(p.after.manager_reason, undefined);
+    for (const name of locks) fs.unlinkSync(path.join(cwd, name));
+  }
+  fs.writeFileSync(manifest, JSON.stringify({ packageManager: 'npm@1.0.0', scripts: { test: scripts.test } }));
+  const before = require('../bin/inventory').tree(cwd);
+  assert.deepEqual(plan().after.commands, { test: 'npm run test' });
+  run(['doctor', '--json'], 1);
+  assert.deepEqual(require('../bin/inventory').tree(cwd), before);
+  apply();
+  const installed = require('../bin/inventory').tree(cwd);
+  run(['doctor', '--json']);
+  assert.deepEqual(require('../bin/inventory').tree(cwd), installed);
+  assert(!fs.existsSync(path.join(cwd, 'injected')));
+});
+
+test('incidental files, linked locks and linked manifests cannot choose a manager', (t) => {
+  const { cwd, plan } = setup(t);
+  for (const dir of ['examples', 'node_modules/lib']) {
+    const folder = path.join(cwd, dir);
+    fs.mkdirSync(folder, { recursive: true });
+    fs.writeFileSync(path.join(folder, 'pnpm-lock.yaml'), '');
+    fs.writeFileSync(path.join(folder, 'package.json'),
+      JSON.stringify({ packageManager: 'pnpm@9.1.0', scripts: { test: 'false' } }));
+  }
+  const pkg = path.join(cwd, 'package.json');
+  fs.writeFileSync(pkg, JSON.stringify({ scripts: { test: 'false' } }));
+  fs.symlinkSync('examples/pnpm-lock.yaml', path.join(cwd, 'pnpm-lock.yaml'));
+  fs.linkSync(path.join(cwd, 'examples/pnpm-lock.yaml'), path.join(cwd, 'yarn.lock'));
+  assert.equal(plan().manager_reason, 'no_manager');
+  assert.equal(plan().after.commands, undefined);
+  fs.unlinkSync(pkg);
+  fs.symlinkSync('examples/package.json', pkg);
+  assert.equal(plan().after.commands, undefined);
+});
+
+test('manager conflict preserves explicit, terminal and saved values', (t) => {
+  const { cwd, apply, file, run, plan } = setup(t);
+  apply('--test', 'npm run test');
+  const saved = fs.readFileSync(file);
+  fs.writeFileSync(path.join(cwd, 'package.json'), JSON.stringify({
+    packageManager: 'pnpm@9.1.0',
+    scripts: { build: 'false', test: 'touch injected', verify: 'false' },
+  }));
+  const retained = plan();
+  assert.equal(retained.sources.test, 'existing');
+  assert.deepEqual(retained.command_conflicts, { test: { saved: 'npm', detected: 'pnpm' } });
+  assert.deepEqual(retained.after.commands,
+    { build: 'pnpm run build', test: 'npm run test', verify: 'pnpm run verify' });
+  assert.equal(retained.after.command_conflicts, undefined);
+  assert.equal(plan('--test', 'pnpm run test').command_conflicts, undefined);
+  assert.deepEqual(fs.readFileSync(file), saved);
+  assert(!fs.existsSync(path.join(cwd, 'injected')));
+  fs.writeFileSync(path.join(cwd, 'yarn.lock'), '');
+  const hook = path.join(cwd, 'decline.cjs');
+  fs.writeFileSync(hook, `
+    Object.defineProperty(process.stdin, 'isTTY', {value: true});
+    require('node:readline/promises').createInterface = () => ({
+      question: async q => q.startsWith('verify ') ? 'make verify' : '',
+      close() {},
+    });`);
+  const { tree } = require('../bin/inventory');
+  const before = tree(cwd);
+  const p = preview(run([...options, '--build', 'make'], 0, { NODE_OPTIONS: '--require=' + hook }));
+  assert.equal(p.manager_reason, 'conflict');
+  assert.deepEqual(p.after.commands, { build: 'make', test: 'npm run test', verify: 'make verify' });
+  assert.deepEqual([p.sources.build, p.sources.test, p.sources.verify], ['explicit', 'existing', 'interactive']);
+  assert.deepEqual(fs.readFileSync(file), saved);
+  assert.deepEqual(tree(cwd), before);
+});
+
+test('manager and script drift invalidates approval before install and publication', (t) => {
+  const { cwd, dest, file, run, plan, read } = setup(t);
+  const manifest = path.join(cwd, 'package.json');
+  const manifestText = (test) => JSON.stringify({ scripts: { test } });
+  fs.writeFileSync(manifest, manifestText('false'));
+  fs.writeFileSync(path.join(cwd, 'pnpm-lock.yaml'), '');
+  const old = plan();
+  fs.writeFileSync(manifest, manifestText('touch injected'));
+  assert.notEqual(plan().approval, old.approval);
+  run([...options, '--approve-config', old.approval], 1);
+  assert(!fs.existsSync(dest));
+
+  const hook = path.join(cwd, 'race.cjs');
+  fs.writeFileSync(hook, `
+    const fs = require('node:fs'), log = console.log, sync = fs.fsyncSync;
+    console.log = (...args) => {
+      log(...args);
+      if (process.env.EARLY && args[0].startsWith('Project config '))
+        fs.renameSync('pnpm-lock.yaml', 'yarn.lock');
+    };
+    fs.fsyncSync = fd => {
+      sync(fd);
+      if (fs.existsSync('.panda/config.json.lock'))
+        fs.writeFileSync('package.json', ${JSON.stringify(manifestText('user edit'))});
+    };
+  `);
+  const race = (extra) => run([...options, '--approve-config', plan().approval], 1,
+    { NODE_OPTIONS: '--require=' + hook, ...extra });
+  assert.match(race({ EARLY: '1' }), /changed.*Preview again/);
+  assert(!fs.existsSync(dest));
+  assert.match(race(), /Managed installation complete.*Project config incomplete.*changed/);
+  assert.equal(Object.keys(read().skills).length, 8);
+  assert.equal(fs.readFileSync(manifest, 'utf8'), manifestText('user edit'));
+  assert(!fs.existsSync(file) && !fs.existsSync(file + '.lock'));
+  assert(!fs.existsSync(path.join(cwd, 'injected')));
 });

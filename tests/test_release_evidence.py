@@ -319,7 +319,7 @@ class Export(unittest.TestCase):
                        archive='test.tar', sha256='3'*64, bytes=1, dependency_digest='4'*64,
                        redistribution='pending independent review', tests=2, packed='5'*64, absent='6'*64,
                        licences={k: '7'*64 for k in ('LICENSE', 'NOTICES.txt', 'lib/python3.12/LICENSE.txt')},
-                       manifest=dict(version='2.3.0', platform='linux-x64', python='3.12.16',
+                       manifest=dict(version='2.4.0', platform='linux-x64', python='3.12.16',
                                      dependencies={'thing': '1'}, readers={'reader': '8'*64}))
         (self.root / 'receipt.json').write_bytes(encode(receipt))
         lane = dict(target='linux-x64', tests=3, sha256={
@@ -356,3 +356,112 @@ class Export(unittest.TestCase):
             else:
                 with self.assertRaises((ValueError, tarfile.TarError)):
                     evidence.bounded_tar(archive)
+
+
+class TargetReport(unittest.TestCase):
+    def setUp(self):
+        self.version = '2.4.0'
+        self.target = 'linux-x64'
+        self.source = example(push=True, native=True)['validators']['source']
+        self.receipt = dict(source=self.source, target=self.target,
+                            sha256='a'*64, licences={'LICENSE': 'e'*64},
+                            manifest=dict(python='3.12.16'), archive='validator-2.4.0-linux-x64.tar')
+        self.subject = dict(target=self.target, source=self.source['commit'], package='b'*64,
+                            record='c'*64, reader='d'*64, archive='a'*64, native_receipt_sha256='1'*64)
+        self.proof = dict(**self.subject, os='linux', arch='x86_64', tap='verified transcript')
+        self.observation = dict(final=self.proof, prior_failures=['first-run'],
+                                review=dict(**self.subject, reviewer='owner', approved=True,
+                                            licences=self.receipt['licences'], provenance=True,
+                                            date='2026-12-26', reference='review-1'))
+
+    def row(self):
+        with patch.object(evidence.build, 'final_checks') as check:
+            result = evidence.target_report(self.version, self.subject, self.receipt, self.observation)
+            if result['technical'] == 'pass':
+                check.assert_called_once_with('verified transcript', self.target, 'b'*64)
+            return result
+
+    def test_pass_and_approval_without_publication(self):
+        row = self.row()
+        self.assertEqual(row['technical'], 'pass')
+        self.assertTrue(row['approved'])
+        self.assertEqual(row['prior_failures'], ['first-run'])
+        self.assertFalse(row['download_verified'])
+        download = dict(archive=self.receipt['archive'], release_tag='v2.4.0', sha256='a'*64)
+        self.observation['download'] = download
+        self.assertTrue(self.row()['download_verified'])
+        for field in download:
+            self.observation['download'] = dict(download, **{field: 'other'})
+            self.assertFalse(self.row()['download_verified'])
+
+    def test_changed_subject_or_incomplete_provenance_holds(self):
+        for field in self.subject:
+            self.observation['final'] = dict(self.proof, **{field: 'wrong'})
+            self.assertEqual(self.row()['technical'], 'fail')
+        self.observation['final'] = dict(self.proof, attempt='stale')
+        self.assertEqual(self.row()['technical'], 'fail')
+        self.observation['final'] = dict(self.proof, arch='arm64')
+        self.assertEqual(self.row()['technical'], 'fail')
+        self.observation['final'] = self.proof
+        review = self.observation['review']
+        for edit in ({'licences': {}}, {'reviewer': ''}, {'approved': 1}, {'provenance': False},
+                     {'archive': 'wrong'}, {'record': 'other'}, {'attempt': 'stale'},
+                     {'native_receipt_sha256': '2'*64}, {'date': '2026-02-30'}, {'reference': ''}):
+            self.observation['review'] = dict(review, **edit)
+            self.assertFalse(self.row()['approved'])
+        for missing in ('date', 'reference'):
+            self.observation['review'] = {k: v for k, v in review.items() if k != missing}
+            self.assertFalse(self.row()['approved'])
+        del self.observation['final']
+        self.assertEqual(self.row()['technical'], 'not run')
+
+    def test_two_qualified_archives_without_download_and_one_missing_attempt(self):
+        expected = example(push=True, native=True)
+        receipts = {}
+        observations = {}
+        artifacts = [dict(name=f'panda-suite-{self.version}.tgz', sha256=self.subject['package'])]
+        for (system, arch), target in evidence.build.PLATFORMS.items():
+            manifest = dict(python='3.12.16', dependencies={'x': '1'}, readers={'run.py': '2'*64})
+            reader = hashlib.sha256(json.dumps(
+                [manifest['dependencies'], manifest['readers']], separators=(',', ':')).encode()).hexdigest()
+            digest = hashlib.sha256(target.encode()).hexdigest()
+            archive = f'validator-{self.version}-{target}.tar'
+            artifacts.append(dict(name=archive, sha256=digest))
+            receipts[target] = dict(self.receipt, target=target, archive=archive, sha256=digest,
+                                    manifest=manifest)
+            fields = dict(target=target, archive=digest, reader=reader)
+            observations[target] = dict(final=dict(self.proof, os=system, arch=arch, **fields),
+                                        review=dict(self.observation['review'], **fields),
+                                        prior_failures=['first-run'])
+        release = dict(version=self.version, commit=expected['subject'], artifacts=artifacts)
+
+        def report():
+            return evidence.distribution_report(ROOT, expected, ROOT, self.subject['record'], observations)
+
+        native_digest = '1'*64
+
+        def native(folder):
+            return receipts[folder.name.removeprefix('validator-')], {'sha256': {'receipt.json': native_digest}}
+
+        with patch('scripts.release_parity.verify', return_value=release), \
+                patch.object(evidence, 'native_documents', side_effect=native), \
+                patch.object(evidence.build, 'final_checks'):
+            result = report()
+            self.assertTrue(result['pair_complete'])
+            self.assertEqual(len(result['targets']), 2)
+            for row in result['targets']:
+                self.assertFalse(row['download_verified'])
+                self.assertEqual(row['prior_failures'], ['first-run'])
+            native_digest = '2'*64
+            changed = report()
+            self.assertTrue(all(r['technical'] == 'fail' and not r['approved'] for r in changed['targets']))
+            native_digest = '1'*64
+            observations[self.target].pop('review')
+            self.assertFalse(report()['pair_complete'])
+            observations.pop(self.target)
+            result = report()
+            self.assertFalse(result['pair_complete'])
+            self.assertEqual({row['technical'] for row in result['targets']}, {'pass', 'not run'})
+            artifacts[-1]['sha256'] = '0'*64
+            with self.assertRaisesRegex(evidence.Hold, 'archive_mismatch'):
+                report()

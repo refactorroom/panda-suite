@@ -138,7 +138,7 @@ test('doctor and project lock reject missing or stale local projections offline'
     return r.stdout + r.stderr;
   }
   const doctor = (code) => JSON.parse(run(['doctor', '--json'], code));
-  run(['install', '--skill', 'panda-plan'], 0);
+  run(['install', '--profile', 'full'], 0);
   assert.equal(doctor(0).data.checks.release.status, 'ok');
   for (const name of ['bin/release-index.json', 'plugin.json', '.claude-plugin/plugin.json',
     '.agents/plugins/marketplace.json', '.claude-plugin/marketplace.json']) {
@@ -149,6 +149,9 @@ test('doctor and project lock reject missing or stale local projections offline'
     fs.writeFileSync(file, name.endsWith('index.json')
       ? JSON.stringify({ ...index, commit: 'a'.repeat(40) }) : bytes + ' ');
     assert.deepEqual(doctor(1).diagnostics.map((d) => d.code), ['RELEASE']);
+    const adlc = JSON.parse(run(['doctor', '--adlc', '--json'], 1));
+    assert.deepEqual(adlc.diagnostics.map(d => d.code), ['RELEASE']);
+    assert.ok(adlc.data.gates.every(g => !g.blocked));
     assert.match(run(['doctor'], 1), /release index or projection mismatch/i);
     run(['install', '--skill', 'panda-plan', '--write-lock'], 1);
     assert.ok(!fs.existsSync(path.join(cwd, '.panda/skills-lock.json')));

@@ -7,7 +7,7 @@ const { failure } = require('./diagnostics');
 const version = require('../package.json').version;
 const platform = process.platform + '-' + process.arch;
 // Bind the CLI to the reader sources, schemas and dependency pins even within a suite version.
-const readerDigest = '08d41f0fbccefa30c217b768d5f480ca44fe3dd4a38a00da00abb9bae594f6dd';
+const readerDigest = '8217c0df1c013b586f3faa304d6f7b4c5c2ffaee5735c205cc93b23b4d95b089';
 const { hash: sha256, strictJSON } = require('./state');
 function location() {
   const home = fs.realpathSync(os.homedir());
@@ -38,6 +38,8 @@ function validatorAvailability() {
     location();
     return {
       available: true,
+      operational: 'untested',
+      readerDigest,
       version,
       platform,
       artifacts: { plan: [1, 2], worker: [1, 2], checkpoint: [1] },
@@ -45,10 +47,45 @@ function validatorAvailability() {
   } catch {
     return {
       available: false,
+      operational: 'unavailable',
       reason: 'Missing or incompatible validator. Follow the manual checks.',
     };
   }
 }
+function invoke(dir, args) {
+  return spawnSync(
+    path.join(dir, 'bin/python3.12'),
+    ['-I', '-S', '-B', path.join(dir, 'run.py'), ...args],
+    { cwd: dir, env: {}, encoding: 'utf8', timeout: 30000 },
+  );
+}
+
+function probeValidator() {
+  const info = validatorAvailability();
+  if (!info.available) return info;
+  try {
+    const dir = location();
+    const proc = invoke(dir, ['probe']);
+    if (proc.status === 0 && !proc.error) {
+      const reply = strictJSON(proc.stdout);
+      const expected = {
+        status: 'ok',
+        data: { version, platform, readerDigest, artifacts: info.artifacts },
+        diagnostics: [],
+      };
+      if (require('node:util').isDeepStrictEqual(reply, expected) && location() === dir)
+        return { ...info, operational: 'ready' };
+    }
+  } catch {
+    // A changed runtime or malformed reply cannot establish readiness.
+  }
+  return {
+    ...info,
+    operational: 'failed',
+    reason: 'Validator probe failed. Follow manual checks and use a serial handoff.',
+  };
+}
+
 function validate({ kind, root, file, parent, plan, bindings }) {
   let dir;
   try {
@@ -60,14 +97,8 @@ function validate({ kind, root, file, parent, plan, bindings }) {
       'Use the matching offline validator or follow manual checks.',
     );
   }
-  const proc = spawnSync(
-    path.join(dir, 'bin/python3.12'),
-    [
-      ...['-I', '-S', '-B', path.join(dir, 'run.py'), kind, root, file, parent ?? plan ?? ''],
-      ...(bindings === undefined ? [] : [bindings]),
-    ],
-    { cwd: dir, env: {}, encoding: 'utf8', timeout: 30000 },
-  );
+  const proc = invoke(dir, [kind, root, file, parent ?? plan ?? '',
+    ...(bindings === undefined ? [] : [bindings])]);
   if (proc.status !== 0)
     return failure(
       'unavailable',
@@ -85,4 +116,4 @@ function validate({ kind, root, file, parent, plan, bindings }) {
     ];
   return result;
 }
-module.exports = { validatorAvailability, validate };
+module.exports = { validatorAvailability, probeValidator, validate };

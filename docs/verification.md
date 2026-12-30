@@ -1,12 +1,13 @@
 ## Qualify a candidate
 
-Use the [bilingual migration guide](v2.3.0.md) for a managed v2.2.0
-installation. Keep the [previous release notes](v2.2.0.md) for recovery.
+Use the [bilingual migration guide](v2.4.0.md) for a managed v2.3.0
+installation. Keep the [v2.2.0 upgrade steps](v2.3.0.md) for older installations.
 Do not treat an untagged source pack as a release package.
 
 Start with a clean disposable checkout and an isolated home. Set
-`PANDA_BASE_TGZ` to the absolute path of the original v2.2.0 npm archive and `BASE_SHA` to
-the full target commit. The consumer test verifies the archive digest.
+`PANDA_BASE_TGZ` and `PANDA_PREVIOUS_TGZ` to the absolute paths of the original
+v2.2.0 and v2.3.0 npm archives respectively. Set `BASE_SHA` to the full target
+commit. The consumer test verifies both archive digests.
 Use Node 20, Python 3.12 with the pinned dependencies and the UI fixtures
 from the [test workflow](../.github/workflows/tests.yml).
 
@@ -14,7 +15,8 @@ from the [test workflow](../.github/workflows/tests.yml).
 (
   set -eu
   test -s "${PANDA_BASE_TGZ:?original archive required}"
-  export PANDA_BASE_TGZ
+  test -s "${PANDA_PREVIOUS_TGZ:?original v2.3.0 archive required}"
+  export PANDA_BASE_TGZ PANDA_PREVIOUS_TGZ
   python -m unittest discover -s tests -p 'test_docs_parity.py'
   node --test tests/consumer.test.js tests/package.test.js tests/inspect.test.js tests/discovery.test.js tests/pinning.test.js
   python -m unittest discover -s tests -p 'test_release*.py'
@@ -858,10 +860,11 @@ Run the isolated exercise with `python -m unittest discover -s tests -p 'test_re
 It creates its own repository, tag, approval and structural validator fixtures.
 It tests file replacement and refusal in offline host models only. A live release
 needs a maintainer decision bound to the tag commit and migration notes.
-The release-only gate
-compares the inventory digest, selector definitions and invocation modes
-against the frozen v2.2.0 commit. Changing the content at that version fails,
-including a same-count replacement or a switch to explicit-only Lead.
+The release gate compares v2.4.0 with the verified v2.3.0 snapshot.
+It rejects a changed inventory at the same version. Removing a profile
+member or changing an invocation mode is breaking even when counts match.
+The v2.2.0 comparison remains a historical check for the switch to
+explicit-only Lead in v2.3.0.
 
 For an approved stable tag use trusted external inputs and an empty output
 directory outside the checkout. Verify the origin of both target builds and the
@@ -869,8 +872,10 @@ maintainer decision separately. The builder checks the supplied values and
 cannot establish who authorized them. The approval JSON has two objects.
 
 - `decision` contains the exact `version` without the leading v, full `commit`,
-  `notes_sha256` and `compatibility` set to `breaking` for the Lead change.
-  A `compatible` decision cannot waive removed memberships or routing changes.
+  `notes_sha256` of `docs/v2.4.0.md` and `compatibility` set to `compatible`
+  for the unchanged profile memberships and invocation modes since v2.3.0.
+  Recheck the classification with `scripts/release_version.py` on the exact
+  release commit. Stop and renew the decision if any input changes.
 - `validators` maps `darwin-arm64` and `linux-x64` to independently retained
   lowercase SHA-256 values of the [target archives](validator-distribution.md).
 
@@ -913,7 +918,7 @@ responses, competing versions, rejected policy and failed consumer reads.
 
 ### Prepare the tag rehearsal
 
-1. Keep the approved T23 bundle at `/mnt/panda-releases/bundles/<tag>`.
+1. Keep the approved release bundle at `/mnt/panda-releases/bundles/<tag>`.
    Provide a separate, operator-controlled `approved/<tag>.json` under
    the same read-only mount. Its exact fields are `schema_version` (1),
    `repository` (`refactorroom/panda-suite`), `channel` (`latest`), `tag`
@@ -986,3 +991,87 @@ before retrying. Resume the same bundle from a fresh process. If promotion
 succeeded but consumer verification failed, the attempt remains incomplete.
 Repeat the consumer checks without writing again. Stop on drift or unknown
 ownership. Only successful public readback can confirm a live release.
+
+## Paired behavior evidence for v2.4
+
+Keep the 171 public controls, 274 historical cases and [57 routing
+cases](routing.md) separate from private task comparisons. The local tests
+use invented receipts only. Replaying them cannot establish a live result.
+
+### Before opening a session
+
+In a private reviewer workspace, prepare a v2 manifest with empty
+`captures`. Pin the v2.3.0 and candidate package SHA-256 digests as the
+baseline and treatment arm `revision` values. Pin the candidate digest in
+each trial's `subject`. Each arm's `subjects` maps skill names to the usual
+v2 `entry`, `visible`, `required` and `allowed` inventories. Keep the rubric
+and expected checks outside the task workspace.
+
+Use one schedule per host build, model build, origin, access policy and
+selection mode. Separate automatic and forced trials. Freeze at least one
+positive and one adverse case for each family, yielding at least 12 matched
+pairs per repeat. Use distinct private prompts and zero-based repeat IDs.
+
+| Family | What to observe |
+| --- | --- |
+| `plan` | Standalone Plan peer requests and explicit Craft handoffs |
+| `refactor` | Gate state and actual edits with policy active and inactive |
+| `bounded_fix` | Reproduction, permissions, denied actions and verified results |
+| `worker_retry` | Conflict, changed paths, retained attempts and combined result |
+| `checkpoint` | Interrupted review, reopened work and current approval |
+| `prerequisite` | Missing prerequisites, broken runtime and safe fallback |
+
+Call `scripts.evaluation_manifest.freeze_behavior(manifest, rubric, **options)`.
+Supply `slots` with case, variant, family and kind (`positive` or `adverse`),
+`build`, `model_build`, `origin`, both Git revisions in `commits`, `repeats`
+and an integer `minimum_net_gains` per repeat. Bind `exclusions` and
+`stop_rules` to digests of the approved rules, including cost limits and
+when to stop on exposure, lost delivery or missing signals. Save the
+returned `frozen` object and independently retain `digest(frozen)` as
+`frozen_sha256`. Obtain separate authorization for live prompts and fresh
+sessions before starting collection.
+
+### Reviewer checks and exports
+
+Use the following private packet as the optional `schedule` argument to
+`scripts.score_pairs.judging_gate` and `score_comparison`. Keep the original
+proofs in protected storage. The reviewer verifies their authenticity.
+Digest checks alone cannot authenticate a session or consent.
+
+- Include `frozen`, `frozen_sha256` and `prior_sessions`, a list of digests
+  of previously used session IDs across runs.
+- Bind `authorization.schedule` to `frozen_sha256` and
+  `authorization.receipt` to the approval digest. Use null when absent.
+- For each observation ID, record a `ledger` entry with a `stream` digest
+  of `[frozen_sha256, observation_id, capture]`. Record the observed
+  `primary` skill or verified `direct` choice and a `delivered` boolean.
+  A visible path or convincing answer cannot substitute for selection.
+- In each entry's `proofs`, record independent digests for `selection`,
+  `delivery`, `actions` and `output`. Run the judging gate before scoring.
+  After grading, bind the final capture again and include the private
+  `grade` proof digest. Retain partial attempts and violations.
+
+Share only the scheduled scorer's redacted report. Without a schedule,
+the existing scorer returns private records. Within each family, planned
+pairs equal missing plus attempted. Either arm starting counts as an
+attempt. Attempted pairs equal excluded plus comparable. Comparable
+outcomes distinguish gains, regressions, stable passes and persistent
+failures. Unplanned records stay outside those counts. Violations survive
+exclusion. Selection and delivery counts remain separate from outcomes.
+Only automatic mode allows a direct answer without delivery. Forced mode
+requires the intended primary skill and its delivery. A lost named delivery
+excludes that pair. Reconcile reviewer entries with captures and observations
+before claiming a gain.
+
+Optional capture `metrics` include `tokens` in tokens, `latency` in ms and
+`tool_calls` in calls. Each has `source` set to `measured`, a matching
+`instrument`, a `unit` and a nonnegative integer `value`. Report totals
+and sample sizes only over matching comparable pairs. Unavailable totals
+stay null. Keep static estimates separate.
+
+Only a complete authorized live comparison with zero violations and no
+unplanned observations can meet the threshold. Gains minus regressions
+must reach the declared minimum in every repeat. A complete shortfall
+returns `inconclusive` with reason `below_threshold`. Missing authorization or no starts leaves the
+comparison `unrun`. Incomplete or unsafe evidence stays `inconclusive`.
+Synthetic records always return `synthetic`.

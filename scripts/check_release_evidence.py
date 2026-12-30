@@ -28,6 +28,7 @@ No result grants release authority. Exit 0 consistent, 1 hold, 2 invalid.
 """
 
 import argparse
+from datetime import date
 import hashlib
 import json
 import os
@@ -355,11 +356,95 @@ def compare(expected, observed, scratch):
         verify_native(scratch, expected['validators']['source'])
 
 
+def target_report(version, subject, receipt, observation):
+    """Join one verified native receipt with independently collected post-build evidence."""
+    valid(isinstance(observation, dict) and
+          observation.keys() <= {'final', 'review', 'download', 'prior_failures'})
+    target = subject['target']
+    final = observation.get('final')
+    technical = 'not run'
+    if final is not None:
+        valid(isinstance(final, dict))
+        technical = 'incomplete'
+        if final.keys() >= subject.keys() | {'os', 'arch', 'tap'}:
+            technical = 'fail'
+            if (final.keys() == subject.keys() | {'os', 'arch', 'tap'}
+                    and all(final[k] == v for k, v in subject.items())
+                    and build.PLATFORMS.get((final['os'], final['arch'])) == target
+                    and isinstance(final['tap'], str)):
+                try:
+                    build.final_checks(final['tap'], target, subject['package'])
+                except ValueError:
+                    pass
+                else:
+                    technical = 'pass'
+    review = observation.get('review', {})
+    valid(isinstance(review, dict))
+    reviewer = review.get('reviewer')
+    reference = review.get('reference')
+    try:
+        reviewed = date.fromisoformat(review.get('date')).isoformat()
+    except (TypeError, ValueError):
+        reviewed = None
+    approved = (review.keys() == subject.keys() | {
+                    'reviewer', 'date', 'reference', 'approved', 'provenance', 'licences'}
+                and reviewed is not None and reviewed == review['date']
+                and isinstance(reference, str) and bool(re.fullmatch(TEXT, reference))
+                and isinstance(reviewer, str) and bool(re.fullmatch(TEXT, reviewer))
+                and review.get('approved') is True and review.get('provenance') is True
+                and review.get('licences') == receipt['licences']
+                and all(review.get(k) == v for k, v in subject.items()))
+    download = observation.get('download')
+    expected = dict(release_tag='v' + version, archive=receipt['archive'], sha256=subject['archive'])
+    failures = observation.get('prior_failures', [])
+    if failures != []:
+        shape(failures, [TEXT])
+    return dict(**subject, version=version, archive_name=receipt['archive'],
+                native=receipt['source'], interpreter=receipt['manifest']['python'],
+                platform=dict(os=final.get('os'), arch=final.get('arch')) if final else None,
+                technical=technical, approved=approved, reviewer=reviewer,
+                review_date=reviewed, review_reference=reference,
+                controls=dict(source_parity='pass', mandatory_absence='pass',
+                              final_relocation_and_parity=technical),
+                licence_digests=receipt['licences'], download_verified=download == expected,
+                prior_failures=failures, evidence=validator_files(target),
+                final_tap_sha256=(hashlib.sha256(final['tap'].encode()).hexdigest()
+                                  if final and isinstance(final.get('tap'), str) else None))
+
+
+def distribution_report(root, expected, bundle, checksum, observations):
+    """Called only after compare() verified the hosted pair and immutable snapshot."""
+    from scripts.release_parity import verify
+    valid('validators' in expected and expected['event'] == 'push')
+    release = verify(bundle, checksum)
+    version = release['version']
+    match(release['commit'] == expected['subject'] and version == build.version(), 'release_source')
+    valid(isinstance(observations, dict) and observations.keys() <= set(TARGETS))
+    digests = {r['name']: r['sha256'] for r in release['artifacts']}
+    rows = []
+    for target in TARGETS:
+        receipt, proof = native_documents(root / ('validator-' + target))
+        info = receipt['manifest']
+        match(digests.get(receipt['archive']) == receipt['sha256'], 'archive_mismatch')
+        readers = json.dumps([info['dependencies'], info['readers']], separators=(',', ':')).encode()
+        subject = dict(target=target, source=release['commit'], record=checksum,
+                       native_receipt_sha256=proof['sha256']['receipt.json'],
+                       archive=receipt['sha256'], package=digests[f'panda-suite-{version}.tgz'],
+                       reader=hashlib.sha256(readers).hexdigest())
+        rows.append(target_report(version, subject, receipt, observations.get(target, {})))
+    return dict(targets=rows, pair_complete=all(r['technical'] == 'pass' and r['approved'] for r in rows))
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(allow_abbrev=False)
     for name in ('expected', 'receipts', 'root'):
         parser.add_argument('--' + name, required=True, type=Path)
+    parser.add_argument('--bundle', type=Path)
+    parser.add_argument('--record-sha256')
+    parser.add_argument('--observations', type=Path)
     args = parser.parse_args(argv)
+    options = (args.bundle, args.record_sha256, args.observations)
+    report = None
     subject = None
     try:
         root = args.root.absolute()
@@ -375,14 +460,21 @@ def main(argv=None):
             scratch = Path(tmp)
             snapshot(root, expected, observed, scratch, seen)
             compare(expected, observed, scratch)
+            if any(o is not None for o in options):
+                valid(all(options))
+                observations = decode(private_file(args.observations, MIB, seen))
+                report = distribution_report(scratch, expected, args.bundle,
+                                             args.record_sha256, observations)
+                match(report['pair_complete'], 'final_pair_incomplete')
     except Hold as exc:
         code, reasons = 1, [str(exc)]
-    except (OSError, ValueError, TypeError, RuntimeError, OverflowError, tarfile.TarError, EOFError):
+    except (OSError, ValueError, KeyError, TypeError, RuntimeError, OverflowError, tarfile.TarError, EOFError):
         code, reasons = 2, ['invalid_input']
     else:
         code, reasons = 0, []
     print(json.dumps(dict(schema_version=1, subject=subject, status=('consistent', 'hold', 'invalid')[code],
-                          reasons=reasons, authority_verified=False, release_decision='HOLD')))
+                          reasons=reasons, authority_verified=False,
+                          **({'distribution': report} if report is not None else {}), release_decision='HOLD')))
     return code
 
 

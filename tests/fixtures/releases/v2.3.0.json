@@ -1,0 +1,110 @@
+{
+  "commit": "77c9d9ca827e0a73e4d05503602c7ceb149f0d6e",
+  "inventory_sha256": "f80ecc98389c41e57724e4d77f9343068e636e38b01e345a0bab7fd4547e1a39",
+  "modes": {
+    "buddhist-method": "hybrid",
+    "panda-blue": "hybrid",
+    "panda-brainstorm": "model-allowed",
+    "panda-clean": "user-only",
+    "panda-cognitive": "model-allowed",
+    "panda-correct": "user-only",
+    "panda-craft": "user-only",
+    "panda-debugger": "model-allowed",
+    "panda-design": "hybrid",
+    "panda-evaris": "hybrid",
+    "panda-examine": "user-only",
+    "panda-execute": "hybrid",
+    "panda-git": "hybrid",
+    "panda-impact": "model-allowed",
+    "panda-invaris": "hybrid",
+    "panda-lead": "user-only",
+    "panda-learn": "hybrid",
+    "panda-logo": "hybrid",
+    "panda-manual": "hybrid",
+    "panda-perf": "hybrid",
+    "panda-plan": "hybrid",
+    "panda-red": "user-only",
+    "panda-refactor": "hybrid",
+    "panda-release": "user-only",
+    "panda-requirements": "model-allowed",
+    "panda-research": "model-allowed",
+    "panda-review": "model-allowed",
+    "panda-security": "hybrid",
+    "panda-setup": "user-only",
+    "panda-simplify": "model-allowed",
+    "panda-skill-lab": "hybrid",
+    "panda-spec": "hybrid",
+    "panda-test": "hybrid",
+    "panda-verify-bootstrap": "user-only",
+    "panda-write": "hybrid"
+  },
+  "profiles": {
+    "architect": {
+      "extends": [
+        "core"
+      ],
+      "members": [
+        "panda-brainstorm",
+        "panda-impact",
+        "panda-refactor",
+        "panda-research",
+        "panda-simplify",
+        "panda-spec"
+      ]
+    },
+    "core": {
+      "extends": [],
+      "members": [
+        "panda-debugger",
+        "panda-execute",
+        "panda-git",
+        "panda-lead",
+        "panda-plan",
+        "panda-requirements",
+        "panda-review",
+        "panda-test"
+      ]
+    },
+    "docs-brand": {
+      "extends": [],
+      "members": [
+        "panda-learn",
+        "panda-logo",
+        "panda-manual",
+        "panda-write"
+      ]
+    },
+    "full": {
+      "extends": [
+        "architect",
+        "docs-brand",
+        "security"
+      ],
+      "members": [
+        "buddhist-method",
+        "panda-clean",
+        "panda-cognitive",
+        "panda-correct",
+        "panda-craft",
+        "panda-design",
+        "panda-examine",
+        "panda-perf",
+        "panda-release",
+        "panda-setup",
+        "panda-skill-lab",
+        "panda-verify-bootstrap"
+      ]
+    },
+    "security": {
+      "extends": [],
+      "members": [
+        "panda-blue",
+        "panda-evaris",
+        "panda-invaris",
+        "panda-red",
+        "panda-security"
+      ]
+    }
+  },
+  "version": "2.3.0"
+}

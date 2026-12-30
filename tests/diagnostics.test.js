@@ -7,6 +7,8 @@ test('usage failures have one structured response', () => {
     ['profiles', 'other'],
     ['explain'],
     ['doctor', '--bad'],
+    ['doctor', '--adlc', '--probe-validator'],
+    ['doctor', '--probe-validator', '--probe-validator'],
     ['validate', 'checkpoint', 'file', '--root', 'relative', '--plan', 'p'],
     ['validate', 'plan', 'f', '--root', '/tmp', '--bindings', 'b'],
     ['validate', 'worker', 'f', '--root', '/tmp', '--parent', 'p', '--bindings', 'b'],

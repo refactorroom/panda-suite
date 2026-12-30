@@ -98,6 +98,14 @@ test('packed ADLC checks actual members through additions, drift and repair', (t
     'panda-release',
   ]);
   assert.match(core.remedy, /--profile full .*--dry-run/);
+  const coreReport = JSON.parse(run(['doctor', '--adlc', '--json'], 1));
+  assert.deepEqual(coreReport.diagnostics.map((d) => d.code), ['ADLC_BLOCKED']);
+  const passive = JSON.parse(run(['doctor', '--json']));
+  assert.equal(passive.status, 'ok');
+  assert.equal(passive.data.validator.operational, 'unavailable');
+  const review = both(['suggest', 'review the diff']).candidates[0];
+  assert.equal(review.name, 'panda-review');
+  assert.equal(review.health, 'healthy');
   assert.deepEqual(fs.readFileSync(state), saved);
   assert.match(run(['doctor']), /Clean managed state/);
   assert.equal(JSON.parse(run(['explain', 'panda-lead', '--json'])).data.mode, 'user-only');
@@ -183,6 +191,11 @@ test('packed ADLC checks actual members through additions, drift and repair', (t
   assert.equal(damaged.gates[4].required[0].health, 'unhealthy');
   fs.writeFileSync(file, bytes);
   assert.deepEqual(check(0), full);
+  const journal = path.join(dest, require('../bin/state').journalName);
+  fs.mkdirSync(journal);
+  assert.ok(check(1).gates.every((g) => g.blocked && g.required.every((x) => x.health === 'unknown')));
+  fs.rmdirSync(journal);
+  assert.deepEqual(check(0), full);
   fs.writeFileSync(state, '{');
   assert.equal(check(1).gates[0].required[0].health, 'unknown');
 });
@@ -267,13 +280,15 @@ test('legacy members need a selection-preserving update before adding missing sk
   const { lifecycle } = require('../bin/discovery');
   const managed = Object.keys(require('../bin/public-catalog.json'));
   const generations = Object.fromEntries(managed.map((n) => [n, 'current']));
-  generations['panda-lead'] = 'pre-tier';
-  const result = lifecycle(
-    { data: { managed, generations }, diagnostics: [], status: 'ok' },
-    '/skills',
-  );
-  assert.match(result.data.remedy, /panda-suite update --destination .*--dry-run/);
-  assert.doesNotMatch(result.data.remedy, /install --profile/);
+  for (const generation of ['pre-tier', 'v2.2.0', 'v2.3.0']) {
+    generations['panda-lead'] = generation;
+    const result = lifecycle(
+      { data: { managed, generations }, diagnostics: [], status: 'ok' },
+      '/skills',
+    );
+    assert.match(result.data.remedy, /panda-suite update --destination .*--dry-run/);
+    assert.doesNotMatch(result.data.remedy, /install --profile/);
+  }
   if (!process.env.PANDA_BASE_TGZ) {
     t.diagnostic('Set PANDA_BASE_TGZ for the packed mixed v2.2.0 rehearsal.');
     return;

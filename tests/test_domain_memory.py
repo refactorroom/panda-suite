@@ -123,6 +123,121 @@ class DomainMemory(unittest.TestCase):
         self.assertEqual(path.read_bytes(), before)
         self.assertEqual(self.save(successor)["status"], "unchanged")
 
+    def test_accepted_chain_replay_by_slug_and_body_is_read_only(self):
+        self.config(adr_dir="architecture")
+        first = self.save(ADR)
+        self.assertEqual(first["applicability"], "current")
+        second = dict(ADR, slug="next", decision="Move the parser.", supersedes="0001")
+        third = dict(ADR, slug="last", decision="Use a shared parser.", supersedes="0002")
+        replacement = self.save(second)
+        folder = self.root / "architecture"
+
+        def files():
+            return {p.name: p.read_bytes() for p in folder.iterdir()}
+
+        before = files()
+        for item in (ADR, dict(ADR, slug="alias")):
+            row = self.save(item)
+            self.assertEqual(row["status"], "unchanged")
+            self.assertEqual(row["path"], first["path"])
+            self.assertEqual(row["applicability"], "superseded")
+            self.assertEqual(row["successor_path"], replacement["path"])
+        self.assertEqual(files(), before)
+        final = self.save(third)
+        original = self.preview(ADR)
+        self.save(dict(ADR, slug="other", decision="Unrelated."))
+        before = files()
+        self.assertEqual(self.preview(ADR), original)
+        for item in (ADR, second):
+            self.assertEqual(self.save(item)["successor_path"], final["path"])
+        row = self.save(third)
+        self.assertEqual(row["status"], "unchanged")
+        self.assertEqual(row["applicability"], "current")
+        self.assertNotIn("successor_path", row)
+        self.assertEqual(files(), before)
+
+    def test_unrelated_high_number_cannot_prevent_replay(self):
+        original = self.save(ADR)
+        final = self.root / "docs/adr/9999-unrelated.md"
+        final.write_text("# Unrelated\n\nStatus: Accepted\n")
+        self.assertEqual(self.preview(dict(ADR, slug="alias"))["path"], original["path"])
+        with self.assertRaisesRegex(ValueError, "exhausted"):
+            self.preview(dict(ADR, slug="new", decision="New."))
+
+    def test_only_structural_accepted_links_retire_a_decision(self):
+        path = self.root / self.save(ADR)["path"]
+        link = f"Supersedes [0001]({path.name})"
+        self.save(dict(ADR, slug="narrative", decision=link))
+        proposed = self.preview(dict(ADR, slug="draft", decision="New.", supersedes="0001"))
+        self.assertNotIn("applicability", proposed)
+        (self.root / proposed["path"]).write_text(proposed["draft"])
+        (path.parent / "0004-quote.md").write_text(f"# Quote\n\nStatus: Accepted\n\n> {link}\n")
+        (path.parent / "0005-code.md").write_text(f"# Code\n\nStatus: Accepted\n\n~~~\n{link}\n~~~\n")
+        self.assertEqual(self.preview(ADR)["applicability"], "current")
+        with self.assertRaisesRegex(ValueError, "reconcile"):
+            self.preview(dict(ADR, slug="bad", decision="Invalid.", supersedes="0003"))
+
+    def test_ambiguous_history_blocks_publication(self):
+        first = self.root / self.save(ADR)["path"]
+        second = self.root / self.save(dict(ADR, slug="next", decision="Second.",
+                                            supersedes="0001"))["path"]
+        line = f"Supersedes [0001]({first.name})"
+        for name, content in [
+            ("0003-dangling.md", "Supersedes [9999](9999-gone.md)"),
+            ("0003-wrong.md", f"Supersedes [0002]({first.name})"),
+            ("0003-forged.md", "Supersedes [0001](0001-other.md)"),
+            ("0003-fork.md", line),
+            ("0003-unparseable.md", "Supersedes [0001](missing"),
+            ("0002-duplicate.md", ""),
+            ("0001-order-boundary.md", f"Supersedes [0002]({second.name})"),
+        ]:
+            with self.subTest(name=name):
+                path = first.parent / name
+                original = path.read_bytes() if path.exists() else None
+                path.write_text(f"# {path.stem}\n\nStatus: Accepted\n\n{content}\n")
+                before = {p: p.read_bytes() for p in first.parent.iterdir()}
+                with self.assertRaisesRegex(ValueError, "reconcile"):
+                    self.preview(ADR)
+                with self.assertRaisesRegex(ValueError, "reconcile"):
+                    self.memory(self.root, dict(ADR, slug="new"), accepted=True, write="stale")
+                self.assertEqual({p: p.read_bytes() for p in first.parent.iterdir()}, before)
+                if original is None:
+                    path.unlink()
+                else:
+                    path.write_bytes(original)
+
+    def test_recheck_chain_before_publishing_or_replaying(self):
+        first = self.root / self.save(ADR)["path"]
+        replacement = dict(ADR, slug="later", decision="Change.", supersedes="0001")
+        approval = self.preview(replacement)["preimage"]
+        before = first.read_bytes()
+        first.write_bytes(before.replace(b"Parse at entry.", b"Changed by user."))
+        with self.assertRaisesRegex(ValueError, "stale preview"):
+            self.memory(self.root, replacement, accepted=True, write=approval)
+        self.assertIn(b"Changed by user.", first.read_bytes())
+        self.assertEqual(list(first.parent.iterdir()), [first])
+        first.write_bytes(before)
+        current = self.preview(ADR)["preimage"]
+        next_adr = dict(replacement, slug="different", decision="Different.")
+        self.save(next_adr)
+        with self.assertRaisesRegex(ValueError, "reconcile"):
+            self.memory(self.root, replacement, accepted=True, write=approval)
+        with self.assertRaisesRegex(ValueError, "reconcile"):
+            self.preview(replacement)
+        with self.assertRaisesRegex(ValueError, "stale preview"):
+            self.memory(self.root, ADR, accepted=True, write=current)
+        self.assertEqual(first.read_bytes(), before)
+        self.assertEqual(len(list(first.parent.iterdir())), 2)
+
+    def test_both_standalone_helpers_identify_the_successor(self):
+        self.save(ADR)
+        second = self.save(dict(ADR, slug="next", decision="New.", supersedes="0001"))
+        for name in ("panda-plan", "panda-examine"):
+            tool = ROOT / "skills" / name / "scripts/domain_memory.py"
+            output = subprocess.check_output([sys.executable, "-I", str(tool), str(self.root)],
+                                             input=json.dumps(ADR), text=True)
+            self.assertEqual(json.loads(output)["successor_path"], second["path"])
+
     def test_partial_markdown_row_cannot_bypass_conflict(self):
         self.save(TERM)
         path = self.root / "GLOSSARY.md"

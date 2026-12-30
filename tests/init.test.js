@@ -104,3 +104,17 @@ test('classify declared packages without counting samples or prose', (t) => {
   assert.equal(warnings.length, 1);
   assert.equal(observations.find((x) => x.path === 'packages/bad/package.json').unverified, true);
 });
+
+test('root packageManager detection reports a versioned declaration without running scripts', (t) => {
+  const { cwd } = fixture(t);
+  const pkg = path.join(cwd, 'package.json');
+  const { detect } = require('../bin/bootstrap');
+  for (const [value, count] of [['pnpm@9.1.0', 1], ['pnpm@', 0]]) {
+    fs.writeFileSync(pkg, JSON.stringify({ packageManager: value, scripts: { test: 'touch injected' } }));
+    const report = detect(cwd);
+    const found = report.observations.filter((x) => x.signal === 'pnpm' && x.origin === 'root');
+    assert.equal(found.length, count);
+    assert(!JSON.stringify(report).includes('touch injected'));
+    assert(!fs.existsSync(path.join(cwd, 'injected')));
+  }
+});

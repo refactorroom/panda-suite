@@ -104,9 +104,10 @@ placeholders from plausible credentials and disclose validation limits. Recommen
 rotation/revocation and history cleanup where warranted; deleting a leaked value
 alone is not remediation. Never repeat full secrets in reports, commands, or logs.
 
-If no vulnerabilities are supported, say so within inspected scope and retain
-unverified risks. Review is read-only unless repairs are requested; existing
-explicit repair authorization covers scoped reversible fixes without another ask.
+If none are found, state scope and residual risks.
+Audits are read-only unless repairs are requested.
+Keep authorized local fixes scoped and reversible. Active full PANDA-ADLC
+requires Gate 2 before edits.
 Installing scanners, uploading source/manifests, external scans, credential use,
 exploit execution, commits/pushes, publishing, global settings and destructive or
 production changes require authorization covering those actions.

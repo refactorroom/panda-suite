@@ -70,7 +70,8 @@ class WorkerIsolation(unittest.TestCase):
     def deliver(self, attempt, value):
         (attempt.tree / attempt.unit).write_text(str(value))
         self.check(attempt.tree, 0)
-        self.git(attempt.tree, "commit", "-qam", attempt.unit)
+        # A fresh retry can reproduce the same tree and timestamp as a withheld tip.
+        self.git(attempt.tree, "commit", "-qam", f"{attempt.unit} attempt {attempt.attempt}")
         return self.finish(attempt)
 
     def finish(self, attempt):
@@ -294,6 +295,8 @@ class WorkerIsolation(unittest.TestCase):
                 tip = self.git(b.tree, "rev-parse", "HEAD")
                 with self.assertRaisesRegex(ValueError, "ambiguous path"):
                     module["check_scope"](b.tree, self.base, tip, [module["snapshot"](grant("src"))])
+                with self.assertRaisesRegex(ValueError, "ambiguous path"):
+                    module["check_scope"](b.tree, tip, self.base, [module["snapshot"](grant("src"))])
         hidden = module["snapshot"](grant("src", excluded=["src/caf\u00e9/key"]))
         for path in ("src/caf\u00e9/key", "src/CAFE\u0301/Key/x", "src/caf\u00e9"):
             self.assertFalse(module["permits"](hidden, path))
@@ -501,9 +504,21 @@ class WorkerIsolation(unittest.TestCase):
 
         def by_retry(jobs, good):
             self.start("quantity", "retry")
+            with self.assertRaisesRegex(ValueError, "superseded attempt"):
+                self.join(*jobs)
+            self.batch.delivery(jobs[1], current_grant=self.grants[jobs[1]])
+
+        def by_dirty_member(jobs, good):
+            (jobs[1].tree / "quantity").write_text("3")
             self.join(*jobs)
 
-        for number, lose in enumerate((by_join, by_delivery, by_reversed_combination, by_retry)):
+        def by_changed_tip(jobs, good):
+            (jobs[1].tree / "quantity").write_text("3")
+            self.commit(jobs[1].tree)
+            self.batch.delivery(jobs[1], current_grant=self.grants[jobs[1]])
+
+        for number, lose in enumerate((by_join, by_delivery, by_reversed_combination, by_retry,
+                                       by_dirty_member, by_changed_tip)):
             with self.subTest(lose.__name__):
                 self.batch = self.module["Batch"](self.repo, self.base)
                 a, b, other = (self.start(unit, f"{unit}{number}") for unit in ("price", "quantity", "notes"))
@@ -517,7 +532,23 @@ class WorkerIsolation(unittest.TestCase):
                     lose([a, b], good)
                 self.assertEqual(self.credit(a, b, other), [None, None, alone])
 
+    def test_narrowed_grant_withdraws_combined_only_changes(self):
+        self.project()
+        a = self.start("price", "one", scope=grant("price", "src"))
+        b = self.start("quantity", "two")
+        tree, _ = self.combine("resolution", self.deliver(a, 3), self.deliver(b, 2))
+        (tree / "src/merge").write_text("resolution")
+        revision = self.commit(tree)
+        self.combined([a, b], revision)
+        self.grants[a] = grant("price", "src", excluded=["src/merge"])
+        self.join(a, b)
+        self.assertEqual(self.credit(a, b), [None, None])
+        with self.assertRaisesRegex(ValueError, "outside grant"):
+            self.combined([a, b], revision)
+
     def test_failed_batch_is_never_credited_in_parts(self):
+        stamp = "2026-01-01T00:00:00Z"
+        self.env.update(GIT_AUTHOR_DATE=stamp, GIT_COMMITTER_DATE=stamp)
         a, b, other = (self.start(unit, unit + "1") for unit in ("price", "quantity", "notes"))
         (other.tree / "notes").write_text("1")
         self.commit(other.tree)
@@ -539,7 +570,9 @@ class WorkerIsolation(unittest.TestCase):
         _, separate = self.combine("separate", three)
         self.combined([other], separate)
         retry = self.start("quantity", "again")
-        _, all_three = self.combine("all", one, self.deliver(retry, 2), three)
+        replacement = self.deliver(retry, 2)
+        self.assertNotEqual(replacement, two)
+        _, all_three = self.combine("all", one, replacement, three)
         self.combined([a, retry, other], all_three)
         self.assertEqual(self.credit(a, retry, other), [all_three] * 3)
         for jobs in (None, [], [None], iter([a]), [a._replace(attempt=9)]):

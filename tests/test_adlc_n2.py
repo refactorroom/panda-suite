@@ -11,6 +11,29 @@ class Delivery(unittest.TestCase):
     def test_N2_complete_projection(self):
         check_trace(journey(), **BINDINGS)
 
+    def test_material_refactor_requires_both_current_scoped_approvals(self):
+        bindings = BINDINGS | dict(task="move-public-api")
+        approved = ("move-public-api", "s1", "p1", "S03")
+        trace = [row | dict(task_id=bindings["task"]) for row in journey()]
+        check_delivery(trace, approved_scope=approved, **bindings)
+        for event, change in [
+            (0, dict(authorization="quoted log")),
+            (2, dict(authorization="saved note")),
+            (0, dict(task_id="private-helper")),
+            (2, dict(task_id="private-helper")),
+            (0, dict(revision="superseded-spec")),
+            (2, dict(revision="superseded-plan")),
+        ]:
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                check_delivery(replace(trace, event, **change), approved_scope=approved, **bindings)
+        # Even an internally consistent new trace must be reauthorized for its exact scope.
+        for spec, plan in (("s1", "p2"), ("s2", "p2")):
+            updated = replace(replace(trace, 0, revision=spec), 2, revision=plan)
+            current = bindings | dict(spec=spec, plan=plan)
+            with self.assertRaises(ValueError):
+                check_delivery(updated, approved_scope=approved, **current)
+            check_delivery(updated, approved_scope=("move-public-api", spec, plan, "S03"), **current)
+
     def test_N2_missing_baseline_and_shape(self):
         for missing in ("baseline", "shape"):
             rows = [r for r in journey() if r["event"] != missing]

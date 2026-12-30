@@ -6,13 +6,13 @@ import re
 import json
 
 if __package__:
-    from .catalog import ROOT, matrix, read_json, resolve_catalog
+    from .catalog import ROOT, matrix, memberships, read_json, resolve_catalog
     from .composition import bound_checker, contract
     from .export_catalog import public_catalog
     from .package_inventory import inventory, policy_errors
     from .release_index import MANIFESTS, check_manifest, projections
 else:
-    from catalog import ROOT, matrix, read_json, resolve_catalog
+    from catalog import ROOT, matrix, memberships, read_json, resolve_catalog
     from composition import bound_checker, contract
     from export_catalog import public_catalog
     from package_inventory import inventory, policy_errors
@@ -56,6 +56,84 @@ def docs_errors(path, text):
         "v2",
     )
     return [f"{path}: missing {word}" for word in words if word not in text]
+
+
+def guidance_errors(root, catalog):
+    """Check reviewed current claims. Do not rewrite prose or scan frozen release pages."""
+    errors = []
+    profiles = memberships(read_json(root / "profiles.json"), set(catalog))
+    sizes = {name: len(entries) for name, entries in profiles.items()}
+    owners = sorted(name.removeprefix("panda-").replace("-", " ").title()
+                    for name, item in catalog.items() if item["tier"] == "orchestrator")
+    eligible = len(catalog) - len(owners)
+    if (len(owners), eligible) != (9, 26):
+        return ["skills: expected 9 explicit orchestrators and 26 disciplines"]
+    if sizes != {"core": 8, "architect": 14, "security": 5, "docs-brand": 4, "full": 35}:
+        errors.append("profiles.json: reviewed membership counts changed")
+
+    # Keep the translated owner lists tied to the same catalog as the invocation matrix.
+    named = ", ".join(owners[:-1])
+    claims = {
+        "README.md": (
+            "Lead requires explicit invocation.",
+            "Direct Plan checks the work locally. It never loads or dispatches peers.",
+            f"Codex may choose among {eligible} eligible skills. {named} and {owners[-1]} "
+            "request explicit selection through `policy.allow_implicit_invocation: false`",
+            "user-only requires explicit invocation",
+        ),
+        "README.th.md": (
+            "หากต้องการให้ Lead ประสานงาน ต้องเรียกเองอย่างชัดเจน",
+            "เมื่อเรียก Plan โดยตรง ให้ตรวจงานเอง ห้ามโหลดหรือเรียกทักษะอื่น",
+            f"Codex เลือกได้อัตโนมัติ {eligible} ทักษะ ส่วน {named} และ {owners[-1]} "
+            "กำหนด `policy.allow_implicit_invocation: false` ให้ผู้ใช้เลือกเอง",
+            "user-only ต้องเรียกโดยตรง",
+        ),
+        "docs/architecture.md": (
+            f"{len(catalog)} independently installable skills across five profiles",
+            f"Nine orchestrators require explicit selection. The other {eligible} are disciplines.",
+            f"same {len(catalog)} folders",
+            "Direct Plan checks alternatives, impact and defects locally",
+            "It never loads peers or dispatches work.",
+            "Plan returns the result to Craft once.",
+            "stops at Phase 4 for explicit Craft selection",
+        ),
+        "docs/routing.md": (
+            "Only explicitly selected Lead coordinates the work.",
+            "A required Craft gate stops for a separate explicit handoff.",
+            "Direct Plan compares alternatives, traces consumers and checks defect evidence locally.",
+            "No discipline invokes another skill.",
+            "Plan requesting another skill’s instructions or dispatching it fails",
+        ),
+        "docs/panda-craft.md": (
+            "Plan works directly on new plans and substantive revisions.",
+            "explicitly selected Craft, Plan returns one handoff to that coordinator.",
+        ),
+        "docs/skills/panda-plan.md": (
+            "without loading or dispatching peers.",
+            "explicitly selected Craft to coordinate the work, Plan returns the plan to Craft once.",
+        ),
+        "site/index.md": ("core, architect, security, docs-brand or full",),
+    }
+    for path, required in claims.items():
+        raw = (root / path).read_text()
+        text = " ".join(raw.split())
+        for claim in required:
+            if claim not in text:
+                errors.append(f"{path}: review guidance for {claim!r}")
+        if path in ("README.md", "README.th.md"):
+            names = re.findall(r"^\| `(panda-[a-z-]+|buddhist-method)` \|", raw, re.MULTILINE)
+            if sorted(names) != sorted(catalog):
+                errors.append(f"{path}: catalog table drift")
+            for profile, size in sizes.items():
+                if not re.search(rf"\b{re.escape(profile)} \({size}\b", text):
+                    errors.append(f"{path}: expected {size} skills in {profile}")
+        # Reject the old implicit-dispatch rule even if the correct guidance is still present.
+        if re.search(r"\bPlan (?:automatically |may |should |must )?"
+                     r"(?:(?:coordinate|dispatch|load|invoke|delegate|call)s?\b|"
+                     r"(?:โหลด|เรียก|ประสาน|ส่งงาน)(?:ใช้|ให้)? ?(?:Brainstorm|Impact|ทักษะอื่น))",
+                     text, re.IGNORECASE):
+            errors.append(f"{path}: implicit Plan dispatch")
+    return errors
 
 
 def parity(root=ROOT, write=False):
@@ -206,9 +284,7 @@ def parity(root=ROOT, write=False):
         if not any(line.startswith(f"{label} **{suite['version']}** · {len(catalog)} ")
                    for line in content.splitlines()):
             errors.append(f"{path}: version or count")
-        for name in catalog:
-            if name not in content:
-                errors.append(f"{path}: missing {name}")
+    errors.extend(guidance_errors(root, catalog))
     site = (root / "site/index.md").read_text()
     for item in (
         "{{skill_count}}",

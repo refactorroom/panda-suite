@@ -20,7 +20,7 @@ function parse(args) {
       'stub',
       'dry-run',
     ],
-    doctor: ['json', 'adlc'],
+    doctor: ['json', 'adlc', 'probe-validator'],
     suggest: ['json'],
     profiles: ['json'],
     explain: ['json'],
@@ -67,6 +67,7 @@ function parse(args) {
     if (
       [
         'adlc',
+        'probe-validator',
         'project-config',
         'json',
         'all',
@@ -101,6 +102,7 @@ function parse(args) {
       (seen.has('bindings') && options.kind !== 'checkpoint'))
   )
     throw Error('Expected absolute root and matching context');
+  if (options.probeValidator && options.adlc) throw Error('Choose one Doctor check');
   if (options.yes && options.nonInteractive) throw Error('Choose one unattended mode');
   if (command === 'init') {
     if (
@@ -131,7 +133,8 @@ async function main() {
   install [--all | --skill NAME ... | --profile NAME] [--write-lock] [--dry-run]
     Supply one selector unless replaying a project lock. Use an explicit project --destination.
   update [--profile NAME] [--repin] [--dry-run]
-  doctor [--adlc] [--json]
+  doctor [--adlc | --probe-validator] [--json]
+    --probe-validator runs fixed controls in a trusted local bundle. Require ready for v2 writing.
     Core includes Lead but lacks mandatory full lifecycle skills. Check --adlc before opting in.
   suggest "<goal>" [--json]  Offline choices only. Lead requires explicit invocation.
   profiles list [--json]
@@ -141,6 +144,7 @@ async function main() {
   if (
     ['profiles', 'explain', 'validate', 'suggest'].includes(options.command) ||
     options.adlc ||
+    options.probeValidator ||
     options.json
   ) {
     const api = require('./diagnostics');
@@ -189,7 +193,7 @@ async function main() {
 }
 main().catch((error) => {
   const [command, ...args] = process.argv.slice(2);
-  if (args.includes('--json') || ['profiles', 'validate', 'explain'].includes(command)) {
+  if (args.includes('--json') || args.includes('--probe-validator') || ['profiles', 'validate', 'explain'].includes(command)) {
     const api = require('./diagnostics');
     return api.print(
       { command, json: args.includes('--json') },

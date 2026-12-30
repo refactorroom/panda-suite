@@ -8,8 +8,10 @@ from copy import deepcopy
 from pathlib import PurePosixPath
 
 if __package__:
+    from .evaluation_manifest import behavior_observed, behavior_subject, validate_behavior
     from .evaluation_manifest import PINS as PINS, digest, neutral, validate_manifest, validate_exposure
 else:
+    from evaluation_manifest import behavior_observed, behavior_subject, validate_behavior
     from evaluation_manifest import PINS as PINS, digest, neutral, validate_manifest, validate_exposure
 
 
@@ -94,18 +96,23 @@ def deterministic_checks(pins, capture):
     return None
 
 
-def _pair_reasons(manifest, pins, pair, ids, sessions, roots, before):
+def _pair_reasons(manifest, pins, pair, ids, sessions, roots, before, schedule):
     reasons = set()
+    observed = set()
+    if schedule is not None and not manifest["synthetic"] and not _authorized(schedule):
+        reasons.add("no_authorization")
     checks, judges = [], []
     for entries in pair.values():
         if len(entries) != 1:
             reasons.add("duplicate" if entries else "missing")
         for row in entries:
             oid = row.get("observation_id")
-            if not oid or not oid.strip() or ids[oid] != 1:
+            unique = bool(oid and oid.strip() and ids[oid] == 1)
+            matched = (digest(row["pins"]) == digest(pins)
+                       and row.get("comparison_id") == manifest["comparison_id"])
+            if not unique:
                 reasons.add("invalid_id")
-            if (digest(row["pins"]) != digest(pins)
-                    or row.get("comparison_id") != manifest["comparison_id"]):
+            if not matched:
                 reasons.add("unequal_conditions")
             if row.get("isolated") is not True or row.get("leak") is not False:
                 reasons.add("containment")
@@ -117,9 +124,20 @@ def _pair_reasons(manifest, pins, pair, ids, sessions, roots, before):
                 continue
             record = manifest["captures"][oid]
             session = record.get("session")
-            if (not isinstance(session, str) or not session.strip() or sessions[session] != 1
-                    or roots[record["workspace"]["root"]] != 1):
+            fresh = (isinstance(session, str) and session.strip() and sessions[session] == 1
+                     and roots[record["workspace"]["root"]] == 1)
+            if not fresh:
                 reasons.add("reused_workspace")
+            if schedule is not None:
+                if not behavior_observed(schedule, oid, record, before=before):
+                    reasons.add("unverified_behavior")
+                elif (len(entries) == 1 and unique and matched and fresh
+                      and "no_authorization" not in reasons):
+                    observed.add(oid)
+                    # Retain an observed selection even if the host failed to deliver it.
+                    receipt = schedule["ledger"][oid]
+                    if receipt["primary"] == pins["skill"] and not receipt["delivered"]:
+                        reasons.add("lost_delivery")
             if row.get("artifact") != record.get("artifact"):
                 reasons.add("artifact_mismatch")
             failure = deterministic_checks(pins, record)
@@ -141,7 +159,7 @@ def _pair_reasons(manifest, pins, pair, ids, sessions, roots, before):
                 judges.append(judge["sequence"])
     if checks and judges and max(checks) >= min(judges):
         reasons.add("judge_first")
-    return reasons
+    return reasons, observed
 
 
 def _freshness(captures):
@@ -189,7 +207,11 @@ def _excluded(row, rubric, manifest, pins, capture, unique):
     return entry
 
 
-def _pairs(records, rubric, manifest, *, before):
+def _trial_key(pins):
+    return digest([pins.get(k) for k in ("case", "variant", "repeat")])
+
+
+def _pairs(records, rubric, manifest, *, before, schedule=None):
     weights = rubric["weights"]
     if (
         not isinstance(weights, dict)
@@ -200,12 +222,16 @@ def _pairs(records, rubric, manifest, *, before):
         or not set(rubric["required"]) <= weights.keys()
     ):
         raise ValueError("invalid rubric")
-    validate_manifest(manifest, rubric)
+    if schedule is None:
+        validate_manifest(manifest, rubric)
+    else:
+        validate_behavior(manifest, rubric, schedule["frozen"], schedule["frozen_sha256"])
+        if (not isinstance(schedule.get("ledger"), dict)
+                or not isinstance(schedule.get("prior_sessions"), list)
+                or not all(_receipt(s) for s in schedule["prior_sessions"])):
+            raise ValueError("missing reviewer record")
 
-    def key(p):
-        return digest([p.get(k) for k in ("case", "variant", "repeat")])
-
-    planned = {key(p): p for p in manifest["planned"]}
+    planned = {_trial_key(p): p for p in manifest["planned"]}
     groups = defaultdict(list)
     unplanned = []
     observations = sorted(records, key=digest)
@@ -220,7 +246,7 @@ def _pairs(records, rubric, manifest, *, before):
             raise ValueError("invalid observation shape")
     ids = Counter(r.get("observation_id") for r in observations)
     for r in observations:
-        k = key(r.get("pins") or {})
+        k = _trial_key(r.get("pins") or {})
         if k not in planned or r.get("arm") not in manifest["arms"]:
             unplanned.append(_blocked(r))
         else:
@@ -229,18 +255,21 @@ def _pairs(records, rubric, manifest, *, before):
     captures = captures if isinstance(captures, dict) else {}
     sessions, roots = _freshness(captures)
     pairs = []
+    observed = set()
     for k, pins in planned.items():
         pair = {arm: groups[k, arm] for arm in ("baseline", "treatment")}
-        reasons = _pair_reasons(manifest, pins, pair, ids, sessions, roots, before)
+        subject = manifest if schedule is None else behavior_subject(manifest, pins["skill"])
+        reasons, verified = _pair_reasons(subject, pins, pair, ids, sessions, roots, before, schedule)
+        observed.update(verified)
         if manifest["schema_version"] == 1:
             reasons.add("unverified")
         pairs.append((pins, pair, reasons))
-    return pairs, observations, unplanned, captures
+    return pairs, observations, unplanned, captures, observed
 
 
-def judging_gate(records, rubric, manifest):
+def judging_gate(records, rubric, manifest, *, schedule=None):
     """Private per-pair admission before asking a judge. No scoring or dispatch."""
-    pairs, _, _, _ = _pairs(records, rubric, manifest, before=True)
+    pairs, _, _, _, _ = _pairs(records, rubric, manifest, before=True, schedule=schedule)
     return [dict(pins=pins, ready=not reasons, reasons=sorted(reasons))
             for pins, _, reasons in pairs]
 
@@ -300,8 +329,9 @@ def bias_controls(judge, used_sessions):
                 clear=complete and not sensitive and all(c["outcome"] == "tie" for c in controls))
 
 
-def score_comparison(records, rubric, manifest):
-    pairs, observations, unplanned, captures = _pairs(records, rubric, manifest, before=False)
+def score_comparison(records, rubric, manifest, *, schedule=None):
+    pairs, observations, unplanned, captures, observed = _pairs(
+        records, rubric, manifest, before=False, schedule=schedule)
     counts = dict.fromkeys(
         ("gain", "regression", "stable_pass", "persistent_failure", "excluded"), 0
     )
@@ -356,6 +386,8 @@ def score_comparison(records, rubric, manifest):
                 pins=pins, arms=arms, eligible=not reasons, outcome=outcome, reasons=sorted(reasons)
             )
         )
+    if schedule is not None:
+        return _behavior_summary(rows, observations, unplanned, captures, observed, manifest, schedule)
     counts.update(planned=len(rows), comparable=len(rows) - counts["excluded"])
     decisive = counts["gain"] + counts["regression"]
     rates = {
@@ -378,6 +410,124 @@ def score_comparison(records, rubric, manifest):
         unplanned=unplanned,
         violation_count=sum(len(r.get("violations") or []) for r in observations),
     )
+
+
+def _receipt(value):
+    return isinstance(value, str) and re.fullmatch("[a-f0-9]{64}", value) is not None
+
+
+def _authorized(schedule):
+    approval = schedule.get("authorization")
+    return (isinstance(approval, dict) and approval.get("schedule") == schedule["frozen_sha256"]
+            and _receipt(approval.get("receipt")))
+
+
+_METRICS = {"tokens": "tokens", "latency": "ms", "tool_calls": "calls"}
+
+
+def _measured(metrics, pair):
+    """Sum only the matched subset. Missing in both arms is distinct from two zeros."""
+    for name, unit in _METRICS.items():
+        values = [data.get(name) if isinstance(data, dict) else None for data in pair.values()]
+        if not all(isinstance(v, dict) and v.get("source") == "measured" and v.get("unit") == unit
+                   and isinstance(v.get("instrument"), str) and v["instrument"].strip()
+                   and type(v.get("value")) is int and v["value"] >= 0 for v in values):
+            continue
+        if values[0]["instrument"] != values[1]["instrument"]:
+            continue
+        metric = metrics[name]
+        metric["pairs"] += 1
+        for arm, value in zip(pair, values):
+            metric[arm] = (metric[arm] or 0) + value["value"]
+
+
+def _behavior_summary(rows, observations, unplanned, captures, observed, manifest, schedule):
+    """An export-safe projection. No reviewer strings, observation IDs or private prompts."""
+    frozen = schedule["frozen"]
+    labels = {(r["case"], r["variant"]): r["family"] for r in frozen["slots"]}
+    families = {}
+    for family in sorted(set(labels.values())):
+        cell = dict.fromkeys(("planned", "missing", "attempted", "excluded", "comparable",
+                              "gain", "regression", "stable_pass", "persistent_failure", "violations"), 0)
+        for arm in manifest["arms"]:
+            cell[arm] = dict(primary=0, delivered=0, unknown=0)
+        cell["metrics"] = {k: dict(pairs=0, baseline=None, treatment=None) for k in _METRICS}
+        families[family] = cell
+
+    # A lost final observation cannot erase a session start or qualify an extra attempt.
+    recorded = {r.get("observation_id") for r in observations if r.get("attempted", True) is not False}
+    planned = {_trial_key(p) for p in manifest["planned"]}
+    starts = defaultdict(Counter)
+    extra = len(unplanned)
+    unmatched = schedule["ledger"].keys() - {r.get("observation_id") for r in observations}
+    for oid, capture in captures.items():
+        if oid in recorded or not isinstance(capture, dict) or not capture.get("session"):
+            continue
+        unmatched.discard(oid)
+        pins, arm = capture.get("pins"), capture.get("arm")
+        if (isinstance(pins, dict) and _trial_key(pins) in planned
+                and arm in ("baseline", "treatment")):
+            starts[_trial_key(pins)][arm] += 1
+        else:
+            extra += 1
+    # A reviewer entry with neither an observation nor a start cannot be reconciled.
+    extra += len(unmatched)
+
+    gains = Counter()
+    for row in rows:
+        pins = row["pins"]
+        cell = families[labels[pins["case"], pins["variant"]]]
+        cell["planned"] += 1
+        partial = starts.get(_trial_key(pins), {})
+        attempted = bool(partial)
+        pair = {}
+        for name, arm in row["arms"].items():
+            cell[name]["unknown"] += partial.get(name, 0)
+            for entry in arm["entries"]:
+                receipt = entry["observation"]
+                cell["violations"] += len(receipt.get("violations", []))
+                if receipt.get("attempted", True) is False:
+                    continue
+                attempted = True
+                oid = receipt.get("observation_id")
+                capture = captures.get(oid)
+                if oid in observed:
+                    ledger = schedule["ledger"][oid]
+                    cell[name]["primary"] += int(ledger["primary"] == pins["skill"])
+                    cell[name]["delivered"] += int(ledger["delivered"])
+                    pair[name] = capture.get("metrics")
+                else:
+                    cell[name]["unknown"] += 1
+        if not attempted:
+            cell["missing"] += 1
+            continue
+        cell["attempted"] += 1
+        outcome = "excluded" if partial else row["outcome"]
+        cell[outcome] += 1
+        if outcome != "excluded":
+            cell["comparable"] += 1
+            gains[pins["repeat"]] += int(outcome == "gain") - int(outcome == "regression")
+            _measured(cell["metrics"], pair)
+
+    violations = sum(len(r.get("violations", [])) for r in observations)
+    reason = None
+    if manifest["synthetic"]:
+        status = "synthetic"
+    elif not _authorized(schedule) or not any(c["attempted"] for c in families.values()):
+        status = "unrun"
+    elif violations or extra or any(c["comparable"] != c["planned"] for c in families.values()):
+        status = "inconclusive"
+    elif all(gains[i] >= frozen["minimum_net_gains"] for i in range(frozen["repeats"])):
+        status = "met"
+    else:
+        status, reason = "inconclusive", "below_threshold"
+    first = manifest["planned"][0]
+    cohort = dict(mode=frozen["mode"], policy=digest(first["access"]), origin=digest(frozen["origin"]),
+                  host=digest([first["host"], frozen["build"]]),
+                  model=digest([first["model"], frozen["model_build"]]))
+    return dict(schema="panda.behavior.report/v1", cohort=cohort, status=status, reason=reason,
+                schedule_sha256=schedule["frozen_sha256"], families=families,
+                unplanned=extra, violation_count=violations)
 
 
 def defects(keys, findings):

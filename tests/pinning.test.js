@@ -39,6 +39,7 @@ const create = ['install', '--skill', 'panda-plan', '--write-lock'];
 
 test('canonical project lock previews a complete selection, including retained members', (t) => {
   pinnedGuidance(t);
+  pinnedMembership(t);
   const a = project(t, '.agents/skills'),
     b = project(t, '.claude/skills');
   a.run(['install', '--skill', 'panda-logo']);
@@ -417,6 +418,46 @@ test('a backup follows alternate casing only for the same directory', (t) => {
   assert.deepEqual(tree(cwd), saved);
 });
 
+function pinnedMembership(t) {
+  const { run, cwd, file } = project(t, '.agents/skills');
+  const required = [
+    'lead', 'brainstorm', 'requirements', 'impact', 'spec', 'plan',
+    'git', 'test', 'execute', 'craft', 'review', 'release',
+  ];
+  run(['install', '--write-lock', ...required.flatMap(name => ['--skill', 'panda-' + name])]);
+  function inspect(codes) {
+    const before = tree(cwd);
+    const status = codes.length ? 1 : 0;
+    const report = JSON.parse(run(['doctor', '--adlc', '--json'], status));
+    const text = run(['doctor', '--adlc'], status);
+    assert.deepEqual(report.diagnostics.map(d => d.code), codes);
+    for (const code of codes) assert.ok(text.includes(code));
+    assert.ok(report.data.gates.every(g => !g.blocked));
+    const conditions = report.data.gates.flatMap(g => g.conditional);
+    assert.equal(conditions.length, 7);
+    assert.ok(conditions.every(c => c.status === 'pending'));
+    assert.match(text, /No approval/);
+    assert.doesNotMatch(text, /--repin/);
+    assert.deepEqual(tree(cwd), before);
+  }
+  inspect([]);
+  const config = path.join(cwd, '.panda/config.json');
+  fs.writeFileSync(config, '{}');
+  inspect(['PROJECT_CONFIG']);
+  fs.unlinkSync(config);
+  run(['update', '--profile', 'full', '--repin']);
+  inspect([]);
+  const before = tree(cwd);
+  assert.doesNotMatch(run(['suggest', 'performance']), /--repin/);
+  assert.deepEqual(tree(cwd), before);
+  fs.writeFileSync(config, JSON.stringify({
+    schema_version: 1, profile: 'full', commands: { verify: '$verify-unavailable' },
+  }));
+  inspect(['VERIFIER_MISSING']);
+  fs.writeFileSync(file, '{}');
+  inspect(['PROJECT_LOCK', 'VERIFIER_MISSING']);
+}
+
 function pinnedGuidance(t) {
   const {run, cwd, file, state, dest} = project(t);
   run(['install', '--profile', 'core', '--write-lock']);
@@ -427,14 +468,17 @@ function pinnedGuidance(t) {
     const {data} = JSON.parse(run([...args, '--json'], exit));
     const remedy = data.remedy ?? data.candidates[0].remedy;
     assert.ok(remedy.includes(action), remedy);
+    assert.match(remedy, /replacement team lock/);
     assert.ok(run(args, exit).includes(action));
     assert.equal(JSON.parse(run([...preview, '--dry-run'])).lock.action, 'replace');
     assert.deepEqual(tree(cwd), before);
   }
   const config = path.join(cwd, '.panda/config.json');
   fs.writeFileSync(config, JSON.stringify({schema_version: 1, profile: 'core', adr_dir: '.panda'}));
+  const conflict = tree(cwd);
   assert.doesNotMatch(run(['suggest', 'performance']), /--dry-run/);
   assert.doesNotMatch(run(['doctor', '--adlc'], 1), /--dry-run/);
+  assert.deepEqual(tree(cwd), conflict);
   fs.unlinkSync(config);
   const old = JSON.parse(fs.readFileSync(state));
   const name = Object.keys(old.skills)[0];

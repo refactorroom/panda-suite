@@ -31,12 +31,12 @@ Only for container, infrastructure or CI authoring or requested upgrades read [o
 
 ## Authorization
 
-An explicit setup request authorizes reversible edits inside the target
-project: generated or adapted source, dependency installation into the project,
-agent instruction files, `.gitignore`, example environment files, and local
-verification. It does not authorize commits, pushes, deployment, global tool
-installation, changes to user/global host configuration, real credentials,
-paid or external services, deleting user files, or rewriting the Git index.
+Explicit setup permits reversible local source, dependencies, instructions,
+ignores, example environments and verification. Active full PANDA-ADLC requires
+Gate 2 before edits. Separately authorize commits, pushes, deployment, global
+tools or user config, real credentials, paid or external services, deletions,
+index rewrites and other destructive actions.
+
 Ask only for an unresolved consequential choice or an action outside this scope,
 and continue independent work meanwhile.
 
