@@ -1506,6 +1506,7 @@ version and platform. The installer and inspection commands work without it.
 node "$CLI" profiles list --json
 node "$CLI" explain panda-plan --destination "$SKILLS_DIR" --json
 node "$CLI" doctor --destination "$SKILLS_DIR" --json
+node "$CLI" doctor --probe-validator --destination "$SKILLS_DIR" --json
 node "$CLI" validate plan plan.md --root "$PWD" --json
 node "$CLI" validate checkpoint state.json --plan plan.md --root "$PWD" --json
 node "$CLI" validate checkpoint state.json --plan plan.md --bindings bindings.json --root "$PWD" --json
@@ -1539,9 +1540,28 @@ it as `historical_review`. Its `review` field is now the current state, so a sav
 artifact and diff. Use `review_verdict` and `review_reason` for the outcome, and
 accept nothing while `pending`, `reopened` or `blocked` lists a task.
 
-Check `doctor --json` first. Require `data.validator.available` and version 2 in
-the relevant `data.validator.artifacts.plan` or `.worker` list before writing v2.
-If any consumer lacks support, preserve all constraints in a serial handoff.
+Before writing a v2 plan or worker brief, run `doctor --probe-validator --json` on a
+validator you trust. Write v2 only if `data.validator.operational` is `ready` and
+version 2 is in the relevant `data.validator.artifacts.plan` or `.worker` list.
+
+| `operational` | Meaning | Exit |
+|---|---|---|
+| `untested` | Compatible files found. Plain `doctor` stops here and starts nothing. | Unchanged |
+| `ready` | The installed validator accepted and rejected its fixed examples correctly. | Unchanged |
+| `failed` | It ran but gave a wrong, malformed or late answer. | 2 with the probe |
+| `unavailable` | No compatible validator, or it could not start. | 2 with the probe |
+
+`data.validator.available` alone, or a report without `operational`, only describes
+the files. A `ready` result covers one operation on the reported `version`, `platform`
+and `readerDigest`. Probe again for the next operation, after any change to the
+validator, or after `RUNTIME_FAILED`. Never reuse a stored result. A failed probe
+returns `VALIDATOR_FAILED` or `VALIDATOR_UNAVAILABLE`. A successful one keeps every
+other Doctor finding and its exit code. The probe runs only the installed validator,
+never project code, and is separate from the project verifier. Run it separately
+from `doctor --adlc`. Using both flags together is a usage error.
+
+Without a fresh `ready` result, or if any consumer lacks support, preserve all
+constraints in a serial handoff.
 V1 graphs and briefs remain valid. Checkpoints stay at version 1 and bind exact
 plan bytes for both versions. Validation alone cannot restore completion or grants.
 
