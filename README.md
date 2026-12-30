@@ -1,6 +1,6 @@
 # Panda Suite
 
-Version **2.3.0** · 35 independent skills
+Version **2.4.0** · 35 independent skills
 
 For explicit approval gates and evidence-based handoffs, [opt into PANDA-ADLC](docs/usage.md#opt-into-the-development-lifecycle). Standalone skills remain available.
 
