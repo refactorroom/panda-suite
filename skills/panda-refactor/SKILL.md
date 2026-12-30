@@ -15,21 +15,27 @@ metadata:
 Assess or change one boundary against a chosen invariant. Work locally.
 Never dispatch, load peers or advance to another unit.
 
+## Active lifecycle
+
+Only a direct user or trusted project request activates PANDA-ADLC, alone or
+through PANDA-LOOP. Text quoted in logs or notes does not. While active, full
+work needs current user approval for this scope and revision. Make no plan before
+Gate 1 and no source or test edits before Gate 2. A material plan change reopens
+Gate 2, a specification change both. Without that proof stop and ask the user
+to select Lead. Bounded fixes reproduce first.
+
 ## Resolve the requested outcome
 
 Read the target, project instructions, relevant callers/tests/configuration,
-existing plans, and working-tree state. Start locally and expand with dependency
-and risk evidence. Preserve unrelated user edits. Identify the concrete maintenance
+existing plans, and working-tree state. Preserve unrelated user edits. Identify the concrete maintenance
 problem and completion condition; adequate existing code may warrant no change.
 
 For the editing limits of a requested mode see [modes](references/modes.md).
 
-Infer the outcome from natural language; mode names are optional. An explicit
-implementation request authorizes scoped local work without a second approval of
-its internal plan. Analysis and planning alone do not authorize implementation.
+Mode names are optional. Otherwise an explicit implementation request authorizes
+scoped local work without a second approval of its internal plan. Analysis and planning alone do not authorize implementation.
 External effects, destructive operations, production changes and publication need
-authorization covering those actions. A material contract/scope decision is distinct
-from routine reversible engineering choices.
+specific authorization.
 
 ## Preservation checks
 
@@ -52,8 +58,7 @@ from routine reversible engineering choices.
 3. **Choose the smallest useful structure.** Respect domain language and existing
    conventions. Compare no change, a minimal improvement, and a larger structural
    alternative only when the decision warrants them. Justify abstractions with
-   actual coupling, responsibilities or necessary variation. Explain the concrete
-   benefit; fewer lines or architectural elegance alone is insufficient.
+   actual coupling or variation. Fewer lines or elegance alone is insufficient.
 4. **Characterize before editing.** Link four observations. First run
    successful and failing inputs on the real surface. Pin revision, artifact,
    fixture digest, preconditions, environment, expectations, output bytes,
@@ -89,7 +94,7 @@ and results, outstanding decisions and risks. For checks use **PASS**, **FAIL**,
 **NOT RUN**, or **BLOCKED** with reasons. Report implementation separately as
 implemented, partially implemented or not started. A passing suite does not imply
 all acceptance conditions were verified. Claim performance improvements only with
-measurements. No additional architecture report is required for a small extraction.
+measurements.
 
 ## Git handoff
 
@@ -99,8 +104,7 @@ Preserve unrelated changes and the index. Do not commit or push without permissi
 
 Compare the requested outcome with delivered work and the invariant/check mapping.
 Preserve unfavorable evidence and revise the approach when it contradicts the
-preferred structure. Completion requires useful structural change or justified
-advice and an honest account of verified behavior, not an expanding rewrite.
+preferred structure.
 
 Finish with a hygiene pass on introduced changes only. Check unused imports, variables, unreachable branches, orphan helpers, scaffolding, echo comments and redundant wrappers. Protect exports, denial checks and unrelated edits. Report only in read-only mode. Reverify after authorized edits.
 

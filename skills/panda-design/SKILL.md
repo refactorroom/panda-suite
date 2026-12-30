@@ -14,7 +14,7 @@ metadata:
 
 Identify user, task, scope and evidence via the [mode guide](references/workflows/routing/README.md). Modes grant no authority. Discovery, planning, audit and validation stay read-only.
 
-Work directly. Never start a protocol or coordinator. Under active PANDA-ADLC send Craft revision-bound rendered evidence and gaps for Phase 4. Under PANDA-LOOP return attempt IDs, observations and blockers to the current owner. Preserve gates and permissions.
+Never start a protocol or coordinator. Under active PANDA-ADLC make no full-work source or test edits without user approval of Gates 1 and 2 for this scope and revision. If missing, stop and ask the user to select Lead. In Phase 4 send Craft revision-bound rendered evidence and gaps. Under PANDA-LOOP return attempt IDs, observations and blockers to the current owner.
 
 ## Discover and freeze
 
@@ -24,9 +24,9 @@ Prefer caller or package .panda-suite/design/contract.json over examples. Flag r
 
 ## Load selectively
 
-- Match validated IDs under [languages](references/languages/) and [foundations](references/foundations/README.md). Justify style independently of kits. Check hierarchy, alignment, spacing, density, type and decoration with real content.
+- Match validated IDs under [languages](references/languages/) and [foundations](references/foundations/README.md). Check hierarchy, alignment, spacing, density, type and decoration with real content.
 - Use [flows](references/workflows/ux/README.md) and the matching [pattern](references/patterns/index.json). Plan completion and recovery before layout. Preserve behavior, permissions and APIs.
-- Review any rendered HTML through native semantics, keyboard, narrow and wide captures and accessibility trees. Choose [form](references/components/form.md) or [table](references/components/table.md) as applicable.
+- Review any rendered HTML through native semantics, keyboard, narrow and wide captures and accessibility trees. Choose [form](references/components/form.md) or [table](references/components/table.md).
 - Only for [React](references/adapters/react/README.md) load detected [Next.js](references/adapters/next/README.md), [Vite](references/adapters/vite/README.md), [shadcn/ui](references/adapters/shadcn/README.md) or [MUI](references/adapters/mui/README.md) guidance. Otherwise use project primitives.
 - For [migration](references/workflows/migration/README.md) verify parity. See [examples](references/workflows/examples/README.md) for invocations.
 
@@ -40,4 +40,4 @@ node scripts/harness.mjs resolve --contract "$CONTRACT"
 node scripts/harness.mjs evaluate --contract "$CONTRACT" --evidence "$EVIDENCE"
 ```
 
-Report scope, selected language, adapter, decisions, changed paths, checks and exits, score, findings, remaining risks and repair count. Separate fixture evidence, live automation and human review. Missing evidence is unverified. Do not certify a workflow from isolated components.
+Report scope, language, adapter, decisions, changed paths, checks and exits, score, findings, risks and repair count. Separate fixture evidence, live automation and human review. Missing evidence is unverified.

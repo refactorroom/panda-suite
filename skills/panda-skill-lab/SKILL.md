@@ -33,8 +33,7 @@ project harness checks. Neither is required for a manual comparison.
    it matters, and observable success criteria. Separate a hypothesized failure
    from one actually seen. Check overlap with existing capabilities.
    Inspect current instructions as well as historical failures: a recorded defect
-   may already have a correction. Prefer evaluating that correction over adding
-   another restatement. Match idea exploration, evaluation, and artifact creation
+   may already have a correction to evaluate first. Match idea exploration, evaluation, and artifact creation
    to the user's requested outcome.
 2. **Define the contract.** Specify name, capability/trigger description,
    non-triggers, inputs, workflow, outputs, permission boundaries, and evaluation
@@ -47,6 +46,9 @@ project harness checks. Neither is required for a manual comparison.
    attribution and scope. Avoid repeating global rules, adding a runtime, or
    assuming programmatic skill invocation. Skill creation requests authorize the
    scoped artifact; review/evaluation requests do not automatically authorize edits.
+   Under active PANDA-ADLC make no full-work source or test edits without user approval
+   of Gates 1 and 2 for this scope and revision. If missing, stop and ask the user to
+   select Lead.
 4. **Create blind cases.** Include normal use, missing information, conflicting
    evidence, ambiguity, tool failure, wrong initial assumptions, authorization,
    and out-of-scope pressure where relevant. Include a case where this skill
@@ -77,12 +79,11 @@ project harness checks. Neither is required for a manual comparison.
 
 Deliver purpose, target failure mode, contract, implementation changes if
 authorized, scenarios, actual baseline/skill results, comparative analysis,
-remaining weaknesses, and smallest justified next improvements. Clearly mark
+remaining weaknesses, and smallest justified next improvements. Mark
 unrun evaluations and unavailable measurements. Publishing, installation into
 global configuration, external data sharing, or production actions require
-authorization covering those actions. This skill needs no Panda Lead or custom
-state service. Optionally consult `buddhist-method` at a specific uncertainty or
-repeated-failure decision, without adding it to every evaluation stage.
+authorization covering those actions. Optionally consult `buddhist-method` at a
+specific uncertainty.
 
 ## Success discipline
 

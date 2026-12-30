@@ -13,8 +13,7 @@ metadata:
 # Panda Simplify
 
 Recommend the smallest design that satisfies real requirements. Fewer lines alone
-are not evidence of improvement. Default to analysis; edit only when requested. Performance and memory profiling
-with measured optimization diffs belongs with the performance workflow; simpler
+are not evidence of improvement. Default to analysis; edit only when requested. Simpler
 structure alone does not establish lower runtime cost.
 
 ## Evidence and ranking
@@ -35,6 +34,10 @@ With edit authority remove dead branches, unjustified one-caller wrappers,
 speculative shims and narrative comments. Preserve supported adapters and
 unrelated hunks. Encode invariants in types, assertions or tests. Verify again.
 
+Under active PANDA-ADLC make no full-work source or test edits without user approval
+of Gates 1 and 2 for this scope and revision. If missing, stop and ask the user to
+select Lead.
+
 Stop after reporting findings. For an explicitly selected panda-examine handoff,
 pass only the user-chosen candidate and its evidence, constraints and checks.
 Never start another skill or infer edit authority.
@@ -43,9 +46,8 @@ Never start another skill or infer edit authority.
 
 When available and relevant, consult `buddhist-method` for **Majjhimā Paṭipadā**
 (appropriate complexity), **Pahāna** (cause removal), or **Anāgataṃsa-ñāṇa**
-(bounded foresight). Use its original instructions rather than copying the whole
-method here. If unavailable, this workflow remains usable: base the recommendation
-on demonstrated requirements and evidence.
+(bounded foresight). If unavailable, use demonstrated requirements
+and evidence.
 
 Output the complexity assessment, unnecessary elements and their costs, proposed
 simplification, preserved invariants, trade-offs, regression risks, and verification

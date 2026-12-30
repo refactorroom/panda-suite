@@ -14,7 +14,7 @@ metadata:
 
 Turn existing software into an understandable mental model, grounded in inspected
 source. Teach the learner how to investigate the next component independently.
-This skill works alone, without Panda Lead, a runtime or required peer skills.
+This skill works alone.
 
 ## Choose the learning target
 
@@ -83,9 +83,11 @@ evidence while following applicable host and project instructions. Omit secret
 values. An observed bug may be explained without fixing it. An explicit switch to
 implementation authorizes only that scoped work; do not silently start refactoring.
 
+Under active PANDA-ADLC make no full-work source or test edits without user approval
+of Gates 1 and 2 for this scope and revision. If missing, stop and ask the user to
+select Lead.
+
 Deliver the explanation at the requested depth, navigable source references and
-material evidence/access limits. No saved document or quiz is mandatory. A direct
-answer is complete when the scoped mechanism is explained and supported. A guided
-turn is complete at its checkpoint; learner understanding remains unassessed until
-their response provides evidence. Report unrun checks honestly. The goal is for
-the learner to locate the implementation, explain its flow and investigate further.
+material evidence/access limits. A direct answer is complete
+when the mechanism is explained and supported. A guided turn ends at its checkpoint. Learner understanding remains unassessed until
+their response provides evidence. Report unrun checks honestly.

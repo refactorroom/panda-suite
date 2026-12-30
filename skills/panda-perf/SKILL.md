@@ -14,9 +14,7 @@ metadata:
 
 Find the limiting work and propose the smallest behavior-preserving optimization.
 Static complexity analysis identifies candidates; measured runtime impact needs a
-representative workload. Use ordinary review for general diff defects, debugging
-for an unexplained functional failure, and simplification for unnecessary structure.
-A short code explanation does not need profiling.
+representative workload.
 
 ## Inputs and authorization
 
@@ -31,6 +29,10 @@ changes; a request for a diff can be satisfied with a proposed patch without
 applying it. Distinguish proposed from applied changes. Production profiling,
 load tests, dependency installation, database/index changes, external workloads,
 and collection/sharing of sensitive traces require authorization covering them.
+
+Under active PANDA-ADLC make no full-work source or test edits without user approval
+of Gates 1 and 2 for this scope and revision. If missing, stop and ask the user to
+select Lead.
 
 ## Workflow
 

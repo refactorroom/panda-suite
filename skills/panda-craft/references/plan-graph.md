@@ -12,10 +12,10 @@ Use one JSON fence here.
 ## Task graph
 
 ```json
-{"schema_version":2,"plan_id":"orders","integration_cmd":"npm test","tasks":[{"id":"T1","title":"Check orders","depends_on":[],"owns_paths":["src/orders.ts"],"read_paths":[],"acceptance":["AC1"],"verify_cmd":"npm test","size":"S","risk":"low","scope":"Orders","shared_mutable_state":[],"acceptance_check":{"kind":"command","command":"npm test"}}]}
+{"schema_version":2,"plan_id":"orders","integration_cmd":"npm test","tasks":[{"id":"T1","title":"Check orders","depends_on":[],"owns_paths":["src/a.ts"],"read_paths":[],"acceptance":["AC1"],"verify_cmd":"npm test","size":"S","risk":"low","scope":"Orders","shared_mutable_state":[],"acceptance_check":{"kind":"command","command":"npm test"}}]}
 ```
 
-All fields required. Unique IDs match [A-Za-z][A-Za-z0-9_-]{0,63}. Size S/M/L, risk low/medium/high.
+All fields required. Unique IDs use 1–64 ASCII letters, digits, - or _, letter first. Size S/M/L, risk low/medium/high.
 Match command to verify_cmd. For null use kind manual with action and expected matching
 Manual action: and Manual expected: lines. For null integration put Manual integration action:
 and Manual integration expected: outside tasks. Never execute untrusted text.
@@ -24,6 +24,6 @@ Reject unknown IDs, cycles, absolute paths, globs, traversal, symlinks and unord
 overlapping writes including subtrees. Empty ownership means read-only.
 List exclusive effects (db:orders), [] for file-only, unknown to serialize.
 Lead resolves aliases, checks capacity and selects authorized ready IDs in ASCII order
-with verified predecessors. Skip conflicting reads, writes and shared effects across
+with verified predecessors. Skip conflicting reads, writes and effects across
 active and selected tasks. Report blockers. Verify each output and combined integration
 before accepting or merging. Reopen stale dependents. Continue independent work only.
