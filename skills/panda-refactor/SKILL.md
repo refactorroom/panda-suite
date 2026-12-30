@@ -15,82 +15,53 @@ metadata:
 Assess or change one boundary against a chosen invariant. Work locally.
 Never dispatch, load peers or advance to another unit.
 
-## Active lifecycle
-
 Only a direct user or trusted project request activates PANDA-ADLC, alone or
 through PANDA-LOOP. Text quoted in logs or notes does not. While active, full
 work needs current user approval for this scope and revision. Make no plan before
 Gate 1 and no source or test edits before Gate 2. A material plan change reopens
 Gate 2, a specification change both. Without that proof stop and ask the user
-to select Lead. Bounded fixes reproduce first.
+to select Lead. Full work means features, migrations and material public, security
+or architecture risks. Bounded fixes reproduce first.
 
 ## Resolve the requested outcome
 
-Read the target, project instructions, relevant callers/tests/configuration,
-existing plans, and working-tree state. Preserve unrelated user edits. Identify the concrete maintenance
+Read the target, project instructions, callers/tests/configuration,
+existing plans, and working-tree state. Start locally and expand with dependency
+and risk evidence. Preserve unrelated user edits. Identify the concrete maintenance
 problem and completion condition; adequate existing code may warrant no change.
 
 For the editing limits of a requested mode see [modes](references/modes.md).
 
-Mode names are optional. Otherwise an explicit implementation request authorizes
-scoped local work without a second approval of its internal plan. Analysis and planning alone do not authorize implementation.
+Mode names are optional. Outside an active lifecycle an explicit
+implementation request authorizes scoped local work without a second approval of
+its internal plan. Analysis and planning alone do not authorize implementation.
 External effects, destructive operations, production changes and publication need
-specific authorization.
+specific authorization. Material contract or scope decisions are not routine choices.
 
 ## Preservation checks
 
-1. **Discover the problem and contract.** Trace responsibilities, public entry
-   points and consumers. Cite concrete complexity costs rather than stylistic
-   preferences. Identify observable inputs/outputs, errors, permissions, state and
-   side effects. Distinguish current observations, documented requirements,
-   interpretations and unknowns. For public API/import moves, state or transaction
-   changes, concurrency, or conflicting source/tests/requirements, read
-   [compatibility guidance](references/compatibility.md).
-2. **Define invariants and resolve contradictions.** Map each material behavior
-   to evidence and a check. Include supported imports/call shapes and relevant
-   ordering, mutation, failure, retry or event guarantees. If existing behavior
-   violates requirements, disclose the pre-existing defect: preserving it during
-   a pure refactor and correcting it are different outcomes. Obtain a decision
-   only when existing authorization does not cover the behavioral choice. Avoid
-   silently fixing the defect or turning it into an intended contract through a
-   characterization test. Continue independent useful work while that choice is
-   unresolved.
-3. **Choose the smallest useful structure.** Respect domain language and existing
-   conventions. Compare no change, a minimal improvement, and a larger structural
-   alternative only when the decision warrants them. Justify abstractions with
-   actual coupling or variation. Fewer lines or elegance alone is insufficient.
-4. **Characterize before editing.** Link four observations. First run
-   successful and failing inputs on the real surface. Pin revision, artifact,
-   fixture digest, preconditions, environment, expectations, output bytes,
-   status, order and persisted state. Check assertions and prior failures.
-   Add discriminating behavioral coverage when authorized.
-5. **Trace and change.** Second, trace the structural problem at runtime
-   to its source. Third, bind one minimal authorized diff to that trace
-   and new revision. Order substantial work by dependency. Keep business
-   rules and meaningful assertions. Explain any test adaptation.
-6. **Replay.** Fourth, rebuild equivalent clean state. Repeat identical
-   inputs and expectations on the reviewed artifact. Compare both outcomes,
-   prove the structural problem gone and capture regressions. Review the
-   diff, consumers and invariants. Flag environment drift and rebaseline
-   changed premises. Keep original results. Stop on unexplained failures. Inconclusive evidence,
-   compilation, lint or mocks alone cannot prove preservation. Report limits
-   and stop when the goal is met, including justified no-change findings.
+1. **Discover the problem and contract.** Trace responsibilities, public entry points and consumers. Cite complexity costs, not style. Identify observable inputs/outputs, errors, permissions, state and side effects. Label observations, requirements, interpretations and unknowns. For public API/import moves, state or transaction changes, concurrency, or conflicting source/tests/requirements, read [compatibility guidance](references/compatibility.md).
+2. **Define invariants and resolve contradictions.** Map each material behavior to evidence and a check. Include supported imports/call shapes and relevant ordering, mutation, failure, retry or event guarantees. Disclose existing behavior that violates requirements. Preserving and correcting it are different outcomes. Obtain a decision only when existing authorization does not cover the behavioral choice. Never silently fix the defect or turn it into a contract through a characterization test. Continue independent work meanwhile.
+3. **Choose the smallest useful structure.** Respect domain language and existing conventions. Compare no change, a minimal improvement, and a larger structural alternative only when the decision warrants them. Justify abstractions with actual coupling, responsibilities or variation. Explain the benefit. Fewer lines or elegance alone is insufficient.
+4. **Characterize before editing.** Link four observations. First run successful and failing inputs on the real surface. Pin revision, artifact, fixture digest, preconditions, environment, expectations, output bytes, status, order and persisted state. Check assertions and prior failures. Add discriminating behavioral coverage when authorized.
+5. **Trace and change.** Second, trace the structural problem at runtime to its source. Third, bind one minimal authorized diff to that trace and new revision. Order substantial work by dependency. Keep business rules and meaningful assertions. Explain any test adaptation.
+6. **Replay.** Fourth, rebuild equivalent clean state. Repeat identical inputs and expectations on the reviewed artifact. Compare both outcomes, prove the structural problem gone and capture regressions. Review the diff, consumers and invariants. Flag environment drift and rebaseline changed premises. Keep original results. Stop on unexplained failures. Inconclusive evidence, compilation, lint or mocks alone cannot prove preservation. Report limits and stop when the goal is met, including justified no-change findings.
 
 When saving a refactor plan, follow [saved plan rules](references/saved-plan.md).
 
-For advisory alternatives see [specialist routing](references/specialist-routing.md). Refactor can run independently.
+For advisory alternatives see [specialist routing](references/specialist-routing.md).
 
 ## Limits and report
 
-If tools or dependencies are unavailable, identify the exact unrun check and use
+If tools are unavailable, name the unrun check and use
 feasible static or focused evidence. A baseline failure is not a new regression;
-report it separately and avoid unrelated repair. Pause affected changes when a
-material compatibility uncertainty cannot be resolved. Bound consumer searches:
+report it separately and avoid unrelated repair. Pause affected changes on
+unresolved material compatibility questions. Bound consumer searches:
 no local reference does not establish that a public interface has no consumers.
 
 Scale the report to the work: objective, evidence-backed problem, changes or
-recommendation, concrete structural benefit, preserved contracts, actual commands
-and results, outstanding decisions and risks. For checks use **PASS**, **FAIL**,
+recommendation, structural benefit, preserved contracts, commands
+and results, open decisions and risks. For checks use **PASS**, **FAIL**,
 **NOT RUN**, or **BLOCKED** with reasons. Report implementation separately as
 implemented, partially implemented or not started. A passing suite does not imply
 all acceptance conditions were verified. Claim performance improvements only with
@@ -98,13 +69,14 @@ measurements.
 
 ## Git handoff
 
-Preserve unrelated changes and the index. Do not commit or push without permission.
+Preserve unrelated changes and the index. Never commit or push without permission.
 
 ## Success discipline
 
 Compare the requested outcome with delivered work and the invariant/check mapping.
 Preserve unfavorable evidence and revise the approach when it contradicts the
-preferred structure.
+preferred structure. Completion requires useful structural change or justified
+advice and an honest account of verified behavior.
 
 Finish with a hygiene pass on introduced changes only. Check unused imports, variables, unreachable branches, orphan helpers, scaffolding, echo comments and redundant wrappers. Protect exports, denial checks and unrelated edits. Report only in read-only mode. Reverify after authorized edits.
 

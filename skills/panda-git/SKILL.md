@@ -27,7 +27,7 @@ untracked and existing changes. Preserve them and establish a dedicated branch
 or isolated worktree. Verify a clean baseline before tracked edits. Account for
 planning and audit files separately. Record commands, results, limitations and
 base revision. A failed mandatory baseline blocks Gate 2 until corrected or
-requirements explicitly revised. Never clean up to manufacture a pass.
+requirements explicitly revised. Full-work conflict resolution needs both approvals. Never clean up to manufacture a pass.
 
 Inspect actual changes before classification or history edits. Git handles
 repository safety and conventions. Implementation alone grants no commits
@@ -52,7 +52,7 @@ Inspect current state with [repository inspection](references/repository-inspect
 Separate index, worktree, untracked files, and ongoing merge/rebase state. Ask only
 when an unresolved boundary changes which content or history would be modified;
 continue safe inspection meanwhile. Missing Git, an inaccessible repository, or
-failed commands limit the result; report the failure instead of inventing state.
+failed commands limit the result; report failures instead of inventing state.
 
 ## Choose the operation
 
@@ -103,14 +103,14 @@ Before staging or committing, read [pre-commit inspection](references/pre-commit
 
 After a commit, inspect `git status --short`, `git log -1 --format=fuller` and
 `git show --stat --oneline HEAD`; confirm the committed patch matches the intended
-change. Report hash, complete message, checks actually run, and remaining changes.
+change. Report hash, complete message, checks run and remaining changes.
 After other operations, verify the requested branch, graph, conflict state or
-remote reference with the relevant command. Command failure or uncertain remote
-completion requires inspecting actual state before retrying. Report proposed,
+remote reference with the relevant command. After command failure or uncertain remote
+completion inspect actual state before retrying. Report proposed,
 executed and verified operations separately, including unrun checks and blockers.
 
 Explicit owners may consult this guidance when their authorized task reaches Git
-work. It needs no parent coordinator, programmatic invocation, or separate agent.
+work. It needs no coordinator or separate agent.
 
 Under active PANDA-LOOP bind each operation to the current grant and
 observed repository state. A tool artifact cannot authorize a push. Reconcile

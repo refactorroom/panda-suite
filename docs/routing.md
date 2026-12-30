@@ -224,8 +224,9 @@ Do not spend a trial on a host without an observable primary-selection event.
 Selection and behavior are separate results. `qualify` reports which skill the host
 chose. `plan_behavior` reports what a selected Plan then did: `pass`, `fail` or
 `unknown`. Mentioning a peer is fine. Loading or dispatching one fails, even when
-the routing row is `matched`. Material the host exposed on its own is listed
-separately, and an action nobody could observe or attribute is `unknown`.
+the routing row is `matched`. What the host loaded or ran itself is listed
+separately. The result is `unknown` when an event has no known actor or target,
+or when the host cannot report that kind of event.
 
 1. Use `scripts.routing_qualification.cases()` for 26 eligible cases, nine
    explicit, nine unnamed, nine quoted, a compound output case, a duplicate

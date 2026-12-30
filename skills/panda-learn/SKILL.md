@@ -19,12 +19,11 @@ This skill works alone.
 ## Choose the learning target
 
 Use the supplied repository, directory, file, symbol, snippet or accessible URL,
-the question, desired depth and relevant learner background. Inspect available
-context before asking questions. Resolve multiple plausible targets when choosing
+the question, desired depth and relevant learner background. Inspect context before asking. Resolve multiple plausible targets when choosing
 one would change the answer. An inaccessible path is a limitation, not inspected
 evidence; distinguish supplied examples from that target.
 
-Infer the approach from the request; mode names and a depth selector are optional.
+Infer the approach. Mode names and depth are optional.
 
 | Request | Approach |
 | --- | --- |
@@ -83,11 +82,11 @@ evidence while following applicable host and project instructions. Omit secret
 values. An observed bug may be explained without fixing it. An explicit switch to
 implementation authorizes only that scoped work; do not silently start refactoring.
 
-Under active PANDA-ADLC make no full-work source or test edits without user approval
-of Gates 1 and 2 for this scope and revision. If missing, stop and ask the user to
-select Lead.
+Under active, not quoted, PANDA-ADLC or PANDA-LOOP make no feature, migration or
+high-risk edits without user-approved Gates 1 and 2 for this scope and revision.
+If missing, stop and ask the user to select Lead.
 
 Deliver the explanation at the requested depth, navigable source references and
-material evidence/access limits. A direct answer is complete
+material evidence/access limits. No saved document or quiz is mandatory. A direct answer is complete
 when the mechanism is explained and supported. A guided turn ends at its checkpoint. Learner understanding remains unassessed until
-their response provides evidence. Report unrun checks honestly.
+their response provides evidence. Report unrun checks.

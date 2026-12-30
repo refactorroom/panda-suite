@@ -302,7 +302,7 @@ class Release(unittest.TestCase):
                 cwd=app, stderr=subprocess.PIPE, env=dict(os.environ, HOME=str(self.work / "home"), PANDA_SUITE_SKIP_UPDATE_CHECK="1"),
             )
 
-        cli("install", "--skill", "panda-plan", "--write-lock")
+        cli("install", "--skill", "panda-impact", "--write-lock")
         lock = read_json(app / ".panda/skills-lock.json")
         record = read_json(self.bundle / RECORD)
         for key in ("version", "inventory_sha256", "commit"):
@@ -310,9 +310,10 @@ class Release(unittest.TestCase):
         # A single byte-identical skill cannot establish package compatibility.
         previous = dict(version="2.2.0", commit="663d84506a6c9f5bc2e14308f46a18588397c373",
                         inventory_sha256="e27558b62f240ddd41f271f5c182b2432f17616a99583dcd3bc351c13bee0f76")
-        plan = json.dumps(lock["skills"]["panda-plan"], sort_keys=True, separators=(",", ":"))
-        self.assertEqual(hashlib.sha256(plan.encode()).hexdigest(),
-                         "7609ca7eee74b0f25a884f71a0a9d8c26ee51ff4ffafb9a4288a6dbffaacc752")
+        # Impact still has its v2.2.0 bytes. Choose another unchanged skill if it is edited.
+        impact = json.dumps(lock["skills"]["panda-impact"], sort_keys=True, separators=(",", ":"))
+        self.assertEqual(hashlib.sha256(impact.encode()).hexdigest(),
+                         "93547a1077ae803b7b9282d6279d47eca4b2cf2c00a71d35e0aad6923e3639c7")
         pin_path = app / ".panda/skills-lock.json"
         project(pin_path, **previous)
         def snapshot():

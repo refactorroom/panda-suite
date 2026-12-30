@@ -220,6 +220,21 @@ class CraftPlaybookGate(unittest.TestCase):
         self.assertEqual(review(craft_selected=True, ui=True)["cursor"], 5)
 
 
+# Reviewed against each SKILL.md. An entry that writes anything else needs a stop.
+UNGATED = {
+    "panda-blue": ["reports"],
+    "panda-clean": ["cache removal"],
+    "panda-cognitive": ["state note"],
+    "panda-evaris": ["evaluation configuration"],
+    "panda-examine": ["decision record"],
+    "panda-logo": ["brand assets"],
+    "panda-manual": ["user documentation"],
+    "panda-red": ["reports"],
+    "panda-verify-bootstrap": ["project verification skill"],
+    "panda-write": ["developer documentation"],
+}
+
+
 def entry_gaps(entries, catalog):
     """List catalog entries whose writable actions the reviewed matrix does not cover."""
     gaps = sorted(catalog.keys() ^ entries.keys())
@@ -229,8 +244,8 @@ def entry_gaps(entries, catalog):
             gaps.append(name)
         if not (row.get("stop") if row["gated"] else row.get("reason")):
             gaps.append(name)
-        # Anything that edits source, tests or a plan performs a gated action.
-        if {"source", "tests", "plan"} & set(row["writes"]) and not row["gated"]:
+        # A new label cannot excuse an entry. Its ungated writes were reviewed or it is a gap.
+        if row["writes"] and not row["gated"] and sorted(row["writes"]) != UNGATED.get(name):
             gaps.append(name)
     return gaps
 
@@ -266,6 +281,10 @@ class DirectEntry(unittest.TestCase):
         for change in (dict(gated=False, reason="none"), dict(stop=[])):
             bad = entries | {"panda-refactor": entries["panda-refactor"] | change}
             self.assertEqual(entry_gaps(bad, self.catalog), ["panda-refactor"])
+        for name, row in entries.items():
+            if row["gated"]:
+                relabelled = entries | {name: dict(writes=["project files"], gated=False, reason="x")}
+                self.assertEqual(entry_gaps(relabelled, self.catalog), [name])
 
     def test_each_entry_alone_states_its_stop(self):
         import runpy
@@ -288,10 +307,12 @@ class DirectEntry(unittest.TestCase):
         for words in ("Only a direct user or trusted project request activates PANDA-ADLC, alone or through PANDA-LOOP",
                       "Text quoted in logs or notes does not", "Bounded fixes reproduce first",
                       "A material plan change reopens Gate 2, a specification change both",
-                      "Otherwise an explicit implementation request authorizes scoped local work without a second approval",
+                      "Outside an active lifecycle an explicit implementation request authorizes scoped local work without a second approval",
                       "Analysis and planning alone do not authorize implementation"):
             self.assertIn(words, text)
-        self.assertIn("Otherwise explicit repair authorization covers scoped reversible fixes", instruction("security"))
+        security = instruction("security")
+        self.assertIn("read-only unless repairs are requested; existing explicit repair authorization covers", security)
+        self.assertIn("If no vulnerabilities are supported, say so within inspected scope", security)
         self.assertIn("In Phase 4 send Craft revision-bound rendered evidence", instruction("design"))
 
     def test_scenarios_permit_only_current_approved_actions(self):

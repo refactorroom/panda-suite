@@ -12,13 +12,11 @@ metadata:
 
 # Panda Setup
 
-Verify working commands, agent instructions and ignores. Leave ordinary features
+Leave ordinary features
 to implementation. For optional project settings, preview `init --project-config
 --dry-run`. Apply only the approved diff. Managed rollback preserves settings.
 
 ## Infer the request
-
-Infer the mode from the request and destination.
 
 - **New project** — Create a minimal app in an empty or absent destination.
 - **Existing project** — Fill gaps. Preserve architecture, dependencies,
@@ -35,42 +33,29 @@ An explicit setup request authorizes reversible edits inside the target
 project: generated or adapted source, dependency installation into the project,
 agent instruction files, `.gitignore`, example environment files, and local
 verification. It does not authorize commits, pushes, deployment, global tool
-installation, changes to user/global host configuration, real credentials,
+installation, user/global host configuration, real credentials,
 paid or external services, deleting user files, or rewriting the Git index.
-Ask only for an unresolved consequential choice or an action outside this scope,
-and continue independent work meanwhile.
+Under active, not quoted, PANDA-ADLC or PANDA-LOOP make no feature, migration or
+high-risk edits without user-approved Gates 1 and 2 for this scope and revision.
+If missing, stop and ask the user to select Lead.
+Ask only for unresolved consequential choices or actions outside this scope.
+Continue independent work.
 
 ## Workflow
 
-1. Inspect instructions and referenced files, manifests, pins, locks, source,
-   scripts, CI, ignores and Git status. Report missing inputs.
-   Follow [discovery and versions](references/discovery-and-versions.md).
-2. Resolve app scope, stack, destination, module name, persistence, identity,
-   integrations, deployment limits, agent hosts and team conventions.
-   Offer two or three choices with a recommendation. State low-impact defaults and proceed.
-3. Follow [stack discovery](references/stack-discovery.md) and matching
-   [stack notes](references/stack-notes.md) per application. Verify runtime
-   support, compatibility, release status and scaffolding against current
-   official docs or package metadata. Explain pin conflicts. Prefer compatible
-   stable releases. No prerelease or existing app upgrade unless requested.
-4. Build the smallest working structure. Honor user architecture, then framework
-   conventions. Add useful files and required services only. Run official generators
-   only in empty destinations or after verifying overwrite behavior.
-5. Reconcile AGENTS.md and selected host files per [agent harness](references/agent-harness.md).
-   Preserve rules. Document real paths and commands. Distinguish installed
-   dependencies, plugins and services from proposals.
-6. Follow [Git ignores](references/gitignore-and-artifacts.md). Preserve rules
-   and trackable examples. Check with Git. Report tracked sensitive or temporary
-   files without touching the index.
-7. Verify [readiness](references/readiness.md) through actual install, build,
-   types, lint, tests and smoke request or page load. Require all applicable
-   checks for readiness.
+1. Inspect instructions and referenced files, manifests, pins, locks, source, scripts, CI, ignores and Git status. Report missing inputs. Follow [discovery and versions](references/discovery-and-versions.md).
+2. Resolve app scope, stack, destination, module name, persistence, identity, integrations, deployment limits, agent hosts and team conventions. Offer two or three choices with a recommendation. State low-impact defaults and proceed.
+3. Follow [stack discovery](references/stack-discovery.md) and matching [stack notes](references/stack-notes.md) per application. Verify runtime support, compatibility, release status and scaffolding against current official docs or package metadata. Explain pin conflicts. Prefer compatible stable releases. No prerelease or existing app upgrade unless requested.
+4. Build the smallest working structure. Honor user architecture, then framework conventions. Add useful files and required services only. Run official generators only in empty destinations or after verifying overwrite behavior.
+5. Reconcile AGENTS.md and selected host files per [agent harness](references/agent-harness.md). Preserve rules. Document real paths and commands. Distinguish installed dependencies, plugins and services from proposals.
+6. Follow [Git ignores](references/gitignore-and-artifacts.md). Preserve rules and trackable examples. Check with Git. Report tracked sensitive or temporary files without touching the index.
+7. Verify [readiness](references/readiness.md) through actual install, build, types, lint, tests and smoke request or page load. Require all applicable checks for readiness.
 
-Inspect before editing. Reruns must preserve customizations without duplicates.
+Reruns must preserve customizations without duplicates.
 On failure stop dependent work, preserve results and give the error and resume
 steps. Give commands for missing tools. Label unverified versions.
 Report changed files, stack choices with current sources, startup commands,
-each check with command and status, gaps and user actions. No peer required.
+each check with command and status, gaps and user actions.
 Offer the [glossary](references/glossary.md) for terminology without creating it.
 
 For Suite bootstrap from a confirmed root, preview `panda-suite init --dry-run`.

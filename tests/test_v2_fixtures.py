@@ -121,8 +121,8 @@ class Readiness(unittest.TestCase):
             text = (repo / f"contracts/{name}.md").read_text()
             words = " ".join(text.split())
             kind = name.split("-")[0]
-            self.assertIn(f"2 only if artifacts.{kind} includes 2 and a fresh doctor --probe-validator "
-                          "on this trusted runtime says validator.operational ready. "
+            self.assertIn("2 only if a fresh doctor --probe-validator on this trusted runtime "
+                          f"says validator.operational ready and artifacts.{kind} includes 2. "
                           "Renew per operation, change or failure.", words.replace("v2 only", "2 only"))
             self.assertRegex(words, "Otherwise hand off all constraints serially|"
                                     "Without ready v2 keep full scope and review status serially")

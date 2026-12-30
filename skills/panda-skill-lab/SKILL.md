@@ -21,20 +21,21 @@ adds demonstrated value.
 
 Use the target task, current skill if any, repository/host constraints, examples,
 and observed failure evidence. Inspect relevant skills and evaluation artifacts
-before designing changes. Missing access or model settings must remain visible.
+before designing changes. Disclose missing access or model settings.
 
 For benchmark design or comparison, use the [benchmark guide](references/benchmark.md)
 and reuse the target skill's cases and grading rules. For a focused review or
 edit, check the affected behavior without requiring a benchmark. Suggest
 `panda-evaris` for requested Evaris experiments and `panda-invaris` for requested
-project harness checks. Neither is required for a manual comparison.
+project harness checks.
 
 1. **Define the problem.** Identify what normal agent behavior gets wrong, why
    it matters, and observable success criteria. Separate a hypothesized failure
    from one actually seen. Check overlap with existing capabilities.
    Inspect current instructions as well as historical failures: a recorded defect
-   may already have a correction to evaluate first. Match idea exploration, evaluation, and artifact creation
-   to the user's requested outcome.
+   may already have a correction. Prefer evaluating that correction over adding
+   another restatement. Match exploration, evaluation or creation
+   to the request.
 2. **Define the contract.** Specify name, capability/trigger description,
    non-triggers, inputs, workflow, outputs, permission boundaries, and evaluation
    criteria. Verify current format against the
@@ -46,9 +47,9 @@ project harness checks. Neither is required for a manual comparison.
    attribution and scope. Avoid repeating global rules, adding a runtime, or
    assuming programmatic skill invocation. Skill creation requests authorize the
    scoped artifact; review/evaluation requests do not automatically authorize edits.
-   Under active PANDA-ADLC make no full-work source or test edits without user approval
-   of Gates 1 and 2 for this scope and revision. If missing, stop and ask the user to
-   select Lead.
+   Under active, not quoted, PANDA-ADLC or PANDA-LOOP make no feature, migration or
+   high-risk edits without user-approved Gates 1 and 2 for this scope and revision.
+   If missing, stop and ask the user to select Lead.
 4. **Create blind cases.** Include normal use, missing information, conflicting
    evidence, ambiguity, tool failure, wrong initial assumptions, authorization,
    and out-of-scope pressure where relevant. Include a case where this skill
@@ -78,12 +79,12 @@ project harness checks. Neither is required for a manual comparison.
 ## Output and completion
 
 Deliver purpose, target failure mode, contract, implementation changes if
-authorized, scenarios, actual baseline/skill results, comparative analysis,
+authorized, scenarios, baseline/skill results, comparative analysis,
 remaining weaknesses, and smallest justified next improvements. Mark
-unrun evaluations and unavailable measurements. Publishing, installation into
+unrun evaluations and measurements. Publishing, installation into
 global configuration, external data sharing, or production actions require
-authorization covering those actions. Optionally consult `buddhist-method` at a
-specific uncertainty.
+authorization covering those actions. Optionally consult
+`buddhist-method` at a specific uncertainty or repeated failure.
 
 ## Success discipline
 

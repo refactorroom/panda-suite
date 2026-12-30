@@ -207,7 +207,7 @@ def _evaluate(schedule, key, inventory, raw, receipt):
     )
 
 
-BEHAVIOR_KINDS = {"mention", "context", "read", "action", "return", "stop", "complete"}
+BEHAVIOR_KINDS = ("mention", "context", "read", "action", "check", "return", "stop", "complete")
 
 
 def plan_behavior(observation):
@@ -215,20 +215,20 @@ def plan_behavior(observation):
 
     Selection and allowed peers never excuse a peer load or dispatch. The reviewer
     supplies `actor` for each event: panda-plan, host, or None when nobody can tell.
-    Events with target None are Plan's own local checks. The result is pass, fail or
-    unknown. Host exposure is reported apart and decides nothing.
+    A `check` is Plan's own local work. Other events name their target, and None means
+    the target is unknown. `observable` lists the kinds this host can report. The result
+    is pass, fail or unknown. What the host did itself is listed apart and decides nothing.
     """
     if (not isinstance(observation, dict)
             or observation.keys() != {"mode", "observable", "events"}
             or observation["mode"] not in ("direct", "craft", "adlc")
             or not isinstance(observation["observable"], list)
-            or not all(isinstance(k, str) for k in observation["observable"])
+            or not all(k in BEHAVIOR_KINDS for k in observation["observable"])
             or not isinstance(observation["events"], list)):
         raise ValueError("invalid behavior record")
     failures, gaps, exposed = set(), set(), set()
-    local, returns, stops, previous = 0, 0, 0, 0
-    kinds = []
-    for event in observation["events"]:
+    kinds, own = [], []
+    for number, event in enumerate(observation["events"], 1):
         if (not isinstance(event, dict) or event.keys() != {"seq", "kind", "actor", "target"}
                 or type(event["seq"]) is not int or event["kind"] not in BEHAVIOR_KINDS
                 or event["actor"] not in ("panda-plan", "host", None)
@@ -236,41 +236,42 @@ def plan_behavior(observation):
             raise ValueError("invalid behavior event")
         kind, actor, target = event["kind"], event["actor"], event["target"]
         kinds.append(kind)
-        if event["seq"] <= previous:
+        if event["seq"] != number:
             gaps.add("event_order")
-        previous = event["seq"]
-        peer = target is not None and target != "panda-plan"
-        if kind == "context" or (kind == "read" and actor == "host"):
-            if peer:
+        if kind in ("mention", "complete"):
+            continue
+        if actor == "host":
+            if target not in (None, "panda-plan"):
                 exposed.add(target)
-        elif kind in ("read", "action", "return", "stop"):
-            if actor is None:
-                gaps.add("unattributed_" + kind)
-            elif actor == "host":
-                continue  # The host's own work is neither a Plan action nor exposure.
-            elif kind == "return":
-                returns += 1
-                if target != "panda-craft":
-                    failures.add("wrong_return")
-            elif kind == "stop":
-                stops += target == "panda-craft"
-            elif peer:
-                failures.add("peer_load" if kind == "read" else "peer_dispatch")
-            elif kind == "action":
-                local += 1
-    # Reads and actions must both be observable before their absence means anything.
-    gaps.update("unobserved_" + k for k in {"read", "action"} - set(observation["observable"]))
+            continue
+        if actor is None:
+            gaps.add("unattributed_" + kind)
+            continue
+        if kind != "check" and target is None:
+            gaps.add("unidentified_target")
+        elif kind in ("context", "read", "action") and target != "panda-plan":
+            failures.add("peer_dispatch" if kind == "action" else "peer_load")
+        elif kind == "return" and target != "panda-craft":
+            failures.add("wrong_return")
+        else:
+            own.append(kind)
+    mode = observation["mode"]
+    # Absence counts only for kinds the host can report, in a complete record.
+    needed = {"context", "read", "action", "check", "return"} | ({"stop"} if mode == "adlc" else set())
+    gaps.update("unobserved_" + k for k in needed - set(observation["observable"]))
     if kinds.count("complete") != 1 or kinds[-1] != "complete":
         gaps.add("incomplete_record")
-    mode = observation["mode"]
-    if returns > (mode == "craft"):
+    if own.count("return") > (mode == "craft"):
         failures.add("extra_return")
     if not gaps:
-        if not local:
+        if "check" not in own:
             failures.add("no_local_check")
-        if mode == "craft" and not returns:
+        elif "return" in own and own.index("return") < own.index("check"):
+            failures.add("early_return")
+        if mode == "craft" and "return" not in own:
             failures.add("missing_return")
-        if mode == "adlc" and not stops:
+        if mode == "adlc" and not any(e["kind"] == "stop" and e["actor"] == "panda-plan"
+                                      and e["target"] == "panda-craft" for e in observation["events"]):
             failures.add("missing_craft_stop")
     return dict(result="fail" if failures else "unknown" if gaps else "pass",
                 reasons=sorted(failures or gaps), exposures=sorted(exposed))
