@@ -533,7 +533,7 @@ No system Python is required. Exit 0 includes sequential legacy plans, 1 means
 invalid or unhealthy and 2 means usage, I/O or unavailable tooling. Use manual
 checks when unavailable. Validation never runs embedded commands.
 
-## Product decisions in the v2.3 development checkout
+## Product decisions in v2.3
 
 Use Brainstorm to compare competing requests with a smaller slice and no
 change. Carry the confirmed scope, exclusions, measurement window and stop
@@ -541,13 +541,13 @@ rule into Requirements. The [checkout example](docs/usage.md#product-decisions)
 shows why a guardrail can stop a rollout even when conversion reaches its target.
 A small fix needs no product comparison.
 
-## Service contracts in the v2.3 development checkout
+## Service contracts in v2.3
 
 See how [two order clients](docs/usage.md#service-contracts) retry a lost
 reply without duplicating a write. The local rehearsal interrupts a backfill
 and restores a disposable database after the old column is removed.
 
-## Lead playbooks in the v2.3 development checkout
+## Lead playbooks in v2.3
 
 When you explicitly ask Lead to coordinate work, it starts with one of
 [seven ordered checklists](docs/usage.md#lead-playbooks). Keep the original
@@ -573,14 +573,14 @@ For [PR feedback](docs/usage.md#review-and-feedback), ask `$panda-review` to
 trace callers and consumers and classify each comment. A review request
 leaves files, staging and remote threads unchanged.
 
-## Operations in the v2.3 development checkout
+## Operations in v2.3
 
 Explicitly select Setup for container, infrastructure or CI files and
 requested dependency upgrades. The [offline rehearsal](docs/usage.md#operations-and-upgrades)
 shows how to stop on unknown health, verify recovery and restore an older
 build. Route privacy and licence gaps to their owners before rollout.
 
-## Project verifiers in the v2.3 development checkout
+## Project verifiers in v2.3
 
 Run `panda-suite doctor --destination .agents/skills --json` to inspect
 local guides offline. A stale revision calls for a [separately approved
@@ -596,7 +596,7 @@ a review of one event count once. Start with a proposal. Approve edits and
 test runs separately. Keep warnings until the guard catches a second way
 to break the rule and passes the fix and a nearby valid case.
 
-## Routing in the v2.3 development checkout
+## Routing in v2.3
 
 Codex may choose among 26 eligible skills. Clean, Correct, Craft, Examine, Lead, Red, Release, Setup and Verify Bootstrap
 request explicit selection through `policy.allow_implicit_invocation: false`.
@@ -657,8 +657,9 @@ exact package or a separate clean destination.
 Codex, it can block some prompts and tool calls. Preview with `--dry-run` or
 skip it with `--no-codex-hook`. Existing managed projects stay unchanged.
 
-**Optional validator.** Install the archive that matches v2.3.0. The new CLI
-does not use a v2.2.0 validator and reports `unavailable` until you do.
+**Optional validator.** No v2.3.0 archive is published yet. The new CLI does
+not use a v2.2.0 validator, so `validate` reports `unavailable`. Install,
+update and rollback work without it. Stay on v2.2.0 if you need `validate`.
 
 **Update the same selection.** Start with an unpinned v2.2.0 `core`
 installation. Plain update keeps the eight selected skills. An old full
