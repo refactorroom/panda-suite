@@ -2,7 +2,8 @@
 
 The owner serializes calls and Git mutations, supplies trusted worker identities,
 child handles and current grants, and retains the ledger through retries. This
-helper neither authenticates the caller nor executes worker-supplied commands.
+helper does not authenticate the caller. It ignores worker-set file monitors, grafts
+and mode settings, but Git still applies content filters configured in the repository.
 Lost ledger or uncertain ownership means stop and retain the worktrees.
 
 A grant is a mapping with access, owns_paths, read_paths and excluded_paths,
@@ -18,8 +19,9 @@ Scope rules, also for a manual check:
    differ only by case or Unicode form withhold the whole tip, even if tests pass.
 3. Keep a withheld branch, tree, owner, reason and listing. Retry under a fresh ID.
 4. Credit joint members together, on one combined revision that contains every
-   latest tip, stays inside their grants and has passing checks and an independent
-   review of that revision.
+   latest tip and no withheld work, stays inside their grants and has passing checks
+   and an independent review of that revision. Its reviewer has no attempt in this
+   batch. Losing one member withdraws the credit of all.
 5. If a conflict needs another file, stop before editing it. Get a separate grant,
    then renew the listing, checks and review. A review cannot widen a grant.
 
@@ -65,9 +67,14 @@ def require(condition, reason):
 
 def git(tree, *args):
     env = {k: v for k, v in os.environ.items() if not k.startswith("GIT_")}
-    env.update(GIT_CONFIG_NOSYSTEM="1", GIT_CONFIG_GLOBAL=os.devnull, GIT_TERMINAL_PROMPT="0")
+    env.update(GIT_CONFIG_NOSYSTEM="1", GIT_CONFIG_GLOBAL=os.devnull, GIT_TERMINAL_PROMPT="0",
+               GIT_GRAFT_FILE=os.devnull)
+    # Workers share the repository's settings. These could hide edits or run a command.
+    settings = ["-c", "core.fsmonitor=false"]
+    if os.name != "nt":
+        settings += ["-c", "core.fileMode=true"]
     result = subprocess.run(
-        ["git", "--no-optional-locks", "--no-replace-objects", *args],
+        ["git", "--no-optional-locks", "--no-replace-objects", *settings, *args],
         cwd=tree, env=env, capture_output=True, timeout=15,
     )
     require(result.returncode == 0, "cannot verify Git state")
@@ -154,7 +161,7 @@ def narrows(new, old):
     """A later grant may only remove access. Restoring or adding any is a new grant."""
     return ((new.access == old.access or new.access == "read-only")
             and all(within(p, old.owns_paths) for p in new.owns_paths)
-            and all(within(p, old.read_paths) for p in new.read_paths)
+            and all(within(p, old.read_paths + old.owns_paths) for p in new.read_paths)
             and all(within(p, new.excluded_paths) for p in old.excluded_paths))
 
 
@@ -236,7 +243,7 @@ class Batch:
         refs = git(self.owner, "for-each-ref", "--format=%(refname)", "refs/heads")
         require(not any(overlaps("refs/heads/" + branch, os.fsdecode(ref))
                         for ref in refs.splitlines()), "branch occupied")
-        number = 1
+        number, replaced = 1, []
         for item in self.records.values():
             prior = item["assignment"]
             require(not overlaps(prior.branch, branch) and not overlaps(str(prior.tree), str(tree)),
@@ -247,9 +254,18 @@ class Batch:
                 child = item.get("process")
                 require(child is None or child.poll() is not None, "prior process still running")
                 number += 1
+                replaced.append(prior)
         job = Attempt(unit, number, worker, self.base, branch, tree, review)
         self.records[worker] = dict(assignment=job, state="reserved", grant=grant)
+        self._withdraw(replaced)
         return job
+
+    def _withdraw(self, jobs):
+        """Drop every credit that rests on the same combinations as these attempts."""
+        lost = {self.records.get(job.worker, {}).get("integrated") for job in jobs} - {None}
+        for record in self.records.values():
+            if record.get("integrated") in lost:
+                del record["integrated"]
 
     def _record(self, job, *states):
         record = self.records.get(job.worker)
@@ -306,14 +322,14 @@ class Batch:
         require(narrows(current, record["grant"]), "altered grant")
         record["grant"] = current
         try:
-            check_scope(job.tree, self.base, tip, [current])
+            check_scope(self.owner, self.base, tip, [current])
         except OutOfScope as error:
             reason, paths = error.args
             record.pop("tip", None)
-            record.pop("integrated", None)
+            self._withdraw([job])
             record.update(state="withheld", withheld=dict(
                 reason=reason, paths=paths, owner=job.worker, tree=job.tree, branch=job.branch,
-                base=self.base, tip=tip, changes=changes(job.tree, self.base, tip)))
+                base=self.base, tip=tip, changes=changes(self.owner, self.base, tip)))
             raise
 
     def finish(self, job, result, *, current_grant=None):
@@ -351,13 +367,23 @@ class Batch:
 
         Map each attempt to its current grant. One refusal returns no tips.
         """
-        self._pinned()
         require(jobs and len({j.unit for j in jobs}) == len(jobs), "ambiguous batch")
         require(isinstance(current_grants, dict), "missing grant")
+        # Record every revocation first, so another member's failure cannot lose one.
+        refused = None
+        for job in jobs:
+            try:
+                record = self._record(job, "passed")
+                self._scope(job, record, record["tip"], current_grants.get(job))
+            except ValueError as error:
+                refused = refused or error
+        if refused:
+            raise refused
+        self._pinned()
         for job in jobs:
             require(not any(r["assignment"].unit == job.unit and r["assignment"].attempt > job.attempt
                             for r in self.records.values()), "superseded attempt")
-        return [self.delivery(job, current_grant=current_grants.get(job)) for job in jobs]
+        return [self._retained(job) for job in jobs]
 
     def check_combined(self, jobs, revision, *, grants, receipts, extra_grant=None):
         """Credit every member only for one exact, authorized and verified combination.
@@ -367,8 +393,7 @@ class Batch:
         {revision, reviewer, verdict, reference}. Paths outside the members' grants
         need a separate write grant. Neither receipt can supply it.
         """
-        for job in jobs:
-            self._record(job, "passed").pop("integrated", None)
+        self._withdraw(jobs)
         tips = self.check_join(jobs, current_grants=grants)
         require(not any(job.review for job in jobs), "review is not a delivery")
         require(isinstance(revision, str) and re.fullmatch("[0-9a-f]{40}|[0-9a-f]{64}", revision)
@@ -376,6 +401,9 @@ class Batch:
                 == revision, "inexact revision")
         for tip in tips:
             git(self.owner, "merge-base", "--is-ancestor", tip, revision)
+        history = git(self.owner, "rev-list", revision, "^" + self.base).decode().split()
+        require(not any(r["withheld"]["tip"] in history for r in self.records.values()
+                        if "withheld" in r), "contains withheld work")
         allowed = [self.records[job.worker]["grant"] for job in jobs]
         if extra_grant is not None:
             extra = snapshot(extra_grant)

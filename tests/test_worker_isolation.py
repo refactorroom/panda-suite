@@ -279,10 +279,14 @@ class WorkerIsolation(unittest.TestCase):
         entry(a, "160000", self.base, "src/orders/library")
         (a.tree / "src/orders/library").mkdir()
         self.refuse(a, "nested repository", "src/orders/library")
+        module = self.module
+        # Also from the worker's own tree, where that .gitmodules is in force.
+        with self.assertRaisesRegex(ValueError, "nested repository"):
+            module["check_scope"](a.tree, self.base, self.git(a.tree, "rev-parse", "HEAD"),
+                                  [module["snapshot"](grant("src/orders", ".gitmodules"))])
 
         # Build colliding trees without relying on a case-sensitive filesystem.
         blob = self.git(self.repo, "rev-parse", self.base + ":price")
-        module = self.module
         for name, path in [("case", "src/orders/Keep.ts"), ("folder", "src/Orders/total.ts")]:
             with self.subTest(name):
                 b = self.start(name, name, scope=grant("src"))
@@ -474,6 +478,165 @@ class WorkerIsolation(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "outside grant"):
             self.combined([a, b], good)
         self.assertEqual(self.credit(a, b), [None, None])
+
+    def test_losing_one_member_withdraws_the_whole_credit(self):
+        def revoke(jobs):
+            self.grants[jobs[1]] = grant("quantity", excluded=["quantity"])
+
+        def by_join(jobs, good):
+            revoke(jobs)
+            self.join(*jobs)
+
+        def by_delivery(jobs, good):
+            revoke(jobs)
+            self.batch.delivery(jobs[1], current_grant=self.grants[jobs[1]])
+
+        def by_reversed_combination(jobs, good):
+            self.batch.records[jobs[1].worker]["state"] = "withheld"
+            self.combined(jobs[::-1], good)
+
+        def by_retry(jobs, good):
+            self.start("quantity", "retry")
+            self.join(*jobs)
+
+        for number, lose in enumerate((by_join, by_delivery, by_reversed_combination, by_retry)):
+            with self.subTest(lose.__name__):
+                self.batch = self.module["Batch"](self.repo, self.base)
+                a, b, other = (self.start(unit, f"{unit}{number}") for unit in ("price", "quantity", "notes"))
+                (other.tree / "notes").write_text("1")
+                self.commit(other.tree)
+                _, good = self.combine(f"good{number}", self.deliver(a, 4), self.deliver(b, 2))
+                _, alone = self.combine(f"alone{number}", self.finish(other))
+                self.combined([a, b], good)
+                self.combined([other], alone)
+                with self.assertRaises(ValueError):
+                    lose([a, b], good)
+                self.assertEqual(self.credit(a, b, other), [None, None, alone])
+
+    def test_revocation_counts_even_when_another_member_stops_the_join(self):
+        a = self.start("price", "one", scope=grant("price", read=[]))
+        b, c = self.start("quantity", "two"), self.start("notes", "three")
+        (c.tree / "notes").write_text("1")
+        self.commit(c.tree)
+        self.deliver(a, 4), self.deliver(b, 2), self.finish(c)
+        original = self.grants[b]
+        (a.tree / "price").write_text("dirty")
+        self.grants[b] = grant("quantity", excluded=["quantity"])
+        with self.assertRaises(ValueError):
+            self.join(a, b)
+        self.git(a.tree, "checkout", "-q", "price")
+        self.grants[b] = original
+        with self.assertRaises(ValueError):
+            self.join(a, b)
+        self.assertEqual(self.batch.records["two"]["state"], "withheld")
+
+        # A refusal of the first member's own grant does not hide the second one either.
+        with self.assertRaisesRegex(ValueError, "missing grant"):
+            self.batch.check_join([a, c], current_grants={c: grant(read=["notes"])})
+        self.assertEqual(self.batch.records["three"]["state"], "withheld")
+
+        # Owned work may become read-only, but never owned again.
+        self.grants[a] = grant(read=["price"])
+        with self.assertRaisesRegex(ValueError, "outside grant"):
+            self.join(a)
+
+    def test_finish_rechecks_the_tree_and_its_history(self):
+        a = self.start("price", "one")
+        (a.tree / "price").write_text("4")
+        tip = self.commit(a.tree)
+
+        def refused(reason):
+            with self.assertRaisesRegex(ValueError, reason):
+                self.finish(a)
+            self.assertEqual(self.batch.records["one"]["state"], "running")
+
+        for name in ("quantity", "extra"):
+            (a.tree / name).write_text("dirty")
+            refused("unverified delivery")
+            self.git(a.tree, "reset", "-q", "--hard")
+            self.git(a.tree, "clean", "-fdq")
+
+        # Shared settings written by a worker cannot hide edits or run its command.
+        ran = self.home / "ran"
+        hook = self.home / "monitor"
+        hook.write_text(f"#!/bin/sh\ntouch '{ran}'\nprintf 'token\\0'\n")
+        hook.chmod(0o755)
+        self.git(a.tree, "config", "core.fsmonitor", str(hook))
+        self.git(a.tree, "status")
+        self.assertTrue(ran.exists())
+        ran.unlink()
+        (a.tree / "quantity").write_text("hidden")
+        refused("unverified delivery")
+        self.assertFalse(ran.exists())
+        self.git(a.tree, "config", "--unset", "core.fsmonitor")
+        self.git(a.tree, "reset", "-q", "--hard")
+        self.git(a.tree, "config", "core.fileMode", "false")
+        (a.tree / "quantity").chmod(0o755)
+        self.assertEqual(self.git(a.tree, "status", "--porcelain"), "")
+        refused("unverified delivery")
+        self.git(a.tree, "config", "core.fileMode", "true")
+        (a.tree / "quantity").chmod(0o644)
+
+        self.git(self.repo, "worktree", "lock", str(a.tree))
+        refused("busy worktree")
+        self.git(self.repo, "worktree", "unlock", str(a.tree))
+
+        # The same files without the pinned history are another delivery, graft or not.
+        orphan = self.git(a.tree, "commit-tree", tip + "^{tree}", "-m", "orphan")
+        self.git(a.tree, "reset", "-q", "--hard", orphan)
+        refused("cannot verify")
+        grafts = self.repo / ".git/info/grafts"
+        grafts.parent.mkdir(exist_ok=True)
+        grafts.write_text(f"{orphan} {self.base}\n")
+        self.git(a.tree, "merge-base", "--is-ancestor", self.base, orphan)
+        refused("cannot verify")
+        grafts.unlink()
+        self.git(a.tree, "reset", "-q", "--hard", tip)
+
+        self.git(self.repo, "commit", "-q", "--allow-empty", "-m", "moved")
+        refused("base moved")
+        self.git(self.repo, "reset", "-q", "--hard", self.base)
+        self.assertEqual(self.finish(a), tip)
+
+    def test_combination_excludes_squashes_reviews_and_withheld_history(self):
+        a, b, c = self.start("price", "one"), self.start("quantity", "two"), self.start("notes", "three")
+        tree, good = self.combine("good", self.deliver(a, 4), self.deliver(b, 2))
+        squash = self.git(tree, "commit-tree", good + "^{tree}", "-p", self.base, "-m", "squash")
+        self.assertEqual(self.git(tree, "diff", good, squash), "")
+        with self.assertRaises(ValueError):
+            self.combined([a, b], squash)
+
+        look = self.start("look", "reader", review=True)
+        self.finish(look)
+        with self.assertRaisesRegex(ValueError, "review is not a delivery"):
+            self.combined([a, b, look], good)
+        self.batch.prior_workers.add("earlier")
+        for name in ("reader", "earlier"):
+            with self.assertRaisesRegex(ValueError, "not independent"):
+                self.combined([a, b], good, receipts=self.receipts(good, reviewer=name))
+
+        (c.tree / "price").write_text("9")
+        stray = self.commit(c.tree)
+        self.refuse(c, "outside grant", "price")
+        self.git(tree, "merge", "-q", "--no-edit", "-s", "ours", stray)
+        tainted = self.git(tree, "rev-parse", "HEAD")
+        self.assertEqual(self.git(tree, "diff", good, tainted), "")
+        with self.assertRaisesRegex(ValueError, "withheld work"):
+            self.combined([a, b], tainted)
+        self.assertEqual(self.credit(a, b), [None, None])
+        self.combined([a, b], good)
+
+    def test_removing_a_nested_repository_stops_delivery(self):
+        self.git(self.repo, "update-index", "--add", "--cacheinfo", f"160000,{self.base},price-lib")
+        self.git(self.repo, "commit", "-qm", "nested")
+        self.base = self.git(self.repo, "rev-parse", "HEAD")
+        self.batch = self.module["Batch"](self.repo, self.base)
+        a = self.start("price", "one", scope=grant("price-lib"))
+        self.git(a.tree, "rm", "-q", "--cached", "price-lib")
+        if (a.tree / "price-lib").exists():
+            (a.tree / "price-lib").rmdir()
+        self.git(a.tree, "commit", "-qm", "remove")
+        self.refuse(a, "unverified nested repository", "price-lib")
 
     def test_conflict_outside_the_grants_waits_for_separate_authority(self):
         self.project()
