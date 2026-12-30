@@ -27,8 +27,8 @@ class Services:
 
     def __init__(self, release):
         self.release = release
-        self.registry = {"name": "panda-suite", "dist-tags": {"latest": "2.2.0"},
-                         "versions": {"2.2.0": {"name": "panda-suite", "version": "2.2.0"}}}
+        self.registry = {"name": "panda-suite", "dist-tags": {"latest": "2.3.0"},
+                         "versions": {"2.3.0": {"name": "panda-suite", "version": "2.3.0"}}}
         self.tarball = None
         self.assets = {}
         self.inventory = []
@@ -59,10 +59,10 @@ class Services:
             if service == "npm":
                 if path == "/panda-suite":
                     return json.dumps(self.registry).encode()
-                assert path == "/panda-suite/-/panda-suite-2.3.0.tgz"
+                assert path == "/panda-suite/-/panda-suite-2.4.0.tgz"
                 return self.tarball
             assert service == "api" and path.startswith("/repos/" + REPOSITORY + "/releases/")
-            if path.endswith("/tags/v2.3.0"):
+            if path.endswith("/tags/v2.4.0"):
                 return json.dumps(dict(id=1, tag_name=self.release.tag, draft=False,
                                        prerelease=self.prerelease)).encode()
             if "/assets?" in path:
@@ -82,7 +82,7 @@ class Services:
                     raise PermissionError()
                 self.registry["versions"].update(data["versions"])
                 tags.update(data["dist-tags"])
-                self.tarball = base64.b64decode(data["_attachments"]["panda-suite-2.3.0.tgz"]["data"])
+                self.tarball = base64.b64decode(data["_attachments"]["panda-suite-2.4.0.tgz"]["data"])
             else:
                 name = path.split("/")[-1]
                 assert path == "/-/package/panda-suite/dist-tags/" + name
@@ -105,7 +105,7 @@ class RemotePublication(unittest.TestCase):
     def setUpClass(cls):
         tmp = tempfile.TemporaryDirectory()
         cls.addClassCleanup(tmp.cleanup)
-        cls.release = fixture(Path(tmp.name).resolve() / "candidate", "2.3.0")
+        cls.release = fixture(Path(tmp.name).resolve() / "candidate", "2.4.0")
 
     def setUp(self):
         tmp = tempfile.TemporaryDirectory()
@@ -124,8 +124,8 @@ class RemotePublication(unittest.TestCase):
         effects = self.api.writes.copy()
         self.assertEqual(len(effects), 19)  # npm creates the version and its candidate together
         self.assertTrue(effects[-1][1].endswith("/latest"))
-        self.assertEqual(self.api.registry["dist-tags"]["candidate-2.3.0"], "2.3.0")
-        self.assertEqual(self.api.tarball, (self.release.bundle / "panda-suite-2.3.0.tgz").read_bytes())
+        self.assertEqual(self.api.registry["dist-tags"]["candidate-2.4.0"], "2.4.0")
+        self.assertEqual(self.api.tarball, (self.release.bundle / "panda-suite-2.4.0.tgz").read_bytes())
         with sqlite3.connect(self.state / "journal.db") as db:
             self.assertEqual(db.execute("SELECT COUNT(DISTINCT destination) FROM events "
                                         "WHERE state='matched' AND evidence='pre-promotion'").fetchone(), (19,))
@@ -171,28 +171,28 @@ class RemotePublication(unittest.TestCase):
     def test_missing_candidate_stops_even_with_a_permissive_writer(self):
         self.execute()
         tags = self.api.registry["dist-tags"]
-        tags["latest"] = "2.2.0"
-        del tags["candidate-2.3.0"]
+        tags["latest"] = "2.3.0"
+        del tags["candidate-2.4.0"]
         self.api.writes.clear()
         for _ in range(2):
             with self.assertRaisesRegex(ValueError, "incomplete registry pair"):
                 self.execute()
             self.assertEqual(self.api.writes, [])
-            self.assertEqual(tags, {"latest": "2.2.0"})
+            self.assertEqual(tags, {"latest": "2.3.0"})
 
         # Adverse control. This fixture would accept the forbidden repair.
         # Only the fixture restores the pair, outside the publication attempt.
-        path = remote.TAGS + "candidate-2.3.0"
-        self.api.connect("writer", self.attempt)("npm", "PUT", path, b'"2.3.0"', None, 1)
+        path = remote.TAGS + "candidate-2.4.0"
+        self.api.connect("writer", self.attempt)("npm", "PUT", path, b'"2.4.0"', None, 1)
         self.assertEqual(self.api.writes, [("PUT", path)])
-        self.assertEqual(tags["candidate-2.3.0"], "2.3.0")
+        self.assertEqual(tags["candidate-2.4.0"], "2.4.0")
         self.api.writes.clear()
         self.execute()
         self.assertEqual(self.api.writes, [("PUT", remote.TAGS + "latest")])
 
     def test_no_promotion_after_conflict(self):
         self.execute()
-        self.api.registry["dist-tags"]["latest"] = "2.2.0"
+        self.api.registry["dist-tags"]["latest"] = "2.3.0"
         self.api.writes.clear()
         row = self.api.inventory[0]
         original = row.copy()
@@ -213,7 +213,7 @@ class RemotePublication(unittest.TestCase):
     def test_corrupt_metadata_or_receipt_after_promotion(self):
         self.execute()
         self.api.writes.clear()
-        meta = self.api.registry["versions"]["2.3.0"]
+        meta = self.api.registry["versions"]["2.4.0"]
         for obj, key in [(meta, "version"), (meta["dist"], "tarball"), (meta["dist"], "integrity")]:
             old = obj[key]
             obj[key] = "substitution"
@@ -251,7 +251,7 @@ class RemotePublication(unittest.TestCase):
         self.api.hook = fault
         with self.assertRaises(PermissionError):
             self.execute()
-        self.assertEqual(self.api.registry["dist-tags"]["latest"], "2.2.0")
+        self.assertEqual(self.api.registry["dist-tags"]["latest"], "2.3.0")
         self.api.fence = True
         self.api.registry["dist-tags"]["latest"] = "2.10.0"
         with self.assertRaisesRegex(ValueError, "conflicting"):
@@ -323,8 +323,8 @@ class RemotePublication(unittest.TestCase):
             for field, bad in (("GITHUB_REPOSITORY", "fork/panda-suite"),
                                ("GITHUB_EVENT_NAME", "pull_request"),
                                ("GITHUB_REF", "refs/heads/main"), ("GITHUB_REF_PROTECTED", "false"),
-                               ("GITHUB_REF_TYPE", "branch"), ("GITHUB_REF_NAME", "v2.3.1"),
-                               ("PANDA_ADMITTED_SHA256", "0"*64), ("PANDA_PUBLISH_ENABLED", ""), ("PANDA_RELEASE_TAG", "v2.3.1"),
+                               ("GITHUB_REF_TYPE", "branch"), ("GITHUB_REF_NAME", "v2.4.1"),
+                               ("PANDA_ADMITTED_SHA256", "0"*64), ("PANDA_PUBLISH_ENABLED", ""), ("PANDA_RELEASE_TAG", "v2.4.1"),
                                ("PANDA_RELEASE_COMMIT", "0"*40), ("PANDA_RELEASE_SHA256", "0"*64)):
                 with self.subTest(field=field), self.assertRaises(ValueError):
                     remote.admit(r, self.state, dict(env, **{field: bad}))
@@ -365,11 +365,11 @@ class RemotePublication(unittest.TestCase):
             response.read.return_value = b"ok"
             writer = remote.relay(r, "writer", "12.1", 43)
             consumer = remote.relay(r, "consumer", "12.1", 43)
-            args = ("npm", "PUT", remote.TAGS+"latest", b'"2.3.0"', "2.2.0", 2)
+            args = ("npm", "PUT", remote.TAGS+"latest", b'"2.4.0"', "2.3.0", 2)
             self.assertEqual(writer(*args), b"ok")
             connection.assert_called_once_with("writer", timeout=2)
             sent = conn.request.call_args.args[-1]
-            self.assertEqual(sent["X-Panda-Previous"], "2.2.0")
+            self.assertEqual(sent["X-Panda-Previous"], "2.3.0")
             self.assertEqual(sent["X-Panda-Record"], r.checksum)
             self.assertEqual(sent["X-Panda-Generation"], "43")
             self.assertEqual(sent["X-Panda-Run"], "12.1")
@@ -423,14 +423,14 @@ class RemotePublication(unittest.TestCase):
             remote.publish(replace(self.release, checksum="0"*64), self.state,
                            self.authorize, self.api.connect, run="12.1")
         self.assertFalse(self.api.sessions)
-        self.api.release = replace(self.release, tag="v2.3.1")
+        self.api.release = replace(self.release, tag="v2.4.1")
         with self.assertRaisesRegex(ValueError, "wrong GitHub release"):
             self.execute()
         self.assertEqual(self.api.writes, [])
 
     def test_late_corruption_blocks_earlier_missing_repairs(self):
         self.execute()
-        self.api.registry = {"name": "panda-suite", "versions": {}, "dist-tags": {"latest": "2.2.0"}}
+        self.api.registry = {"name": "panda-suite", "versions": {}, "dist-tags": {"latest": "2.3.0"}}
         self.api.tarball = None
         self.api.writes.clear()
         self.api.inventory.pop(0)
@@ -472,14 +472,14 @@ class RemotePublication(unittest.TestCase):
         with sqlite3.connect(self.state / "journal.db") as db:
             intents = db.execute("SELECT destination FROM events WHERE state='writing' ORDER BY rowid")
             self.assertEqual([row[0] for row in intents],
-                             ["npm/panda-suite/versions/2.3.0", "npm/panda-suite/dist-tags/candidate-2.3.0"])
+                             ["npm/panda-suite/versions/2.4.0", "npm/panda-suite/dist-tags/candidate-2.4.0"])
             row = db.execute("SELECT repository, channel, next_action FROM publication_attempts").fetchone()
             self.assertEqual(row, (REPOSITORY, "latest", "reauthorize and reobserve"))
 
     def test_partial_combined_create_never_triggers_candidate_repair(self):
         def lose_candidate(phase, *args):
             if phase == "after" and args == (0,):
-                del self.api.registry["dist-tags"]["candidate-2.3.0"]
+                del self.api.registry["dist-tags"]["candidate-2.4.0"]
                 raise TimeoutError()
 
         self.api.hook = lose_candidate
@@ -487,7 +487,7 @@ class RemotePublication(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "incomplete registry pair"):
                 self.execute()
             self.assertEqual(self.api.writes, [("PUT", "/panda-suite")])
-            self.assertEqual(self.api.registry["dist-tags"], {"latest": "2.2.0"})
+            self.assertEqual(self.api.registry["dist-tags"], {"latest": "2.3.0"})
             self.assertFalse(self.api.assets)
 
     def test_store_refuses_direct_candidate_writes(self):
@@ -642,7 +642,7 @@ class RemotePublication(unittest.TestCase):
             for change in ("candidate", "version", "integrity"):
                 with self.subTest(role=role, change=change):
                     doc = self.api.registry
-                    doc["dist-tags"]["latest"] = "2.3.0" if role == "consumer" else "2.2.0"
+                    doc["dist-tags"]["latest"] = "2.4.0" if role == "consumer" else "2.3.0"
                     saved = json.dumps(doc)
                     reads = 0
 
@@ -654,11 +654,11 @@ class RemotePublication(unittest.TestCase):
                         # Last registry observation on the consumer or just before promotion.
                         if reads == (4 if role == "consumer" else 8):
                             if change == "candidate":
-                                del doc["dist-tags"]["candidate-2.3.0"]
+                                del doc["dist-tags"]["candidate-2.4.0"]
                             elif change == "version":
-                                del doc["versions"]["2.3.0"]
+                                del doc["versions"]["2.4.0"]
                             else:
-                                doc["versions"]["2.3.0"]["dist"]["integrity"] = "substituted"
+                                doc["versions"]["2.4.0"]["dist"]["integrity"] = "substituted"
 
                     self.api.hook = alter
                     try:
@@ -735,13 +735,13 @@ class RemotePublication(unittest.TestCase):
                         if first and bad in ("version", "candidate") and path == "/panda-suite":
                             doc = json.loads(data)
                             if bad == "candidate":
-                                del doc["dist-tags"]["candidate-2.3.0"]
+                                del doc["dist-tags"]["candidate-2.4.0"]
                             else:
-                                del doc["versions"]["2.3.0"]
+                                del doc["versions"]["2.4.0"]
                             return json.dumps(doc).encode()
                         if bad == "metadata" and path == "/panda-suite":
                             doc = json.loads(data)
-                            del doc["versions"]["2.3.0"]["bin"]
+                            del doc["versions"]["2.4.0"]["bin"]
                             return json.dumps(doc).encode()
                         if bad == "asset" and path.endswith("/assets/1"):
                             return b"x"*len(data)
@@ -753,13 +753,13 @@ class RemotePublication(unittest.TestCase):
             self.api.connect = connect
             with self.subTest(bad=bad), self.assertRaises((Incomplete, ValueError)):
                 self.execute()
-            self.assertEqual(self.api.registry["dist-tags"]["latest"], "2.2.0")
+            self.assertEqual(self.api.registry["dist-tags"]["latest"], "2.3.0")
             self.assertEqual(len(self.api.writes), 18)
 
     def test_executable_metadata_must_survive_even_on_repeat(self):
         self.execute()
         before = list(self.api.writes)
-        meta = self.api.registry["versions"]["2.3.0"]
+        meta = self.api.registry["versions"]["2.4.0"]
         good = meta.pop("bin")
         self.assertEqual(good, {"panda-suite": "bin/panda-suite.js"})
         for wrong in (None, {}, [], "bin/panda-suite.js", {"panda-suite": "other.js"},
@@ -840,7 +840,7 @@ from scripts import publish_remote as remote
 from scripts.publish_release import locked, Incomplete
 
 root = Path(sys.argv[1])
-release = SimpleNamespace(commit="a"*40, tag="v2.3.0", checksum="b"*64)
+release = SimpleNamespace(commit="a"*40, tag="v2.4.0", checksum="b"*64)
 headers = ("HTTP/1.1 200 OK\r\nConnection: close\r\nContent-Length: 60\r\n"
            "X-Panda-Guard: exclusive-v2\r\nX-Panda-Run: 1.1\r\nX-Panda-Generation: 1\r\n"
            "X-Panda-Record: " + release.checksum + "\r\n\r\n").encode()
@@ -879,7 +879,7 @@ def trial(phase):
     worker.start()
     start = time.monotonic()
     remote.BUDGET = .2
-    release.bundle, release.version = root, "2.3.0"
+    release.bundle, release.version = root, "2.4.0"
     release.verify = lambda: {}
     release.destinations = lambda _: [remote.Object.literal(f"test/key/{i}", b"x") for i in range(19)]
     try:

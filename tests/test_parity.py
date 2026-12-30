@@ -54,7 +54,7 @@ class Parity(unittest.TestCase):
                 saved = file.read_bytes()
                 item = json.loads(saved)
                 if "marketplace" in name:
-                    item["plugins"][0]["version"] = "2.3.0"
+                    item["plugins"][0]["version"] = "2.4.0"
                 else:
                     item["selfUpdate"] = True
                 file.write_text(json.dumps(item))
@@ -85,6 +85,55 @@ class Parity(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "allow_implicit_invocation"):
                 write_inventory(root)
             self.assertEqual(target.read_bytes(), saved)
+
+    def test_current_guidance_drift(self):
+        from scripts.catalog import resolve_catalog
+        from scripts.check_manifest_parity import GUIDANCE, guidance_errors
+
+        catalog = resolve_catalog()
+        self.assertEqual(guidance_errors(ROOT, catalog), [])
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            for name in GUIDANCE:
+                (root / name).parent.mkdir(parents=True, exist_ok=True)
+                shutil.copy(ROOT / name, root / name)
+
+            def rejects(name, old, new):
+                file = root / name
+                saved = file.read_text()
+                self.assertIn(old, saved)
+                file.write_text(saved.replace(old, new, 1))
+                errors = guidance_errors(root, catalog)
+                file.write_text(saved)
+                self.assertEqual([e.split(":")[0] for e in errors][:1], [name], (old, new))
+
+            for name, old, new in (
+                ("docs/architecture.md", "Panda Suite is 35", "Panda Suite is 34"),
+                ("docs/architecture.md", "same 35 folders", "same 31 folders"),
+                ("README.md", "among 26 eligible", "among 27 eligible"),
+                ("README.md", "Clean, Correct, Craft", "Clean, Craft"),
+                ("README.th.md", "อัตโนมัติ 26 ทักษะ", "อัตโนมัติ 27 ทักษะ"),
+                ("README.th.md", "Plan ตรวจสอบเองโดยไม่โหลดทักษะอื่น", "Plan โหลดทักษะอื่น"),
+                ("docs/routing.md", "No discipline invokes another skill.", ""),
+                ("docs/skills/panda-plan.md", "without loading or dispatching peers", "with its peers"),
+            ):
+                with self.subTest(name=name, old=old):
+                    rejects(name, old, new)
+            for name, text in (
+                ("docs/routing.md", "Plan automatically loads Brainstorm for new work."),
+                ("docs/panda-craft.md", "Direct Plan then dispatches\nthe Impact skill."),
+                ("docs/skills/panda-plan.md", "For a defect, Plan calls Debugger first."),
+                ("README.md", "Panda Plan invokes peers when needed."),
+                ("README.th.md", "ให้ Panda Plan เรียกใช้ทักษะที่เกี่ยวข้องโดยอัตโนมัติ"),
+            ):
+                with self.subTest(name=name, text=text):
+                    file = root / name
+                    saved = file.read_text()
+                    file.write_text(saved + "\n\n" + text + "\n")
+                    self.assertRegex("\n".join(guidance_errors(root, catalog)), "implicit Plan dispatch")
+                    file.write_text(saved + "\n\nPlan never loads or dispatches a peer skill.\n")
+                    self.assertEqual(guidance_errors(root, catalog), [])
+                    file.write_text(saved)
 
     def test_policy_types_and_denials(self):
         from scripts.catalog import resolve_catalog

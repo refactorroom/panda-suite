@@ -137,6 +137,7 @@ def build():
         ('release-v1-1-1', 'Release v1.1.1', 'docs/v1.1.1.md'),
         ('release-v1-2-0', 'Release v1.2.0', 'docs/v1.2.0.md'),
         ('release-v1-6-2', 'Release v1.6.2', 'docs/v1.6.2.md'),
+        ('release-v2-4-0', 'Upgrade to v2.4.0', 'docs/v2.4.0.md'),
         ('release-v2-3-0', 'Upgrade to v2.3.0', 'docs/v2.3.0.md'),
         ('release-v2-2-0', 'Release v2.2.0', 'docs/v2.2.0.md'),
         ('validator-distribution', 'Offline validator', 'docs/validator-distribution.md'),

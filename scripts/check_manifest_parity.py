@@ -58,6 +58,48 @@ def docs_errors(path, text):
     return [f"{path}: missing {word}" for word in words if word not in text]
 
 
+# Current guides only. Versioned guides, trial records and frozen inventories keep
+# their original counts and are never rewritten.
+GUIDANCE = {
+    "README.md": ["Codex may choose among {disciplines} eligible skills. {explicit}\nrequest explicit selection"],
+    "README.th.md": ["Codex เลือกได้อัตโนมัติ {disciplines} ทักษะ ส่วน {explicit_th}\n",
+                     "ปัจจุบัน Panda Plan ตรวจสอบเองโดยไม่โหลดทักษะอื่น"],
+    "docs/architecture.md": ["Panda Suite is {skills} independent instruction skills.", "to the same {skills} folders.",
+                             "It may recommend Brainstorm, Impact or Debugger but never loads or\ndispatches them.",
+                             "Phase 4 stops until you select Craft separately"],
+    "docs/routing.md": ["Direct Plan compares alternatives, traces consumers and checks defect evidence\nlocally.",
+                        "No discipline invokes another skill.", "มี {skills} ทักษะ"],
+    "docs/panda-craft.md": ["Plan works directly on new plans and substantive revisions.",
+                            "explicitly selected Craft, Plan returns one handoff to that coordinator."],
+    "docs/skills/panda-plan.md": ["without loading or dispatching peers."],
+}
+# Sentences that make Plan start another skill. This is a tripwire for known wording,
+# so a prose change still needs a reader.
+DISPATCH = re.compile(
+    r"\bPlan\b(?:\s+\w+){0,3}\s+(?:loads?|invokes?|dispatch(?:es)?|calls?|launch(?:es)?|starts?|delegates?)\s+"
+    r"[^.]*\b(?:Brainstorm|Impact|Debugger|Research|Review|Craft|peers?|skills?|specialists?)\b"
+    r"|Plan\s*(?:จะ)?(?:เรียกใช้|เรียก|โหลด|สั่ง)ทักษะ", re.I)
+
+
+def guidance_errors(root, catalog):
+    explicit = sorted(n for n, row in catalog.items() if row["tier"] == "orchestrator")
+    names = [n.removeprefix("panda-").replace("-", " ").title() for n in explicit]
+    values = dict(skills=len(catalog), disciplines=len(catalog) - len(explicit),
+                  explicit=", ".join(names[:-1]) + " and " + names[-1],
+                  explicit_th=", ".join(names[:-1]) + " และ " + names[-1])
+    errors = []
+    for path, statements in GUIDANCE.items():
+        text = (root / path).read_text()
+        for statement in statements:
+            if (wanted := statement.format(**values)) not in text:
+                errors.append(f"{path}: missing current guidance {wanted!r}")
+        for sentence in re.split(r"(?<=[.!?])\s|\n\n", re.sub(r"```.*?```", "", text, flags=re.S)):
+            flat = " ".join(sentence.split())
+            if DISPATCH.search(flat) and not re.search(r"\b(?:never|not|without)\b|ไม่", flat):
+                errors.append(f"{path}: implicit Plan dispatch: {flat}")
+    return errors
+
+
 def parity(root=ROOT, write=False):
     errors = []
     suite = read_json(root / "package.json")
@@ -209,6 +251,7 @@ def parity(root=ROOT, write=False):
         for name in catalog:
             if name not in content:
                 errors.append(f"{path}: missing {name}")
+    errors.extend(guidance_errors(root, catalog))
     site = (root / "site/index.md").read_text()
     for item in (
         "{{skill_count}}",

@@ -9,7 +9,7 @@ import sys
 # Reviewed Node 20 TAP identities from tests/*.test.js, including the eight
 # consumer children. Reconcile each change to the source before updating.
 # Hash the ordered "ok" rows with indentation, numbering and final LF.
-CASE_DIGEST = "c8ec43add28f05efdae04fd781f468a203f1defc638207175197a63645c9a6db"
+CASE_DIGEST = "c4fd7ba30bbfba94edf8c93ae6bd30339c72b9e44cc7c951ba744cbd5dfe7063"
 BASE_DIGEST = "863e2e67f1bb6a80baaac5203bbb495b2acde0a1ea8f80164fd4b5996b332af2"
 
 

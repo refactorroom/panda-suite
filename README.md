@@ -39,7 +39,7 @@ passes with gaps, or **unverified** for no demonstrated pass. Implementation
 and independent review have separate outcomes. Use a clean destination and
 save the previous installation with its state before any upgrade.
 
-[v1.10.0 release notes](docs/v1.10.0.md) cover the new choices after diagnosis, automatic planning support and independent final review.
+[v1.10.0 release notes](docs/v1.10.0.md) cover the new choices after diagnosis and independent final review. Plan now runs its own checks without loading other skills.
 
 [Panda Craft](docs/panda-craft.md) composes explicitly selected specialists around
 a shared outcome, compact handoffs and acceptance evidence.
@@ -138,10 +138,10 @@ documentation; Spec defines proposed contracts and design.
 
 ## Install from this checkout
 
-Use one method to avoid duplicate skill names. Check out the `v2.3.0` release tag. For the latest merged code, use `main` in place of the tag.
+Use one method to avoid duplicate skill names. Check out the `v2.4.0` release tag. For the latest merged code, use `main` in place of the tag.
 
 ```sh
-git clone --branch v2.3.0 https://github.com/refactorroom/panda-suite.git
+git clone --branch v2.4.0 https://github.com/refactorroom/panda-suite.git
 cd panda-suite
 ```
 

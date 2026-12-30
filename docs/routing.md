@@ -187,13 +187,13 @@ no protection. Keep the explicit skill checks and verify each host separately.
 
 [Panda Design](panda-design.md) owns React component engineering, frontend UX, visual languages and UI audits. Logo owns standalone identity work, Learn owns teaching and Debugger investigates unexplained behavior. Select the library independently of the visual language.
 
-## Qualify a 2.3 plugin build
+## Qualify a 2.4 plugin build
 
 Use disposable host profiles and a verified marketplace source. Keep separate
-homes for the floating source and the pinned v2.2.0 source. Never put trial
+homes for the floating source and the pinned v2.3.0 source. Never put trial
 prompts, ledgers or credentials in the project. Native installation tests need
-no model calls. The following local-source procedure was checked with Claude
-Code 2.1.353 and Codex CLI 0.179.0. Hosted marketplaces require their own
+no model calls. The following local-source procedure was checked for v2.3.0 with Claude
+Code 2.1.353 and Codex CLI 0.179.0. It has not been run for v2.4.0. Hosted marketplaces require their own
 observations.
 
 | Stage | Claude Code | Codex CLI |
@@ -207,8 +207,10 @@ observations.
 Check the enabled origin, namespaced selectors and every skill file against
 the matching inventory before and after each restart. Claude can already
 read the new folder while its installed cache is older. Codex can keep
-serving old bytes. Hold any mismatch. Expect 31 → 35 → 31 skills on the
-floating path and 31 throughout a pinned refresh. Check project settings and
+serving old bytes. Hold any mismatch. v2.3.0 and v2.4.0 both have 35 skills,
+so a count cannot tell them apart. Expect the source revision and skill digests
+to change and return on the floating path, and to stay at v2.3.0 throughout a
+pinned refresh. Check project settings and
 lock bytes separately. Managed CLI rollback cannot restore a host cache.
 Validate the Claude directory with `claude plugin validate "$SOURCE"`.
 Record any optional icon deferral before listing. A required asset, failed
@@ -283,14 +285,15 @@ Exit 2 rejects malformed or incomplete inputs. Independently check the
 issuer and retained evidence before awarding live credit. A passing
 synthetic control, listing or invocation log cannot establish primary selection.
 
-### ตรวจสอบปลั๊กอินรุ่น 2.3
+### ตรวจสอบปลั๊กอินรุ่น 2.4
 
 ใช้โปรไฟล์ชั่วคราวแยกกันสำหรับแหล่งที่อัปเดตได้และแหล่งที่ตรึงไว้ที่
-v2.2.0 ใช้คำสั่งในตารางเพื่อติดตั้ง อัปเดต เปิดไคลเอนต์ใหม่ และตรวจสอบ
+v2.3.0 ใช้คำสั่งในตารางเพื่อติดตั้ง อัปเดต เปิดไคลเอนต์ใหม่ และตรวจสอบ
 แหล่งที่มา ชื่อเรียก และแฮชของทุกไฟล์ตามรายการของแต่ละรุ่น Claude อาจอ่าน
 โฟลเดอร์ใหม่ในขณะที่แคชยังเป็นรุ่นเก่า ส่วน Codex อาจยังใช้ไฟล์เก่า
 ให้หยุดเมื่อข้อมูลไม่ตรงกัน คืนแหล่งเดิมแล้วถอนและติดตั้งปลั๊กอินใหม่ใน
-โปรไฟล์ชั่วคราว ตรวจว่าได้ 31 → 35 → 31 ทักษะ และตัวที่ตรึงไว้คงที่ 31
+โปรไฟล์ชั่วคราว ทั้งสองรุ่นมี 35 ทักษะ จำนวนจึงแยกรุ่นไม่ได้ ให้ตรวจว่าคอมมิตต้นทางและแฮชของไฟล์ทักษะ
+เปลี่ยนไปแล้วกลับมาตรงกับรุ่นเดิม และตัวที่ตรึงไว้คงที่ v2.3.0 ขั้นตอนนี้ยังไม่ได้ทดสอบกับ v2.4.0
 ตรวจว่าไฟล์ตั้งค่าและไฟล์ล็อกของโครงการไม่เปลี่ยน การย้อนรุ่นด้วย CLI
 ไม่คืนแคชปลั๊กอิน ทดสอบแหล่งเผยแพร่จริงแยกต่างหาก ตรวจไดเรกทอรี Claude
 และบันทึกเหตุผลหากเลื่อนไอคอนที่ไม่บังคับ ถ้าเป็นข้อบังคับให้หยุดก่อนส่ง
