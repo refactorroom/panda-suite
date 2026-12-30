@@ -450,6 +450,9 @@ test('packed CLI consumer contract', async t => {
         for (const command of [['update'], ['install'], ['update', '--dry-run']])
           pinned.run([...command, ...b.target], 1);
         assert.equal(pinned.report(['doctor', ...b.target], 'unavailable', 2).data.checks.lock.status, 'unavailable');
+        // Discovery never offers a command that its own preflight rejects.
+        for (const [args, exit] of [[['doctor', '--adlc'], 2], [['suggest', 'performance'], 0]])
+          assert.doesNotMatch(pinned.run([...args, ...b.target], exit), /--dry-run|--repin/);
         // A checkout without a release tag has no identity to put in the new lock.
         if (!current.commit) cli.run(['update', '--repin', '--dry-run', ...b.target], 1);
         const view = JSON.parse(pinned.run(['update', '--repin', '--dry-run', ...b.target]));

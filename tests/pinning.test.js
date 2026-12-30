@@ -471,3 +471,37 @@ test('recorded predecessors match their verified release snapshots', () => {
     assert.deepEqual(Object.keys(legacy['v' + version]).sort(), Object.keys(snapshot.modes).sort());
   }
 });
+
+test('a pin that already covers the need is never offered a repin', (t) => {
+  const { run, cwd, file, dest, write, read } = project(t);
+  run(['install', '--profile', 'full', '--write-lock']);
+  const lock = read();
+  const fresh = project(t);
+  fresh.write(lock);
+  const before = tree(fresh.cwd);
+  for (const [args, exit] of [[['doctor', '--adlc'], 1], [['suggest', 'performance'], 0]]) {
+    const { data } = JSON.parse(fresh.run([...args, '--json'], exit));
+    const remedy = data.remedy ?? data.candidates[0].remedy;
+    assert.ok(remedy.includes("panda-suite install --destination '" + fresh.dest + "' --dry-run"), remedy);
+    assert.doesNotMatch(remedy, /repin/);
+    assert.ok(fresh.run(args, exit).includes("panda-suite install --destination '"));
+  }
+  assert.deepEqual(tree(fresh.cwd), before);
+  JSON.parse(fresh.run(['install', '--dry-run', '--write-lock']));
+  assert.deepEqual(tree(fresh.cwd), before);
+  fresh.run(['install']);
+  assert.equal(JSON.parse(fresh.run(['doctor', '--adlc', '--json'])).status, 'ok');
+
+  // Preflight failures stop at advice: no command to copy, nothing written.
+  fs.appendFileSync(path.join(dest, 'panda-perf/SKILL.md'), 'local edit');
+  const spoiled = () => {
+    const saved = tree(cwd);
+    for (const [args, exit] of [[['doctor', '--adlc'], 1], [['suggest', 'performance'], 1]])
+      assert.doesNotMatch(run(args, exit), /--dry-run/);
+    assert.deepEqual(tree(cwd), saved);
+  };
+  spoiled();
+  write({ ...lock, commit: 'a'.repeat(40) });
+  spoiled();
+  assert.ok(fs.existsSync(file));
+});
