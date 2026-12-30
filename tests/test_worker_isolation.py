@@ -79,6 +79,26 @@ class WorkerIsolation(unittest.TestCase):
     def join(self, *attempts):
         return self.batch.check_join(attempts, current_grants=self.grants)
 
+    def combine(self, name, *tips):
+        """Merge exact tips in a disposable tree, never in the target."""
+        tree = self.home / name
+        self.git(self.repo, "worktree", "add", "-qb", name, str(tree), self.base)
+        for tip in tips:
+            self.git(tree, "merge", "-q", "--no-edit", tip)
+        return tree, self.git(tree, "rev-parse", "HEAD")
+
+    def receipts(self, revision, **review):
+        return dict(checks=dict(revision=revision, result="passed", reference="check.py"),
+                    review=dict(dict(revision=revision, reviewer="fresh", verdict="PASS",
+                                     reference="review-1"), **review))
+
+    def combined(self, jobs, revision, **options):
+        options = dict(dict(grants=self.grants, receipts=self.receipts(revision)), **options)
+        return self.batch.check_combined(jobs, revision, **options)
+
+    def credit(self, *jobs):
+        return [self.batch.records[job.worker].get("integrated") for job in jobs]
+
     def project(self):
         """Rebase the fixture on a small tree with neighbouring directories."""
         for name in ("src/orders/total.ts", "src/orders/keep.ts", "src/orders/private/key.ts",
@@ -251,12 +271,14 @@ class WorkerIsolation(unittest.TestCase):
             self.git(attempt.tree, "update-index", "--add", "--cacheinfo", mode, blob, path)
             self.git(attempt.tree, "commit", "-qm", "entry")
 
-        a = self.start("nested", "nested", scope=grant("src/orders"))
-        self.git(a.tree, "config", "diff.ignoreSubmodules", "all")
+        # A committed .gitmodules can hide the nested repository from an ordinary diff.
+        a = self.start("nested", "nested", scope=grant("src/orders", ".gitmodules"))
+        (a.tree / ".gitmodules").write_text(
+            '[submodule "library"]\n\tpath = src/orders/library\n\turl = ./x\n\tignore = all\n')
+        self.git(a.tree, "add", ".gitmodules")
         entry(a, "160000", self.base, "src/orders/library")
         (a.tree / "src/orders/library").mkdir()
         self.refuse(a, "nested repository", "src/orders/library")
-        self.git(self.repo, "config", "--unset", "diff.ignoreSubmodules")
 
         # Build colliding trees without relying on a case-sensitive filesystem.
         blob = self.git(self.repo, "rev-parse", self.base + ":price")
@@ -374,6 +396,161 @@ class WorkerIsolation(unittest.TestCase):
             self.batch.check_join([forged], current_grants={forged: self.grants[a]})
         self.git(self.repo, "commit", "--allow-empty", "-qm", "base moved")
         refused()
+
+    def test_failed_member_blocks_joint_credit_until_a_fresh_retry_combines(self):
+        a, b = self.start("price", "one"), self.start("quantity", "two")
+        one = self.deliver(a, 4)
+        (b.tree / "quantity").write_text("2")
+        (b.tree / "price").write_text("5")
+        stray = self.commit(b.tree)
+        self.refuse(b, "outside grant", "price")
+        kept = self.batch.records["two"]["withheld"]
+        self.assertEqual((kept["owner"], kept["tree"], kept["branch"], kept["base"], kept["tip"]),
+                         ("two", b.tree, b.branch, self.base, stray))
+        self.assertEqual(set(kept["changes"]), {"price", "quantity"})
+        _, revision = self.combine("early", one)
+        with self.assertRaises(ValueError):
+            self.combined([a, b], revision)
+        self.assertEqual(self.credit(a, b), [None, None])
+
+        # An unrelated unit continues and can be credited on its own.
+        other = self.start("notes", "notes", scope=grant("notes"))
+        self.assertEqual(self.join(a), [one])
+        (other.tree / "notes").write_text("1")
+        self.commit(other.tree)
+        _, alone = self.combine("alone", self.finish(other))
+        self.combined([other], alone)
+        self.assertEqual(self.credit(other, a), [alone, None])
+
+        with self.assertRaises(ValueError):
+            self.start("quantity", "two")
+        retry = self.start("quantity", "three")
+        self.assertEqual((retry.attempt, (retry.tree / "quantity").read_text()), (2, "1"))
+        three = self.deliver(retry, 3)
+        tree, bad = self.combine("bad", one, three)
+        self.check(tree, 1)
+        failed = self.receipts(bad)
+        failed["checks"]["result"] = "failed"
+        with self.assertRaisesRegex(ValueError, "unverified checks"):
+            self.combined([a, retry], bad, receipts=failed)
+        self.assertEqual(self.credit(a, retry), [None, None])
+
+        last = self.start("quantity", "four")
+        with self.assertRaisesRegex(ValueError, "superseded"):
+            self.join(a, retry)
+        four = self.deliver(last, 2)
+        tree, good = self.combine("good", one, four)
+        self.check(tree, 0)
+        self.assertEqual(set(self.combined([a, last], good)), {"price", "quantity"})
+        self.assertEqual(self.credit(a, last, retry), [good, good, None])
+        self.assertEqual(self.batch.records["two"]["withheld"], kept)
+        self.assertEqual(self.git(b.tree, "rev-parse", "HEAD"), stray)
+
+    def test_combination_needs_exact_tips_and_receipts(self):
+        a, b = self.start("price", "one"), self.start("quantity", "two")
+        one, two = self.deliver(a, 4), self.deliver(b, 2)
+        tree, good = self.combine("good", one, two)
+        _, partial = self.combine("partial", one)
+        self.git(self.repo, "worktree", "add", "-qb", "dropped", str(self.home / "dropped"), one)
+        self.git(self.home / "dropped", "merge", "-q", "--no-edit", "-s", "ours", two)
+        dropped = self.git(self.home / "dropped", "rev-parse", "HEAD")
+        for revision in (partial, dropped, good[:12], "good", "--all", None, self.git(tree, "rev-parse", "HEAD:")):
+            with self.subTest(revision), self.assertRaises(ValueError):
+                self.combined([a, b], revision)
+        with self.assertRaisesRegex(ValueError, "incomplete combination"):
+            self.combined([a, b], dropped)
+        old = self.receipts(partial)
+        cases = [None, {}, {"checks": self.receipts(good)["checks"]}, {"review": self.receipts(good)["review"]},
+                 dict(self.receipts(good), checks=old["checks"]), dict(self.receipts(good), review=old["review"]),
+                 self.receipts(good, verdict="CHANGES_REQUIRED"), self.receipts(good, reference=" ")]
+        cases += [self.receipts(good, reviewer=x) for x in (None, "", "one", "two")]
+        for item in cases:
+            with self.subTest(item), self.assertRaises(ValueError):
+                self.combined([a, b], good, receipts=item)
+            self.assertEqual(self.credit(a, b), [None, None])
+        self.combined([a, b], good)
+        self.assertEqual(self.credit(a, b), [good, good])
+        self.grants[b] = grant("quantity", excluded=["quantity"])
+        with self.assertRaisesRegex(ValueError, "outside grant"):
+            self.combined([a, b], good)
+        self.assertEqual(self.credit(a, b), [None, None])
+
+    def test_conflict_outside_the_grants_waits_for_separate_authority(self):
+        self.project()
+        shared = "src/orders/total.ts"
+        a = self.start("left", "one", scope=grant(shared))
+        b = self.start("right", "two", scope=grant(shared))
+        tips = []
+        for job, value in ((a, "left"), (b, "right")):
+            (job.tree / shared).write_text(value)
+            self.commit(job.tree)
+            tips.append(self.finish(job))
+        tree, _ = self.combine("trial", tips[0])
+        with self.assertRaises(subprocess.CalledProcessError):
+            self.git(tree, "merge", "-q", "--no-edit", tips[1])
+        self.assertEqual(self.git(tree, "diff", "--name-only", "--diff-filter=U"), shared)
+        before = self.git(self.repo, "status", "--porcelain")
+
+        # Resolving inside the shared grant needs no new authority.
+        (tree / shared).write_text("both")
+        inside = self.commit(tree)
+        self.combined([a, b], inside)
+
+        # A resolution that also needs a third file does, whatever the review says.
+        (tree / "docs/guide.md").write_text("both")
+        outside = self.commit(tree)
+        with self.assertRaisesRegex(ValueError, "outside grant"):
+            self.combined([a, b], outside)
+        self.assertEqual(self.credit(a, b), [None, None])
+        extra = grant("docs/guide.md")
+        for bad in (grant("docs/other.md"), grant(access="read-only", read=["docs/guide.md"]), {}):
+            with self.subTest(bad), self.assertRaises(ValueError):
+                self.combined([a, b], outside, extra_grant=bad)
+        for name in ("checks", "review"):
+            stale = dict(self.receipts(outside), **{name: self.receipts(inside)[name]})
+            with self.subTest(name), self.assertRaisesRegex(ValueError, "unverified " + name):
+                self.combined([a, b], outside, extra_grant=extra, receipts=stale)
+        self.assertEqual(self.credit(a, b), [None, None])
+        self.assertIn("docs/guide.md", self.combined([a, b], outside, extra_grant=extra))
+        self.assertEqual(self.credit(a, b), [outside, outside])
+        self.assertEqual(before, self.git(self.repo, "status", "--porcelain"))
+        self.assertEqual(self.git(self.repo, "rev-parse", "HEAD"), self.base)
+
+    def test_refusal_changes_nothing_and_grants_no_cleanup(self):
+        self.project()
+        a = self.start("orders", "one", scope=grant("src/orders"))
+        (a.tree / "docs/guide.md").write_text("2")
+        tip = self.commit(a.tree)
+
+        def state():
+            return [self.git(self.repo, *x) for x in (
+                ("rev-parse", "HEAD"), ("status", "--porcelain", "--ignored"), ("for-each-ref",),
+                ("worktree", "list", "--porcelain"))] + [self.git(a.tree, "status", "--porcelain", "--ignored")]
+
+        before = state()
+        self.refuse(a, "outside grant", "docs/guide.md")
+        with self.assertRaises(ValueError):
+            self.combined([a], tip, extra_grant=grant("docs"))
+        with self.assertRaises(ValueError):
+            self.batch.check_cleanup(a, self.base, authorized=True, stopped=True)
+        self.assertEqual(before, state())
+
+    def test_documented_manual_check_matches_the_guard(self):
+        skill = self.home / "installed/panda-lead"
+        pointer = " ".join((skill / "references/handoff.md").read_text().split())
+        self.assertIn("rules in optional scripts/isolation.py, by hand if needed, or withhold", pointer)
+        rules = self.module["__doc__"]
+        self.assertIn("or withhold integration", rules)
+        command = next(x for x in rules.split("`") if x.startswith("git diff-tree"))
+        self.project()
+        a = self.start("orders", "one", scope=grant("src/orders"))
+        (a.tree / "src/orders/keep.ts").rename(a.tree / "docs/keep.ts")
+        tip = self.commit(a.tree)
+        listing = subprocess.check_output(["sh", "-c", command], cwd=a.tree, text=True,
+                                          env=dict(self.env, BASE=self.base, TIP=tip))
+        paths = listing.split("\0")[1::2]
+        self.assertEqual(sorted(paths), ["docs/keep.ts", "src/orders/keep.ts"])
+        self.refuse(a, "outside grant", *[p for p in paths if not p.startswith("src/orders/")])
 
     def test_resume_requires_current_expensive_state(self):
         a = self.start("price", "one")

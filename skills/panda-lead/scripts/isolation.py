@@ -6,12 +6,31 @@ helper neither authenticates the caller nor executes worker-supplied commands.
 Lost ledger or uncertain ownership means stop and retain the worktrees.
 
 A grant is a mapping with access, owns_paths, read_paths and excluded_paths,
-already limited by the host and parent. Only owned paths outside every exclusion
-may change. A net diff cannot show transient writes or effects outside Git.
+already limited by the host and parent. Keep it outside worker control.
+
+Scope rules, also for a manual check:
+
+1. Before taking a tip and again at join, list every changed path with
+   `git diff-tree -r -z --raw --no-abbrev --no-renames --ignore-submodules=none "$BASE" "$TIP"`
+   and compare it with the attempt's current grant. Later grants only remove access.
+2. A path must equal an owned path or sit below one. Reading is not owning.
+   An excluded or revoked path, a nested repository (mode 160000) or names that
+   differ only by case or Unicode form withhold the whole tip, even if tests pass.
+3. Keep a withheld branch, tree, owner, reason and listing. Retry under a fresh ID.
+4. Credit joint members together, on one combined revision that contains every
+   latest tip, stays inside their grants and has passing checks and an independent
+   review of that revision.
+5. If a conflict needs another file, stop before editing it. Get a separate grant,
+   then renew the listing, checks and review. A review cannot widen a grant.
+
+Without this helper record base, tip, grant, listing, result and observer for each
+attempt and for the combination, or withhold integration. A net diff cannot show
+transient writes or effects outside Git.
 """
 
 import hashlib
 import os
+import re
 import subprocess
 import unicodedata
 from pathlib import Path
@@ -291,6 +310,7 @@ class Batch:
         except OutOfScope as error:
             reason, paths = error.args
             record.pop("tip", None)
+            record.pop("integrated", None)
             record.update(state="withheld", withheld=dict(
                 reason=reason, paths=paths, owner=job.worker, tree=job.tree, branch=job.branch,
                 base=self.base, tip=tip, changes=changes(job.tree, self.base, tip)))
@@ -334,7 +354,52 @@ class Batch:
         self._pinned()
         require(jobs and len({j.unit for j in jobs}) == len(jobs), "ambiguous batch")
         require(isinstance(current_grants, dict), "missing grant")
+        for job in jobs:
+            require(not any(r["assignment"].unit == job.unit and r["assignment"].attempt > job.attempt
+                            for r in self.records.values()), "superseded attempt")
         return [self.delivery(job, current_grant=current_grants.get(job)) for job in jobs]
+
+    def check_combined(self, jobs, revision, *, grants, receipts, extra_grant=None):
+        """Credit every member only for one exact, authorized and verified combination.
+
+        The caller integrates the tips elsewhere and supplies receipts observed on
+        that revision: checks {revision, result, reference} and an independent review
+        {revision, reviewer, verdict, reference}. Paths outside the members' grants
+        need a separate write grant. Neither receipt can supply it.
+        """
+        for job in jobs:
+            self._record(job, "passed").pop("integrated", None)
+        tips = self.check_join(jobs, current_grants=grants)
+        require(not any(job.review for job in jobs), "review is not a delivery")
+        require(isinstance(revision, str) and re.fullmatch("[0-9a-f]{40}|[0-9a-f]{64}", revision)
+                and git(self.owner, "rev-parse", "--verify", revision + "^{commit}").decode().strip()
+                == revision, "inexact revision")
+        for tip in tips:
+            git(self.owner, "merge-base", "--is-ancestor", tip, revision)
+        allowed = [self.records[job.worker]["grant"] for job in jobs]
+        if extra_grant is not None:
+            extra = snapshot(extra_grant)
+            require(extra.access == "write", "unverified grant")
+            allowed.append(extra)
+        delta = check_scope(self.owner, self.base, revision, allowed)
+        for tip in tips:
+            require(changes(self.owner, self.base, tip).keys() <= delta.keys(), "incomplete combination")
+        self._receipts(revision, receipts)
+        for job in jobs:
+            self.records[job.worker]["integrated"] = revision
+        return delta
+
+    def _receipts(self, revision, receipts):
+        require(isinstance(receipts, dict), "missing receipts")
+        for name, field, value in (("checks", "result", "passed"), ("review", "verdict", "PASS")):
+            item = receipts.get(name)
+            require(isinstance(item, dict) and item.get("revision") == revision
+                    and item.get(field) == value and isinstance(item.get("reference"), str)
+                    and item["reference"].strip(), "unverified " + name)
+        reviewer = receipts["review"].get("reviewer")
+        require(isinstance(reviewer, str) and reviewer.strip() == reviewer and reviewer
+                and reviewer not in self.records and reviewer not in self.prior_workers,
+                "reviewer is not independent")
 
     def check_cleanup(self, job, verified_revision, *, authorized, stopped):
         """Recheck immediately before separately authorized, non-forced removal."""
