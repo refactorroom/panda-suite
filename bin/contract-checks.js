@@ -71,8 +71,9 @@ function generation(contract, name, record) {
   }
   // Both pre-tier distributions share the candidate's semver.
   const digest = hash(JSON.stringify(Object.keys(record.files).sort().map(k => [k, record.files[k]])));
-  for (const [label, approved] of Object.entries(contract.legacy))
-    if (approved[name] === digest) return label;
-  return 'unknown';
+  const labels = Object.keys(contract.legacy).filter(label => contract.legacy[label][name] === digest);
+  // Releases can share a skill's bytes. The recorded version only picks between verified matches.
+  const recorded = 'v' + record.installedVersion;
+  return labels.includes(recorded) ? recorded : labels[0] ?? 'unknown';
 }
 module.exports = { checkPackage, generation };

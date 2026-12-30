@@ -83,7 +83,7 @@ def compile_edges(root, catalog):
     require(set(doc) == {"schema_version", "edges", "legacy"}
             and type(doc["schema_version"]) is int and doc["schema_version"] == 1, "version")
     generations = doc["legacy"]
-    require(set(generations) == {"v2.2.0", "pre-tier"}, "legacy generations")
+    require(set(generations) == {"v2.3.0", "v2.2.0", "pre-tier"}, "legacy generations")
     for label, snapshots in generations.items():
         require(isinstance(snapshots, dict) and snapshots and
                 all(name in catalog and isinstance(value, str) and re.fullmatch("[0-9a-f]{64}", value)

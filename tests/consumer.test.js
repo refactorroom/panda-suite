@@ -8,6 +8,7 @@ const { createHash } = require('node:crypto');
 const { execFileSync, spawnSync } = require('node:child_process');
 
 const releaseHash = '863e2e67f1bb6a80baaac5203bbb495b2acde0a1ea8f80164fd4b5996b332af2';
+const previousHash = 'c7ecf1d1bd310357b0974f128d5a1f907c24f5deaeb8b42ea5253f47a327f780';
 const hash = bytes => createHash('sha256').update(bytes).digest('hex');
 const read = file => JSON.parse(fs.readFileSync(file, 'utf8'));
 
@@ -85,6 +86,8 @@ test('packed CLI consumer contract', async t => {
   t.diagnostic('Candidate SHA-256 ' + hash(bytes));
   const current = unpack(root, 'current', bytes);
   assert.deepEqual(current.inventory, require('../bin/skill-inventory.json'));
+  const { version } = require('../package.json');
+  current.commit = require('../bin/release-index.json').commit;
   const app = path.join(root, 'project');
   fs.mkdirSync(app);
   const cli = consumer(current, app, env);
@@ -188,6 +191,7 @@ test('packed CLI consumer contract', async t => {
       old.run(['install','--all',...args]);
       const file=path.join(dir,'.panda/skills-lock.json');
       fs.mkdirSync(path.dirname(file));
+      // Synthetic. The published v2.2.0 CLI could not issue a lock.
       const lock={
         schema_version:1,package:'panda-suite',version:'2.2.0',
         commit:'8155cf9b171bdfdbf357257725a1e04fc0cd07c4',
@@ -349,6 +353,148 @@ test('packed CLI consumer contract', async t => {
       assert.ok(!fs.existsSync(path.join(folder, 'panda-verify-bootstrap')));
       assert.equal(fs.readFileSync(keep, 'utf8'), 'private');
       installed(old, folder, names, prior.inventory);
+    });
+  }
+
+  if (process.env.PANDA_PREVIOUS_TGZ === undefined) {
+    t.diagnostic('Candidate only. Set PANDA_PREVIOUS_TGZ for the v2.3.0 compatibility lane.');
+  } else {
+    const archive = fs.readFileSync(process.env.PANDA_PREVIOUS_TGZ);
+    t.diagnostic('Previous SHA-256 ' + hash(archive));
+    assert.equal(hash(archive), previousHash, 'Unexpected v2.3.0 archive');
+    const prior = unpack(root, 'previous', archive);
+    const old = consumer(prior, app, env);
+    const original = profiles(old);
+    assert.deepEqual(original, groups);
+    const custom = ['panda-correct', 'panda-plan'];
+    const selections = [
+      [['--profile', 'core'], original.core],
+      [['--all'], original.full],
+      [custom.flatMap(name => ['--skill', name]), custom],
+    ];
+    const same = name => require('node:util').isDeepStrictEqual(prior.inventory[name], current.inventory[name]);
+
+    await t.test('v2.3.0 selections separate old bytes, stale metadata and local drift', () => {
+      for (const [i, [selector, names]] of selections.entries()) {
+        const parent = path.join(root, 'previous-' + i);
+        const folder = path.join(parent, 'skills');
+        const target = ['--destination', folder];
+        const state = path.join(folder, '.panda-suite-state.json');
+        fs.mkdirSync(parent);
+        old.run(['install', ...selector, ...target]);
+        installed(old, folder, names, prior.inventory);
+        const { generations } = cli.report(['doctor', ...target]).data;
+        for (const name of names)
+          assert.equal(generations[name], same(name) ? 'unversioned' : 'v2.3.0', name);
+        const before = files(parent);
+        const preview = () => JSON.parse(cli.run(['update', '--dry-run', ...target]));
+        const { add, replace, retain, refresh = [] } = preview();
+        assert.deepEqual(add, []);
+        assert.deepEqual(replace, names.filter(name => !same(name)));
+        assert.deepEqual(retain, names.filter(same));
+        assert.deepEqual(refresh, names.filter(same));
+        assert.deepEqual(files(parent), before);
+
+        // A local edit is neither an old release nor stale metadata.
+        const file = path.join(folder, names[0], 'SKILL.md');
+        const saved = fs.readFileSync(file);
+        fs.appendFileSync(file, 'my edit');
+        const edited = files(parent);
+        assert.equal(cli.report(['doctor', ...target], 'invalid', 1).data.generations[names[0]], 'drift');
+        cli.run(['update', ...target], 1);
+        assert.deepEqual(files(parent), edited);
+        fs.writeFileSync(file, saved);
+
+        cli.run(['update', ...target]);
+        installed(cli, folder, names, current.inventory);
+        assert.ok(Object.values(read(state).skills).every(row => row.installedVersion === version));
+        const updated = files(parent);
+        cli.run(['update', ...target]);
+        assert.deepEqual(files(parent), updated);
+
+        const backup = path.join(parent, read(state).previous.path);
+        const bytes = fs.readFileSync(backup);
+        fs.appendFileSync(backup, ' ');
+        const damaged = files(parent);
+        cli.run(['rollback', ...target], 1);
+        cli.run(['update', '--profile', 'full', ...target], 1);
+        assert.deepEqual(files(parent), damaged);
+        fs.writeFileSync(backup, bytes);
+        cli.run(['rollback', ...target]);
+        installed(old, folder, names, prior.inventory);
+      }
+    });
+
+    await t.test('locks issued by the released v2.3.0 CLI need a reviewed repin', () => {
+      const pinned = consumer(pinPackage, app, env);
+      for (const [i, [selector, names]] of selections.entries()) {
+        const project = name => {
+          const dir = path.join(root, name + '-' + i);
+          const folder = path.join(dir, '.agents/skills');
+          return { dir, folder, target: ['--destination', folder], lock: path.join(dir, '.panda/skills-lock.json') };
+        };
+        const a = project('issued'), b = project('replayed'), c = project('reviewed');
+        old.run(['install', ...selector, '--write-lock', ...a.target]);
+        const pin = read(a.lock);
+        assert.deepEqual([pin.version, pin.commit], ['2.3.0', '77c9d9ca827e0a73e4d05503602c7ceb149f0d6e']);
+        assert.deepEqual(Object.keys(pin.skills), [...names].sort());
+        const copy = (from, to) => {
+          fs.mkdirSync(path.dirname(to.lock), { recursive: true });
+          fs.copyFileSync(from.lock, to.lock);
+        };
+        copy(a, b);
+        old.run(['install', ...b.target]);
+        installed(old, b.folder, names, pin.skills);
+
+        const before = files(b.dir);
+        for (const command of [['update'], ['install'], ['update', '--dry-run']])
+          pinned.run([...command, ...b.target], 1);
+        assert.equal(pinned.report(['doctor', ...b.target], 'unavailable', 2).data.checks.lock.status, 'unavailable');
+        // A checkout without a release tag has no identity to put in the new lock.
+        if (!current.commit) cli.run(['update', '--repin', '--dry-run', ...b.target], 1);
+        const view = JSON.parse(pinned.run(['update', '--repin', '--dry-run', ...b.target]));
+        assert.deepEqual(view.add, []);
+        assert.deepEqual(view.replace, names.filter(name => !same(name)));
+        assert.equal(view.lock.action, 'replace');
+        assert.deepEqual(view.lock.before, pin);
+        assert.deepEqual(view.lock.after.selector, pin.selector);
+        assert.deepEqual(view.lock.after.skills,
+          Object.fromEntries(names.map(name => [name, current.inventory[name]])));
+        assert.deepEqual(files(b.dir), before);
+
+        const [first] = names;
+        const wrong = 'a'.repeat(64);
+        for (const change of [
+          { skills: { ...pin.skills, [first]: { ...pin.skills[first], 'SKILL.md': wrong } } },
+          { skills: { ...pin.skills, [first]: current.inventory['panda-git'] } },
+          { commit: 'a'.repeat(40) },
+          { commit: '8155cf9b171bdfdbf357257725a1e04fc0cd07c4' },
+          { inventory_sha256: wrong },
+          { version: '2.2.0' },
+          { version: '2.3.1' },
+          { selector: { profile: 'security' } },
+          { extra: true },
+        ]) {
+          fs.writeFileSync(b.lock, JSON.stringify({ ...pin, ...change }));
+          const altered = files(b.dir);
+          for (const flags of [[], ['--dry-run']])
+            pinned.run(['update', '--repin', ...flags, ...b.target], 1);
+          assert.deepEqual(files(b.dir), altered, JSON.stringify(Object.keys(change)));
+        }
+        copy(a, b);
+
+        pinned.run(['update', '--repin', ...b.target]);
+        assert.deepEqual(read(b.lock), view.lock.after);
+        installed(pinned, b.folder, names, current.inventory);
+        copy(b, c);
+        pinned.run(['install', ...c.target]);
+        installed(pinned, c.folder, names, current.inventory);
+        assert.deepEqual(read(c.lock), view.lock.after);
+        // The old package cannot replay the new lock.
+        const saved = files(c.dir);
+        old.run(['update', ...c.target], 1);
+        assert.deepEqual(files(c.dir), saved);
+      }
     });
   }
 });

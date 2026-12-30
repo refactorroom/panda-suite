@@ -72,6 +72,16 @@ class Composition(unittest.TestCase):
         change(lambda rows: rows[0].update({"from": "panda-plan", "kind": "invoke"}))
         change(lambda rows: rows.pop(0))
 
+    def test_release_generations_are_closed_and_complete(self):
+        legacy = read_json(ROOT / "contracts/composition.json")["legacy"]
+        for version in ("2.2.0", "2.3.0"):
+            released = read_json(ROOT / f"tests/fixtures/releases/v{version}.json")
+            self.assertEqual(legacy["v" + version].keys(), released["modes"].keys())
+        self.reject("contracts/composition.json", lambda s: s.replace('"v2.3.0"', '"v2.4.0"'),
+                    "legacy generations")
+        value = legacy["v2.3.0"]["panda-plan"]
+        self.reject("contracts/composition.json", lambda s: s.replace(value, value[:-1]), "v2.3.0")
+
     def test_cycles_and_handoff(self):
         def cycle(text):
             doc = json.loads(text)

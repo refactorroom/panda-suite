@@ -15,7 +15,7 @@ function installed(data, name) {
 }
 
 function legacy(data, name) {
-  return ['v2.2.0', 'pre-tier'].includes(data.generations[name]);
+  return ['v2.3.0', 'v2.2.0', 'pre-tier'].includes(data.generations[name]);
 }
 
 function preview(command, destination) {

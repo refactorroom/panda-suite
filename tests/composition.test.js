@@ -64,3 +64,20 @@ test('doctor checks version and independent inventory even when state matches fi
   assert.equal(JSON.parse(run(['doctor', '--json'], 1)).diagnostics[0].code, 'CONTRACT');
   assert.match(run(['doctor'], 1), /CONTRACT/);
 });
+
+test('shared release bytes keep the recorded generation and unknown bytes stay unknown', () => {
+  const { generation } = require('../bin/contract-checks');
+  const { hash } = require('../bin/state');
+  const files = { 'SKILL.md': 'a'.repeat(64) };
+  const digest = hash(JSON.stringify(Object.entries(files)));
+  const row = { 'panda-plan': digest };
+  const label = (legacy, installedVersion) =>
+    generation({ skills: {}, legacy }, 'panda-plan', { files, installedVersion });
+  const both = { 'v2.3.0': row, 'v2.2.0': row, 'pre-tier': {} };
+  assert.equal(label(both, '2.3.0'), 'v2.3.0');
+  assert.equal(label(both, '2.2.0'), 'v2.2.0');
+  assert.equal(label(both, null), 'v2.3.0');
+  // The version field alone never makes other bytes a release.
+  assert.equal(label({ ...both, 'v2.3.0': {} }, '2.3.0'), 'v2.2.0');
+  assert.equal(label({ 'v2.3.0': {}, 'v2.2.0': {} }, '2.3.0'), 'unknown');
+});

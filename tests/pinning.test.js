@@ -458,3 +458,16 @@ function pinnedGuidance(t) {
   fs.writeFileSync(file, '{}');
   assert.doesNotMatch(run(['suggest', 'performance']), /--dry-run/);
 }
+
+test('recorded predecessors match their verified release snapshots', () => {
+  const { released } = require('../bin/selection-lock');
+  const { legacy } = require('../bin/skill-contract.json');
+  assert.deepEqual(Object.keys(released).sort(), ['2.2.0', '2.3.0']);
+  for (const [version, entry] of Object.entries(released)) {
+    const snapshot = require('./fixtures/releases/v' + version + '.json');
+    assert.equal(snapshot.version, version);
+    for (const key of ['commit', 'inventory_sha256']) assert.equal(entry[key], snapshot[key]);
+    assert.deepEqual(entry.profiles, snapshot.profiles);
+    assert.deepEqual(Object.keys(legacy['v' + version]).sort(), Object.keys(snapshot.modes).sort());
+  }
+});
