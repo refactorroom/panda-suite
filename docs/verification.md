@@ -883,7 +883,7 @@ including a same-count replacement or a changed invocation mode. The older v2.2.
 snapshot stays for historical comparison only. After each release, add its
 snapshot to `tests/fixtures/releases` and `RELEASES`, then update `PREVIOUS` in
 `scripts/release_version.py`. The gate stops if a newer guide exists than that
-release's. The next guide's title starts with `# Upgrade from v<PREVIOUS>`.
+release's, so keep released guides and remove those of abandoned versions. The next guide's title starts with `# Upgrade from v<PREVIOUS>`.
 
 For an approved stable tag use trusted external inputs and an empty output
 directory outside the checkout. Verify the origin of both target builds and the

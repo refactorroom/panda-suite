@@ -41,7 +41,10 @@ def candidate(root, version=VERSION, *, tools=False):
             for module in (ROOT / name).glob("*.py"):
                 shutil.copyfile(module, root / name / module.name)
     if tag != TAG:
-        notes = (root / f"docs/{TAG}.md").read_text()
+        # This release under another number, so v2.3.0 stays its predecessor.
+        current = root / f"docs/{TAG}.md"
+        notes = current.read_text()
+        current.unlink()
         (root / f"docs/{tag}.md").write_text(notes.replace(TAG, tag))
     project(root / "package.json", version=version)
     project(root / "plugin.json", author={"name": "Preserved"})

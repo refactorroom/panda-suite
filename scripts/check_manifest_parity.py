@@ -90,17 +90,16 @@ def dispatches(sentence, catalog):
     peers = "|".join(re.escape(p) for n in names
                      for p in (n, n.removeprefix("panda-").replace("-", " ").title()))
     # Compare the words a reader sees: no emphasis, link targets or invocation prefix.
-    flat = " ".join(re.sub(r"\]\([^)]*\)|[\[\]*`$]", "", sentence).split())
+    flat = " ".join(re.sub(r"\]\([^)]*\)|[\[\]*_`$]", "", sentence).split())
     if re.search(rf"Plan\s*(?:จะ)?(?:เรียกใช้|เรียก|โหลด|สั่ง|ใช้)\s*(?:Panda\s+)?(?:ทักษะ|{peers})", flat):
         return True
     for match in re.finditer(VERB + rf"(?:{peers}|panda-(?!plan\b)[\w-]+|peers?|skills?|specialists?)\b", flat):
         plan = list(re.finditer(r"\b(?:Plan|panda-plan)\b", flat[:match.start()]))
         if not plan:
             continue
-        clause = re.split(r";|\b(?:but|then|and)\b", flat[plan[-1].end():match.start()])[-1].split()
-        # Another subject or a negation in the same clause makes it safe.
-        if (len(clause) <= 4 and not any(w[0].isupper() for w in clause)
-                and not {"never", "not", "cannot", "no"} & set(clause)):
+        clause = re.split(r";|\b(?:but|then|and)\b", flat[plan[-1].end():match.start()])[-1]
+        # Another skill as the subject or a negation in the same clause makes it safe.
+        if len(clause.split()) <= 4 and not re.search(rf"\b(?:{peers}|never|not|cannot|no)\b", clause):
             return True
     return False
 
