@@ -7,7 +7,7 @@ const { hash, strictJSON, readRaw } = require('./state');
 const { resolveProfile } = require('./profiles');
 
 // Generated from the duplicate-safe YAML and composition checks at pack time.
-const contractDigest = 'fcd9c5de2f926c0a254d3a51e9665b3a7d9b6308d9cbbec7a537dd89b4f7a8a8';
+const contractDigest = '28e7e622b5eda5ac1f23876de7f03b6f6418b8207a38b832cc6dc5de75946560';
 
 function checkPackage() {
   let code = 'COMPOSITION';

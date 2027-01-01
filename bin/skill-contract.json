@@ -2759,7 +2759,7 @@
         "references/routes.md": "8d29d0ac4c9688eccc7174df341e39499a37e73bc868cdd91d73169932e67bae",
         "references/routing.md": "c47a004d42e506cd2e0309a41d226bd5904a04a0646b43961b2570dd7bee2416",
         "references/worker-contract.md": "e3ccf0cbdc26fae71e29c5ae91ca69e940b2a26d4fa703e5633623f4d72abf8f",
-        "scripts/isolation.py": "a75ef4e3bdda7e76cb523e7d84b909cac764402be03fc531ad828355eae19b7c",
+        "scripts/isolation.py": "61afddfcbb398547963b7d8af9066a3f1f880835bfa8a7a42687adf450f91cec",
         "scripts/playbooks.py": "8bace5d7e49c82f0144b40718a51d85d83c33bb836dc380898242474c842d87f"
       }
     },
