@@ -627,6 +627,29 @@ class WorkerIsolation(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "incomplete batch"):
             self.combined([a], alone)
 
+    def test_lost_member_marks_the_batch_even_when_another_grant_is_missing(self):
+        for number, already in enumerate((False, True)):
+            with self.subTest(already=already):
+                self.batch = self.module["Batch"](self.repo, self.base)
+                a, b = self.start("price", f"one{number}"), self.start("quantity", f"two{number}")
+                one = self.deliver(a, 4)
+                _, both = self.combine(f"pair{number}", one, self.deliver(b, 2))
+                _, alone = self.combine(f"alone{number}", one)
+                revoked = grant("quantity", excluded=["quantity"])
+                if already:
+                    with self.assertRaisesRegex(ValueError, "outside grant"):
+                        self.batch.delivery(b, current_grant=revoked)
+                with self.assertRaises(ValueError):
+                    self.combined([a, b], both, grants={} if already else {b: revoked})
+                self.assertEqual(self.batch.records[b.worker]["state"], "withheld")
+                with self.assertRaisesRegex(ValueError, "incomplete batch"):
+                    self.combined([a], alone)
+                self.assertEqual(self.credit(a, b), [None, None])
+                retry = self.start("quantity", f"again{number}")
+                _, good = self.combine(f"retry{number}", one, self.deliver(retry, 2))
+                self.combined([a, retry], good)
+                self.assertEqual(self.credit(a, retry), [good, good])
+
     def test_every_check_keeps_a_revocation(self):
         a, b, c = self.start("price", "one"), self.start("quantity", "two"), self.start("notes", "three")
         revoked = grant("price", excluded=["price"])

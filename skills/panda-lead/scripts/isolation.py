@@ -406,8 +406,10 @@ class Batch:
             except ValueError as error:
                 refused = refused or error
         if refused:
-            # A call without every grant is a mistake, not a failed joint batch.
-            if all(grants.get(job) is not None for job in jobs):
+            # A call without every grant is a mistake, not a failed joint batch,
+            # unless one of its members is already lost.
+            if (all(grants.get(job) is not None for job in jobs)
+                    or any(self.records[job.worker]["state"] == "withheld" for job in jobs)):
                 self._withdraw(jobs)
                 self._join(jobs)
             raise refused
