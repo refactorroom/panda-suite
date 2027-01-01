@@ -26,7 +26,7 @@ Prefer caller or package .panda-suite/design/contract.json over examples. Flag r
 
 - Match validated IDs under [languages](references/languages/) and [foundations](references/foundations/README.md). Justify style independently of kits. Check hierarchy, alignment, spacing, density, type and decoration with real content.
 - Use [flows](references/workflows/ux/README.md) and matching [pattern](references/patterns/index.json). Plan completion and recovery before layout. Preserve behavior, permissions and APIs.
-- Review rendered HTML through native semantics, keyboard, narrow and wide captures and accessibility trees. Choose [form](references/components/form.md) or [table](references/components/table.md).
+- Review any rendered HTML through native semantics, keyboard, narrow and wide captures and accessibility trees. Choose [form](references/components/form.md) or [table](references/components/table.md).
 - Only for [React](references/adapters/react/README.md) load detected [Next.js](references/adapters/next/README.md), [Vite](references/adapters/vite/README.md), [shadcn/ui](references/adapters/shadcn/README.md) or [MUI](references/adapters/mui/README.md) guidance. Else use project primitives.
 - For [migration](references/workflows/migration/README.md) verify parity. See [examples](references/workflows/examples/README.md).
 
