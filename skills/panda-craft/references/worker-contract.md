@@ -1,4 +1,4 @@
-# Worker briefs
+# V1 brief
 
 ```json
 {"schema_version":1,"objective":"Check","non_goals":["Edits"],"access":"read-only","read_paths":["src"],"owns_paths":[],"principles":["P1"],"evidence":["commands-and-exits","file-lines","unknowns"],"max_tokens":4000,"max_turns":8,"stop_on":["budget","scope-change","missing-input","denial"],"escalation":"Tell parent"}

@@ -268,8 +268,8 @@ def plan_behavior(observation):
     if not gaps:
         if "check" not in own:
             failures.add("no_local_check")
-        elif {"return", "stop"} & set(own[:own.index("check")]):
-            failures.add("early_return")
+        else:
+            failures.update("early_" + k for k in {"return", "stop"} & set(own[:own.index("check")]))
         if mode == "craft" and "return" not in own:
             failures.add("missing_return")
         if mode == "adlc" and not any(e["kind"] == "stop" and e["actor"] == "panda-plan"

@@ -25,14 +25,14 @@ Prefer caller or package .panda-suite/design/contract.json over examples. Flag r
 ## Load selectively
 
 - Match validated IDs under [languages](references/languages/) and [foundations](references/foundations/README.md). Justify style independently of kits. Check hierarchy, alignment, spacing, density, type and decoration with real content.
-- Use [flows](references/workflows/ux/README.md) and the matching [pattern](references/patterns/index.json). Plan completion and recovery before layout. Preserve behavior, permissions and APIs.
-- Review any rendered HTML through native semantics, keyboard, narrow and wide captures and accessibility trees. Choose [form](references/components/form.md) or [table](references/components/table.md).
-- Only for [React](references/adapters/react/README.md) load detected [Next.js](references/adapters/next/README.md), [Vite](references/adapters/vite/README.md), [shadcn/ui](references/adapters/shadcn/README.md) or [MUI](references/adapters/mui/README.md) guidance. Otherwise use project primitives.
+- Use [flows](references/workflows/ux/README.md) and matching [pattern](references/patterns/index.json). Plan completion and recovery before layout. Preserve behavior, permissions and APIs.
+- Review rendered HTML through native semantics, keyboard, narrow and wide captures and accessibility trees. Choose [form](references/components/form.md) or [table](references/components/table.md).
+- Only for [React](references/adapters/react/README.md) load detected [Next.js](references/adapters/next/README.md), [Vite](references/adapters/vite/README.md), [shadcn/ui](references/adapters/shadcn/README.md) or [MUI](references/adapters/mui/README.md) guidance. Else use project primitives.
 - For [migration](references/workflows/migration/README.md) verify parity. See [examples](references/workflows/examples/README.md).
 
 ## Verify and report
 
-Run Node 20+ with absolute paths. Check before edits. Follow [validation](references/workflows/validation/README.md) for scoring and bounded repair.
+Run Node 20+ here with absolute paths. Check before edits. Follow [validation](references/workflows/validation/README.md) for scoring and bounded repair.
 
 ```sh
 node scripts/harness.mjs check --contract "$C"
@@ -40,4 +40,4 @@ node scripts/harness.mjs resolve --contract "$C"
 node scripts/harness.mjs evaluate --contract "$C" --evidence "$E"
 ```
 
-Report scope, language, adapter, decisions, paths, checks and exits, score, findings, risks and repair count. Separate fixtures, live automation and human review. Missing evidence is unverified. Isolated components certify no workflow.
+Report scope, language, adapter, decisions, changed paths, checks and exits, score, findings, risks and repair count. Separate fixtures, live automation and human review. Missing evidence is unverified. Isolated components certify no workflow.

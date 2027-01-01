@@ -220,7 +220,28 @@ class CraftPlaybookGate(unittest.TestCase):
         self.assertEqual(review(craft_selected=True, ui=True)["cursor"], 5)
 
 
-# Reviewed against each SKILL.md. Any entry that is not listed with these exact writes needs a stop.
+# Reviewed against each SKILL.md. Any entry that is not listed with these exact writes is a gap.
+GATED = {
+    "panda-correct": ["tests"],
+    "panda-craft": ["source", "tests"],
+    "panda-debugger": ["source", "tests"],
+    "panda-design": ["source"],
+    "panda-execute": ["source", "tests"],
+    "panda-git": ["branches", "commits", "source"],
+    "panda-invaris": ["tests"],
+    "panda-lead": ["plan", "source", "tests"],
+    "panda-learn": ["source"],
+    "panda-perf": ["source"],
+    "panda-plan": ["plan"],
+    "panda-refactor": ["plan", "source", "tests"],
+    "panda-release": ["release notes"],
+    "panda-security": ["source"],
+    "panda-setup": ["configuration", "source"],
+    "panda-simplify": ["source"],
+    "panda-skill-lab": ["source", "tests"],
+    "panda-spec": ["specification"],
+    "panda-test": ["tests"],
+}
 UNGATED = {
     "buddhist-method": [],
     "panda-brainstorm": [],
@@ -250,8 +271,8 @@ def entry_gaps(entries, catalog):
             gaps.append(name)
         if not (row.get("stop") if row["gated"] else row.get("reason")):
             gaps.append(name)
-        # A new label cannot excuse an entry. Its ungated writes were reviewed or it is a gap.
-        if not row["gated"] and sorted(row["writes"]) != UNGATED.get(name):
+        # A new label cannot excuse an entry, and a stop cannot hide a write nobody reviewed.
+        if sorted(row["writes"]) != (GATED if row["gated"] else UNGATED).get(name):
             gaps.append(name)
     return gaps
 
@@ -289,6 +310,8 @@ class DirectEntry(unittest.TestCase):
             self.assertEqual(entry_gaps(bad, self.catalog), ["panda-refactor"])
         for name, row in entries.items():
             if row["gated"]:
+                for writes in (row["writes"][1:], row["writes"] + ["network"]):
+                    self.assertIn(name, entry_gaps(entries | {name: row | dict(writes=writes)}, self.catalog))
                 for writes in ([], ["project files"]):
                     relabelled = entries | {name: dict(writes=writes, gated=False, reason="x")}
                     self.assertIn(name, entry_gaps(relabelled, self.catalog))
