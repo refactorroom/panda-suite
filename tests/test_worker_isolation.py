@@ -28,7 +28,9 @@ class WorkerIsolation(unittest.TestCase):
         self.repo = self.home / "owner"
         self.repo.mkdir()
         self.env = dict(PATH=os.environ["PATH"], HOME=str(self.home), GIT_CONFIG_NOSYSTEM="1",
-                        LC_ALL="C", GIT_TERMINAL_PROMPT="0")
+                        LC_ALL="C", GIT_TERMINAL_PROMPT="0",
+                        # One fixed second, so equal commits always collide instead of sometimes.
+                        GIT_AUTHOR_DATE="@1700000000 +0000", GIT_COMMITTER_DATE="@1700000000 +0000")
         self.git(self.repo, "init", "-q", "-b", "main")
         self.git(self.repo, "config", "user.name", "Fixture")
         self.git(self.repo, "config", "user.email", "fixture@example.invalid")
@@ -70,7 +72,7 @@ class WorkerIsolation(unittest.TestCase):
     def deliver(self, attempt, value):
         (attempt.tree / attempt.unit).write_text(str(value))
         self.check(attempt.tree, 0)
-        self.git(attempt.tree, "commit", "-qam", attempt.unit)
+        self.git(attempt.tree, "commit", "-qam", f"{attempt.unit} {attempt.worker}")
         return self.finish(attempt)
 
     def finish(self, attempt):
@@ -113,7 +115,7 @@ class WorkerIsolation(unittest.TestCase):
 
     def commit(self, tree, *args):
         self.git(tree, "add", "-A")
-        self.git(tree, "commit", "-qm", "work", *args)
+        self.git(tree, "commit", "-qm", f"work {tree.name}", *args)
         return self.git(tree, "rev-parse", "HEAD")
 
     def refuse(self, attempt, reason, *paths):
@@ -649,6 +651,21 @@ class WorkerIsolation(unittest.TestCase):
                 _, good = self.combine(f"retry{number}", one, self.deliver(retry, 2))
                 self.combined([a, retry], good)
                 self.assertEqual(self.credit(a, retry), [good, good])
+                # The replaced attempt is history. Naming it by mistake costs nothing.
+                with self.assertRaises(ValueError):
+                    self.combined([a, b], good, grants={})
+                self.assertEqual(self.credit(a, retry), [good, good])
+
+        for number, (result, grants) in enumerate((("failed", {}), ("cancelled", {}), ("failed", None))):
+            with self.subTest(result=result, grants=grants):
+                self.batch = self.module["Batch"](self.repo, self.base)
+                a, b = self.start("price", f"left{number}"), self.start("quantity", f"right{number}")
+                _, alone = self.combine(f"left-only{number}", self.deliver(a, 4))
+                self.batch.finish(b, result)
+                with self.assertRaises(ValueError):
+                    self.batch.check_join([a, b], current_grants=grants)
+                with self.assertRaisesRegex(ValueError, "incomplete batch"):
+                    self.combined([a], alone)
 
     def test_every_check_keeps_a_revocation(self):
         a, b, c = self.start("price", "one"), self.start("quantity", "two"), self.start("notes", "three")

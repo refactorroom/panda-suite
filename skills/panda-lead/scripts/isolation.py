@@ -395,9 +395,18 @@ class Batch:
         if len(units) > 1:
             self.declare_joint(units)
 
+    def _lost(self, job):
+        """A member that can no longer deliver and has no newer attempt."""
+        return (not job.review and self.records[job.worker]["state"] in ("withheld", "failed", "cancelled")
+                and not self._superseded(job))
+
+    def _superseded(self, job):
+        return any(r["assignment"].unit == job.unit and r["assignment"].attempt > job.attempt
+                   for r in self.records.values())
+
     def _regrant(self, jobs, grants):
         """Record every revocation first, so no other failure can lose one."""
-        require(isinstance(grants, dict), "missing grant")
+        grants = grants if isinstance(grants, dict) else {}
         refused = None
         for job in jobs:
             try:
@@ -409,7 +418,7 @@ class Batch:
             # A call without every grant is a mistake, not a failed joint batch,
             # unless one of its members is already lost.
             if (all(grants.get(job) is not None for job in jobs)
-                    or any(self.records[job.worker]["state"] == "withheld" for job in jobs)):
+                    or any(self._lost(job) for job in jobs)):
                 self._withdraw(jobs)
                 self._join(jobs)
             raise refused
@@ -424,8 +433,7 @@ class Batch:
         self._join(jobs)
         self._pinned()
         for job in jobs:
-            require(not any(r["assignment"].unit == job.unit and r["assignment"].attempt > job.attempt
-                            for r in self.records.values()), "superseded attempt")
+            require(not self._superseded(job), "superseded attempt")
         return [self._retained(job) for job in jobs]
 
     def check_combined(self, jobs, revision, *, grants, receipts, extra_grant=None):
