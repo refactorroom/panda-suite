@@ -3,14 +3,14 @@
   "profile": "full",
   "distribution": "standalone",
   "version": "2.3.0",
-  "revision": "0993c477ccd3a03415ab20189bbe0d02975daa4877b381468dd35a45a38cf3a4",
+  "revision": "385449007df586d34f5d5672c999ff5042e7475aeadce1dfd6de8bb8f1de9e57",
   "totals": {
     "discovery": 2849,
-    "body": 36641,
-    "references": 73574,
-    "fixed": 19080,
-    "expanded": 21788,
-    "defect": 27108
+    "body": 36642,
+    "references": 73571,
+    "fixed": 19078,
+    "expanded": 21786,
+    "defect": 27106
   },
   "skills": {
     "buddhist-method": {
@@ -131,13 +131,13 @@
         "references/plan-graph.md": 459,
         "references/principles.md": 120,
         "references/storage.md": 345,
-        "references/worker-contract.md": 305
+        "references/worker-contract.md": 304
       },
       "largest": 824,
-      "worst": 4412,
+      "worst": 4411,
       "single": 2051,
       "cap": 1900,
-      "references": 3185
+      "references": 3184
     },
     "panda-debugger": {
       "discovery": 62,
@@ -234,17 +234,17 @@
         "references/resume.md": 359,
         "references/subagent-execution.md": 51,
         "references/verification.md": 430,
-        "references/worker-contract.md": 305
+        "references/worker-contract.md": 304
       },
       "largest": 1178,
-      "worst": 4442,
+      "worst": 4441,
       "single": 2152,
       "cap": 1900,
-      "references": 3468
+      "references": 3467
     },
     "panda-git": {
       "discovery": 76,
-      "body": 1578,
+      "body": 1579,
       "resources": {
         "references/commit-conventions.md": 1134,
         "references/conflict-resolution.md": 308,
@@ -253,8 +253,8 @@
         "references/repository-inspection.md": 360
       },
       "largest": 1134,
-      "worst": 4279,
-      "single": 2788,
+      "worst": 4280,
+      "single": 2789,
       "cap": 1900,
       "references": 2625
     },
@@ -298,13 +298,13 @@
         "references/resume.md": 359,
         "references/routes.md": 625,
         "references/routing.md": 1138,
-        "references/worker-contract.md": 305
+        "references/worker-contract.md": 304
       },
       "largest": 1288,
-      "worst": 7134,
+      "worst": 7133,
       "single": 2309,
       "cap": 1900,
-      "references": 6113
+      "references": 6112
     },
     "panda-learn": {
       "discovery": 74,
@@ -616,8 +616,8 @@
         "panda-review"
       ],
       "missing": [],
-      "all_text": 19080,
-      "session": 21629
+      "all_text": 19078,
+      "session": 21627
     },
     "expanded": {
       "skills": [
@@ -629,8 +629,8 @@
         "panda-review"
       ],
       "missing": [],
-      "all_text": 21788,
-      "session": 24173
+      "all_text": 21786,
+      "session": 24171
     },
     "defect": {
       "skills": [
@@ -643,8 +643,8 @@
         "panda-review"
       ],
       "missing": [],
-      "all_text": 27108,
-      "session": 29431
+      "all_text": 27106,
+      "session": 29429
     }
   }
 }

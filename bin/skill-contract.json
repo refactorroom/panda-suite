@@ -2437,7 +2437,7 @@
       "header_sha256": "f47afbc8316cbbbd103f8862f5a97c1a45c82fe7029335c6b0cc7752bd6f8ae2",
       "implicit": false,
       "files": {
-        "SKILL.md": "2d318c598c7cb4fa181e55765ac2f54b0cce05a06a27c72888d548a379d114a3",
+        "SKILL.md": "28f5c511c41dae91a9d511a7d8e34e74b1f05926f8b6fed92d1f6570d3df33d8",
         "agents/openai.yaml": "29b1919f5da907d75369ac1b44386d0be5f2b89c78e9e8bd37789ca81c512e7c",
         "scripts/guard.py": "a178907c8e5d498406d46e73194c68806399c9f53a1df8a2eebaebf945d68728"
       }
@@ -2474,7 +2474,7 @@
         "references/plan-graph.md": "32726179769bfae52d9e1f07c49d02b55a32f95f0e85d2f8662a8be0fd8dc0d0",
         "references/principles.md": "efbe99ffbe074665ecf9e1c71e476c9b25629adb6280aa524df78765c286ee04",
         "references/storage.md": "471ecce32dc68c78b8fc8b324d9dc10277e24bcb209a2891f5f228e7aeb3b5a0",
-        "references/worker-contract.md": "decfd4e55c98bf1d3ae4e54209b543e93cdd18da9892d026c22eb8965129ee6a"
+        "references/worker-contract.md": "4878c6da9923176bc3e915e7778b450d8bd23ba275e1a4a17f9390a55f5aed81"
       }
     },
     "panda-debugger": {
@@ -2536,7 +2536,7 @@
       "header_sha256": "3d9d8ea466bab67d88388b91d66bf84251fde01da54a1701906d596defedee98",
       "implicit": true,
       "files": {
-        "SKILL.md": "d0a1e13ca1de7e22c43336b30b886565d2155232fa5fa2a5b9d88182d5aa2b28",
+        "SKILL.md": "d67e18ce6594fe5a63fe437a81bf5163a1a30453cf52c1bb85578f07ea034187",
         "assets/contracts/README.md": "2db1edb082798ba39f23c97c7252cde5a9afcc02e9544e191095fdc7d5ccc20d",
         "assets/contracts/component.schema.json": "5dd5a766b4fb9dd056de6d014f2e8d8b85aa8419c1e2cf99d02cba1e6c50e5e2",
         "assets/contracts/design.schema.json": "ba59ebc191a20a51c6bb45439f4a9e9c5745c5d5e3cd1c5968988aadc401b9aa",
@@ -2657,7 +2657,7 @@
         "references/resume.md": "357055ca8a170fb8d2df69d7a057af9a0868fb07f5e1f600fc71d5fc31363c33",
         "references/subagent-execution.md": "5e39adfaa9ff84032897beb0af855a7aa603943dbb8f16579705972664449cb8",
         "references/verification.md": "dc7e06d07f6b24d5598cbc4bb3acb9a4ba659a098e33cd8aa4ce321a51c7b6e2",
-        "references/worker-contract.md": "decfd4e55c98bf1d3ae4e54209b543e93cdd18da9892d026c22eb8965129ee6a"
+        "references/worker-contract.md": "4878c6da9923176bc3e915e7778b450d8bd23ba275e1a4a17f9390a55f5aed81"
       }
     },
     "panda-git": {
@@ -2677,7 +2677,7 @@
       "implicit": true,
       "files": {
         "README.md": "eaaa7ed5b1ca0342f9cd9f51245fd8a0f6c698b19595ef9638a3522eee122206",
-        "SKILL.md": "556289a30475da3d82fee4c11fb1d07ff497f791e3abd676108946d00233ce56",
+        "SKILL.md": "6bf2bfdede655dcf6c7cbe95988acb9adee576ec2d8f421e91215ab416b297e7",
         "references/commit-conventions.md": "6c17b4ba4c8d76e23571f682cbec6575b4ed6f02e5d229dea23f717eb2018934",
         "references/conflict-resolution.md": "1a90918c5aa125658505e73f03f16b78e54bde64f65521ad8c35b653e18c895c",
         "references/history-and-recovery.md": "407a0a238d9219acc0831d0ed33c0d2a8e8c32dc30288644381309df02e4ad99",
@@ -2758,8 +2758,8 @@
         "references/resume.md": "357055ca8a170fb8d2df69d7a057af9a0868fb07f5e1f600fc71d5fc31363c33",
         "references/routes.md": "8d29d0ac4c9688eccc7174df341e39499a37e73bc868cdd91d73169932e67bae",
         "references/routing.md": "c47a004d42e506cd2e0309a41d226bd5904a04a0646b43961b2570dd7bee2416",
-        "references/worker-contract.md": "decfd4e55c98bf1d3ae4e54209b543e93cdd18da9892d026c22eb8965129ee6a",
-        "scripts/isolation.py": "2fdf366677a422f2980fbf296c88506eea458cee72712f666c5b606a05a42b8b",
+        "references/worker-contract.md": "4878c6da9923176bc3e915e7778b450d8bd23ba275e1a4a17f9390a55f5aed81",
+        "scripts/isolation.py": "a75ef4e3bdda7e76cb523e7d84b909cac764402be03fc531ad828355eae19b7c",
         "scripts/playbooks.py": "8bace5d7e49c82f0144b40718a51d85d83c33bb836dc380898242474c842d87f"
       }
     },
