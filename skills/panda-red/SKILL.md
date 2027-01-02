@@ -34,7 +34,8 @@ shell subcommands. Load only the relevant reference:
 
 Use [command/help routing](references/commands.md) for mode/target/options, `help`,
 `help scan` or unsupported input. Do not silently substitute another mode. A
-request for `hunt`, `incident`, `verify` or `intel` belongs to panda-blue; say so.
+request for `hunt`, `incident`, `verify` or `intel` belongs to panda-blue; say so
+and stop.
 Help produces help only. With a bare path and no clear assessment question, use a
 bounded read-only recon overview or resolve the missing outcome; do not infer
 permission to probe.
@@ -102,7 +103,7 @@ user-approved Gates 1 and 2 for this scope and revision. If missing, stop and as
 the user to select Lead.
 
 For substantial report composition prefer available `panda-write` with structured
-facts and explicit output paths, or the local template/helper fallback. Planning,
+facts and explicit output paths, or the local template/helper. Planning,
 debugging and approved fixes can use available peers only when needed; see
 [handoffs](references/integrations.md). Add no mandatory chain, invented API or
 autonomous attack loop.
