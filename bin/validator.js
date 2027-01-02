@@ -7,7 +7,7 @@ const { failure } = require('./diagnostics');
 const version = require('../package.json').version;
 const platform = process.platform + '-' + process.arch;
 // Bind the CLI to the reader sources, schemas and dependency pins even within a suite version.
-const readerDigest = '08d41f0fbccefa30c217b768d5f480ca44fe3dd4a38a00da00abb9bae594f6dd';
+const readerDigest = 'c7a4b0816822d1a7c87e7c53a0745612ec4885db8c3866b58b3edfa0b6cc273b';
 const { hash: sha256, strictJSON } = require('./state');
 function location() {
   const home = fs.realpathSync(os.homedir());
