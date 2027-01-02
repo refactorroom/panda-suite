@@ -749,5 +749,7 @@ checkout stays pinned until you change it. CLI rollback cannot restore the
 host's plugin cache. To go back, return the source to the saved v2.3.0
 revision, reinstall in Codex or Claude Code and restart the host. Both versions
 have 35 skills, so a count proves nothing. Compare the loaded source revision
-and skill files with the saved revision. Plugin upgrade and restore for v2.4.0
-and automatic skill selection in live sessions have not been tested.
+and skill files with the saved revision. Plugin upgrade and restore passed on
+macOS with Claude Code 2.1.353 and Codex 0.179.0. That check used a local copy
+of the 2.4.0 candidate, not GitHub. Automatic skill selection and model answers
+in live sessions have not been tested.

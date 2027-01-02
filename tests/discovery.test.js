@@ -356,8 +356,9 @@ test('complete lifecycle membership never hides another fault or changes a file'
   fault(['PROJECT_CONFIG'], false, config({ other: true }));
   // This selection lacks Debugger, so a core config is a mismatch too. Both stay visible.
   fault(['PROJECT_CONFIG', 'VERIFIER_MISSING'], false, config({ commands: { verify: '$verify-ledger' } }));
-  // An untagged package cannot check any lock, so this one is unavailable.
-  fault(['PROJECT_LOCK'], false, edit(path.join(root, '.panda/skills-lock.json'), () => '{}'), 2);
+  // An untagged package cannot check any lock, so this one is unavailable. A tagged one finds it invalid.
+  const tagged = require('../bin/release-index.json').commit;
+  fault(['PROJECT_LOCK'], false, edit(path.join(root, '.panda/skills-lock.json'), () => '{}'), tagged ? 1 : 2);
   fault(['RELEASE'], false, edit(path.join(bin, '../plugin.json'), (old) => old + ' '));
   fault(['ADLC_BLOCKED', 'DRIFT'], true,
     edit(path.join(dest, 'panda-spec/SKILL.md'), (old) => old + 'local edit'));
