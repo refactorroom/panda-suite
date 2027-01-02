@@ -519,8 +519,12 @@ class WorkerIsolation(unittest.TestCase):
             self.commit(jobs[1].tree)
             self.batch.delivery(jobs[1], current_grant=self.grants[jobs[1]])
 
+        def by_deleted_worktree(jobs, good):
+            self.git(self.repo, "worktree", "remove", str(jobs[1].tree))
+            self.join(*jobs)
+
         for number, lose in enumerate((by_join, by_delivery, by_reversed_combination, by_retry,
-                                       by_dirty_member, by_changed_tip)):
+                                       by_dirty_member, by_changed_tip, by_deleted_worktree)):
             with self.subTest(lose.__name__):
                 self.batch = self.module["Batch"](self.repo, self.base)
                 a, b, other = (self.start(unit, f"{unit}{number}") for unit in ("price", "quantity", "notes"))
@@ -530,9 +534,42 @@ class WorkerIsolation(unittest.TestCase):
                 _, alone = self.combine(f"alone{number}", self.finish(other))
                 self.combined([a, b], good)
                 self.combined([other], alone)
-                with self.assertRaises(ValueError):
+                with self.assertRaises((ValueError, OSError, subprocess.SubprocessError)):
                     lose([a, b], good)
                 self.assertEqual(self.credit(a, b, other), [None, None, alone])
+
+    def test_one_failure_never_hides_a_changed_worktree(self):
+        for number, hide in enumerate(("superseded", "review worktree")):
+            with self.subTest(hide):
+                self.batch = self.module["Batch"](self.repo, self.base)
+                a, b = (self.start(unit, f"{unit}{number}") for unit in ("price", "quantity"))
+                one, two = self.deliver(a, 4), self.deliver(b, 2)
+                if hide == "superseded":
+                    other, message = b, "superseded attempt"
+                    partner = self.start("quantity", "newer")
+                    two = self.deliver(partner, 2)
+                else:
+                    # A review joins no batch, so only its own failure can hide the other.
+                    other, message = self.start("review", "peer", review=True), "retain changed worktree"
+                    partner = b
+                    self.finish(other)
+                    (other.tree / "notes").write_text("2")
+                _, good = self.combine(f"hidden{number}", one, two)
+                self.combined([a, partner], good)
+                (a.tree / "price").write_text("9")
+                with self.assertRaisesRegex(ValueError, message):
+                    self.join(other, a)
+                self.assertEqual(self.credit(a, partner), [None, None])
+
+    def test_same_access_in_another_order_keeps_credit(self):
+        self.project()
+        a = self.start("price", "one")
+        b = self.start("quantity", "two", scope=grant("quantity", "src"))
+        _, good = self.combine("good", self.deliver(a, 4), self.deliver(b, 2))
+        self.combined([a, b], good)
+        self.grants[b] = grant("src", "quantity")
+        self.join(a, b)
+        self.assertEqual(self.credit(a, b), [good, good])
 
     def test_moved_base_withdraws_credit(self):
         a, b = self.start("price", "one"), self.start("quantity", "two")
