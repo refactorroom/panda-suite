@@ -230,7 +230,7 @@
     "references/routes.md": "8d29d0ac4c9688eccc7174df341e39499a37e73bc868cdd91d73169932e67bae",
     "references/routing.md": "c47a004d42e506cd2e0309a41d226bd5904a04a0646b43961b2570dd7bee2416",
     "references/worker-contract.md": "4878c6da9923176bc3e915e7778b450d8bd23ba275e1a4a17f9390a55f5aed81",
-    "scripts/isolation.py": "61afddfcbb398547963b7d8af9066a3f1f880835bfa8a7a42687adf450f91cec",
+    "scripts/isolation.py": "33de03fa17c38a7512be177458b07d820ea7152c4d22f6f0c4680f13bfa60a87",
     "scripts/playbooks.py": "8bace5d7e49c82f0144b40718a51d85d83c33bb836dc380898242474c842d87f"
   },
   "panda-learn": {

@@ -385,6 +385,11 @@ class BatchResume(unittest.TestCase):
                 save(claim, data, self.root, authorized=True, redacted=True)
         for alone in (dict(running, in_progress=["C"]), dict(running, in_progress=["B"]), dict(running, in_progress=[])):
             self.assertEqual(validate_checkpoint(alone, data, self.root), [])
+        # A real resource may share the name of a provisional binding.
+        for taken in ("unbound:alias:store", " Unbound:Alias:store"):
+            graph["tasks"][1]["shared_mutable_state"] = [taken]
+            self.assertEqual(binding_status(graph, record), "required")
+            self.assertEqual(binding_status(graph, record, {"alias:store": "db:shipping"}), "ok")
         # A literal name needs no binding, and no binding can rescue a real clash.
         data, graph, record, _ = self.handle("service:store")
         self.assertEqual(validate_checkpoint(record, data, self.root), [])

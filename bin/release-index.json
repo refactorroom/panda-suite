@@ -9,7 +9,7 @@
     "plugin.json": "1b1fe48cbfe8d8611bce801e01a7908bab49022516154c299c71e6a032ae223a",
     "profiles.json": "98d4f06fe559c59adf5d52bced83b49e6ef01260d271fa2e20a15881127287b3"
   },
-  "inventory_sha256": "3220484f12e60cefca1440c02d056f0c3df82acb44cc5d9c32674884d5e54f78",
+  "inventory_sha256": "c1703648d52351c57b2f9211500547689b5c1f75747d6ecc9850031567693d3d",
   "package": "panda-suite",
   "schema_version": 1,
   "version": "2.3.0"
