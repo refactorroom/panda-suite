@@ -2,10 +2,11 @@
 
 ## Upgrade a managed project
 
-Follow the [v2.2.0 migration walkthrough in English or Thai](v2.3.0.md).
+Follow the [v2.3.0 to v2.4.0 walkthrough in English or Thai](v2.4.0.md).
+The [v2.3.0 guide](v2.3.0.md) describes the earlier change from v2.2.0.
 Check which copy your host uses before updating. The installer manages
 only its own destination. For an unpinned project, preview `update --dry-run`
-with that destination. An older full installation stays at 31 skills.
+with that destination. A full v2.2.0 installation stays at 31 skills.
 Choose `update --profile full` separately to add Design, Examine, Verify
 Bootstrap and Correct. Preview each change before applying it. The second
 change replaces the first rollback point.
@@ -103,7 +104,7 @@ installation. The [skill catalog](skill-catalog.md) links to guides and examples
 Historical discovery checks covered Codex 0.159.2 on the 21-skill revision
 and Claude Code 2.1.251 on the 22-skill revision. Those checks excluded
 interactive plugin invocation. Automatic skill selection in live v2.3.0
-sessions has not been tested. If a typed selector is not
+and v2.4.0 sessions has not been tested. If a typed selector is not
 recognized, choose its discovered name in the host skill picker. Other hosts
 must use their documented instruction-loading mechanism.
 
@@ -1596,7 +1597,7 @@ remain eligible for automatic use. Eligibility does not guarantee selection.
 
 ## Check routing evidence
 
-For v2.3 request Lead explicitly for coordination. You can still invoke
+Since v2.3 request Lead explicitly for coordination. You can still invoke
 Plan, Execute, Refactor or Design directly. If the same
 selector resolves to multiple origins, verify the installation before continuing.
 
@@ -1713,6 +1714,7 @@ folder while its installed version still shows the old release.
      started with `--plugin-dir`, restart with the saved checkout instead.
 3. Restart the host. Inspect `codex plugin list --json` or
    `claude plugin list --json` and the host's loaded skill list. Verify
-   the source, version and names against the saved installation. A complete
-   v2.2.0 plugin has 31 skills and v2.3.0 has 35. Stop on any discrepancy.
+   the source, version and names against the saved installation. v2.3.0 and
+   v2.4.0 both have 35 skills, so compare the source revision and skill files
+   as well. A complete v2.2.0 plugin has 31. Stop on any discrepancy.
    Preserve the old copy and leave project configuration and locks intact.

@@ -319,7 +319,7 @@ class Export(unittest.TestCase):
                        archive='test.tar', sha256='3'*64, bytes=1, dependency_digest='4'*64,
                        redistribution='pending independent review', tests=2, packed='5'*64, absent='6'*64,
                        licences={k: '7'*64 for k in ('LICENSE', 'NOTICES.txt', 'lib/python3.12/LICENSE.txt')},
-                       manifest=dict(version='2.3.0', platform='linux-x64', python='3.12.16',
+                       manifest=dict(version='2.4.0', platform='linux-x64', python='3.12.16',
                                      dependencies={'thing': '1'}, readers={'reader': '8'*64}))
         (self.root / 'receipt.json').write_bytes(encode(receipt))
         lane = dict(target='linux-x64', tests=3, sha256={

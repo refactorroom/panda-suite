@@ -1,6 +1,6 @@
 # Panda Suite
 
-Version **2.3.0** · 35 independent skills
+Version **2.4.0** · 35 independent skills
 
 For explicit approval gates and evidence-based handoffs, [opt into PANDA-ADLC](docs/usage.md#opt-into-the-development-lifecycle). Standalone skills remain available.
 
@@ -26,9 +26,9 @@ multi-agent execution.
 Start with the [complete usage guide](docs/usage.md): invocation syntax, inputs,
 copyable examples and expected outputs for every skill.
 
-**Upgrading from v2.2.0?** Follow the [upgrade and recovery steps](#v230).
-Use the v2.3.0 CLI for these steps. A plain unpinned `update` keeps the
-current selection, even if you previously installed all 31. Review
+**Upgrading from v2.3.0?** Follow the [upgrade and recovery steps](#v240).
+Use the v2.4.0 CLI for these steps. A plain unpinned `update` keeps the
+current selection, including the 31 skills of a full v2.2.0 install. Review
 `update --profile full --dry-run --destination .agents/skills` to add Design,
 Examine, Verify Bootstrap and Correct. Use `$panda-lead` explicitly for
 coordination or `$panda-review` directly for review. CLI rollback restores
@@ -39,7 +39,7 @@ passes with gaps, or **unverified** for no demonstrated pass. Implementation
 and independent review have separate outcomes. Use a clean destination and
 save the previous installation with its state before any upgrade.
 
-[v1.10.0 release notes](docs/v1.10.0.md) cover the new choices after diagnosis, automatic planning support and independent final review.
+[v1.10.0 release notes](docs/v1.10.0.md) cover the new choices after diagnosis and independent final review. Plan now runs its own checks without loading other skills.
 
 [Panda Craft](docs/panda-craft.md) composes explicitly selected specialists around
 a shared outcome, compact handoffs and acceptance evidence.
@@ -138,10 +138,10 @@ documentation; Spec defines proposed contracts and design.
 
 ## Install from this checkout
 
-Use one method to avoid duplicate skill names. Check out the `v2.3.0` release tag. For the latest merged code, use `main` in place of the tag.
+Use one method to avoid duplicate skill names. Check out the `v2.4.0` release tag. For the latest merged code, use `main` in place of the tag.
 
 ```sh
-git clone --branch v2.3.0 https://github.com/refactorroom/panda-suite.git
+git clone --branch v2.4.0 https://github.com/refactorroom/panda-suite.git
 cd panda-suite
 ```
 
@@ -327,7 +327,7 @@ checkout until you approve a new revision. The [offline release checks](docs/ver
 cover both plugin formats. Verify the loaded skills in your host after any refresh.
 The npm project lock covers managed skills only. Before switching versions,
 save the plugin source revision. To recover, restore that revision, reinstall
-in each host, restart it and verify the loaded source and skill count.
+in each host, restart it and verify the loaded source revision and skill files.
 
 For a Git-backed Codex marketplace, refresh its snapshot and install the current
 plugin version:
@@ -606,7 +606,7 @@ Treat the policy as advisory on unverified hosts. A listing or file read alone
 cannot establish enforcement. See [usage](docs/usage.md) and the
 [offline evidence rules](docs/verification.md).
 
-**Migrating from v2.2.0** · Name `$panda-lead` for workflow coordination or
+**Migrating from v2.2.0** · See the [v2.3.0 guide](docs/v2.3.0.md). Name `$panda-lead` for workflow coordination or
 call `$panda-review` directly for focused review. Existing profiles and
 standalone install commands stay the same. Selecting a skill grants no
 additional edit or publication rights. Plan returns a plan. Execute stops after
@@ -624,62 +624,58 @@ wrapper. See [decision triggers](docs/usage.md#decision-triggers).
 Plan and Examine can draft [domain records](docs/usage.md#domain-records).
 Confirming a choice grants no write access. Approve each document separately.
 
-## v2.3.0
+## v2.4.0
 
-**Breaking change.** For coordination, name `$panda-lead` explicitly. For a
-review, ask `$panda-review` directly. Neither request authorizes edits or
-publication. The 31 original skills still work individually. Design, Examine,
-Verify Bootstrap and Correct can each be installed alone or with `full` (35).
+**Compatible release.** Profiles, skill names and the way you call each skill
+stay the same as in v2.3.0. A plain update keeps your selection. Panda Lead
+still needs an explicit `$panda-lead`. For a review, ask `$panda-review`
+directly. Neither request authorizes edits or publication.
 
-For offline commands run `export PANDA_SUITE_SKIP_UPDATE_CHECK=1` first.
-Save each plugin source revision before upgrading. Plugin upgrade and
-restore from GitHub passed on Claude Code 2.1.353 and Codex 0.179.0. Automatic
-skill selection in live sessions was not tested.
+**What changes in use**
 
-**Before starting**, keep the v2.2.0 package and a private backup of the
-destination, its state, adjacent recovery archive and project files. Run
-these commands from the project root with Node 20 or newer. Set `CLI` to
-the absolute path of `bin/panda-suite.js` in the verified v2.3.0 package. Run one
+- **Direct edits** — When PANDA-ADLC or PANDA-LOOP is active, skills stop before
+  feature, migration, public API, large multi-file or high-risk edits until the
+  required approvals exist. Small bounded fixes can still proceed with your
+  permission to edit.
+- **Worker delivery** — Lead's worktree helper refuses committed changes
+  outside a worker's assigned files, even when tests pass.
+- **Review history** — A saved `review` label is history. After resuming it
+  reads `pending` until fresh evidence matches the delivered change.
+- **Shared resources** — If a v2 plan uses `alias:` names, joint work needs
+  `validate checkpoint --bindings`. Without it, run those tasks one at a time.
+- **Validator check** — `doctor --probe-validator` runs an installed validator
+  on fixed examples. Plain `doctor` only looks for its files.
+
+**Before starting**, keep the verified v2.3.0 package and a private backup of
+the destination with its state, the adjacent `.panda-suite-*.json` recovery
+archive and your project files, including `.panda`, `.codex` and `AGENTS.md`.
+Run these commands from the project root with Node 20 or newer. Set `CLI` to
+the absolute path of `bin/panda-suite.js` in the verified v2.4.0 package. For
+offline commands run `export PANDA_SUITE_SKIP_UPDATE_CHECK=1` first. Run one
 line at a time. Review every preview and stop on unexpected changes.
 
-**Already pinned?** If `.panda/skills-lock.json` exists, skip the unpinned
-example below. Use the matching package for a plain update. To change
-versions, use the tag-bound package and review
-`node "$CLI" update --repin --dry-run --destination .agents/skills`.
-A profile can gain members. Only remove `--dry-run` after approving the
-selector, names and digests. An untagged checkout cannot issue this pin.
-The published v2.2.0 CLI cannot create pins. A development pin from a different
-inventory blocks both update and repin. Keep that installation and use its
-exact package or a separate clean destination.
-
-**New Codex hook.** On macOS and Linux, the first project `init` also creates
-`.codex/hooks.json` and `.codex/panda-quoted.cjs`. After you trust the hook in
-Codex, it can block some prompts and tool calls. Preview with `--dry-run` or
-skip it with `--no-codex-hook`. Existing managed projects stay unchanged.
-
-**Optional validator.** No v2.3.0 archive is published yet. The new CLI does
-not use a v2.2.0 validator, so `validate` reports `unavailable`. Install,
-update and rollback work without it. Stay on v2.2.0 if you need `validate`.
-
-**Update the same selection.** Start with an unpinned v2.2.0 `core`
-installation. Plain update keeps the eight selected skills. An old full
-installation would keep its 31. Offline suggestions only list candidates.
+**Unpinned project.** This example starts with a v2.3.0 `core` installation
+and no `.panda/skills-lock.json`. Doctor exits 0 and labels changed skills
+`v2.3.0` and identical ones `unversioned`. If it reports `DRIFT`, stop and compare your edits with the backup.
 
 ```sh
+node "$CLI" doctor --json --destination .agents/skills
 node "$CLI" update --dry-run --destination .agents/skills
 node "$CLI" update --destination .agents/skills
 node "$CLI" suggest "review the diff" --json --destination .agents/skills
 ```
 
-Expect Panda Review. Check lifecycle readiness separately.
+In the preview `add` is empty. `replace` lists skills whose files changed.
+`refresh` lists skills with identical files and an older version label. Expect
+Panda Review from the suggestion. Check lifecycle readiness separately.
 
 ```sh
 node "$CLI" doctor --adlc --json --destination .agents/skills
 ```
 
-Exit 1 is expected on core. Lead is installed, but Brainstorm, Impact,
-Spec, Craft and Release are missing. You can stop here for standalone
-work. To opt into all 35 skills, preview the additions and confirm them.
+Exit 1 is expected on core, because Brainstorm, Impact, Spec, Craft and
+Release are missing. You can stop here for standalone work. To opt into all
+35 skills, preview the additions and confirm them.
 
 ```sh
 node "$CLI" update --profile full --dry-run --destination .agents/skills
@@ -690,9 +686,10 @@ node "$CLI" doctor --adlc --json --destination .agents/skills
 Expect exit 0 on a healthy full install. Readiness grants no permission
 and does not activate PANDA-ADLC.
 
-**Optional rollback.** Only the last changed generation is recoverable.
-After the expansion this restores the updated core. To restore v2.2.0 with
-this command, roll back immediately after the plain update, before expanding.
+**Roll back the last change.** Only the last changed generation is
+recoverable. Here that restores the updated core. To return to v2.3.0, roll
+back right after the plain update, before expanding. Running an update that
+changes nothing keeps the recovery point.
 
 ```sh
 node "$CLI" rollback --dry-run --destination .agents/skills
@@ -700,14 +697,59 @@ node "$CLI" rollback --destination .agents/skills
 node "$CLI" doctor --json --destination .agents/skills
 ```
 
-Rollback preserves `.panda/config.json`, project instructions and the lock.
-If Doctor reports a mismatch, reconcile the lock separately with its owner
-before continuing. Keep the backup until the installed bytes are verified.
+If the recovery archive is damaged, rollback stops before changing anything.
+Restore the private backup instead. Rollback leaves `.panda/config.json`,
+hooks, project instructions, the lock and unrelated files alone.
+
+**Pinned project.** If `.panda/skills-lock.json` exists, use this section
+instead. A plain v2.4.0 update stops without changes. Use the tag-bound
+package, because an untagged checkout cannot issue a lock. Check the selector,
+names and digests in the preview. The apply step replaces the team lock, so
+agree on it with the lock's owner first.
+
+```sh
+node "$CLI" update --repin --dry-run --destination .agents/skills
+node "$CLI" update --repin --destination .agents/skills
+node "$CLI" doctor --json --destination .agents/skills
+```
+
+Rollback after a repin restores the skill files, not the lock. Doctor then
+reports `mismatch` and exits 1 if the files differ. If only the version label is
+older, it reports `unversioned` and exits 0 without a mismatch. Restore the saved
+lock and use the v2.3.0 CLI, or repin again, with the lock's owner.
+
+**Coming from v2.2.0?** Start with this same v2.4.0 CLI. A full installation
+stays at 31 skills until you choose `update --profile full`, which adds Design,
+Examine, Verify Bootstrap and Correct. A pinned `full` or `--all` selection
+grows to 35 on repin. Lead no longer starts automatically, so name
+`$panda-lead` yourself.
+
+**Codex hook.** On macOS and Linux, the first project `init` creates
+`.codex/hooks.json` and `.codex/panda-quoted.cjs`. After you trust the hook it
+can block some prompts and tool calls. Preview with `--dry-run` or skip it with
+`--no-codex-hook`. Existing managed projects stay unchanged.
+
+**Optional validator.** Assume no v2.4.0 validator archive is available unless
+you have downloaded a named release asset and verified its digest. The v2.4.0
+CLI never uses a v2.3.0 validator. To go back, use the v2.3.0 CLI with its own
+validator. Installing, updating and rolling back work without one. This check
+exits 2 with `unavailable` when none is installed.
+
+```sh
+node "$CLI" doctor --probe-validator --json --destination .agents/skills
+```
+
+Without a fresh `ready` result, keep plans and worker briefs in the v1 format
+or hand the work over one task at a time. Do not reuse an earlier result.
 
 **Plugins.** Use `$panda-suite:panda-lead` in Codex or
-`/panda-suite:panda-lead` in Claude Code. Update the plugin source in the
-host and reload it. A pinned checkout stays pinned until you change it.
-Managed CLI rollback cannot restore the host's plugin cache.
-To restore a plugin, return its source to the
-saved v2.2.0 revision. Reinstall in Codex or Claude Code and restart the host.
-Verify the loaded source and all 31 previous skills. Stop if you still see 35.
+`/panda-suite:panda-lead` in Claude Code. Save each plugin's source revision
+before upgrading. Then update the source in the host and reload it. A pinned
+checkout stays pinned until you change it. CLI rollback cannot restore the
+host's plugin cache. To go back, return the source to the saved v2.3.0
+revision, reinstall in Codex or Claude Code and restart the host. Both versions
+have 35 skills, so a count proves nothing. Compare the loaded source revision
+and skill files with the saved revision. Plugin upgrade and restore passed on
+macOS with Claude Code 2.1.353 and Codex 0.179.0. That check used a local copy
+of the 2.4.0 candidate, not GitHub. Automatic skill selection and model answers
+in live sessions have not been tested.

@@ -2,7 +2,7 @@
   "estimator": "lf-ceil4-v1",
   "profile": "full",
   "distribution": "standalone",
-  "version": "2.3.0",
+  "version": "2.4.0",
   "revision": "c9e44b3fd6544c3212743195de1a6ac11e80921af1f9d43ed2d3eace33ea46d9",
   "totals": {
     "discovery": 2849,

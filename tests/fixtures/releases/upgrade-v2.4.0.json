@@ -1,0 +1,20 @@
+{
+  "goals": {"EN": "review the diff", "TH": "ช่วยตรวจโค้ด"},
+  "steps": [
+    {"group": "update", "args": "doctor --json", "exit": 0},
+    {"group": "update", "args": "update --dry-run", "exit": 0},
+    {"group": "update", "args": "update", "exit": 0},
+    {"group": "update", "args": "suggest GOAL --json", "exit": 0},
+    {"group": "update", "args": "doctor --adlc --json", "exit": 1},
+    {"group": "expand", "args": "update --profile full --dry-run", "exit": 0},
+    {"group": "expand", "args": "update --profile full", "exit": 0},
+    {"group": "expand", "args": "doctor --adlc --json", "exit": 0},
+    {"group": "rollback", "args": "rollback --dry-run", "exit": 0},
+    {"group": "rollback", "args": "rollback", "exit": 0},
+    {"group": "rollback", "args": "doctor --json", "exit": 0},
+    {"group": "repin", "args": "update --repin --dry-run", "exit": 0},
+    {"group": "repin", "args": "update --repin", "exit": 0},
+    {"group": "repin", "args": "doctor --json", "exit": 0},
+    {"group": "validator", "args": "doctor --probe-validator --json", "exit": 2}
+  ]
+}

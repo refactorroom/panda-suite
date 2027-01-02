@@ -12,11 +12,60 @@ const { checkPackage } = require('./contract-checks');
 const relative = '.panda/skills-lock.json';
 
 const { identity: releaseIdentity } = require('./release');
-const released = Object.freeze({
-  version: '2.2.0',
-  commit: '8155cf9b171bdfdbf357257725a1e04fc0cd07c4',
-  inventory_sha256: '25b85b687e80d7919af550d3e75520d363c29dad1da7945c521fae574ff50706',
-});
+// Selections at each release, compared with its tag-bound snapshot in tests. A pin
+// expands with its own release's profiles, never the current ones.
+const profiles = {
+  core: {
+    extends: [],
+    members: [
+      'panda-debugger', 'panda-execute', 'panda-git', 'panda-lead', 'panda-plan',
+      'panda-requirements', 'panda-review', 'panda-test',
+    ],
+  },
+  architect: {
+    extends: ['core'],
+    members: [
+      'panda-brainstorm', 'panda-impact', 'panda-refactor', 'panda-research',
+      'panda-simplify', 'panda-spec',
+    ],
+  },
+  security: {
+    extends: [],
+    members: [
+      'panda-blue', 'panda-evaris', 'panda-invaris', 'panda-red', 'panda-security',
+    ],
+  },
+  'docs-brand': {
+    extends: [],
+    members: [
+      'panda-learn', 'panda-logo', 'panda-manual', 'panda-write',
+    ],
+  },
+  full: {
+    extends: ['architect', 'docs-brand', 'security'],
+    members: [
+      'buddhist-method', 'panda-clean', 'panda-cognitive', 'panda-correct', 'panda-craft',
+      'panda-design', 'panda-examine', 'panda-perf', 'panda-release', 'panda-setup',
+      'panda-skill-lab', 'panda-verify-bootstrap',
+    ],
+  },
+};
+const added = ['panda-correct', 'panda-design', 'panda-examine', 'panda-verify-bootstrap'];
+const released = {
+  '2.3.0': {
+    commit: '77c9d9ca827e0a73e4d05503602c7ceb149f0d6e',
+    inventory_sha256: 'f80ecc98389c41e57724e4d77f9343068e636e38b01e345a0bab7fd4547e1a39',
+    profiles,
+  },
+  '2.2.0': {
+    commit: '8155cf9b171bdfdbf357257725a1e04fc0cd07c4',
+    inventory_sha256: '25b85b687e80d7919af550d3e75520d363c29dad1da7945c521fae574ff50706',
+    profiles: {
+      ...profiles,
+      full: { ...profiles.full, members: profiles.full.members.filter((n) => !added.includes(n)) },
+    },
+  },
+};
 
 function check(ok, message = 'Invalid project lock. Check the selection and file digests.') {
   if (!ok) throw Error(message);
@@ -69,10 +118,12 @@ function named(names) {
   return { names: [...names].sort() };
 }
 
-function expand(selector) {
-  const available = Object.keys(require('./skill-inventory.json')).sort();
-  if (selector.profile)
-    return resolveProfile(require('../profiles.json'), selector.profile, available);
+function expand(
+  selector,
+  registry = require('../profiles.json'),
+  available = Object.keys(require('./skill-inventory.json')).sort(),
+) {
+  if (selector.profile) return resolveProfile(registry, selector.profile, available);
   return selector.all ? available : selector.names;
 }
 
@@ -91,6 +142,23 @@ function build(selector, current) {
   return { schema_version: 1, package: 'panda-suite', ...current, selector, skills };
 }
 
+// Only compare an old pin for explicit migration. Never install substitutes.
+function recorded(pin, identity, old, approved) {
+  const registry = { schema_version: 1, profiles: old.profiles };
+  const skills = {};
+  for (const name of expand(pin.selector, registry, Object.keys(approved).sort())) {
+    const files = pin.skills?.[name];
+    check(files && typeof files === 'object' && Object.hasOwn(approved, name));
+    const entries = Object.keys(files)
+      .sort()
+      .map((k) => [k, files[k]]);
+    check(hash(JSON.stringify(entries)) === approved[name]);
+    skills[name] = files;
+  }
+  const { selector } = pin;
+  return { schema_version: 1, package: 'panda-suite', ...identity, selector, skills };
+}
+
 function validate(pin, { contract, current, development }, repin) {
   check(pin?.schema_version === 1 && pin.package === 'panda-suite');
   const { version, commit, inventory_sha256, selector } = pin;
@@ -101,7 +169,9 @@ function validate(pin, { contract, current, development }, repin) {
       /^[a-f0-9]{40}$/.test(commit),
   );
   const identity = { version, commit, inventory_sha256 };
-  const previous = same(identity, released);
+  const old = Object.hasOwn(released, version) ? released[version] : null;
+  const previous =
+    old !== null && commit === old.commit && inventory_sha256 === old.inventory_sha256;
   const preview = same(identity, development);
   if (!previous && !preview && version !== current.version) unavailable();
   check(
@@ -112,29 +182,16 @@ function validate(pin, { contract, current, development }, repin) {
   if (Object.hasOwn(selector, 'profile'))
     check(
       typeof selector.profile === 'string' &&
-        Object.hasOwn(require('../profiles.json').profiles, selector.profile),
+        Object.hasOwn(
+          previous ? old.profiles : require('../profiles.json').profiles,
+          selector.profile,
+        ),
     );
   else if (Object.hasOwn(selector, 'names')) check(same(named(selector.names), selector));
   else check(selector.all === true);
-  const expected = build(selector, preview ? development : current);
-  if (previous) {
-    // Only compare an old pin for explicit migration. Never install substitutes.
-    Object.assign(expected, released);
-    const legacy = contract.legacy['v2.2.0'];
-    for (const name of Object.keys(expected.skills)) {
-      if (!Object.hasOwn(legacy, name) && !selector.names) {
-        delete expected.skills[name];
-        continue;
-      }
-      const files = pin.skills?.[name];
-      check(files);
-      const entries = Object.keys(files)
-        .sort()
-        .map((k) => [k, files[k]]);
-      check(hash(JSON.stringify(entries)) === legacy[name]);
-      expected.skills[name] = files;
-    }
-  }
+  const expected = previous
+    ? recorded(pin, identity, old, contract.legacy['v' + version])
+    : build(selector, preview ? development : current);
   check(same(pin, expected));
   if ((previous || preview) && !repin) unavailable();
 }
@@ -270,4 +327,4 @@ const summary = (info) =>
   'Project lock: ' +
   info.status +
   (blocked(info) ? '. Preserve project files and check the pinned package before retrying.' : '');
-module.exports = { open, unchanged, plan, publish, health, blocked, summary };
+module.exports = { released, open, unchanged, plan, publish, health, blocked, summary };

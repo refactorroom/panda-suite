@@ -4,6 +4,8 @@ import copy
 import hashlib
 import json
 from pathlib import Path
+import subprocess
+import sys
 import tempfile
 import unittest
 from unittest.mock import patch
@@ -359,7 +361,13 @@ not ok 1 - offline packed CLI validates without a system Python
             # Keep the parser and binding controls small under an explicit three-case inventory.
             rows = [line for line in tap.splitlines() if line.lstrip().startswith("ok ")]
             inventory = hashlib.sha256(("\n".join(rows) + "\n").encode()).hexdigest()
+            # A local run reports the new value, so a stale one never waits for hosted CI.
+            local = [sys.executable, lanes.__file__, "cases", str(proof / "node-only.tap")]
+            stale = subprocess.run(local, capture_output=True, text=True)
+            self.assertNotEqual(stale.returncode, 0)
+            self.assertIn("case inventory " + inventory, stale.stderr)
             with patch.object(lanes, "CASE_DIGEST", inventory):
+                self.assertEqual(len(lanes.results(absent, None)), 3)
                 lanes.run("record", target, proof)
                 lanes.run("check", target, proof)
             with self.assertRaisesRegex(ValueError, "case inventory"):

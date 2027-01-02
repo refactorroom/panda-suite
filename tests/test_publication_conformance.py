@@ -147,7 +147,7 @@ class SocketFixture:
         self.fault = None
         with closing(sqlite3.connect(self.db)) as db, db:
             db.execute("CREATE TABLE objects (key TEXT PRIMARY KEY, data BLOB)")
-            db.execute("INSERT INTO objects VALUES (?,?)", (LATEST, b"2.2.0"))
+            db.execute("INSERT INTO objects VALUES (?,?)", (LATEST, b"2.3.0"))
             db.execute("CREATE TABLE effects (key TEXT)")
 
     def start(self, stack):
@@ -259,7 +259,7 @@ class SocketFixture:
         with closing(sqlite3.connect(self.db)) as db:
             if (upstream, path) == ("npm", PACKAGE):
                 keys = {k for k, in db.execute("SELECT key FROM objects")}
-                versions = {"2.2.0": {"name": "panda-suite", "version": "2.2.0"}}
+                versions = {"2.3.0": {"name": "panda-suite", "version": "2.3.0"}}
                 if self.version in keys:
                     versions.update(self.document["versions"])
                 tags = {k.split("/")[-1]: v.decode() for k, v in db.execute(
@@ -365,7 +365,7 @@ class ContractCases:
         cls.addClassCleanup(tmp.cleanup)
         root = Path(tmp.name).resolve()
         with patch.dict(os.environ, environment(root), clear=True):
-            cls.release = fixture(root / "candidate", "2.3.0")
+            cls.release = fixture(root / "candidate", "2.4.0")
         cls.expected = {item.key: item.payload()
                         for item in cls.release.destinations(cls.release.verify())}
         cls.version, cls.candidate, *cls.assets = cls.expected
@@ -442,7 +442,7 @@ class ContractCases:
                                   body=self.expected[key])
             self.assertIn(status, WRITE_OK)
         self.assertTrue(self.service.observe() ==
-                        (self.expected | {LATEST: b"2.2.0"}, [self.version, *self.assets]))
+                        (self.expected | {LATEST: b"2.3.0"}, [self.version, *self.assets]))
 
     def test_grants_are_bound_and_monotonic(self):
         for run in ("10.1", "10.2", "11.1"):
@@ -493,7 +493,7 @@ class ContractCases:
                              method="GET", body=b"", previous=None),
                         dict(upstream="control"), dict(upstream="api"), dict(upstream="uploads"),
                         dict(path="/different-package"), dict(path=remote.TAGS + "arbitrary"),
-                        dict(previous=None), dict(previous="2.2.0")):
+                        dict(previous=None), dict(previous="2.3.0")):
             with self.subTest(request=request):
                 self.refused(**request)
         self.refused(role="consumer", method="GET", body=b"", previous=None, Generation="0")
@@ -530,7 +530,7 @@ class ContractCases:
             self.service.alter(key, None)
         self.assertIn(self.send()[0], WRITE_OK)
         self.assertTrue(self.service.observe() == (
-            {LATEST: b"2.2.0", self.version: self.expected[self.version],
+            {LATEST: b"2.3.0", self.version: self.expected[self.version],
              self.candidate: self.expected[self.candidate]}, [self.version]))
         self.refused()
 
@@ -544,7 +544,7 @@ class ContractCases:
                 self.service.alter(key, self.expected[key])
                 self.refused()
                 self.refused(path=tag, body=self.promote)
-                self.refused(path=STABLE, body=self.promote, previous="2.2.0")
+                self.refused(path=STABLE, body=self.promote, previous="2.3.0")
                 self.refused(upstream="uploads", method="POST", path=upload, body=self.expected[asset])
                 self.service.alter(key, None)
 
@@ -553,7 +553,7 @@ class ContractCases:
         name = remote.asset_name(key.split("/", 2)[2])
         request = dict(method="POST", upstream="uploads",
                        path=f"{remote.RELEASES}/{self.service.release_id}/assets?name={name}", body=self.expected[key])
-        self.refused(**(request | {"previous": "2.2.0"}))
+        self.refused(**(request | {"previous": "2.3.0"}))
         self.refused(**(request | {"body": b"wrong artifact"}))
         self.refused(**(request | {"upstream": "api"}))
         self.refused(role="consumer", **request)
@@ -566,7 +566,7 @@ class ContractCases:
                       "late revocation", "late fence"):
             with self.subTest(fault=fault):
                 self.service.fault = fault
-                self.refused(path=STABLE, body=self.promote, previous="2.2.0")
+                self.refused(path=STABLE, body=self.promote, previous="2.3.0")
                 self.service.main = self.release.commit
                 self.service.release_id = 1
                 self.service.document = npm_document(self.release)
@@ -575,7 +575,7 @@ class ContractCases:
 
     def test_promotion_requires_current_previous_and_every_staged_byte(self):
         self.stage()
-        request = dict(path=STABLE, body=self.promote, previous="2.2.0")
+        request = dict(path=STABLE, body=self.promote, previous="2.3.0")
         for previous in (None, "absent", "2.1.0"):
             self.refused(**(request | {"previous": previous}))
         for key, data in self.expected.items():
@@ -584,15 +584,15 @@ class ContractCases:
                     self.service.alter(key, change)
                     self.refused(**request)
                     self.service.alter(key, data)
-        self.refused(**(request | {"body": remote.encode("2.4.0")}))
+        self.refused(**(request | {"body": remote.encode("2.5.0")}))
         self.refused(role="consumer", **request)
         self.service.alter(LATEST, b"2.1.0")
         self.refused(**request)
         self.refused(**(request | {"previous": "2.1.0"}))
-        self.service.alter(LATEST, b"2.2.0")
+        self.service.alter(LATEST, b"2.3.0")
         self.assertIn(self.send(**request)[0], WRITE_OK)
         self.assertTrue(self.service.observe() ==
-                        (self.expected | {LATEST: b"2.3.0"}, [self.version, *self.assets, LATEST]))
+                        (self.expected | {LATEST: b"2.4.0"}, [self.version, *self.assets, LATEST]))
 
     def test_fresh_grant_cannot_demote_newer_stable(self):
         self.stage()
@@ -738,7 +738,7 @@ class ContractCases:
         partial = dict(self.expected)
         del partial[self.candidate]
         self.assertTrue(self.service.observe() ==
-                        (partial | {LATEST: b"2.2.0"}, [self.version, *self.assets]))
+                        (partial | {LATEST: b"2.3.0"}, [self.version, *self.assets]))
         self.service.fault = None
         self.check_hold(2)
         # Fixture setup only. A new grant alone cannot restore a partial pair.
@@ -766,7 +766,7 @@ class ContractCases:
                          [self.version, self.candidate])
         pair = {k: self.expected[k] for k in (self.version, self.candidate)} if committed else {}
         self.assertTrue(self.service.observe() ==
-                        (pair | {LATEST: b"2.2.0"}, [self.version] if committed else []))
+                        (pair | {LATEST: b"2.3.0"}, [self.version] if committed else []))
         self.service.fault = None
         resumed, retry = self.job(2)
         first = next(i for i, (_, method, _) in enumerate(retry) if method != "GET")
@@ -799,7 +799,7 @@ class ContractCases:
         rows, traffic = self.job(1, "PermissionError")
         self.check_matches(rows, "pre-promotion")
         self.assertNotIn(("writer", "PUT", STABLE), traffic)
-        self.assertEqual(self.service.observe()[0][LATEST], b"2.2.0")
+        self.assertEqual(self.service.observe()[0][LATEST], b"2.3.0")
         self.service.fault = None
         resumed, retry = self.job(2)
         self.check_before_promotion(resumed)
@@ -830,7 +830,7 @@ class ContractCases:
         self.assertEqual([e["evidence"] for e in rows if e["state"] == "unknown"],
                          ["write acknowledgment lost"] + ["write readback"] * 3)
         self.assertTrue(self.service.observe() == (
-            {LATEST: b"2.2.0", self.version: self.expected[self.version],
+            {LATEST: b"2.3.0", self.version: self.expected[self.version],
              self.candidate: self.expected[self.candidate]}, [self.version]))
         self.service.fault = None
         rows, traffic = self.job(2)
@@ -847,7 +847,7 @@ class ContractCases:
 
     def check_repeat(self, attempt):
         before = self.service.observe()
-        self.assertTrue(before == (self.expected | {LATEST: b"2.3.0"},
+        self.assertTrue(before == (self.expected | {LATEST: b"2.4.0"},
                                    [self.version, *self.assets, LATEST]))
         rows, traffic = self.job(attempt)
         self.assertTrue(all(method == "GET" for _, method, _ in traffic))
@@ -870,7 +870,7 @@ class ContractCases:
         expected = dict(self.expected)
         if fault == "missing asset":
             del expected[self.assets[-1]]
-            expected[LATEST] = b"2.2.0"
+            expected[LATEST] = b"2.3.0"
         else:
             expected[LATEST] = b"2.10.0"
         self.assertTrue(self.service.observe() == (expected, [self.version, *self.assets]))
@@ -895,12 +895,12 @@ class PublicationContract(ContractCases, unittest.TestCase):
     def test_oracle_catches_permissive_promotion(self):
         self.stage()
         self.service.alter(self.assets[-1], None)
-        request = dict(path=STABLE, body=self.promote, previous="2.2.0")
+        request = dict(path=STABLE, body=self.promote, previous="2.3.0")
         self.refused(**request)
         with patch.object(self.service, "check_staging", return_value=None):
             with self.assertRaisesRegex(AssertionError, "changed provider state"):
                 self.refused(**request)
         state, effects = self.service.observe()
-        self.assertEqual(state[LATEST], b"2.3.0")
+        self.assertEqual(state[LATEST], b"2.4.0")
         self.assertNotIn(self.assets[-1], state)
         self.assertEqual(effects[-1], LATEST)

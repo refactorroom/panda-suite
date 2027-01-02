@@ -6,10 +6,11 @@ from pathlib import Path
 import re
 import sys
 
-# Reviewed Node 20 TAP identities from tests/*.test.js, including the eight
-# consumer children. Reconcile each change to the source before updating.
+# Reviewed TAP identities from tests/*.test.js, including the eight consumer
+# children. Names and order only, so any supported Node gives the same value.
+# Check a local run with `cases` and reconcile each change to the source before updating.
 # Hash the ordered "ok" rows with indentation, numbering and final LF.
-CASE_DIGEST = "c8ec43add28f05efdae04fd781f468a203f1defc638207175197a63645c9a6db"
+CASE_DIGEST = "c4fd7ba30bbfba94edf8c93ae6bd30339c72b9e44cc7c951ba744cbd5dfe7063"
 BASE_DIGEST = "863e2e67f1bb6a80baaac5203bbb495b2acde0a1ea8f80164fd4b5996b332af2"
 
 
@@ -53,8 +54,10 @@ def results(tap, target):
     for label, count in summary.items():
         if re.findall(rf"^# {label}\b.*$", tap, re.M) != [f"# {label} {count}"]:
             raise ValueError("invalid regression count for " + label)
-    if hashlib.sha256(("\n".join(passed) + "\n").encode()).hexdigest() != CASE_DIGEST:
-        raise ValueError("unexpected regression case inventory")
+    found = hashlib.sha256(("\n".join(passed) + "\n").encode()).hexdigest()
+    if found != CASE_DIGEST:
+        raise ValueError(f"unexpected regression case inventory {found}. Review the added, "
+                         "removed or renamed tests before updating CASE_DIGEST")
     if ("Set PANDA_BASE_TGZ" in tap or
             re.findall(r"^# Base SHA-256.*$", tap, re.M) != ["# Base SHA-256 " + BASE_DIGEST]):
         raise ValueError("missing or wrong v2.2.0 regression package")
@@ -83,5 +86,9 @@ def run(action, target, proof):
 
 
 if __name__ == "__main__":
-    command, platform, folder = sys.argv[1:]
-    run(command, platform, Path(folder))
+    if sys.argv[1:2] == ["cases"]:
+        _, transcript = sys.argv[1:]
+        print(f"{len(results(Path(transcript).read_text(), None))} reviewed cases")
+    else:
+        command, platform, folder = sys.argv[1:]
+        run(command, platform, Path(folder))

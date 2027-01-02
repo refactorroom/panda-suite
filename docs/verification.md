@@ -1,12 +1,13 @@
 ## Qualify a candidate
 
-Use the [bilingual migration guide](v2.3.0.md) for a managed v2.2.0
-installation. Keep the [previous release notes](v2.2.0.md) for recovery.
+Use the [bilingual migration guide](v2.4.0.md) for a managed v2.3.0
+installation. Keep the [previous release notes](v2.3.0.md) for recovery.
 Do not treat an untagged source pack as a release package.
 
 Start with a clean disposable checkout and an isolated home. Set
-`PANDA_BASE_TGZ` to the absolute path of the original v2.2.0 npm archive and `BASE_SHA` to
-the full target commit. The consumer test verifies the archive digest.
+`PANDA_BASE_TGZ` and `PANDA_PREVIOUS_TGZ` to the absolute paths of the original v2.2.0 and
+v2.3.0 npm archives and `BASE_SHA` to the full target commit. The consumer test verifies
+both archive digests.
 Use Node 20, Python 3.12 with the pinned dependencies and the UI fixtures
 from the [test workflow](../.github/workflows/tests.yml).
 
@@ -14,11 +15,27 @@ from the [test workflow](../.github/workflows/tests.yml).
 (
   set -eu
   test -s "${PANDA_BASE_TGZ:?original archive required}"
-  export PANDA_BASE_TGZ
+  test -s "${PANDA_PREVIOUS_TGZ:?previous archive required}"
+  export PANDA_BASE_TGZ PANDA_PREVIOUS_TGZ
   python -m unittest discover -s tests -p 'test_docs_parity.py'
   node --test tests/consumer.test.js tests/package.test.js tests/inspect.test.js tests/discovery.test.js tests/pinning.test.js
   python -m unittest discover -s tests -p 'test_release*.py'
   python scripts/ci_summary.py --base-ref "${BASE_SHA:?target commit required}"
+)
+```
+
+After adding, removing or renaming a Node test, compare a full run without a
+validator to the reviewed list. Hosted CI rejects a stale list.
+
+```sh
+(
+  set -eu
+  test -s "${PANDA_BASE_TGZ:?original archive required}"
+  export PANDA_BASE_TGZ
+  tap=$(mktemp)
+  env -u PANDA_PREVIOUS_TGZ -u PANDA_VALIDATOR_REQUIRED -u PANDA_VALIDATOR_BUILD \
+    node --test --test-reporter=tap tests/*.test.js > "$tap"
+  python validator/lanes.py cases "$tap"
 )
 ```
 
@@ -821,7 +838,8 @@ changes as project inputs. The lock alone cannot authenticate its author.
 The [local index](../bin/release-index.json) and
 [lock reader](../bin/selection-lock.js) distinguish the 31-skill
 v2.2.0 release from the 35-skill development inventory that previously
-shared its version. The old development record identifies the commit
+shared its version. They also recognize the exact v2.3.0 release and expand each
+old lock with the profiles of its own release. The old development record identifies the commit
 containing those skill bytes. A staged release binds its tag commit.
 Doctor verifies the package, inventory, profile, notice and plugin digests
 offline under `data.checks.release`. A source checkout without a known
@@ -860,8 +878,12 @@ It tests file replacement and refusal in offline host models only. A live releas
 needs a maintainer decision bound to the tag commit and migration notes.
 The release-only gate
 compares the inventory digest, selector definitions and invocation modes
-against the frozen v2.2.0 commit. Changing the content at that version fails,
-including a same-count replacement or a switch to explicit-only Lead.
+against the frozen v2.3.0 commit. Changing the content at that version fails,
+including a same-count replacement or a changed invocation mode. The older v2.2.0
+snapshot stays for historical comparison only. After each release, add its
+snapshot to `tests/fixtures/releases` and `RELEASES`, then update `PREVIOUS` in
+`scripts/release_version.py`. The gate stops if a newer guide exists than that
+release's, so keep released guides and remove those of abandoned versions. The next guide's title starts with `# Upgrade from v<PREVIOUS>`.
 
 For an approved stable tag use trusted external inputs and an empty output
 directory outside the checkout. Verify the origin of both target builds and the
@@ -869,7 +891,7 @@ maintainer decision separately. The builder checks the supplied values and
 cannot establish who authorized them. The approval JSON has two objects.
 
 - `decision` contains the exact `version` without the leading v, full `commit`,
-  `notes_sha256` and `compatibility` set to `breaking` for the Lead change.
+  `notes_sha256` and `compatibility`, which is `compatible` for v2.4.0.
   A `compatible` decision cannot waive removed memberships or routing changes.
 - `validators` maps `darwin-arm64` and `linux-x64` to independently retained
   lowercase SHA-256 values of the [target archives](validator-distribution.md).

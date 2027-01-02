@@ -6,9 +6,9 @@ const path = require('node:path');
 const { execFileSync, spawnSync } = require('node:child_process');
 const fixture = require('./cli-fixture');
 
-function packed(t) {
+function packed(t, home = '') {
   const { cwd, dest, state } = fixture(t);
-  const env = { ...process.env, HOME: cwd };
+  const env = { ...process.env, HOME: path.join(cwd, home) };
   const [pack] = JSON.parse(
     execFileSync(
       'npm',
@@ -52,7 +52,7 @@ function packed(t) {
     const text = run(args, code);
     assert.equal(json.schema_version, 1);
     assert.equal(json.command, args[0]);
-    assert.equal(json.status, code ? 'invalid' : 'ok');
+    assert.equal(json.status, ['ok', 'invalid', 'unavailable'][code ?? 0]);
     for (const d of json.diagnostics) assert.ok(text.includes(d.code));
     const { gates, candidates, remedy, notice } = json.data;
     if (gates) {
@@ -315,4 +315,75 @@ test('legacy members need a selection-preserving update before adding missing sk
   assert.deepEqual(preview.replace, ['panda-lead']);
   run(['update']);
   assert.ok(check(0).gates.every((g) => !g.blocked));
+});
+
+test('complete lifecycle membership never hides another fault or changes a file', (t) => {
+  const { bin, dest, state, run, both } = packed(t, 'home'); // A project install, not a global one.
+  const root = path.dirname(dest);
+  const { tree } = require('../bin/inventory');
+  const codes = (code) =>
+    JSON.parse(run(['doctor', '--adlc', '--json'], code)).diagnostics.map((d) => d.code);
+  // The smallest custom selection that covers every mandatory phase.
+  const required = ['lead', 'brainstorm', 'requirements', 'impact', 'spec', 'plan', 'git', 'test',
+    'execute', 'craft', 'review', 'release'];
+  run(['install', ...required.flatMap((id) => ['--skill', 'panda-' + id])]);
+  const complete = both(['doctor', '--adlc'], 0);
+  assert.ok(complete.gates.every((g) => !g.blocked));
+  assert.ok(complete.gates.flatMap((g) => g.conditional).every((c) => c.status === 'pending'));
+  assert.equal(complete.notice, 'Membership only. No approval granted.');
+  assert.doesNotMatch(JSON.stringify(complete), /reviewer|activated|host/i);
+
+  function fault(expected, blocked, apply, exit = 1) {
+    const undo = apply();
+    const before = tree(root);
+    const { gates } = both(['doctor', '--adlc'], exit);
+    assert.deepEqual(codes(exit), expected);
+    assert.equal(gates.some((g) => g.blocked), blocked, expected.join());
+    assert.deepEqual(tree(root), before);
+    undo();
+    assert.deepEqual(both(['doctor', '--adlc'], 0), complete);
+  }
+  function edit(file, body) {
+    return () => {
+      const old = fs.existsSync(file) ? fs.readFileSync(file) : null;
+      fs.mkdirSync(path.dirname(file), { recursive: true });
+      fs.writeFileSync(file, body(old));
+      return () => (old ? fs.writeFileSync(file, old) : fs.unlinkSync(file));
+    };
+  }
+  const config = (extra) => edit(path.join(root, '.panda/config.json'),
+    () => JSON.stringify({ schema_version: 1, profile: 'core', ...extra }));
+  fault(['PROJECT_CONFIG'], false, config({ other: true }));
+  // This selection lacks Debugger, so a core config is a mismatch too. Both stay visible.
+  fault(['PROJECT_CONFIG', 'VERIFIER_MISSING'], false, config({ commands: { verify: '$verify-ledger' } }));
+  // An untagged package cannot check any lock, so this one is unavailable. A tagged one finds it invalid.
+  const tagged = require('../bin/release-index.json').commit;
+  fault(['PROJECT_LOCK'], false, edit(path.join(root, '.panda/skills-lock.json'), () => '{}'), tagged ? 1 : 2);
+  fault(['RELEASE'], false, edit(path.join(bin, '../plugin.json'), (old) => old + ' '));
+  fault(['ADLC_BLOCKED', 'DRIFT'], true,
+    edit(path.join(dest, 'panda-spec/SKILL.md'), (old) => old + 'local edit'));
+  fault(['ADLC_BLOCKED', 'INTERRUPTED'], true, () => {
+    const journal = path.join(dest, '.panda-suite-transaction');
+    fs.mkdirSync(journal);
+    return () => fs.rmdirSync(journal);
+  });
+  // Unknown bytes that agree with their own state record are still unknown.
+  fault(['ADLC_BLOCKED', 'CONTRACT'], true, () => {
+    const file = path.join(dest, 'panda-spec/SKILL.md');
+    const old = [fs.readFileSync(file), fs.readFileSync(state)];
+    fs.appendFileSync(file, 'repackaged');
+    const data = JSON.parse(old[1]);
+    data.skills['panda-spec'].files['SKILL.md'] = require('../bin/state').hash(fs.readFileSync(file));
+    fs.writeFileSync(state, JSON.stringify(data));
+    return () => { fs.writeFileSync(file, old[0]); fs.writeFileSync(state, old[1]); };
+  });
+
+  // A blocked lifecycle leaves standalone work available.
+  fs.rmSync(dest, { recursive: true });
+  run(['install', '--profile', 'core']);
+  const saved = tree(root);
+  assert.deepEqual(both(['doctor', '--adlc'], 1).gates.filter((g) => g.blocked).map((g) => g.phase), [1, 4, 5]);
+  assert.equal(both(['suggest', 'review the diff'], 0).candidates[0].health, 'healthy');
+  assert.match(run(['doctor']), /Clean managed state/);
+  assert.deepEqual(tree(root), saved);
 });

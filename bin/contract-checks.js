@@ -7,7 +7,7 @@ const { hash, strictJSON, readRaw } = require('./state');
 const { resolveProfile } = require('./profiles');
 
 // Generated from the duplicate-safe YAML and composition checks at pack time.
-const contractDigest = '72f23e3ae202ede023b2d332231a781f3cd6668de6615facc46ea7867e3fc5a3';
+const contractDigest = 'ca61b0c486deaeefdc27d0f6ad4d462c8ba75e27251bd5abafa62de7d7005c7a';
 
 function checkPackage() {
   let code = 'COMPOSITION';
@@ -71,8 +71,9 @@ function generation(contract, name, record) {
   }
   // Both pre-tier distributions share the candidate's semver.
   const digest = hash(JSON.stringify(Object.keys(record.files).sort().map(k => [k, record.files[k]])));
-  for (const [label, approved] of Object.entries(contract.legacy))
-    if (approved[name] === digest) return label;
-  return 'unknown';
+  const labels = Object.keys(contract.legacy).filter(label => contract.legacy[label][name] === digest);
+  // Releases can share a skill's bytes. The recorded version only picks between verified matches.
+  const recorded = 'v' + record.installedVersion;
+  return labels.includes(recorded) ? recorded : labels[0] ?? 'unknown';
 }
 module.exports = { checkPackage, generation };

@@ -39,11 +39,11 @@ class Publication(unittest.TestCase):
         tmp = tempfile.TemporaryDirectory()
         cls.addClassCleanup(tmp.cleanup)
         cls.root = Path(tmp.name).resolve()
-        cls.release = fixture(cls.root / "release", "2.3.0")
+        cls.release = fixture(cls.root / "release", "2.4.0")
         cls.newer = fixture(cls.root / "newer", "2.10.0")
         cls.expected = {item.key: item.payload()
                         for item in cls.release.destinations(cls.release.verify())}
-        cls.expected[LATEST] = b"2.3.0"
+        cls.expected[LATEST] = b"2.4.0"
 
     def setUp(self):
         temp = tempfile.TemporaryDirectory()
@@ -82,8 +82,8 @@ class Publication(unittest.TestCase):
     def test_before_and_after_every_remote_effect(self):
         keys = list(self.expected)
         self.assertEqual(len(keys), 20)
-        self.assertIn("npm/panda-suite/dist-tags/candidate-2.3.0", keys)
-        self.assertIn("releases/v2.3.0/release.json.sha256", keys)
+        self.assertIn("npm/panda-suite/dist-tags/candidate-2.4.0", keys)
+        self.assertIn("releases/v2.4.0/release.json.sha256", keys)
         for i, key in enumerate(keys):
             for phase in ("before", "after"):
                 with self.subTest(key=key, phase=phase):
@@ -156,7 +156,7 @@ class Publication(unittest.TestCase):
         self.fault = outage
         with self.assertRaisesRegex(Incomplete, "consumer"):
             self.execute()
-        self.assertEqual(self.objects()[LATEST], b"2.3.0")
+        self.assertEqual(self.objects()[LATEST], b"2.4.0")
         self.assertEqual(self.events()[-1]["state"], "incomplete")
         self.fault = lambda *_: None
         self.execute()
@@ -273,7 +273,7 @@ class Publication(unittest.TestCase):
         self.execute()
         src = self.state / "different"
         src.mkdir()
-        other = fixture(src / "rebuild", "2.3.0")
+        other = fixture(src / "rebuild", "2.4.0")
         # Use different approved metadata even if the fixture Git timestamp matched.
         package = other.bundle / "release.json"
         package.write_text(json.dumps(other.verify(), separators=(",", ":")))

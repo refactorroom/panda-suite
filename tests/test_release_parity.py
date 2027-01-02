@@ -19,7 +19,7 @@ from scripts.release_parity import (
 )
 from validator.build import dependency_pins, reader_files
 
-VERSION = "2.3.0"
+VERSION = "2.4.0"
 TAG = "v" + VERSION
 
 
@@ -41,7 +41,10 @@ def candidate(root, version=VERSION, *, tools=False):
             for module in (ROOT / name).glob("*.py"):
                 shutil.copyfile(module, root / name / module.name)
     if tag != TAG:
-        notes = (root / f"docs/{TAG}.md").read_text()
+        # This release under another number, so v2.3.0 stays its predecessor.
+        current = root / f"docs/{TAG}.md"
+        notes = current.read_text()
+        current.unlink()
         (root / f"docs/{tag}.md").write_text(notes.replace(TAG, tag))
     project(root / "package.json", version=version)
     project(root / "plugin.json", author={"name": "Preserved"})
@@ -62,7 +65,7 @@ def candidate(root, version=VERSION, *, tools=False):
     git("add", "-f", ".")
     git("commit", "-qm", "Synthetic release")
     git("tag", tag)
-    return dict(version=version, compatibility="breaking", commit=git("rev-parse", "HEAD"),
+    return dict(version=version, compatibility="compatible", commit=git("rev-parse", "HEAD"),
                 notes_sha256=digest(root / f"docs/{tag}.md"))
 
 
@@ -158,12 +161,12 @@ class Release(unittest.TestCase):
         def follow(root, name, target):
             members = {p.relative_to(root).as_posix(): p for p in root.rglob("*") if p.is_file()}
             path, sep, fragment = target.partition("#")
-            if (path or name) not in members or not sep or fragment != "v230":
+            if (path or name) not in members or not sep or fragment != "v240":
                 raise ValueError("missing local guide")
             text = members[path or name].read_text()
-            if text.count("\n## v2.3.0\n") != 1:
+            if text.count("\n## v2.4.0\n") != 1:
                 raise ValueError("missing anchor")
-            return text.split("\n## v2.3.0\n")[1].strip()
+            return text.split("\n## v2.4.0\n")[1].strip()
 
         with tempfile.TemporaryDirectory() as tmp:
             isolated = Path(tmp)
@@ -182,17 +185,17 @@ class Release(unittest.TestCase):
                 for name, section in guides.items():
                     text = (root / name).read_text()
                     target, = re.findall(r"\]\(([^)]+)\)", next(
-                        line for line in text.splitlines() if line.startswith("**") and "v2.2.0" in line))
-                    self.assertEqual(text.count("](#v230)"), 1)
+                        line for line in text.splitlines() if line.startswith("**") and "](#v240)" in line))
+                    self.assertEqual(text.count("](#v240)"), 1)
                     self.assertIn("restore that revision, reinstall" if name == "README.md"
                                   else "กลับไปใช้คอมมิตนั้น ติดตั้งปลั๊กอินใหม่", text)
                     self.assertNotIn("#restore-a-plugin", text)
                     self.assertIn('`export PANDA_SUITE_SKIP_UPDATE_CHECK=1`', section)
-                    self.assertIn('`node "$CLI" update --repin --dry-run --destination .agents/skills`', section)
+                    self.assertIn('\nnode "$CLI" update --repin --dry-run --destination .agents/skills\n', section)
                     # The bilingual consumer test executes these exact command blocks.
                     self.assertEqual(follow(root, name, target), section.split("\n", 1)[1].strip())
                     self.assertNotIn("](", section)
-                    for bad in ("docs/v2.3.0.md#v230", name.lower()+"#v230", "../"+name+"#v230", "#v220"):
+                    for bad in ("docs/v2.4.0.md#v240", name.lower()+"#v240", "../"+name+"#v240", "#v230"):
                         with self.assertRaises(ValueError):
                             follow(root, name, bad)
                     (root / name).unlink()
@@ -201,7 +204,7 @@ class Release(unittest.TestCase):
 
     def test_fail_closed_and_leave_no_candidate(self):
         with self.assertRaisesRegex(ValueError, "wrong release tag"):
-            revision(self.root, "v2.3.1")
+            revision(self.root, "v2.4.1")
         folder = self.work / "rejected"
         folder.mkdir()
         with self.assertRaisesRegex(ValueError, "checksum"):
@@ -239,7 +242,7 @@ class Release(unittest.TestCase):
             validator(self.bundle / f"validator-{VERSION}-{target}.tar", target, VERSION,
                       binding, stale)
         for i, (members, reason) in enumerate([
-            (runtime(TARGETS[1]), "identity"), (runtime(target, "2.2.0"), "identity"),
+            (runtime(TARGETS[1]), "identity"), (runtime(target, "2.3.0"), "identity"),
             (dict(raw, **{"bin/python3.12": runtime(TARGETS[1])["bin/python3.12"]}), "executable"),
             (dict(raw, **{"run.py": (b"wrong", False)}), "reader mismatch"),
             ({k: v for k, v in raw.items() if k != "NOTICES.txt"}, "missing"),
@@ -259,12 +262,12 @@ class Release(unittest.TestCase):
             self.assertEqual(entry["source"], local)
             manifest = json.loads(members[plugin][0])
             self.assertEqual(entry["name"], manifest["name"])
-            for pin in ("2.2.0", None):
+            for pin in ("2.3.0", None):
                 cache = self.work / f"{host}-{pin}"
                 cache.mkdir()
                 project_file = cache / plugin
                 project_file.parent.mkdir(exist_ok=True)
-                project_file.write_text(json.dumps({"name": entry["name"], "version": "2.2.0"}))
+                project_file.write_text(json.dumps({"name": entry["name"], "version": "2.3.0"}))
                 installed = read_json(project_file)
                 if installed["name"] == entry["name"] and pin in (None, manifest["version"]):
                     with tarfile.open(self.bundle / f"{host}-{VERSION}.tar") as tar:
