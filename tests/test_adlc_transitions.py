@@ -233,6 +233,7 @@ GATED = {
     "panda-learn": ["source"],
     "panda-perf": ["source"],
     "panda-plan": ["decision records", "glossary", "plan"],
+    "panda-red": ["reports", "source"],
     "panda-refactor": ["plan", "source", "tests"],
     "panda-release": ["release notes"],
     "panda-security": ["reports", "source"],
@@ -256,7 +257,6 @@ UNGATED = {
     "panda-examine": ["decision record", "glossary"],
     "panda-logo": ["brand assets"],
     "panda-manual": ["user documentation"],
-    "panda-red": ["reports"],
     "panda-verify-bootstrap": ["project verification skill"],
     "panda-write": ["developer documentation"],
 }
@@ -343,6 +343,8 @@ class DirectEntry(unittest.TestCase):
         security = instruction("security")
         self.assertIn("read-only unless repairs are requested; existing explicit repair authorization covers", security)
         self.assertIn("If no vulnerabilities are supported, say so within inspected scope", security)
+        red = instruction("red")
+        self.assertIn("Scoped implementation requests authorize the requested local edits, not unrelated assessment", red)
         self.assertIn("In Phase 4 send Craft revision-bound rendered evidence", instruction("design"))
 
     def test_scenarios_permit_only_current_approved_actions(self):
