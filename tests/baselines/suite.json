@@ -3,10 +3,10 @@
   "profile": "full",
   "distribution": "standalone",
   "version": "2.4.0",
-  "revision": "3220484f12e60cefca1440c02d056f0c3df82acb44cc5d9c32674884d5e54f78",
+  "revision": "33258aa5d90d2d155cb95cc6cbfd774512f22008088d5d2a4b14c0c734b86a8d",
   "totals": {
     "discovery": 2849,
-    "body": 36643,
+    "body": 36642,
     "references": 73571,
     "fixed": 19078,
     "expanded": 21786,
@@ -376,7 +376,7 @@
     },
     "panda-red": {
       "discovery": 103,
-      "body": 1567,
+      "body": 1566,
       "resources": {
         "assets/command-contract.json": 378,
         "assets/report-templates/ATTACK_SURFACE.md": 140,
@@ -403,8 +403,8 @@
         "schemas/scan-metadata.schema.json": 1594
       },
       "largest": 1594,
-      "worst": 15868,
-      "single": 3264,
+      "worst": 15867,
+      "single": 3263,
       "cap": 1900,
       "references": 6367
     },
