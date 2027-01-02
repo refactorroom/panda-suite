@@ -193,8 +193,10 @@ Use disposable host profiles and a verified marketplace source. Keep separate
 homes for the floating source and the pinned v2.3.0 source. Never put trial
 prompts, ledgers or credentials in the project. Native installation tests need
 no model calls. The following local-source procedure was checked for v2.3.0 with Claude
-Code 2.1.353 and Codex CLI 0.179.0. It has not been run for v2.4.0. Hosted marketplaces require their own
-observations.
+Code 2.1.353 and Codex CLI 0.179.0. This local directory procedure has not been run for v2.4.0.
+A separate check served a local Git copy of the 2.4.0 candidate. Upgrade, restore
+and pinned refresh passed on the same host versions. Hosted marketplaces require
+their own observations.
 
 | Stage | Claude Code | Codex CLI |
 | --- | --- | --- |
@@ -293,7 +295,9 @@ v2.3.0 ใช้คำสั่งในตารางเพื่อติด�
 โฟลเดอร์ใหม่ในขณะที่แคชยังเป็นรุ่นเก่า ส่วน Codex อาจยังใช้ไฟล์เก่า
 ให้หยุดเมื่อข้อมูลไม่ตรงกัน คืนแหล่งเดิมแล้วถอนและติดตั้งปลั๊กอินใหม่ใน
 โปรไฟล์ชั่วคราว ทั้งสองรุ่นมี 35 ทักษะ จำนวนจึงแยกรุ่นไม่ได้ ให้ตรวจว่าคอมมิตต้นทางและแฮชของไฟล์ทักษะ
-เปลี่ยนไปแล้วกลับมาตรงกับรุ่นเดิม และตัวที่ตรึงไว้คงที่ v2.3.0 ขั้นตอนนี้ยังไม่ได้ทดสอบกับ v2.4.0
+เปลี่ยนไปแล้วกลับมาตรงกับรุ่นเดิม และตัวที่ตรึงไว้คงที่ v2.3.0 ขั้นตอนที่ใช้โฟลเดอร์ในเครื่องนี้ยังไม่ได้ทดสอบกับ v2.4.0
+แต่มีการทดสอบแยกที่ใช้สำเนา Git ในเครื่องของรุ่นทดลอง 2.4.0 การอัปเกรด การกู้คืน
+และการรีเฟรชแหล่งที่ตรึงไว้ผ่านบนโฮสต์เวอร์ชันเดียวกับที่ใช้ตรวจ v2.3.0 คือ Claude Code 2.1.353 และ Codex CLI 0.179.0
 ตรวจว่าไฟล์ตั้งค่าและไฟล์ล็อกของโครงการไม่เปลี่ยน การย้อนรุ่นด้วย CLI
 ไม่คืนแคชปลั๊กอิน ทดสอบแหล่งเผยแพร่จริงแยกต่างหาก ตรวจไดเรกทอรี Claude
 และบันทึกเหตุผลหากเลื่อนไอคอนที่ไม่บังคับ ถ้าเป็นข้อบังคับให้หยุดก่อนส่ง

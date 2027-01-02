@@ -41,6 +41,7 @@ WARNINGS = (
     {"EN": "Do not reuse an earlier result", "TH": "ห้ามใช้ผลตรวจเดิมซ้ำ"},
     {"EN": "CLI rollback cannot restore the\nhost's plugin cache", "TH": "คืนแคชปลั๊กอินของโฮสต์ไม่ได้"},
     {"EN": "so a count proves nothing", "TH": "จำนวนจึงยืนยันรุ่นไม่ได้"},
+    {"EN": "used a local copy\nof the 2.4.0 candidate, not GitHub", "TH": "โดยใช้สำเนาในเครื่องของรุ่นทดลอง 2.4.0 ไม่ได้ดึงจาก GitHub"},
     {"EN": "have not been tested", "TH": "ยังไม่ได้ทดสอบ"},
 )
 
