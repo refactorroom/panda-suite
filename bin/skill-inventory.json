@@ -264,7 +264,7 @@
     "scripts/domain_memory.py": "7dd565e24285fb1fd70e467447864ee1a413bbe1f677d1cb0c3d06cfb7216b05"
   },
   "panda-red": {
-    "SKILL.md": "0594109ce308080c7d80d4ab58b2753a94b66e7219ce8b5cb1e3f72e29458325",
+    "SKILL.md": "0fd027217cbe3c3d976126f057a43db56bc1172dd499687abbd04c1b3447232f",
     "agents/openai.yaml": "a1499d95abd8447558c535fe5554adcc3c9b988a0a39264a6283d430effe1e94",
     "assets/command-contract.json": "efa898ee0ab7528e6713f9214508487994c94b151cc36fb053b77c991714acc2",
     "assets/report-templates/ATTACK_SURFACE.md": "cb0dade6994b59b88719d249c67a5b074ed83be7b10feb13fc77993b05c19489",
