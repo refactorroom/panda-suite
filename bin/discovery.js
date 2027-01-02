@@ -4,7 +4,7 @@ const { hash, readRaw, strictJSON } = require('./state');
 const { failure } = require('./diagnostics');
 
 // Bound by check_manifest_parity.py to the reviewed terms and package contract.
-const indexDigest = '164b114bb79deb32c87e75a46bf141d8a2e9ac5322a2da798d526359dc5ec519';
+const indexDigest = '0f78659f15080dd255688d4922c19d341177ac7408aad74ddb2f5a5c58874b7c';
 
 function installed(data, name) {
   if (!data.managed || data.locked || data.journal) return 'unknown';

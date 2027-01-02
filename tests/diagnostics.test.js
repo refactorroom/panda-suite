@@ -8,6 +8,11 @@ test('usage failures have one structured response', () => {
     ['explain'],
     ['doctor', '--bad'],
     ['validate', 'checkpoint', 'file', '--root', 'relative', '--plan', 'p'],
+    ['validate', 'plan', 'f', '--root', '/tmp', '--bindings', 'b'],
+    ['validate', 'worker', 'f', '--root', '/tmp', '--parent', 'p', '--bindings', 'b'],
+    ['validate', 'checkpoint', 'f', '--root', '/tmp', '--bindings', 'b'],
+    ['validate', 'checkpoint', 'f', '--root', '/tmp', '--plan', 'p', '--bindings'],
+    ['validate', 'checkpoint', 'f', '--root', '/tmp', '--plan', 'p', '--bindings', 'b', '--bindings', 'b'],
   ]) {
     const r = spawnSync(process.execPath, ['bin/panda-suite.js', ...args, '--json'], {
       encoding: 'utf8',

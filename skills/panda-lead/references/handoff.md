@@ -8,20 +8,20 @@ dependents. Pause material scope or risk decisions. Continue independent work.
 
 ## Authorized delegation
 
-Honor native mode. Record unit, attempt, fresh worker ID, base SHA, branch,
-worktree, result and proof. Never recycle identities across units, retries or
-reviews. Resume only expensive in-flight work for recorded necessity with matching
+Honor native mode. Record unit, attempt, worker, base SHA, branch, worktree,
+result and proof. Use fresh worker IDs across units, retries and reviews.
+Resume only expensive in-flight work for recorded necessity with matching
 owned edits or a live process handle. Never resume reviews.
 
 Serialize allocation. Give each parallel or modifying worker a unique branch
 and worktree from the pinned base. Reject collisions and drift. Reconcile
 effects before retry. Test combined tips in isolation before accepting.
-Keep dirty, live, cancelled, conflicting or uncertain trees. Report paths,
-owners and blockers. Only remove owned, stopped, clean, verified integrated
-worktrees with permission. Never force. Without isolation or host support
-use safe native serial work. Block unavailable independent review.
+Keep and report dirty, live, cancelled, conflicting or uncertain trees.
+Only remove owned, stopped, clean, verified integrated ones with permission.
+Never force. Without isolation or host support use safe native serial work.
+Block unavailable independent review.
 
-Optional Git guard: scripts/isolation.py.
+Apply the rules in optional scripts/isolation.py, by hand if needed, or withhold.
 
 ## Active ADLC state
 

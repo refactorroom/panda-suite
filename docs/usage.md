@@ -1464,9 +1464,31 @@ read-only Python API. Construct `Batch(owner_path, base_sha, prior_workers=used_
 with an absolute resolved Path. Keep one owner and serialize ledger changes.
 Call `reserve` before Git allocation, then `start` before dispatch, `track` for
 an owned child handle, `pause` and `resume` for an exceptional continuation,
-`finish` for the local result, `check_join` to recheck the pin and tips, and
-`check_cleanup` with the independently verified
-target SHA before removal. Supply grants and stopped status from current observations.
+`finish` for the local result, `check_join` to recheck the pin and tips,
+`check_combined` to credit the batch, and `check_cleanup` with the independently
+verified target SHA before removal. Supply grants and stopped status from current
+observations.
+
+Pass `reserve` a `grant` with `access`, `owns_paths`, `read_paths` and
+`excluded_paths`. Supply it again as `current_grant` to `finish` and as
+`current_grants`, keyed by attempt, to `check_join`. Later grants can only remove
+access. Any committed change outside the grant withholds the whole tip and keeps its
+worktree as evidence, even when tests pass. To protect part of an owned directory,
+list it in `excluded_paths`. Listing it in `read_paths` does not stop edits. Paths are literal, so names containing
+`*`, `?`, `[` or `]` need the manual check.
+
+After integrating the returned tips elsewhere, call `check_combined` with the exact
+revision, the same `grants` and `receipts` for its `checks` and independent `review`.
+It credits every member or none. Changes outside the members' grants need a separate
+`extra_grant`. The whole batch loses its credit if a member is later withheld or
+retried, its access is narrowed, its finished worktree changes or the base moves.
+Names that differ only by case or Unicode form in the base or tip also withhold a tip,
+so clean up an existing clash separately. Before dispatch call `declare_joint` with the names of units that only count
+together, because a member can fail before any join. Units declared or joined together
+lose any separate credit and can only be credited together. Start a new `Batch` to
+regroup them. Name a combination reviewer who has no attempt in this batch, because the
+ledger cannot tell one from a unit reviewer.
+
 For resume the helper accepts ordinary tracked edits and rejects unverified files,
 conflicts and changed submodules. A nested dirty marker cannot identify edited bytes.
 The helper checks local facts. It cannot authenticate host identities or grant
@@ -1488,6 +1510,7 @@ node "$CLI" explain panda-plan --destination "$SKILLS_DIR" --json
 node "$CLI" doctor --destination "$SKILLS_DIR" --json
 node "$CLI" validate plan plan.md --root "$PWD" --json
 node "$CLI" validate checkpoint state.json --plan plan.md --root "$PWD" --json
+node "$CLI" validate checkpoint state.json --plan plan.md --bindings bindings.json --root "$PWD" --json
 node "$CLI" validate worker brief.json --parent parent.json --root "$PWD" --json
 ```
 
@@ -1497,6 +1520,26 @@ Exit 1 means invalid input artifacts or an unhealthy installation. Exit 2 means
 unavailable tooling, invalid options or I/O error. Recheck manually if unavailable.
 Never treat a checked file as a grant to run commands. A parent record must come
 from the coordinator and include current scope, remaining limits and role flags.
+
+For a checkpoint with a v2 plan, `--bindings` supplies what shared resource names
+currently point to. Resolve them yourself and bind the file to the exact plan bytes:
+
+```json
+{"schema_version": 1, "plan_hash": "<SHA-256 of plan.md>", "aliases": {"alias:store": "db:shipping"}}
+```
+
+Joint or concurrent work that depends on an unresolved `alias:` name returns
+`BINDINGS_REQUIRED` with exit 2. Withhold joint credit until you supply the file.
+Pending work, single tasks and literal names need none. If you cannot confirm whether
+a literal name now points elsewhere, defer joint acceptance and run the tasks serially. Bindings that make two
+tasks share a resource, or a malformed or mismatched file, exit 1. The file is
+never stored in the checkpoint, so resolve the names again on each resume.
+
+A saved `review` label is history. In the development checkout `review_trace` returns
+it as `historical_review`. Its `review` field is now the current state, so a saved
+`independent` reads `pending` until fresh evidence matches the delivered revision,
+artifact and diff. Use `review_verdict` and `review_reason` for the outcome, and
+accept nothing while `pending`, `reopened` or `blocked` lists a task.
 
 Check `doctor --json` first. Require `data.validator.available` and version 2 in
 the relevant `data.validator.artifacts.plan` or `.worker` list before writing v2.
