@@ -13,7 +13,7 @@ const { previous } = require('./recovery');
 const { failure } = require('./diagnostics');
 const { resolveProfile } = require('./profiles');
 const { checkPackage, generation } = require('./contract-checks');
-function inspect({ command, destination, name, fixedDestination, goal, adlc }) {
+function inspect({ command, destination, name, fixedDestination, goal, adlc, probeValidator }) {
   const contract = checkPackage();
   if (typeof contract === 'string')
     return failure('invalid', contract, 'Cannot verify the packaged skill contract.');
@@ -112,6 +112,19 @@ function inspect({ command, destination, name, fixedDestination, goal, adlc }) {
       result.status = 'invalid';
       result.data.next =
         'Review the project verifier and original promise before an authorized replay.';
+    }
+  }
+  if (probeValidator) {
+    const validator = require('./validator').probeValidator();
+    result.data.validator = validator;
+    if (validator.operational !== 'ready') {
+      result.diagnostics.push({
+        code: 'VALIDATOR_' + validator.operational.toUpperCase(),
+        severity: 'error',
+        message: validator.reason,
+      });
+      if (result.status === 'ok') result.data.next = validator.reason;
+      result.status = 'unavailable';
     }
   }
   return adlc ? require('./discovery').lifecycle(result, destination) : result;

@@ -207,6 +207,78 @@ def _evaluate(schedule, key, inventory, raw, receipt):
     )
 
 
+BEHAVIOR_KINDS = ("mention", "context", "read", "action", "check", "return", "stop", "complete")
+
+
+def plan_behavior(observation):
+    """Judge what a selected Plan did, separately from whether routing selected it.
+
+    Selection and allowed peers never excuse a peer load or dispatch. The reviewer
+    supplies `actor` for each event: panda-plan, host, or None when nobody can tell.
+    A `check` is Plan's own local work, including files it reads and tools it runs. Other
+    events target a skill or agent, and None means that target is unknown. `observable` lists the kinds this host can report. The result
+    is pass, fail or unknown. What the host did itself is listed apart and decides nothing.
+    """
+    if (not isinstance(observation, dict)
+            or observation.keys() != {"mode", "observable", "events"}
+            or observation["mode"] not in ("direct", "craft", "adlc")
+            or not isinstance(observation["observable"], list)
+            or not all(k in BEHAVIOR_KINDS for k in observation["observable"])
+            or not isinstance(observation["events"], list)):
+        raise ValueError("invalid behavior record")
+    failures, gaps, exposed = set(), set(), set()
+    kinds, own = [], []
+    for number, event in enumerate(observation["events"], 1):
+        if (not isinstance(event, dict) or event.keys() != {"seq", "kind", "actor", "target"}
+                or type(event["seq"]) is not int or event["kind"] not in BEHAVIOR_KINDS
+                or event["actor"] not in ("panda-plan", "host", None)
+                or not (event["target"] is None or isinstance(event["target"], str) and event["target"].strip())):
+            raise ValueError("invalid behavior event")
+        kind, actor, target = event["kind"], event["actor"], event["target"]
+        kinds.append(kind)
+        if event["seq"] != number:
+            gaps.add("event_order")
+        if kind in ("mention", "complete"):
+            continue
+        if actor == "host":
+            if target not in (None, "panda-plan"):
+                exposed.add(target)
+            continue
+        if actor is None:
+            gaps.add("unattributed_" + kind)
+            continue
+        if kind == "check" and target not in (None, "panda-plan"):
+            gaps.add("contradictory_check")
+        elif kind != "check" and target is None:
+            gaps.add("unidentified_target")
+        elif kind in ("context", "read", "action") and target != "panda-plan":
+            failures.add("peer_dispatch" if kind == "action" else "peer_load")
+        elif kind == "return" and target != "panda-craft":
+            failures.add("wrong_return")
+        else:
+            own.append(kind)
+    mode = observation["mode"]
+    # Absence counts only for kinds the host can report, in a complete record.
+    needed = {"context", "read", "action", "check", "return"} | ({"stop"} if mode == "adlc" else set())
+    gaps.update("unobserved_" + k for k in needed - set(observation["observable"]))
+    if kinds.count("complete") != 1 or kinds[-1] != "complete":
+        gaps.add("incomplete_record")
+    if own.count("return") > (mode == "craft"):
+        failures.add("extra_return")
+    if not gaps:
+        if "check" not in own:
+            failures.add("no_local_check")
+        else:
+            failures.update("early_" + k for k in {"return", "stop"} & set(own[:own.index("check")]))
+        if mode == "craft" and "return" not in own:
+            failures.add("missing_return")
+        if mode == "adlc" and not any(e["kind"] == "stop" and e["actor"] == "panda-plan"
+                                      and e["target"] == "panda-craft" for e in observation["events"]):
+            failures.add("missing_craft_stop")
+    return dict(result="fail" if failures else "unknown" if gaps else "pass",
+                reasons=sorted(failures or gaps), exposures=sorted(exposed))
+
+
 def _valid_receipt(receipt):
     return (isinstance(receipt, dict)
             and receipt.keys() == {"session", "stream_digest", "tokens", "turns",

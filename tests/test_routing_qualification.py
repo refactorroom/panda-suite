@@ -8,10 +8,10 @@ import sys
 import tempfile
 import unittest
 
-from scripts.catalog import ROOT, read_json
+from scripts.catalog import ROOT, digest as file_digest, read_json
 from scripts.evaluation_manifest import digest
 from scripts.routing_observation import SIGNALS
-from scripts.routing_qualification import cases, freeze, qualify, trial
+from scripts.routing_qualification import cases, freeze, plan_behavior, qualify, trial
 
 
 def setup():
@@ -301,3 +301,50 @@ class Qualification(unittest.TestCase):
             self.assertEqual(json.loads(invoke(1))["held"], [key])
             paths[-1].write_text('{"duplicate": 1, "duplicate": 2}')
             self.assertEqual(invoke(2), "")
+
+
+class PlanBehavior(unittest.TestCase):
+    def test_actions_are_scored_apart_from_selection(self):
+        rows = read_json(ROOT / "tests/fixtures/routing-v24/plan.json")
+        self.assertEqual({row["result"] for row in rows}, {"pass", "fail", "unknown"})
+        for row in rows:
+            with self.subTest(row["name"]):
+                self.assertEqual(plan_behavior(row["observation"]),
+                                 {k: row[k] for k in ("result", "reasons", "exposures")})
+
+    def test_a_matched_route_does_not_excuse_a_peer(self):
+        subject, prompts, inventory = setup()
+        schedule = freeze(subject, prompts, inventory)
+        key = "eligible.panda-plan"
+        ledgers = {k: example(schedule, inventory, k) for k in cases()}
+        for signal, kind in (("read:panda-impact", "read"), ("action:panda-impact", "action"),
+                             ("read:panda-brainstorm", "read"), ("mention:panda-impact", "mention")):
+            samples = ledgers | {key: example(schedule, inventory, key, ["selection", "delivery", signal])}
+            out = qualify(schedule, {k: r for k, (r, _) in samples.items()}, inventory,
+                          ledger={k: l for k, (_, l) in samples.items()}, frozen_sha256=digest(schedule))
+            self.assertEqual(out["rows"][key]["status"], "matched")
+            events = [dict(seq=1, kind="check", actor="panda-plan", target=None),
+                      dict(seq=2, kind=kind, actor="panda-plan", target=signal.split(":")[1]),
+                      dict(seq=3, kind="complete", actor="host", target=None)]
+            seen = plan_behavior(dict(mode="direct", observable=["context", "read", "action", "check", "return"], events=events))
+            self.assertEqual(seen["result"], "pass" if kind == "mention" else "fail")
+
+    def test_malformed_records_are_refused(self):
+        good = read_json(ROOT / "tests/fixtures/routing-v24/plan.json")[0]["observation"]
+        event = good["events"][0]
+        for bad in (None, {}, good | {"selected": True}, good | {"mode": "lead"}, good | {"observable": "read"},
+                    good | {"events": [event | {"actor": "panda-impact"}]},
+                    good | {"events": [event | {"seq": True}]}, good | {"events": [event | {"kind": "load"}]},
+                    good | {"events": [event | {"kind": []}]}, good | {"observable": [[]]}, good | {"mode": []},
+                    good | {"events": [event | {"target": " "}]}, good | {"events": [{"seq": 1}]}):
+            with self.subTest(bad=bad), self.assertRaises(ValueError):
+                plan_behavior(bad)
+        gap = good | {"events": [e | {"seq": e["seq"] * 2 - 1} for e in good["events"]]}
+        self.assertEqual(plan_behavior(gap)["reasons"], ["event_order"])
+        shuffled = good | {"events": [good["events"][0], good["events"][1] | {"seq": 1}, good["events"][-1]]}
+        self.assertEqual(plan_behavior(shuffled)["result"], "unknown")
+        self.assertEqual(plan_behavior(good | {"events": []})["result"], "unknown")
+
+    def test_frozen_routing_controls_are_unchanged(self):
+        self.assertEqual(file_digest(ROOT / "tests/fixtures/routing-v23/qualification.json"), 
+                         "15fd95eb1294782ab253c26a988e3608fbc3f2efd386ec9cc37c3ad55a90f321")

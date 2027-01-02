@@ -60,9 +60,45 @@ test('offline packed CLI validates without a system Python', (t) => {
       ),
     ).data.validator;
   assert.deepEqual(doctor().artifacts, { plan: [1, 2], worker: [1, 2], checkpoint: [1] });
+  assert.equal(doctor().operational, 'untested');
+  function probe(exit) {
+    const r = spawnSync(
+      process.execPath,
+      [cli, 'doctor', '--probe-validator', '--destination', path.join(tmp, 'installed'), '--json'],
+      { cwd: tmp, env, encoding: 'utf8' },
+    );
+    assert.equal(r.status, exit, r.stdout + r.stderr);
+    return JSON.parse(r.stdout).data.validator;
+  }
   const write = (name, data) =>
     fs.writeFileSync(path.join(tmp, name), typeof data === 'string' ? data : JSON.stringify(data));
   write('scripts.py', 'raise Exception("must not load")');
+  for (const name of ['json.py', 'yaml.py', 'jsonschema.py'])
+    write(name, 'open("untrusted", "w")\nraise Exception("must not load")');
+  const ready = probe(0);
+  assert.equal(ready.operational, 'ready');
+  assert.equal(ready.version, require('../package.json').version);
+  assert.equal(ready.platform, process.platform + '-' + process.arch);
+  assert.match(ready.readerDigest, /^[a-f0-9]{64}$/);
+  // Dependencies are outside the reader digest, so only running them shows a fault.
+  const schema = path.join(bundle, 'deps/jsonschema/__init__.py');
+  const attrs = path.join(bundle, 'deps/attr/__init__.py');
+  for (const [file, change] of [
+    [attrs, null],
+    [schema, (text) => 'print("noise")\n' + text],
+    [schema, (text) => text + '\nDraft202012Validator.iter_errors = lambda *a, **k: iter(())\nDraft202012Validator.is_valid = lambda *a, **k: True\n'],
+    [schema, (text) => text + '\nDraft202012Validator.is_valid = lambda *a, **k: False\n'],
+  ]) {
+    const original = fs.readFileSync(file, 'utf8');
+    if (change) fs.writeFileSync(file, change(original));
+    else fs.unlinkSync(file);
+    assert.equal(doctor().available, true);
+    const broken = probe(2);
+    assert.equal(broken.operational, 'failed');
+    assert.match(broken.reason, /manual checks/);
+    fs.writeFileSync(file, original);
+  }
+  assert.equal(probe(0).operational, 'ready');
   write('plan.md', 'ordinary');
   assert.equal(run(plan, 0), 'legacy_sequential');
   assert.equal(run(['plan', 'absent'], 2), 'error');
@@ -421,6 +457,7 @@ print(json.dumps([frontier(graph, done, [], blocked, 2),
   for (const change of [{ platform: 'wrong' }, { version: '0.0.0' }, { readers: null }, { dependencies: {} }]) {
     fs.writeFileSync(path.join(bundle, 'runtime.json'), JSON.stringify({ ...metadata, ...change }));
     assert.equal(run(plan, 2), 'unavailable');
+    assert.equal(probe(2).operational, 'unavailable');
   }
   fs.writeFileSync(path.join(bundle, 'runtime.json'), JSON.stringify(metadata));
   for (const name of ['scripts/worker_roles.py', 'tests/schemas/plan-v2.schema.json']) {

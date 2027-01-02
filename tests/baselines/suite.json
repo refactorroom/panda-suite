@@ -3,14 +3,14 @@
   "profile": "full",
   "distribution": "standalone",
   "version": "2.3.0",
-  "revision": "7b36d80adaf580b1b6cb53c4cb491b62e591ffad41abc2de0f8b261ce2c340dc",
+  "revision": "c9e44b3fd6544c3212743195de1a6ac11e80921af1f9d43ed2d3eace33ea46d9",
   "totals": {
     "discovery": 2849,
-    "body": 36714,
-    "references": 73574,
-    "fixed": 19080,
-    "expanded": 21788,
-    "defect": 27108
+    "body": 36642,
+    "references": 73571,
+    "fixed": 19078,
+    "expanded": 21786,
+    "defect": 27106
   },
   "skills": {
     "buddhist-method": {
@@ -131,13 +131,13 @@
         "references/plan-graph.md": 459,
         "references/principles.md": 120,
         "references/storage.md": 345,
-        "references/worker-contract.md": 305
+        "references/worker-contract.md": 304
       },
       "largest": 824,
-      "worst": 4412,
+      "worst": 4411,
       "single": 2051,
       "cap": 1900,
-      "references": 3185
+      "references": 3184
     },
     "panda-debugger": {
       "discovery": 62,
@@ -158,7 +158,7 @@
     },
     "panda-design": {
       "discovery": 89,
-      "body": 723,
+      "body": 722,
       "resources": {
         "assets/contracts/README.md": 358,
         "references/adapters/mui/README.md": 257,
@@ -191,8 +191,8 @@
         "references/workflows/validation/README.md": 495
       },
       "largest": 927,
-      "worst": 6907,
-      "single": 1739,
+      "worst": 6906,
+      "single": 1738,
       "cap": 1900,
       "references": 4810
     },
@@ -234,17 +234,17 @@
         "references/resume.md": 359,
         "references/subagent-execution.md": 51,
         "references/verification.md": 430,
-        "references/worker-contract.md": 305
+        "references/worker-contract.md": 304
       },
       "largest": 1178,
-      "worst": 4442,
+      "worst": 4441,
       "single": 2152,
       "cap": 1900,
-      "references": 3468
+      "references": 3467
     },
     "panda-git": {
       "discovery": 76,
-      "body": 1580,
+      "body": 1579,
       "resources": {
         "references/commit-conventions.md": 1134,
         "references/conflict-resolution.md": 308,
@@ -253,8 +253,8 @@
         "references/repository-inspection.md": 360
       },
       "largest": 1134,
-      "worst": 4281,
-      "single": 2790,
+      "worst": 4280,
+      "single": 2789,
       "cap": 1900,
       "references": 2625
     },
@@ -298,21 +298,21 @@
         "references/resume.md": 359,
         "references/routes.md": 625,
         "references/routing.md": 1138,
-        "references/worker-contract.md": 305
+        "references/worker-contract.md": 304
       },
       "largest": 1288,
-      "worst": 7134,
+      "worst": 7133,
       "single": 2309,
       "cap": 1900,
-      "references": 6113
+      "references": 6112
     },
     "panda-learn": {
       "discovery": 74,
-      "body": 1273,
+      "body": 1262,
       "resources": {},
       "largest": 0,
-      "worst": 1347,
-      "single": 1347,
+      "worst": 1336,
+      "single": 1336,
       "cap": 1900,
       "references": 0
     },
@@ -342,13 +342,13 @@
     },
     "panda-perf": {
       "discovery": 79,
-      "body": 1289,
+      "body": 1272,
       "resources": {
         "references/profiling.md": 762
       },
       "largest": 762,
-      "worst": 2130,
-      "single": 2130,
+      "worst": 2113,
+      "single": 2113,
       "cap": 1900,
       "references": 762
     },
@@ -376,7 +376,7 @@
     },
     "panda-red": {
       "discovery": 103,
-      "body": 1567,
+      "body": 1566,
       "resources": {
         "assets/command-contract.json": 378,
         "assets/report-templates/ATTACK_SURFACE.md": 140,
@@ -403,14 +403,14 @@
         "schemas/scan-metadata.schema.json": 1594
       },
       "largest": 1594,
-      "worst": 15868,
-      "single": 3264,
+      "worst": 15867,
+      "single": 3263,
       "cap": 1900,
       "references": 6367
     },
     "panda-refactor": {
       "discovery": 96,
-      "body": 1503,
+      "body": 1502,
       "resources": {
         "references/compatibility.md": 658,
         "references/modes.md": 193,
@@ -419,8 +419,8 @@
         "references/specialist-routing.md": 247
       },
       "largest": 658,
-      "worst": 2935,
-      "single": 2257,
+      "worst": 2934,
+      "single": 2256,
       "cap": 1900,
       "references": 1336
     },
@@ -475,7 +475,7 @@
     },
     "panda-security": {
       "discovery": 84,
-      "body": 1807,
+      "body": 1790,
       "resources": {
         "assets/findings.example.json": 599,
         "assets/findings.schema.json": 1966,
@@ -488,14 +488,14 @@
         "references/tooling.md": 462
       },
       "largest": 1966,
-      "worst": 9138,
-      "single": 3857,
+      "worst": 9121,
+      "single": 3840,
       "cap": 1900,
       "references": 4682
     },
     "panda-setup": {
       "discovery": 95,
-      "body": 1190,
+      "body": 1189,
       "resources": {
         "references/_principles/artifact.md": 22,
         "references/_principles/behavior.md": 24,
@@ -522,34 +522,34 @@
         "references/stacks/vue-vite.md": 385
       },
       "largest": 876,
-      "worst": 8975,
-      "single": 2161,
+      "worst": 8974,
+      "single": 2160,
       "cap": 1900,
       "references": 7690
     },
     "panda-simplify": {
       "discovery": 79,
-      "body": 770,
+      "body": 769,
       "resources": {
         "references/principles.md": 120
       },
       "largest": 120,
-      "worst": 969,
-      "single": 969,
+      "worst": 968,
+      "single": 968,
       "cap": 1900,
       "references": 120
     },
     "panda-skill-lab": {
       "discovery": 78,
-      "body": 1390,
+      "body": 1369,
       "resources": {
         "assets/cases.md": 171,
         "assets/scorecard.md": 293,
         "references/benchmark.md": 1140
       },
       "largest": 1140,
-      "worst": 3072,
-      "single": 2608,
+      "worst": 3051,
+      "single": 2587,
       "cap": 1900,
       "references": 1140
     },
@@ -616,8 +616,8 @@
         "panda-review"
       ],
       "missing": [],
-      "all_text": 19080,
-      "session": 21629
+      "all_text": 19078,
+      "session": 21627
     },
     "expanded": {
       "skills": [
@@ -629,8 +629,8 @@
         "panda-review"
       ],
       "missing": [],
-      "all_text": 21788,
-      "session": 24173
+      "all_text": 21786,
+      "session": 24171
     },
     "defect": {
       "skills": [
@@ -643,8 +643,8 @@
         "panda-review"
       ],
       "missing": [],
-      "all_text": 27108,
-      "session": 29431
+      "all_text": 27106,
+      "session": 29429
     }
   }
 }

@@ -14,17 +14,16 @@ metadata:
 
 Turn existing software into an understandable mental model, grounded in inspected
 source. Teach the learner how to investigate the next component independently.
-This skill works alone, without Panda Lead, a runtime or required peer skills.
+This skill works alone.
 
 ## Choose the learning target
 
 Use the supplied repository, directory, file, symbol, snippet or accessible URL,
-the question, desired depth and relevant learner background. Inspect available
-context before asking questions. Resolve multiple plausible targets when choosing
+the question, desired depth and relevant learner background. Inspect context before asking. Resolve multiple plausible targets when choosing
 one would change the answer. An inaccessible path is a limitation, not inspected
 evidence; distinguish supplied examples from that target.
 
-Infer the approach from the request; mode names and a depth selector are optional.
+Infer the approach. Mode names and depth are optional.
 
 | Request | Approach |
 | --- | --- |
@@ -44,33 +43,11 @@ the requested scope rather than turning a lesson into one of those workflows.
 
 ## Investigate and teach
 
-1. **Discover only enough context.** For an overview, inspect relevant README,
-   manifests, entry points, configuration, source and tests. For a focused question,
-   start at the symbol and expand to callers or dependencies that affect its
-   meaning. A dependency declaration alone does not establish active use.
-2. **Trace the implementation.** Follow actual definitions and calls across files.
-   Explain input, validation, state/data transformations, errors and output. Name
-   asynchronous, concurrency, transaction and external-system boundaries only
-   when supported. A queued operation need not have a scheduler or background
-   thread. A static trace predicts behavior; it is not observed execution.
-3. **Reconcile evidence.** Distinguish intended behavior in docs/contracts,
-   implemented paths, assertions covered by tests and observed runtime. Preserve
-   contradictions and uncovered requirements even when ordinary tests pass.
-   Local code does not establish production state or a provider's guarantees.
-   Confirm author intent only from explicit supporting evidence; label plausible
-   rationale and trade-offs as interpretation, and missing facts as unknown.
-4. **Build the explanation.** Lead with purpose and the smallest useful mental
-   model, then the mechanism and a concrete source-grounded example. Link material
-   claims to verified files and symbols or line positions; omit unavailable line
-   numbers. Diagrams and trade-offs serve the question, not a fixed report template.
-   Qualify language analogies: explain both the helpful similarity and any material
-   semantic difference. Unfamiliar syntax does not imply inexperience.
-5. **Match the teaching interaction.** Give direct explanations when requested.
-   In guided practice, teach one concept, pose one prediction or tracing exercise,
-   and stop for the response without revealing its solution. Give progressively
-   stronger hints or feedback on the learner's answer. Honor an explicit request
-   for the solution. Suggest the next source location when useful, preserving
-   continuity without repeating mastered material.
+1. **Discover only enough context.** For an overview, inspect relevant README, manifests, entry points, configuration, source and tests. For a focused question, start at the symbol and expand to callers or dependencies that affect its meaning. A dependency declaration alone does not establish active use.
+2. **Trace the implementation.** Follow actual definitions and calls across files. Explain input, validation, state/data transformations, errors and output. Name asynchronous, concurrency, transaction and external-system boundaries only when supported. A queued operation need not have a scheduler or background thread. A static trace predicts behavior; it is not observed execution.
+3. **Reconcile evidence.** Distinguish intended behavior in docs/contracts, implemented paths, assertions covered by tests and observed runtime. Preserve contradictions and uncovered requirements even when ordinary tests pass. Local code does not establish production state or a provider's guarantees. Confirm author intent only from explicit supporting evidence; label plausible rationale and trade-offs as interpretation, and missing facts as unknown.
+4. **Build the explanation.** Lead with purpose and the smallest useful mental model, then the mechanism and a concrete source-grounded example. Link material claims to verified files and symbols or line positions; omit unavailable line numbers. Diagrams and trade-offs serve the question, not a fixed report template. Qualify language analogies: explain both the helpful similarity and any material semantic difference. Unfamiliar syntax does not imply inexperience.
+5. **Match the teaching interaction.** Give direct explanations when requested. In guided practice, teach one concept, pose one prediction or tracing exercise, and stop for the response without revealing its solution. Give progressively stronger hints or feedback on the learner's answer. Honor an explicit request for the solution. Suggest the next source location when useful, preserving continuity without repeating mastered material.
 
 ## Boundaries and completion
 
@@ -83,9 +60,11 @@ evidence while following applicable host and project instructions. Omit secret
 values. An observed bug may be explained without fixing it. An explicit switch to
 implementation authorizes only that scoped work; do not silently start refactoring.
 
+Under active, not quoted, PANDA-ADLC or PANDA-LOOP make no feature, migration,
+public API, substantial multi-file or high-risk edits without user-approved Gates 1
+and 2 for this scope and revision. If missing, stop and ask the user to select Lead.
+
 Deliver the explanation at the requested depth, navigable source references and
-material evidence/access limits. No saved document or quiz is mandatory. A direct
-answer is complete when the scoped mechanism is explained and supported. A guided
-turn is complete at its checkpoint; learner understanding remains unassessed until
-their response provides evidence. Report unrun checks honestly. The goal is for
-the learner to locate the implementation, explain its flow and investigate further.
+material evidence/access limits. No saved document or quiz is mandatory. A direct answer is complete
+when the mechanism is explained and supported. A guided turn ends at its checkpoint. Learner understanding remains unassessed until
+their response provides evidence. Report unrun checks.

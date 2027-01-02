@@ -221,6 +221,14 @@ approval for live prompts, model, tool access, time, tokens and cost. Stop on
 an exposure, lost delivery, missing required signal or exhausted allowance.
 Do not spend a trial on a host without an observable primary-selection event.
 
+Selection and behavior are separate results. `qualify` reports which skill the host
+chose. `plan_behavior` reports what a selected Plan then did: `pass`, `fail` or
+`unknown`. Mentioning a peer is fine. Loading or dispatching one fails, even when
+the routing row is `matched`. What the host loaded or ran itself is listed
+separately. Record Plan's own file reads and tool runs as `check`. Every other
+target is a skill or agent name. The result is `unknown` when an event has no known actor or target,
+or when the host cannot report that kind of event.
+
 1. Use `scripts.routing_qualification.cases()` for 26 eligible cases, nine
    explicit, nine unnamed, nine quoted, a compound output case, a duplicate
    origin and two handoffs. Keep all 57 prompts private and distinct.

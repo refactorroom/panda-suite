@@ -15,7 +15,7 @@ metadata:
 
 Turn authorized assessment inputs into traceable assets, hypotheses, observations
 and findings. A requested `scan` is a facade using available `panda-security`
-analysis; direct source/configuration audits still belong with `panda-security`;
+analysis; direct source/configuration audits still belong there.
 Send defensive work to `panda-blue`. Distinguish weaknesses, verified
 vulnerabilities, simulations and incidents. This skill runs independently.
 
@@ -33,9 +33,9 @@ shell subcommands. Load only the relevant reference:
 | `bounty` | [Program-bound validation](references/validation.md): BUG_BOUNTY_REPORT.md; no automatic submission. |
 
 Use [command/help routing](references/commands.md) for mode/target/options, `help`,
-`help scan` or unsupported input. These are agent instructions, not npm subcommands.
-Do not silently substitute another mode. A request for `hunt`, `incident`,
-`verify` or `intel` belongs to panda-blue; say so instead of running it here.
+`help scan` or unsupported input. Do not silently substitute another mode. A
+request for `hunt`, `incident`, `verify` or `intel` belongs to panda-blue; say so
+and stop.
 Help produces help only. With a bare path and no clear assessment question, use a
 bounded read-only recon overview or resolve the missing outcome; do not infer
 permission to probe.
@@ -45,9 +45,8 @@ OSV) use dated panda-blue `intel` output as supplied input; never answer
 current-fact questions from memory or present cached data as fresh.
 
 The helper provides offline scope/evidence/case/report tools and scan-result
-normalization. Active scanner adapters and automated simulation are later phases,
-not bundled capabilities. Do not claim an action ran because a mode or executable
-exists.
+normalization. Active scanner adapters and automated simulation are not bundled.
+A mode or executable is no proof that an action ran.
 
 ## Assessment loop
 
@@ -81,9 +80,8 @@ exists.
 
 ## Outputs and boundaries
 
-Use versioned JSON records and applicable Markdown reports; do not create every
-template for a small task. For saved cases use an explicit approved output root,
-otherwise an ignored private directory under `.panda-suite/red/`; an answer-only
+Use versioned JSON records and only applicable Markdown reports. For saved cases
+use an explicit approved output root, otherwise an ignored private directory under `.panda-suite/red/`; an answer-only
 request creates no files. Use concise B2 English unless the user requests another
 language. Preserve exact severity/confidence, evidence IDs and verification limits.
 Case, asset, evidence and finding records use the shared `panda-case.*/v1` schemas,
@@ -94,18 +92,21 @@ candidate target scope without connecting, handles explicit case transitions,
 checks evidence hashes, normalizes supplied scan reports and renders a
 conservative report view. It is not a network client, scanner, sandbox,
 authorization oracle or evidence-authentication service. `help` and `request`
-validate requests only; they do not invoke a model or launch scanners.
+validate requests only and launch no model or scanner.
 
 Source changes, remediation, scanner installation, global settings, publication,
 external sharing and bounty submission need authorization covering those actions.
-Existing scoped implementation requests authorize the requested local edits, not
-unrelated assessment activity.
+Scoped implementation requests authorize the requested local edits, not unrelated
+assessment. Under active, not quoted, PANDA-ADLC or PANDA-LOOP make no feature,
+migration, public API, substantial multi-file or high-risk edits without
+user-approved Gates 1 and 2 for this scope and revision. If missing, stop and ask
+the user to select Lead.
 
-For substantial report composition prefer available `panda-write` with the
-structured facts and explicit output paths; use the local template/helper fallback
-when unavailable. Planning, debugging and approved fixes can use available peers
-only when needed; see [handoffs](references/integrations.md). No mandatory chain,
-invented invocation API or autonomous attack loop is introduced.
+For substantial report composition prefer available `panda-write` with structured
+facts and explicit output paths, or the local template/helper. Planning,
+debugging and approved fixes can use available peers only when needed; see
+[handoffs](references/integrations.md). Add no mandatory chain, invented API or
+autonomous attack loop.
 
 ## Success discipline
 

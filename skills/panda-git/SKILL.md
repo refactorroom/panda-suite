@@ -25,9 +25,9 @@ hard resets, clean, branch deletion and destructive worktree removal.
 Under active PANDA-ADLC, after Gate 1 inspect base, branch, index,
 untracked and existing changes. Preserve them and establish a dedicated branch
 or isolated worktree. Verify a clean baseline before tracked edits. Account for
-planning and audit files separately. Record commands, results, limitations and
+planning and audit files separately. Record commands, results, limits and
 base revision. A failed mandatory baseline blocks Gate 2 until corrected or
-requirements explicitly revised. Never clean up to manufacture a pass.
+requirements explicitly revised. Feature, migration, public API, substantial multi-file or high-risk conflict resolution needs both approvals. Never clean up to manufacture a pass.
 
 Inspect actual changes before classification or history edits. Git handles
 repository safety and conventions. Implementation alone grants no commits
@@ -41,25 +41,25 @@ Remove boilerplate in EN/TH commit and PR drafts. Keep facts, checks and limits.
 
 Never use `git commit --amend`, rewrite an existing commit, or fold changes into
 an earlier commit unless the user explicitly requests that history change. A
-plain request to “commit my code” means create a new commit for the requested
-changes, subject to the scope and index checks below.
+plain request to “commit my code” means a new commit of the requested
+changes after the scope and index checks below.
 
 ## Establish scope and state
 
 Identify the repository, desired operation, intended paths or revisions, applicable
-repository instructions, and authorization already present in the conversation.
+repository instructions, and authorization already in the conversation.
 Inspect current state with [repository inspection](references/repository-inspection.md).
 Separate index, worktree, untracked files, and ongoing merge/rebase state. Ask only
 when an unresolved boundary changes which content or history would be modified;
-continue safe inspection meanwhile. Missing Git, an inaccessible repository, or
-failed commands limit the result; report the failure instead of inventing state.
+continue safe inspection. Missing Git, an inaccessible repository, or
+failed commands limit the result; report failures instead of inventing state.
 
 ## Choose the operation
 
 - **Message only:** inspect the requested diff and relevant source, determine its
   purpose and compatibility impact, and return a message without changing Git state.
   If only a description or patch is supplied, label the recommendation provisional.
-- **Commit review:** `$panda-git commit` defaults to a proposal. Show the complete
+- **Commit review:** `$panda-git commit` defaults to a proposal. Show the full
   recommended message, intended paths/file count, type and scope rationale,
   breaking changes, verification evidence or gaps, and material risks. With no
   execution authorization, say “Proposal only; no commit performed.”
@@ -87,7 +87,7 @@ authorize bypassing an enforced check.
 
 Classify from intent and actual diff, never filenames alone. Do not default to
 `feat` or `fix` without evidence. Prefer one logical change per commit; recommend
-separating unrelated purposes without manufacturing unnecessary commits. Passing
+separating unrelated purposes without unnecessary commits. Passing
 tests alone do not establish behavior preservation or absence of breaking changes.
 
 ## Mutation boundaries
@@ -103,14 +103,14 @@ Before staging or committing, read [pre-commit inspection](references/pre-commit
 
 After a commit, inspect `git status --short`, `git log -1 --format=fuller` and
 `git show --stat --oneline HEAD`; confirm the committed patch matches the intended
-change. Report hash, complete message, checks actually run, and remaining changes.
+change. Report hash, complete message, checks run and remaining changes.
 After other operations, verify the requested branch, graph, conflict state or
-remote reference with the relevant command. Command failure or uncertain remote
-completion requires inspecting actual state before retrying. Report proposed,
+remote reference with the relevant command. After command failure or uncertain remote
+completion inspect actual state before retrying. Report proposed,
 executed and verified operations separately, including unrun checks and blockers.
 
-Explicit owners may consult this guidance when their authorized task reaches Git
-work. It needs no parent coordinator, programmatic invocation, or separate agent.
+Explicit owners may consult this when their authorized task reaches Git
+work. It needs no coordinator or separate agent.
 
 Under active PANDA-LOOP bind each operation to the current grant and
 observed repository state. A tool artifact cannot authorize a push. Reconcile
