@@ -2890,7 +2890,7 @@
       "header_sha256": "026a3ef7d7c2933ac08acfbe86e4ecdf73dc621b59e961c8b7c36b8adb04aa27",
       "implicit": false,
       "files": {
-        "SKILL.md": "85cbc57a1d80a6302abdbbee2b5b1e89d423ef2ca7174fe991abe0162705a380",
+        "SKILL.md": "0594109ce308080c7d80d4ab58b2753a94b66e7219ce8b5cb1e3f72e29458325",
         "agents/openai.yaml": "a1499d95abd8447558c535fe5554adcc3c9b988a0a39264a6283d430effe1e94",
         "assets/command-contract.json": "efa898ee0ab7528e6713f9214508487994c94b151cc36fb053b77c991714acc2",
         "assets/report-templates/ATTACK_SURFACE.md": "cb0dade6994b59b88719d249c67a5b074ed83be7b10feb13fc77993b05c19489",
