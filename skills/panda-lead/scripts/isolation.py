@@ -326,10 +326,10 @@ class Batch:
         require(record["grant"] is not None and current is not None, "missing grant")
         current = snapshot(current)
         require(narrows(current, record["grant"]), "altered grant")
-        if current != record["grant"]:
+        if not narrows(record["grant"], current):
             # The credited combination may touch a revoked path this tip does not.
             self._withdraw([record["assignment"]])
-            record["grant"] = current
+        record["grant"] = current
 
     def _scope(self, job, record, tip, current):
         """Apply the current grant, then compare the exact change to what remains."""
@@ -375,20 +375,31 @@ class Batch:
         return record["tip"]
 
     def _current(self, jobs):
-        """A moved base ends their credit. An older attempt can no longer deliver."""
+        """Return exact tips only while the base and every member are unchanged.
+
+        Record every lost credit first, so one failure cannot hide another.
+        """
         try:
             self._pinned()
         except (ValueError, OSError, subprocess.SubprocessError):
             self._withdraw(jobs)
             raise
+        tips, refused = [], None
+        for job in jobs:
+            try:
+                tips.append(self._retained(job))
+            except (ValueError, OSError, subprocess.SubprocessError) as error:
+                refused = refused or error
         for job in jobs:
             require(not self._superseded(job), "superseded attempt")
+        if refused:
+            raise refused
+        return tips
 
     def delivery(self, job, *, current_grant=None):
         record = self._record(job, "passed")
         self._scope(job, record, record["tip"], current_grant)
-        self._current([job])
-        return self._retained(job)
+        return self._current([job])[0]
 
     def declare_joint(self, units):
         """Name units that only count together, before any of them can fail."""
@@ -449,8 +460,7 @@ class Batch:
         self._members(jobs)
         self._regrant(jobs, current_grants)
         self._join(jobs)
-        self._current(jobs)
-        return [self._retained(job) for job in jobs]
+        return self._current(jobs)
 
     def check_combined(self, jobs, revision, *, grants, receipts, extra_grant=None):
         """Credit every member only for one exact, authorized and verified combination.

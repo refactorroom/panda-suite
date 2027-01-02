@@ -1481,8 +1481,10 @@ list it in `excluded_paths`. Listing it in `read_paths` does not stop edits. Pat
 After integrating the returned tips elsewhere, call `check_combined` with the exact
 revision, the same `grants` and `receipts` for its `checks` and independent `review`.
 It credits every member or none. Changes outside the members' grants need a separate
-`extra_grant`. If a member is later withheld or retried, the whole batch loses its
-credit. Before dispatch call `declare_joint` with the names of units that only count
+`extra_grant`. The whole batch loses its credit if a member is later withheld or
+retried, its access is narrowed, its finished worktree changes or the base moves.
+Names that differ only by case or Unicode form in the base or tip also withhold a tip,
+so clean up an existing clash separately. Before dispatch call `declare_joint` with the names of units that only count
 together, because a member can fail before any join. Units declared or joined together
 lose any separate credit and can only be credited together. Start a new `Batch` to
 regroup them. Name a combination reviewer who has no attempt in this batch, because the

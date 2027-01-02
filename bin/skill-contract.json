@@ -2796,7 +2796,7 @@
         "references/routes.md": "8d29d0ac4c9688eccc7174df341e39499a37e73bc868cdd91d73169932e67bae",
         "references/routing.md": "c47a004d42e506cd2e0309a41d226bd5904a04a0646b43961b2570dd7bee2416",
         "references/worker-contract.md": "4878c6da9923176bc3e915e7778b450d8bd23ba275e1a4a17f9390a55f5aed81",
-        "scripts/isolation.py": "33de03fa17c38a7512be177458b07d820ea7152c4d22f6f0c4680f13bfa60a87",
+        "scripts/isolation.py": "d7ee7e486186893e93498c54cceb8c11fa1e34428c006e4b1ac2d4d299d9131d",
         "scripts/playbooks.py": "8bace5d7e49c82f0144b40718a51d85d83c33bb836dc380898242474c842d87f"
       }
     },
@@ -2927,7 +2927,7 @@
       "header_sha256": "026a3ef7d7c2933ac08acfbe86e4ecdf73dc621b59e961c8b7c36b8adb04aa27",
       "implicit": false,
       "files": {
-        "SKILL.md": "0594109ce308080c7d80d4ab58b2753a94b66e7219ce8b5cb1e3f72e29458325",
+        "SKILL.md": "0fd027217cbe3c3d976126f057a43db56bc1172dd499687abbd04c1b3447232f",
         "agents/openai.yaml": "a1499d95abd8447558c535fe5554adcc3c9b988a0a39264a6283d430effe1e94",
         "assets/command-contract.json": "efa898ee0ab7528e6713f9214508487994c94b151cc36fb053b77c991714acc2",
         "assets/report-templates/ATTACK_SURFACE.md": "cb0dade6994b59b88719d249c67a5b074ed83be7b10feb13fc77993b05c19489",
