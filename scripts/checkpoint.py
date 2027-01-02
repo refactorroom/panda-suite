@@ -39,12 +39,14 @@ def binding_status(graph, record, aliases=None):
     """
     graph = resolve_resources(graph, {} if aliases is None else aliases)
     completed = set(record["completed"])
-    unbound = {
-        name: "unbound:" + name
-        for task in graph["tasks"]
-        for name in task["shared_mutable_state"]
-        if name.startswith("alias:")
-    }
+    names = {name for task in graph["tasks"] for name in task["shared_mutable_state"]}
+    unbound = {}
+    for name in names:
+        if name.startswith("alias:"):
+            unbound[name] = "unbound:" + name
+            # Never stand in for a real resource that already has this name.
+            while unbound[name] in names:
+                unbound[name] = "unbound:" + unbound[name]
     # If distinct resources would still clash, no binding can help.
     best = resolve_resources(graph, unbound)
     status = "ok"

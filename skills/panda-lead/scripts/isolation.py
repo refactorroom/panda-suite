@@ -17,7 +17,8 @@ Scope rules, also for a manual check:
 2. A path must equal an owned path or sit below one. Reading is not owning.
    To protect part of an owned directory, exclude it. Listing it as readable does not.
    An excluded or revoked path, a nested repository (mode 160000) or names that
-   differ only by case or Unicode form withhold the whole tip, even if tests pass.
+   differ only by case or Unicode form in the base or tip withhold the whole tip,
+   even if tests pass.
 3. Keep a withheld branch, tree, owner, reason and listing. Retry under a fresh ID.
 4. Credit joint members together, on one combined revision that contains every
    latest tip and no withheld work, stays inside their grants and has passing checks
@@ -186,7 +187,7 @@ def changes(tree, base, tip):
 
 
 def ambiguous(tree, tip, paths):
-    """Find changed paths whose spelling collides with another path in the tip."""
+    """Find changed paths whose spelling collides with another path in that revision."""
     def prefixes(path):
         parts = path.split("/")
         return ["/".join(parts[:i]) for i in range(1, len(parts) + 1)]
@@ -204,7 +205,7 @@ def check_scope(tree, base, tip, grants):
     for reason, paths in (
         ("unverified nested repository", [p for p, meta in delta.items()
                                           if "160000" in meta[1:].split()[:2]]),
-        ("ambiguous path", ambiguous(tree, tip, delta)),
+        ("ambiguous path", {*ambiguous(tree, base, delta), *ambiguous(tree, tip, delta)}),
         ("outside grant", [p for p in delta if not any(permits(g, p) for g in grants)]),
     ):
         if paths:
@@ -325,7 +326,10 @@ class Batch:
         require(record["grant"] is not None and current is not None, "missing grant")
         current = snapshot(current)
         require(narrows(current, record["grant"]), "altered grant")
-        record["grant"] = current
+        if current != record["grant"]:
+            # The credited combination may touch a revoked path this tip does not.
+            self._withdraw([record["assignment"]])
+            record["grant"] = current
 
     def _scope(self, job, record, tip, current):
         """Apply the current grant, then compare the exact change to what remains."""
@@ -362,14 +366,28 @@ class Batch:
 
     def _retained(self, job):
         record = self._record(job, "passed")
-        require(identity(job.tree) == record["stamp"] and rev(job.tree) == record["tip"]
-                and clean(job.tree), "retain changed worktree")
+        try:
+            require(identity(job.tree) == record["stamp"] and rev(job.tree) == record["tip"]
+                    and clean(job.tree), "retain changed worktree")
+        except (ValueError, OSError, subprocess.SubprocessError):
+            self._withdraw([job])
+            raise
         return record["tip"]
+
+    def _current(self, jobs):
+        """A moved base ends their credit. An older attempt can no longer deliver."""
+        try:
+            self._pinned()
+        except (ValueError, OSError, subprocess.SubprocessError):
+            self._withdraw(jobs)
+            raise
+        for job in jobs:
+            require(not self._superseded(job), "superseded attempt")
 
     def delivery(self, job, *, current_grant=None):
         record = self._record(job, "passed")
         self._scope(job, record, record["tip"], current_grant)
-        self._pinned()
+        self._current([job])
         return self._retained(job)
 
     def declare_joint(self, units):
@@ -431,9 +449,7 @@ class Batch:
         self._members(jobs)
         self._regrant(jobs, current_grants)
         self._join(jobs)
-        self._pinned()
-        for job in jobs:
-            require(not self._superseded(job), "superseded attempt")
+        self._current(jobs)
         return [self._retained(job) for job in jobs]
 
     def check_combined(self, jobs, revision, *, grants, receipts, extra_grant=None):
